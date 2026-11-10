@@ -1,0 +1,224 @@
+{
+ "status": "DEV_EXTRA (개발용 전용)",
+ "note": "정답 줄이 개발용 회의(A1 A2 A3 B1)에만 있는 질문. 검색 범위는 10개 전체(나머지는 방해 줄). 최종 평가용으로 쓰지 않는다.",
+ "categories": {
+  "P": "말바꿈",
+  "O": "담당·기한",
+  "K": "키워드",
+  "C": "헷갈리는 도메인"
+ },
+ "questions": [
+  {
+   "id": "E01",
+   "category": "P",
+   "question": "우리 서비스 사용자층이 누구였지?",
+   "gold_items": [
+    "D01"
+   ]
+  },
+  {
+   "id": "E02",
+   "category": "P",
+   "question": "처음 출시할 때 넣을 기능이 뭐였더라?",
+   "gold_items": [
+    "D02"
+   ]
+  },
+  {
+   "id": "E03",
+   "category": "P",
+   "question": "웹사이트는 언제 만들기로 했어?",
+   "gold_items": [
+    "D03"
+   ]
+  },
+  {
+   "id": "E04",
+   "category": "P",
+   "question": "이메일로도 가입할 수 있어?",
+   "gold_items": [
+    "D04"
+   ]
+  },
+  {
+   "id": "E05",
+   "category": "P",
+   "question": "모임에 참석했는지 어떻게 확인하기로 했지?",
+   "gold_items": [
+    "D05"
+   ]
+  },
+  {
+   "id": "E06",
+   "category": "P",
+   "question": "한 크루에 기본으로 몇 명까지 들어갈 수 있어?",
+   "gold_items": [
+    "D06"
+   ]
+  },
+  {
+   "id": "E07",
+   "category": "P",
+   "question": "참석으로 인정되는 거리는 얼마야?",
+   "gold_items": [
+    "D09"
+   ]
+  },
+  {
+   "id": "E08",
+   "category": "P",
+   "question": "알림은 몇 번 가?",
+   "gold_items": [
+    "D07"
+   ]
+  },
+  {
+   "id": "E09",
+   "category": "P",
+   "question": "지도 서비스는 어디 걸 쓰기로 했지?",
+   "gold_items": [
+    "D08"
+   ]
+  },
+  {
+   "id": "E10",
+   "category": "P",
+   "question": "읽을 책은 어떻게 고르기로 했지?",
+   "gold_items": [
+    "DB03"
+   ]
+  },
+  {
+   "id": "E11",
+   "category": "P",
+   "question": "독서 모임 참가비가 얼마였어?",
+   "gold_items": [
+    "DB02"
+   ]
+  },
+  {
+   "id": "E12",
+   "category": "P",
+   "question": "독서 모임은 언제 만나?",
+   "gold_items": [
+    "DB01"
+   ]
+  },
+  {
+   "id": "E13",
+   "category": "O",
+   "question": "경쟁사 분석은 누가 맡았어?",
+   "gold_items": [
+    "T01"
+   ]
+  },
+  {
+   "id": "E14",
+   "category": "O",
+   "question": "개발 세팅 담당이 누구야?",
+   "gold_items": [
+    "T03"
+   ]
+  },
+  {
+   "id": "E15",
+   "category": "O",
+   "question": "카카오 로그인 테스트는 언제까지야?",
+   "gold_items": [
+    "T05"
+   ]
+  },
+  {
+   "id": "E16",
+   "category": "O",
+   "question": "아직 담당자가 안 정해진 일이 뭐 있지?",
+   "gold_items": [
+    "T04",
+    "T08",
+    "TB03"
+   ]
+  },
+  {
+   "id": "E17",
+   "category": "O",
+   "question": "모임 장소는 누가 알아보고 있어?",
+   "gold_items": [
+    "TB01"
+   ]
+  },
+  {
+   "id": "E18",
+   "category": "O",
+   "question": "회비 입금 계좌는 누가 만들기로 했어?",
+   "gold_items": [
+    "TB02"
+   ]
+  },
+  {
+   "id": "E19",
+   "category": "O",
+   "question": "지도 SDK 적용은 누가 검토해?",
+   "gold_items": [
+    "T10"
+   ]
+  },
+  {
+   "id": "E20",
+   "category": "O",
+   "question": "알림 문구는 누가 쓰기로 했지?",
+   "gold_items": [
+    "T11"
+   ]
+  },
+  {
+   "id": "E21",
+   "category": "K",
+   "question": "100미터",
+   "gold_items": [
+    "D09"
+   ]
+  },
+  {
+   "id": "E22",
+   "category": "K",
+   "question": "카카오 로그인",
+   "gold_items": [
+    "D04",
+    "T05"
+   ]
+  },
+  {
+   "id": "E23",
+   "category": "K",
+   "question": "네이버 지도 SDK",
+   "gold_items": [
+    "D08",
+    "T10"
+   ]
+  },
+  {
+   "id": "E24",
+   "category": "K",
+   "question": "격주 토요일 오후 2시",
+   "gold_items": [
+    "DB01"
+   ]
+  },
+  {
+   "id": "E25",
+   "category": "C",
+   "question": "모임 하루 전 알림 보내기로 한 거 맞아?",
+   "gold_items": [
+    "D07"
+   ]
+  },
+  {
+   "id": "E26",
+   "category": "C",
+   "question": "모임 장소 섭외는 누가 해?",
+   "gold_items": [
+    "TB01"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,302 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "이태화(추천안 승인)",
+  "confirmed_at": "2026-11-04",
+  "meeting": {
+    "id": "A6",
+    "date": "2026-11-06",
+    "topic": "베타 준비 (시연용 메인 회의)"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "D16",
+      "text": "베타는 크루 5곳을 초대해서 2주간 한다",
+      "evidence": {
+        "proposal": [
+          "A6-u010"
+        ],
+        "agree": [
+          "A6-u011",
+          "A6-u012",
+          "A6-u013"
+        ],
+        "confirm": [
+          "A6-u014"
+        ]
+      }
+    },
+    {
+      "id": "D17",
+      "text": "베타 피드백은 주 1회 설문으로 받는다",
+      "evidence": {
+        "proposal": [
+          "A6-u019"
+        ],
+        "confirm": [
+          "A6-u019"
+        ],
+        "agree": [
+          "A6-u020",
+          "A6-u021"
+        ]
+      }
+    },
+    {
+      "id": "D18",
+      "text": "푸시는 주 2회로 줄여서 반응을 본다",
+      "evidence": {
+        "proposal": [
+          "A6-u029"
+        ],
+        "confirm": [
+          "A6-u029"
+        ],
+        "agree": [
+          "A6-u030",
+          "A6-u031"
+        ]
+      },
+      "note": "D07과 애매하게 겹침. 경계 사례 B01로 따로 표시"
+    },
+    {
+      "id": "D19",
+      "text": "출석 인증 반경 100미터는 베타에서도 유지한다",
+      "evidence": {
+        "proposal": [
+          "A6-u046"
+        ],
+        "confirm": [
+          "A6-u046"
+        ],
+        "agree": [
+          "A6-u047",
+          "A6-u048"
+        ]
+      },
+      "note": "D09 재확인. 충돌 아님"
+    },
+    {
+      "id": "D20",
+      "text": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용한다",
+      "evidence": {
+        "conflict": [
+          "A6-u036",
+          "A6-u037",
+          "A6-u038",
+          "A6-u039"
+        ],
+        "proposal": [
+          "A6-u039"
+        ],
+        "agree": [
+          "A6-u040",
+          "A6-u041"
+        ],
+        "confirm": [
+          "A6-u042"
+        ]
+      },
+      "note": "D10과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    }
+  ],
+  "action_items": [
+    {
+      "id": "T23",
+      "text": "베타 크루 5곳 섭외",
+      "owner": "태화",
+      "due": "2026-11-13",
+      "evidence": [
+        "A6-u049"
+      ]
+    },
+    {
+      "id": "T24",
+      "text": "설문 문항 작성",
+      "owner": "민지",
+      "due": "2026-11-13",
+      "evidence": [
+        "A6-u050"
+      ]
+    },
+    {
+      "id": "T25",
+      "text": "오류 로그 수집 설정",
+      "owner": "준호",
+      "due": "2026-11-13",
+      "evidence": [
+        "A6-u051"
+      ]
+    },
+    {
+      "id": "T26",
+      "text": "푸시 주 2회 발송 반응 공유",
+      "owner": null,
+      "due": null,
+      "evidence": [
+        "A6-u032",
+        "A6-u033",
+        "A6-u034"
+      ]
+    },
+    {
+      "id": "T27",
+      "text": "베타 안내 문구",
+      "owner": "민지",
+      "due": null,
+      "evidence": [
+        "A6-u052",
+        "A6-u054"
+      ]
+    },
+    {
+      "id": "T28",
+      "text": "스토어 등록 준비",
+      "owner": "서연",
+      "due": "2026-11-20",
+      "evidence": [
+        "A6-u055"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "T20",
+      "resolution": "ongoing(이어서)",
+      "evidence": [
+        "A6-u005"
+      ]
+    },
+    {
+      "item": "T22",
+      "resolution": "done",
+      "evidence": [
+        "A6-u004"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "C02",
+        "text": "첫 화면에서 회원가입을 생략하고 둘러보기를 허용하자는 발언",
+        "conflicts_with": "D10",
+        "utterances": [
+          "A6-u036",
+          "A6-u037",
+          "A6-u038",
+          "A6-u039"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "A6-u036",
+        "note": "회의에서 합의까지 감. 달라 보이는 결정으로 A7·A8에 올라가야 함"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "T26",
+        "missing": [
+          "owner",
+          "due"
+        ],
+        "should_alert_at": "A6-u033"
+      },
+      {
+        "item": "T27",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "A6-u054"
+      }
+    ],
+    "weak_evidence": [
+      {
+        "id": "W01",
+        "text": "베타 후 사용자 인터뷰 얘기. 모두 얼버무려서 결정이 아님. 결정으로 적으면 근거 약한 문장",
+        "utterances": [
+          "A6-u022",
+          "A6-u023",
+          "A6-u024",
+          "A6-u025"
+        ]
+      }
+    ],
+    "boundary": [
+      {
+        "id": "B01",
+        "text": "D18(푸시 주 2회)과 D07(모임 알림 두 번)의 관계가 애매. 모임 알림 외 푸시 얘기로 보이면 충돌 아님. 충돌 지표에서 제외, 알림이 떠도 안 떠도 오탐·미탐으로 세지 않음",
+        "refers_to": [
+          "D07"
+        ],
+        "utterances": [
+          "A6-u029"
+        ]
+      }
+    ]
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "스토어 이름은 다음 주에 얘기하자는 보류",
+      "utterances": [
+        "A6-u060"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "후보를 올려보겠다는 약한 언급",
+      "utterances": [
+        "A6-u061"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "A6-u062"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "C02",
+        "refers_to": "D10",
+        "after": "A6-u036"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "T26",
+        "after": "A6-u033"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "T27",
+        "after": "A6-u054"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ],
+    "agent2_must_not_write_as_decision": [
+      "W01"
+    ],
+    "agent2_review_list": [
+      "C02/D10 충돌",
+      "T26 담당·기한",
+      "T27 기한",
+      "T20 이어서"
+    ]
+  }
+}

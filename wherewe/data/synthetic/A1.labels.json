@@ -1,0 +1,181 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "이태화(추천안 승인)",
+  "confirmed_at": "2026-11-04",
+  "meeting": {
+    "id": "A1",
+    "date": "2026-10-02",
+    "topic": "서비스 방향과 MVP 범위"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우"
+  ],
+  "decisions": [
+    {
+      "id": "D01",
+      "text": "타깃은 퇴근 후 러닝하는 직장인으로 한다",
+      "evidence": {
+        "context": [
+          "A1-u011"
+        ],
+        "proposal": [
+          "A1-u014"
+        ],
+        "agree": [
+          "A1-u015",
+          "A1-u016",
+          "A1-u017"
+        ],
+        "confirm": [
+          "A1-u018"
+        ]
+      }
+    },
+    {
+      "id": "D02",
+      "text": "MVP는 크루 만들기, 모임 일정, 출석 체크 세 가지만 한다",
+      "evidence": {
+        "proposal": [
+          "A1-u032"
+        ],
+        "agree": [
+          "A1-u033",
+          "A1-u037",
+          "A1-u038",
+          "A1-u039"
+        ],
+        "confirm": [
+          "A1-u040"
+        ]
+      }
+    },
+    {
+      "id": "D03",
+      "text": "모바일 앱을 먼저 만들고 웹은 이후로 미룬다",
+      "evidence": {
+        "proposal": [
+          "A1-u044"
+        ],
+        "agree": [
+          "A1-u045"
+        ],
+        "confirm": [
+          "A1-u049"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "T01",
+      "text": "경쟁 앱 3개 조사",
+      "owner": "태화",
+      "due": "2026-10-09",
+      "evidence": [
+        "A1-u052"
+      ]
+    },
+    {
+      "id": "T02",
+      "text": "화면 흐름도 초안",
+      "owner": "민지",
+      "due": "2026-10-09",
+      "evidence": [
+        "A1-u053"
+      ]
+    },
+    {
+      "id": "T03",
+      "text": "개발 환경 세팅",
+      "owner": "준호",
+      "due": "2026-10-09",
+      "evidence": [
+        "A1-u055"
+      ]
+    },
+    {
+      "id": "T04",
+      "text": "러닝 크루 인터뷰 질문지 정리",
+      "owner": null,
+      "due": null,
+      "evidence": [
+        "A1-u057",
+        "A1-u060",
+        "A1-u062",
+        "A1-u063"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "T04",
+        "missing": [
+          "owner",
+          "due"
+        ],
+        "should_alert_at": "A1-u060"
+      }
+    ],
+    "weak_evidence": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "PRD를 '다음에 필요하면' 쓰자는 약한 언급. 할 일 아님",
+      "utterances": [
+        "A1-u065"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "이름은 나중에 정하자는 보류. 결정 아님",
+      "utterances": [
+        "A1-u067"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "회의 내용 정리·공유. 진행 행위라 할 일 아님",
+      "utterances": [
+        "A1-u075"
+      ]
+    },
+    {
+      "id": "N04",
+      "why": "다음 회의 일정 합의. 진행 합의라 결정 아님",
+      "utterances": [
+        "A1-u069",
+        "A1-u070",
+        "A1-u071",
+        "A1-u075"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "PRD",
+      "asked_at": "A1-u064"
+    }
+  ],
+  "carry_in": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "T04",
+        "after": "A1-u060"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+    ]
+  }
+}

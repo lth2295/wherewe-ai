@@ -1,0 +1,121 @@
+"""마무리 ② — 회의가 끝나면 확인 목록(review list)을 만든다. 문장은 쓰지 않는다 (팀 minutes 코드가 쓴다).
+
+방식: 파이프라인. 코드가 직접 부르는 도구는 호출 상한(12)에 세지 않는다 (상한은 모델이 고르는 에이전트 방식용). 코드가 모으고(근거 확인, 빈 담당·기한, ①의 보류, 약한 합의), 모델은 두 곳에만 쓴다.
+  1) 결정이 지난 회의록과 달라 보이는지 (검색 결과가 근거. 검색에 안 나온 줄은 근거가 못 된다)
+  2) 지난 회의의 할 일이 오늘 어떻게 됐는지 (끝남 / 이어서 / 담당 정해짐 / 언급 없음)
+항목 종류: conflict, open_todo, held, citation, weak, carry_over
+"""
+import json
+import re
+
+from .agent1 import _parse
+from .tools import CONFLICT_PHRASE
+
+MAX_DECISION_SEARCHES = 6
+
+JUDGE_PAST = """회의가 끝났어. 오늘 정한 결정들이 지난 회의록과 달라 보이는지 봐. 설명 없이 JSON 하나.
+{"conflicts": [{"decision": 결정 번호, "text": "지난 회의에서는 ~였는데 이번에는 ~로 나와 달라 보여요", "past_ref": "검색 결과의 줄을 글 그대로", "evidence_seqs": [오늘 줄 번호]}]}
+- 값(숫자·날짜·선택)이 다를 때만. 같은 방향이거나 더 구체해진 것은 충돌이 아니야. 모호하면 알리지 마.
+- 글에 "달라 보여요" 를 써. 어느 쪽이 맞다고 정하지 마. past_ref 는 반드시 검색 결과에 있는 글이야.
+없으면 {"conflicts": []}"""
+
+JUDGE_CARRY = """지난 회의에서 정한 할 일 목록과 오늘 회의 발언 전체를 보고, 할 일마다 오늘 어떻게 됐는지 골라. 설명 없이 JSON 하나.
+{"items": [{"todo": "지난 할 일 글 그대로", "state": "done" | "ongoing" | "assigned" | "not_mentioned", "evidence_seqs": [줄 번호]}]}
+- done: 끝났다고 보고됨 / ongoing: 아직 하는 중이거나 이어서 하기로 함 / assigned: 담당이 새로 정해짐 / not_mentioned: 오늘 언급 없음
+- 근거 줄 번호는 발언에 실제로 있는 번호만."""
+
+
+def _sentences(board):
+    """(종류, 글, 근거 줄) — 근거가 달린 문장만"""
+    for a in board.get("agendas", []):
+        for d in a.get("decisionPoints", []):
+            yield "decision", d["decisionText"], d["evidenceSeqs"]
+        for t in a.get("todos", []):
+            yield "todo", t["task"], t["evidenceSeqs"]
+        for s in a.get("summary", []):
+            yield "summary", s["text"], s["evidenceSeqs"]
+
+
+def prev_todos(minutes_path):
+    """지난 회의록의 '할 일' 줄들 (확정 회의록 칸). 없으면 빈 목록."""
+    if not minutes_path:
+        return []
+    m = json.load(open(minutes_path, encoding="utf-8"))
+    for sec in m["sections"]:
+        if sec["title"] == "할 일":
+            return [re.sub(r"^-\s*", "", l).strip() for l in sec["content"].splitlines() if l.strip() and "해당 내용 없음" not in l]
+    return []
+
+
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0):
+    """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None."""
+    tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
+    tb.calls["agent2"] = 0
+    board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
+
+    def ask(system, user):
+        for _ in range(2):
+            calls["llm"] += 1
+            try:
+                return llm.generate(system, user, timeout_s).text
+            except RuntimeError:
+                raise
+            except Exception:
+                pass
+        calls["errors"] += 1
+        return None
+
+    # 1) 코드로 모으는 것
+    if a1 is None:                                           # ①의 기록이 없으면 빈 담당·기한을 전부 올린다
+        for it in tb.get_open_items().get("items", []):
+            items.append({"kind": "open_todo", "target": it["task"], "why": f"{'·'.join(it['missing'])} 비어 있음", "evidenceSeqs": it["evidenceSeqs"]})
+    else:                                                    # ①이 알렸거나 보류한 것만 올린다. ①이 '안 함'으로 거른 것은 다시 올리지 않는다
+        for al in a1.get("alerts", []):
+            kind = "conflict" if al["kind"] == "conflict" else "open_todo"
+            items.append({"kind": kind, "target": al["text"], "why": "①이 회의 중 알림: " + al["reason"], "evidenceSeqs": al["evidenceSeqs"]})
+        by_key = {}
+        for a in board.get("agendas", []):
+            for t in a.get("todos", []):
+                if t["evidenceSeqs"]:
+                    by_key[f"todo@{min(t['evidenceSeqs'])}"] = t
+        for key in a1.get("held", []):
+            t = by_key.get(key)
+            items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
+    for a in board.get("agendas", []):
+        for d in a.get("decisionPoints", []):
+            if d["status"] != "DECIDED":
+                items.append({"kind": "weak", "target": d["decisionText"], "why": f"합의가 약함({d['status']})", "evidenceSeqs": d["evidenceSeqs"]})
+    for kind, text, ev in _sentences(board):
+        if not ev:
+            continue
+        v = tb.verify_citation(claim=text, evidence_seqs=ev)
+        if v.get("ok") and not v["supported"]:
+            items.append({"kind": "citation", "target": text[:60], "why": f"근거 줄에 없는 말: {v['missing']}", "evidenceSeqs": ev})
+
+    # 2) 모델: 결정과 지난 회의록
+    decisions = [(d["decisionText"], d["evidenceSeqs"]) for a in board.get("agendas", []) for d in a.get("decisionPoints", []) if d["status"] == "DECIDED"]
+    if decisions and tb.search_fn is not None:
+        found = []
+        for i, (text, ev) in enumerate(decisions[:MAX_DECISION_SEARCHES]):
+            hits = tb.search_past_minutes(query=text, k=3).get("hits", [])
+            found.append({"decision": i, "text": text, "hits": hits})
+        if any(f["hits"] for f in found):
+            raw = ask(JUDGE_PAST, json.dumps(found, ensure_ascii=False)[:4000])
+            for c in (_parse(raw or "") or {}).get("conflicts") or []:
+                ref, txt = (c.get("past_ref") or "").strip(), c.get("text", "")
+                ev = [s for s in c.get("evidence_seqs") or [] if s in tb._seq_map()]
+                if CONFLICT_PHRASE in txt and ref and any(ref in t for t in tb.seen_past) and ev:    # 코드가 근거를 다시 확인
+                    items.append({"kind": "conflict", "target": txt, "why": f"지난 회의록: {ref}", "evidenceSeqs": ev})
+
+    # 3) 모델: 지난 회의의 할 일
+    past = prev_todos(prev_minutes)
+    if past:
+        body = "\n".join(f"[{u['seq']}] {u['text']}" for u in tb.utterances)
+        raw = ask(JUDGE_CARRY, "[지난 회의 할 일]\n" + "\n".join(f"- {t}" for t in past) + "\n\n[오늘 발언]\n" + body)
+        for it in (_parse(raw or "") or {}).get("items") or []:
+            ev = [s for s in it.get("evidence_seqs") or [] if s in tb._seq_map()]
+            if it.get("state") == "ongoing" and ev:
+                items.append({"kind": "carry_over", "target": it.get("todo", ""), "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": ev})
+
+    res = tb.save_review_list(items=items) if items else {"ok": True, "count": 0}
+    return {"items": tb.review_list, "llmCalls": calls["llm"], "modelErrors": calls["errors"], "saved": res}
