@@ -1,0 +1,178 @@
+"""DB·서버 뼈대 시험. 실제 Postgres 가 필요하다 (LLM 은 안 쓴다).
+준비: 시험용 DB 를 하나 만들고 WHEREWE_TEST_DATABASE_URL (없으면 RAG_TEST_DATABASE_URL) 에 주소를 둔다. DB 이름은 test 로 끝나야 한다.
+실행: python wherewe/tests/test_api_db.py        (표는 시험마다 비운다. 개발 DB 는 건드리지 않는다)
+"""
+import pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from wherewe.db.db import database_url, connect
+
+
+def _guard():
+    """시험 DB 가 없으면 건너뛰고, 개발 DB 로 보이면 멈춘다. 스크립트로 돌릴 때와 pytest 로 돌릴 때 모두 안전하게."""
+    def stop(msg, code):
+        if __name__ == "__main__":
+            print(msg)
+            sys.exit(code)
+        import pytest
+        if code == 0:
+            pytest.skip(msg, allow_module_level=True)
+        raise RuntimeError(msg)
+
+    url = database_url(test=True)
+    if not url:
+        stop("건너뜀: WHEREWE_TEST_DATABASE_URL (또는 RAG_TEST_DATABASE_URL) 이 없음", 0)
+    from psycopg.conninfo import conninfo_to_dict
+    name = conninfo_to_dict(url).get("dbname", "")
+    if not name.endswith("test"):
+        stop(f"중단: 시험 DB 이름은 test 로 끝나야 함 (지금 {name!r}). 개발 DB 를 지울 수 있어서 멈춤", 2)
+    return url
+
+
+URL = _guard()
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+from psycopg import OperationalError
+
+from wherewe.db.migrate import migrate
+from wherewe.db.db import make_pool
+from wherewe.api.routes import make_router
+from wherewe.agents.tools import FORBIDDEN_IN_ALERT, TOOL_NAMES
+
+with connect(URL) as c:
+    migrate(c)
+    again = migrate(c)
+    assert again == [], f"두 번째 마이그레이션은 아무것도 적용하지 않아야 함: {again}"
+    c.execute("TRUNCATE wherewe_meetings, wherewe_agent_runs, wherewe_answers RESTART IDENTITY CASCADE")
+
+pool = make_pool(URL, max_size=3)
+app = FastAPI()
+app.include_router(make_router(pool))
+cl = TestClient(app)
+
+
+def new_meeting(title="시험 회의", **extra):
+    r = cl.post("/wherewe/meetings", json={"title": title, **extra})
+    assert r.status_code == 201, r.text
+    return r.json()["id"]
+
+
+def add_lines(mid, n=3):
+    r = cl.post(f"/wherewe/meetings/{mid}/utterances",
+                json={"lines": [{"seq": i, "text": f"발언 {i}", "speaker": "A", "startMs": i * 1000, "endMs": i * 1000 + 900} for i in range(1, n + 1)]})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+# ---- 회의·발언 ----
+r = cl.post("/wherewe/meetings", json={"title": "  "})
+assert r.status_code == 400 and r.json()["error"] == "INVALID_INPUT"
+assert cl.post("/wherewe/meetings", json={"title": "x", "meetingDate": "11월 10일"}).status_code == 400
+assert cl.post("/wherewe/meetings", json=[1]).status_code == 400, "객체가 아닌 본문은 400"
+mid = new_meeting("킥오프", series="A", meetingDate="2026-11-10")
+m = cl.get(f"/wherewe/meetings/{mid}").json()
+assert m["title"] == "킥오프" and m["series"] == "A" and m["meeting_date"] == "2026-11-10" and m["status"] == "new" and m["boards"] == {}
+assert cl.get("/wherewe/meetings/999").status_code == 404
+assert cl.get("/wherewe/meetings/abc").status_code == 400 and cl.get("/wherewe/meetings/0").status_code == 400
+assert len(cl.get("/wherewe/meetings").json()["meetings"]) == 1
+
+assert add_lines(mid, 3) == {"received": 3, "added": 3}
+assert add_lines(mid, 3)["added"] == 0, "같은 줄 번호를 다시 보내면 무시"
+assert cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": [{"seq": 0, "text": "x"}]}).status_code == 400
+assert cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": []}).status_code == 400
+assert cl.post("/wherewe/meetings/999/utterances", json={"lines": [{"seq": 1, "text": "x"}]}).status_code == 404
+
+# ---- 팀 AI 서버가 PUT 하는 결과 ----
+live = f"/internal/meetings/{mid}/live-summary"
+assert cl.put(live, json={"version": 5, "summary": ["a"]}).json() == {"accepted": True, "result": "stored"}
+assert cl.put(live, json={"version": 4, "summary": ["옛것"]}).json()["result"] == "stale", "낮은 version 은 버린다"
+assert cl.put(live, json={"version": 5, "summary": ["b"]}).json()["result"] == "stored", "같은 version 은 덮어쓴다 (재전송)"
+assert cl.put(live, json={"summary": []}).status_code == 400, "version 없으면 400"
+assert cl.put(live, json={"version": "5"}).status_code == 400, "version 이 글자면 400"
+assert cl.put("/internal/meetings/999/live-summary", json={"version": 1}).status_code == 404
+assert cl.put("/internal/meetings/x/live-summary", json={"version": 1}).status_code == 400
+
+cls = f"/internal/meetings/{mid}/agenda-classification"
+cl.put(cls, json={"version": 1, "final": False, "lines": [{"seq": 1, "agendaId": 1}, {"seq": 2, "agendaId": 1}]})
+cl.put(cls, json={"version": 2, "final": False, "lines": [{"seq": 2, "agendaId": 2}, {"seq": 3, "agendaId": 2}]})
+assert cl.put(cls, json={"version": 1, "lines": [{"seq": 9, "agendaId": 9}]}).json()["result"] == "stale"
+with connect(URL) as c:
+    row = c.execute("SELECT version, payload FROM wherewe_boards WHERE meeting_id=%s AND kind='agenda_classification'", (mid,)).fetchone()
+merged = {x["seq"]: x["agendaId"] for x in row[1]["lines"]}
+assert row[0] == 2 and merged == {1: 1, 2: 2, 3: 2}, f"줄 번호별로 합치고 같은 줄은 새 값이 이긴다: {merged}"
+
+assert cl.get(f"/wherewe/meetings/{mid}/board").status_code == 404, "보드를 받기 전에는 404"
+board = {"version": 7, "agendas": [{"agendaId": 1}], "todaySummary": None}
+assert cl.put(f"/internal/meetings/{mid}/agenda-board", json=board).json()["result"] == "stored"
+got = cl.get(f"/wherewe/meetings/{mid}/board").json()
+assert got["version"] == 7 and got["board"]["agendas"] == [{"agendaId": 1}]
+assert cl.get(f"/wherewe/meetings/{mid}").json()["boards"] == {"live_summary": 5, "agenda_classification": 2, "agenda_board": 7}
+
+# ---- ① (가짜) ----
+empty = new_meeting("줄 없는 회의")
+r = cl.post(f"/wherewe/meetings/{empty}/assistant/run")
+assert r.status_code == 409 and r.json()["error"] == "NO_UTTERANCES", "줄이 없으면 근거를 못 대므로 막는다"
+r = cl.post(f"/wherewe/meetings/{mid}/assistant/run", json={"mode": "agent"})
+assert r.status_code == 200, r.text
+run_a = r.json()["runId"]
+assert cl.post(f"/wherewe/meetings/{mid}/assistant/run", json={"mode": "x"}).status_code == 400
+alerts = cl.get(f"/wherewe/meetings/{mid}/alerts").json()
+assert len(alerts["alerts"]) == 1 and len(alerts["rechecks"]) == 1
+a = alerts["alerts"][0]
+assert set(a["evidenceSeqs"]) <= {1, 2, 3} and a["evidenceSeqs"], "근거 줄은 실제 있는 줄이어야 함"
+assert a["reason"].strip() and not FORBIDDEN_IN_ALERT.search(a["text"]), "알림은 이유가 있고 확정·공유 표현이 없어야 함"
+run = cl.get(f"/wherewe/runs/{run_a}").json()
+assert run["kind"] == "assistant_agent" and run["status"] == "done" and run["stop_reason"] == "fake" and run["model"] == "fake"
+assert [t["step"] for t in run["toolCalls"]] == [1, 2, 3, 4] and run["tool_calls"] == 4
+assert {t["tool"] for t in run["toolCalls"]} <= set(TOOL_NAMES), "기록되는 도구 이름은 실제 도구 9개 안에 있어야 함"
+run_f = cl.post(f"/wherewe/meetings/{mid}/assistant/run").json()["runId"]
+assert cl.get(f"/wherewe/runs/{run_f}").json()["kind"] == "assistant_fixed", "mode 를 안 주면 고정 순서"
+assert len(cl.get(f"/wherewe/meetings/{mid}/alerts").json()["rechecks"]) == 1, "같은 항목의 보류는 한 번만"
+assert cl.get("/wherewe/runs/999").status_code == 404
+
+# ---- ② (가짜) ----
+assert cl.get(f"/wherewe/meetings/{mid}/review-items").json() == {"items": []}
+r1 = cl.post(f"/wherewe/meetings/{mid}/review/run").json()
+items = cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"]
+assert len(items) == 1 and items[0]["runId"] == r1["runId"] and items[0]["evidenceSeqs"] == [3]
+r2 = cl.post(f"/wherewe/meetings/{mid}/review/run").json()
+items = cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"]
+assert len(items) == 1 and items[0]["runId"] == r2["runId"], "확인 목록은 덮어쓴다 (쌓이지 않음)"
+r3 = cl.post(f"/wherewe/meetings/{empty}/review/run")
+assert r3.status_code == 200 and cl.get(f"/wherewe/meetings/{empty}/review-items").json()["items"][0]["evidenceSeqs"] == []
+
+# ---- 세 칸 답변 (가짜) ----
+assert cl.post("/wherewe/ask", json={"question": ""}).status_code == 400
+assert cl.post("/wherewe/ask", json={"question": "q", "meetingId": 999}).status_code == 404
+nf = cl.post("/wherewe/ask", json={"question": "예산 상한이 얼마였죠?"}).json()
+assert nf["status"] == "not_found"
+ans = cl.get(f"/wherewe/answers/{nf['answerId']}").json()
+assert ans["meeting"] is None and ans["past"] is None and ans["general"] is None, "나오지 않았어요 → 세 칸 모두 비어 있음"
+ok = cl.post("/wherewe/ask", json={"question": "정원 기본값이 뭐였죠?", "meetingId": mid}).json()
+ans = cl.get(f"/wherewe/answers/{ok['answerId']}").json()
+assert ans["status"] == "answered" and ans["meeting"]["cites"] == [3] and ans["past"] is None
+assert ans["general"]["mark"] == "회의 내용이 아니라 일반 설명이에요"
+assert cl.get("/wherewe/answers/999").status_code == 404
+assert cl.get(f"/wherewe/runs/{ok['runId']}").json()["kind"] == "answer"
+
+# ---- DB 가 없을 때 ----
+class DownPool:
+    def connection(self):
+        raise OperationalError("연결 안 됨")
+
+app2 = FastAPI()
+app2.include_router(make_router(DownPool()))
+r = TestClient(app2).get("/wherewe/meetings")
+assert r.status_code == 503 and r.json()["error"] == "NOT_READY", "DB 가 꺼져 있으면 503"
+
+# ---- 회의를 지우면 딸린 것도 같이 지워진다 ----
+with connect(URL) as c:
+    c.execute("DELETE FROM wherewe_meetings WHERE id = %s", (mid,))
+    for t in ("wherewe_utterances", "wherewe_boards", "wherewe_alerts", "wherewe_rechecks", "wherewe_review_items", "wherewe_agent_runs"):
+        n = c.execute(f"SELECT count(*) FROM {t} WHERE meeting_id = %s", (mid,)).fetchone()[0]
+        assert n == 0, f"{t} 에 남아 있음"
+
+pool.close()
+print("OK  test_api_db")

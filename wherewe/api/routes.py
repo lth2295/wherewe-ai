@@ -1,0 +1,280 @@
+"""WhereWe API.
+
+1) 팀 AI 서버가 결과를 PUT 하는 곳 (백엔드 역할). 경로는 팀 publisher.py 의 기본값과 같다.
+     PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board
+   .env 의 BACKEND_BASE_URL 을 이 서버 주소로 두면 팀 서버가 만든 결과가 DB 에 쌓인다.
+2) WhereWe 화면이 쓰는 곳: 회의·발언·보드 읽기, ① 돌리기·알림 읽기, ② 돌리기·확인 목록 읽기, 질문하기, 실행 기록.
+   ①②·질문은 slots.FakeAI(시험용 가짜)가 답한다. 진짜는 make_router(ai=...) 로 바꿔 끼운다.
+
+오류 형식은 팀 서버와 같다: {"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}
+로그에는 회의 번호·종류·결과만 남기고 발언 내용은 남기지 않는다.
+"""
+import datetime
+import functools
+import logging
+from typing import Any
+
+from fastapi import APIRouter, Body
+from fastapi.responses import JSONResponse
+
+from . import store
+from .slots import FakeAI, NoUtterances
+
+log = logging.getLogger("wherewe.api")
+
+MAX_TITLE = 300
+MAX_QUESTION = 2000
+MAX_LINES = 2000
+PUT_KINDS = {"live-summary": "live_summary", "agenda-classification": "agenda_classification", "agenda-board": "agenda_board"}
+
+
+class InvalidInput(ValueError):
+    pass
+
+
+def err(status, error, detail):
+    return JSONResponse(status_code=status, content={"error": error, "detail": detail})
+
+
+def invalid(detail):
+    return err(400, "INVALID_INPUT", detail)
+
+
+def not_found(detail):
+    return err(404, "NOT_FOUND", detail)
+
+
+def path_id(value, name="id"):
+    if not (value.isascii() and value.isdigit()) or int(value) <= 0 or int(value) > 2**62:
+        raise InvalidInput(f"{name} 는 양의 정수여야 함")
+    return int(value)
+
+
+def need_dict(body):
+    if not isinstance(body, dict):
+        raise InvalidInput("본문이 JSON 객체가 아님")
+    return body
+
+
+def text_field(body, key, limit, required=True):
+    v = body.get(key)
+    if v is None and not required:
+        return None
+    if not isinstance(v, str) or not v.strip():
+        raise InvalidInput(f"{key} 는 비어 있지 않은 글이어야 함")
+    if len(v) > limit:
+        raise InvalidInput(f"{key} 는 {limit}자 이하여야 함")
+    return v.strip()
+
+
+def int_field(body, key, required=True, minimum=1):
+    v = body.get(key)
+    if v is None and not required:
+        return None
+    if isinstance(v, bool) or not isinstance(v, int) or v < minimum:
+        raise InvalidInput(f"{key} 는 {minimum} 이상의 정수여야 함")
+    return v
+
+
+def parse_lines(body):
+    lines = body.get("lines")
+    if not isinstance(lines, list) or not lines:
+        raise InvalidInput("lines 는 비어 있지 않은 목록이어야 함")
+    if len(lines) > MAX_LINES:
+        raise InvalidInput(f"lines 는 한 번에 {MAX_LINES}개 이하여야 함")
+    out = []
+    for i, ln in enumerate(lines):
+        if not isinstance(ln, dict):
+            raise InvalidInput(f"lines[{i}] 가 객체가 아님")
+        try:
+            out.append({"seq": int_field(ln, "seq"), "text": text_field(ln, "text", 10000),
+                        "speaker": text_field(ln, "speaker", 100, required=False),
+                        "startMs": int_field(ln, "startMs", required=False, minimum=0),
+                        "endMs": int_field(ln, "endMs", required=False, minimum=0)})
+        except InvalidInput as e:
+            raise InvalidInput(f"lines[{i}].{e}")
+    return out
+
+
+def make_router(pool, ai=None):
+    """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체."""
+    from psycopg import OperationalError
+    from psycopg.errors import UndefinedTable
+    from psycopg_pool import PoolTimeout
+
+    ai = ai or FakeAI()
+    db_down = (OperationalError, PoolTimeout)
+    router = APIRouter()
+
+    def guarded(fn):
+        """DB 를 쓸 수 없거나 마이그레이션을 안 했으면 503, 형식 오류는 400 으로 바꾼다."""
+        @functools.wraps(fn)                  # FastAPI 가 원래 함수의 인자(경로·본문)를 읽을 수 있게
+        def run(*a, **kw):
+            try:
+                return fn(*a, **kw)
+            except InvalidInput as e:
+                return invalid(str(e))
+            except db_down as e:
+                log.error("DB 오류 error=%s", type(e).__name__)
+                return err(503, "NOT_READY", "DB 를 쓸 수 없음")
+            except UndefinedTable:
+                log.error("표 없음: python -m wherewe.db.migrate 필요")
+                return err(503, "NOT_READY", "표 없음 (마이그레이션 필요)")
+        return run
+
+    def meeting_or_none(conn, meeting_id):
+        return store.get_meeting(conn, meeting_id)
+
+    # ---------- 1) 팀 AI 서버가 PUT 하는 결과 ----------
+    for suffix, kind in PUT_KINDS.items():
+        def make(kind):
+            @guarded
+            def put_result(meeting_id: str, body: Any = Body(...)):
+                mid = path_id(meeting_id, "meetingId")
+                body = need_dict(body)
+                if isinstance(body.get("version"), bool) or not isinstance(body.get("version"), int):
+                    raise InvalidInput("version 은 정수여야 함")
+                with pool.connection() as conn:
+                    if meeting_or_none(conn, mid) is None:
+                        return not_found("알 수 없는 회의")
+                    result = store.save_board(conn, mid, kind, body)
+                log.info("결과 수신 meeting=%s kind=%s version=%s result=%s", mid, kind, body["version"], result)
+                return {"accepted": True, "result": result}
+            return put_result
+        router.add_api_route(f"/internal/meetings/{{meeting_id}}/{suffix}", make(kind), methods=["PUT"],
+                             name=f"put_{kind}", tags=["팀 AI 서버 결과 받기"])
+
+    # ---------- 2) WhereWe 화면용 ----------
+    @router.post("/wherewe/meetings", status_code=201, tags=["회의"])
+    @guarded
+    def create_meeting(body: Any = Body(...)):
+        body = need_dict(body)
+        title = text_field(body, "title", MAX_TITLE)
+        series = text_field(body, "series", 100, required=False)
+        date = None
+        if body.get("meetingDate") is not None:
+            try:
+                date = datetime.date.fromisoformat(str(body["meetingDate"]))
+            except ValueError:
+                raise InvalidInput("meetingDate 는 YYYY-MM-DD 형식이어야 함")
+        with pool.connection() as conn:
+            m = store.create_meeting(conn, title, series, date)
+        log.info("회의 만들기 meeting=%s", m["id"])
+        return m
+
+    @router.get("/wherewe/meetings", tags=["회의"])
+    @guarded
+    def list_meetings():
+        with pool.connection() as conn:
+            return {"meetings": store.list_meetings(conn)}
+
+    @router.get("/wherewe/meetings/{meeting_id}", tags=["회의"])
+    @guarded
+    def get_meeting(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            m = meeting_or_none(conn, mid)
+            if m is None:
+                return not_found("알 수 없는 회의")
+            return {**m, "boards": store.board_versions(conn, mid)}
+
+    @router.post("/wherewe/meetings/{meeting_id}/utterances", tags=["회의"])
+    @guarded
+    def post_utterances(meeting_id: str, body: Any = Body(...)):
+        mid = path_id(meeting_id, "meetingId")
+        lines = parse_lines(need_dict(body))
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            added = store.add_utterances(conn, mid, lines)
+        log.info("발언 저장 meeting=%s 받음=%d 새로=%d", mid, len(lines), added)
+        return {"received": len(lines), "added": added}
+
+    @router.get("/wherewe/meetings/{meeting_id}/board", tags=["회의"])
+    @guarded
+    def get_board(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            row = store.get_board(conn, mid, "agenda_board")
+        if row is None:
+            return not_found("아직 받은 안건 보드가 없음")
+        return {"version": row["version"], "board": row["payload"], "updatedAt": row["updated_at"]}
+
+    @router.post("/wherewe/meetings/{meeting_id}/assistant/run", tags=["① 회의 중 도우미"])
+    @guarded
+    def run_assistant(meeting_id: str, body: Any = Body(default=None)):
+        mid = path_id(meeting_id, "meetingId")
+        mode = "fixed" if body is None else need_dict(body).get("mode", "fixed")
+        if mode not in ("agent", "fixed"):
+            raise InvalidInput("mode 는 agent 나 fixed 여야 함")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            try:
+                out = ai.assistant(conn, mid, mode)
+            except NoUtterances:
+                return err(409, "NO_UTTERANCES", "발언 줄이 아직 없어서 알림을 만들 수 없음")
+        log.info("① 실행 meeting=%s mode=%s run=%s", mid, mode, out["runId"])
+        return out
+
+    @router.get("/wherewe/meetings/{meeting_id}/alerts", tags=["① 회의 중 도우미"])
+    @guarded
+    def get_alerts(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            return {"alerts": store.list_alerts(conn, mid), "rechecks": store.list_rechecks(conn, mid)}
+
+    @router.post("/wherewe/meetings/{meeting_id}/review/run", tags=["② 마무리 확인"])
+    @guarded
+    def run_review(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            out = ai.review(conn, mid)
+        log.info("② 실행 meeting=%s run=%s", mid, out["runId"])
+        return out
+
+    @router.get("/wherewe/meetings/{meeting_id}/review-items", tags=["② 마무리 확인"])
+    @guarded
+    def get_review_items(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            return {"items": store.list_review(conn, mid)}
+
+    @router.post("/wherewe/ask", tags=["더 물어보기"])
+    @guarded
+    def ask(body: Any = Body(...)):
+        body = need_dict(body)
+        question = text_field(body, "question", MAX_QUESTION)
+        meeting_id = int_field(body, "meetingId", required=False)
+        with pool.connection() as conn:
+            if meeting_id is not None and meeting_or_none(conn, meeting_id) is None:
+                return not_found("알 수 없는 회의")
+            out = ai.ask(conn, question, meeting_id)
+        log.info("질문 answer=%s status=%s", out["answerId"], out["status"])
+        return out
+
+    @router.get("/wherewe/answers/{answer_id}", tags=["더 물어보기"])
+    @guarded
+    def get_answer(answer_id: str):
+        aid = path_id(answer_id, "answerId")
+        with pool.connection() as conn:
+            row = store.get_answer(conn, aid)
+        return row if row else not_found("알 수 없는 답변")
+
+    @router.get("/wherewe/runs/{run_id}", tags=["실행 기록"])
+    @guarded
+    def get_run(run_id: str):
+        rid = path_id(run_id, "runId")
+        with pool.connection() as conn:
+            row = store.get_run(conn, rid)
+        return row if row else not_found("알 수 없는 실행")
+
+    return router
