@@ -1,0 +1,15 @@
+{
+  "meetingId": 101,
+  "note": "회의 전에 사용자가 등록해 둔 안건. 결정 내용은 쓰지 않는다 (정답을 미리 알려 주지 않으려고 질문 형태로만).",
+  "attendees": [
+    {"userId": 1, "name": "태화"}, {"userId": 2, "name": "민지"},
+    {"userId": 3, "name": "준호"}, {"userId": 4, "name": "서연"}
+  ],
+  "agendas": [
+    {"agendaId": 1, "position": 1, "title": "서비스 방향", "addedDuringMeeting": false,
+     "decisionPoints": [{"decisionPointId": 11, "position": 1, "text": "누구를 위한 서비스인지(타깃) 정한다"}]},
+    {"agendaId": 2, "position": 2, "title": "MVP 범위", "addedDuringMeeting": false,
+     "decisionPoints": [{"decisionPointId": 21, "position": 1, "text": "MVP에 넣을 기능을 정한다"},
+                        {"decisionPointId": 22, "position": 2, "text": "먼저 만들 플랫폼을 정한다"}]}
+  ]
+}

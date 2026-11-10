@@ -1,0 +1,201 @@
+"""에이전트가 쓰는 도구 9개 (회의 도우미 ①, 마무리 검토 ②).
+
+원칙
+  - 도구는 읽기와 기록만 한다. 결정을 확정하거나 공유하거나 빈칸을 채우는 도구는 없다.
+  - 모든 도구는 검증에서 막히면 예외 대신 {"ok": False, "error": "..."} 를 돌려준다 (에이전트가 고쳐 다시 부르게).
+  - 호출 상한을 넘으면 {"ok": False, "error": "호출 한도"} (통제는 코드가 한다).
+  - 이 파일은 LLM을 부르지 않는다. 에이전트 루프는 따로 둔다.
+"""
+import re
+from dataclasses import dataclass, field
+
+ALERT_KINDS = {"missing_owner_or_due", "conflict", "carry_over", "weak_evidence"}
+FORBIDDEN_IN_ALERT = re.compile(r"확정|결정(됐|되었|했)|공유했|공유합니다|담당은 .{1,6}(입니다|예요)")
+CONFLICT_PHRASE = "달라 보여요"
+
+
+DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수목금토일]요일|[0-9]+월|[0-9]+일|까지|다음 회의|주말")
+SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
+
+
+def unsupported_tokens(claim, blob):
+    """문장 속 숫자·「」 말 중 근거 글(blob)에 글자 그대로 없는 것. 팀 요약의 해석 메모 "(1개월 안으로 읽힘)"은 뺀다."""
+    claim = re.sub(r"\([^)]*읽힘\)", "", claim)
+    tokens = [t.strip("「」") for t in re.findall(r"[0-9]+[가-힣%]?|「[^」]+」", claim)]
+    return tokens, [t for t in tokens if t not in blob]
+
+
+@dataclass
+class Caps:
+    agent1_per_candidate: int = 6
+    agent2_total: int = 12
+
+
+@dataclass
+class Toolbox:
+    """한 회의에 하나. board 는 보드 JSON, utterances 는 [{seq,text,speaker?}], search_fn(query,k)->list[dict]."""
+    board: dict
+    utterances: list
+    search_fn: object = None
+    caps: Caps = field(default_factory=Caps)
+    alerts: list = field(default_factory=list)
+    rechecks: list = field(default_factory=list)
+    review_list: list = field(default_factory=list)
+    calls: dict = field(default_factory=dict)       # 사람(후보 id 또는 'agent2') -> 호출 수
+    scope: str = "agent2"                           # 지금 호출이 어디에 세어지는지
+    seen_past: list = field(default_factory=list)   # 이번 회의에서 실제로 검색해 나온 지난 회의록 줄 (충돌 근거는 여기서만)
+    names: list = field(default_factory=list)       # 참석자 이름. 담당이 이미 말해졌는지 코드가 확인할 때 쓴다
+    now_seq: int = 0                                # 0이 아니면 이 줄 번호까지만 보인다 (회의 중에는 미래를 못 본다)
+
+    # ---- 공통 ----
+    def _count(self):
+        n = self.calls.get(self.scope, 0) + 1
+        limit = self.caps.agent2_total if self.scope == "agent2" else self.caps.agent1_per_candidate
+        if n > limit:
+            return {"ok": False, "error": f"호출 한도({limit}번)를 넘었어요. 지금까지 모은 것으로 마치세요."}
+        self.calls[self.scope] = n
+        return None
+
+    def _seq_map(self):
+        return {u["seq"]: u for u in self.utterances if not self.now_seq or u["seq"] <= self.now_seq}
+
+    def _bad_seqs(self, seqs):
+        m = self._seq_map()
+        return [s for s in seqs if s not in m]
+
+    def call(self, name, **args):
+        """에이전트 루프가 쓰는 단일 입구. 이름이 도구 목록에 없으면 막는다."""
+        if name not in TOOL_NAMES:
+            return {"ok": False, "error": f"없는 도구: {name}"}
+        over = self._count()
+        if over:
+            return over
+        try:
+            return getattr(self, name)(**args)
+        except TypeError as e:
+            return {"ok": False, "error": f"인자가 맞지 않아요: {e}"}
+
+    # ---- 읽기 ----
+    def get_board(self, agenda_id=None):
+        ags = self.board.get("agendas", [])
+        if agenda_id is not None:
+            ags = [a for a in ags if a["agendaId"] == agenda_id]
+        slim = [{"agendaId": a["agendaId"], "status": a["status"],
+                 "decisionPoints": [{"id": d["decisionPointId"], "status": d["status"], "text": d["decisionText"],
+                                     "evidenceSeqs": d["evidenceSeqs"]} for d in a.get("decisionPoints", [])],
+                 "todos": [{"id": t["id"], "task": t["task"], "assigneeName": t["assigneeName"],
+                            "dueText": t["dueText"], "evidenceSeqs": t["evidenceSeqs"]} for t in a.get("todos", [])]}
+                for a in ags]
+        return {"ok": True, "basedOnSeq": self.board.get("basedOnSeq"), "agendas": slim}
+
+    def get_utterances(self, seqs=None, after_seq=None, limit=30):
+        m = self._seq_map()
+        if seqs:
+            bad = self._bad_seqs(seqs)
+            if bad:
+                return {"ok": False, "error": f"없는 줄 번호: {bad}"}
+            rows = [m[s] for s in sorted(set(seqs))]
+        elif after_seq is not None:
+            rows = [u for u in self._seq_map().values() if u["seq"] > after_seq][:limit]
+        else:
+            return {"ok": False, "error": "seqs 나 after_seq 중 하나는 필요해요"}
+        return {"ok": True, "lines": [{"seq": u["seq"], "text": u["text"]} for u in rows[:limit]]}
+
+    def search_past_minutes(self, query, k=5):
+        if self.search_fn is None:
+            return {"ok": False, "error": "지난 회의록 검색이 연결되지 않았어요"}
+        if not (isinstance(query, str) and query.strip()):
+            return {"ok": False, "error": "query 가 비었어요"}
+        k = max(1, min(int(k), 10))
+        hits = self.search_fn(query.strip(), k)
+        self.seen_past += [h.get("text", "") for h in hits]
+        return {"ok": True, "hits": hits}   # 비어 있으면 "지난 회의록에 없음"이다. 지어내지 않는다.
+
+    def get_open_items(self):
+        out = []
+        for a in self.board.get("agendas", []):
+            for t in a.get("todos", []):
+                miss = [n for n, v in (("owner", t["assigneeName"]), ("due", t["dueText"])) if not v]
+                if miss:
+                    out.append({"id": t["id"], "task": t["task"], "missing": miss, "evidenceSeqs": t["evidenceSeqs"]})
+        return {"ok": True, "items": out}
+
+    def get_recent_alerts(self, n=10):
+        return {"ok": True, "alerts": self.alerts[-max(1, int(n)):], "rechecks": self.rechecks}
+
+    # ---- ① 기록 ----
+    def emit_alert(self, kind, text, evidence_seqs, reason, item_id=None, past_ref=None, missing=None):
+        if kind not in ALERT_KINDS:
+            return {"ok": False, "error": f"kind 는 {sorted(ALERT_KINDS)} 중 하나"}
+        if not evidence_seqs:
+            return {"ok": False, "error": "근거 줄(evidence_seqs)이 필요해요"}
+        bad = self._bad_seqs(evidence_seqs)
+        if bad:
+            return {"ok": False, "error": f"없는 줄 번호: {bad}"}
+        if not (reason or "").strip():
+            return {"ok": False, "error": "왜 알리는지(reason)를 적어야 해요"}
+        if FORBIDDEN_IN_ALERT.search(text):
+            return {"ok": False, "error": "알림은 확정·공유 표현을 못 써요. '~로 보여요/나왔어요'로 쓰세요"}
+        if kind == "conflict" and CONFLICT_PHRASE not in text:
+            return {"ok": False, "error": f"충돌은 '{CONFLICT_PHRASE}'로 표현하세요"}
+        if kind == "conflict" and not (past_ref and any(past_ref.strip() and past_ref.strip() in t for t in self.seen_past)):
+            return {"ok": False, "error": "충돌은 search_past_minutes 로 찾은 지난 회의록 줄을 past_ref 에 그대로 적어야 해요"}
+        if kind == "missing_owner_or_due":
+            if not missing or not set(missing) <= {"owner", "due"}:
+                return {"ok": False, "error": "missing 에 무엇이 비었는지(owner, due) 적어야 해요"}
+            m = self._seq_map()
+            said = " ".join(m[s]["text"] for s in evidence_seqs if s in m)
+            if "due" in missing and DUE_WORDS.search(said):
+                return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{DUE_WORDS.search(said).group(0)}'). 기한이 비었다고 알릴 수 없어요"}
+            if "owner" in missing and (SELF_WORDS.search(said) or any(n and n in said for n in self.names)):
+                return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
+        if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):
+            return {"ok": False, "error": "같은 항목에 같은 알림을 이미 냈어요"}
+        rec = {"kind": kind, "text": text, "evidenceSeqs": sorted(set(evidence_seqs)), "reason": reason, "itemId": item_id,
+               "pastRef": past_ref, "missing": missing, "atSeq": self.now_seq}
+        self.alerts.append(rec)
+        return {"ok": True, "alertIndex": len(self.alerts) - 1}
+
+    def schedule_recheck(self, item_id, after_seq, reason):
+        if not (reason or "").strip():
+            return {"ok": False, "error": "reason 이 필요해요"}
+        last = self.now_seq or max((u["seq"] for u in self.utterances), default=0)
+        if after_seq < 0:
+            return {"ok": False, "error": "after_seq 가 음수예요"}
+        if any(r["itemId"] == item_id for r in self.rechecks):
+            return {"ok": False, "error": "이미 다시 보기가 예약돼 있어요"}
+        self.rechecks.append({"itemId": item_id, "afterSeq": after_seq, "reason": reason, "createdAtSeq": last})
+        return {"ok": True}
+
+    # ---- ② ----
+    def verify_citation(self, claim, evidence_seqs):
+        """문장 속 숫자·날짜·고유한 말이 근거 줄에 실제로 있는지 글자로 확인한다. 의미 판단은 하지 않는다."""
+        bad = self._bad_seqs(evidence_seqs or [])
+        if not evidence_seqs or bad:
+            return {"ok": False, "error": f"근거 줄이 없거나 잘못됐어요: {bad or '비어 있음'}"}
+        m = self._seq_map()
+        blob = " ".join(m[s]["text"] for s in evidence_seqs)
+        tokens, missing = unsupported_tokens(claim, blob)
+        return {"ok": True, "checked": tokens, "missing": missing, "supported": not missing}
+
+    def save_review_list(self, items):
+        if not isinstance(items, list) or not items:
+            return {"ok": False, "error": "items 는 비어 있지 않은 목록이어야 해요"}
+        rows = []
+        for it in items:
+            if not it.get("target") or not it.get("why"):
+                return {"ok": False, "error": "각 항목에 target 과 why 가 필요해요"}
+            bad = self._bad_seqs(it.get("evidenceSeqs") or [])
+            if bad:
+                return {"ok": False, "error": f"없는 줄 번호: {bad}"}
+            rows.append({"kind": it.get("kind", ""), "target": it["target"], "why": it["why"], "evidenceSeqs": it.get("evidenceSeqs") or []})
+        self.review_list = rows        # 검토 목록은 덮어쓴다. 문장은 쓰지 않는다.
+        return {"ok": True, "count": len(rows)}
+
+
+TOOL_NAMES = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
+              "emit_alert", "schedule_recheck", "verify_citation", "save_review_list"]
+AGENT1_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
+                "emit_alert", "schedule_recheck"]
+AGENT2_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
+                "verify_citation", "save_review_list"]

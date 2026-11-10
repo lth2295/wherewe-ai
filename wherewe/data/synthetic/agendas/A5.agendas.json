@@ -1,0 +1,63 @@
+{
+  "meetingId": 105,
+  "note": "회의 전에 사용자가 등록한 안건. 결정 내용은 쓰지 않고 질문 형태로만 둔다. 오프닝 발언에 나오지 않은 주제(A2 정원, A6 가입 생략·반경 유지)는 일부러 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "태화"
+    },
+    {
+      "userId": 2,
+      "name": "민지"
+    },
+    {
+      "userId": 3,
+      "name": "준호"
+    },
+    {
+      "userId": 4,
+      "name": "서연"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "출석 체크 오류",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "출석 체크가 오류일 때의 대응을 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "공지 푸시",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "모임 알림 외 공지 푸시 시간대를 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 3,
+      "position": 3,
+      "title": "첫 화면 시안",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 31,
+          "position": 1,
+          "text": "어느 시안으로 갈지 정한다"
+        }
+      ]
+    }
+  ]
+}

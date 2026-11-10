@@ -1,0 +1,122 @@
+{
+  "series": "A",
+  "note": "전부 가상 데이터. 실제 회의·인물과 무관",
+  "app": "동네 러닝 크루 앱 (가칭)",
+  "host": "태화",
+  "people": [
+    {"name": "태화", "role": "기획", "host": true},
+    {"name": "민지", "role": "디자인"},
+    {"name": "준호", "role": "개발"},
+    {"name": "서연", "role": "개발"}
+  ],
+  "meetings": [
+    {
+      "id": "A1", "date": "2026-10-02", "topic": "서비스 방향과 MVP 범위",
+      "decisions": [
+        {"id": "D01", "text": "타깃은 퇴근 후 러닝하는 직장인으로 한다"},
+        {"id": "D02", "text": "MVP는 크루 만들기, 모임 일정, 출석 체크 세 가지만 한다"},
+        {"id": "D03", "text": "모바일 앱을 먼저 만들고 웹은 이후로 미룬다"}
+      ],
+      "action_items": [
+        {"id": "T01", "text": "경쟁 앱 3개 조사", "owner": "태화", "due": "2026-10-09"},
+        {"id": "T02", "text": "화면 흐름도 초안", "owner": "민지", "due": "2026-10-09"},
+        {"id": "T03", "text": "개발 환경 세팅", "owner": "준호", "due": "2026-10-09"},
+        {"id": "T04", "text": "러닝 크루 인터뷰 질문지 정리", "owner": null, "due": null}
+      ],
+      "plants": {"conflict": [], "trap": [], "missing_owner_or_due": ["T04"], "weak_evidence": []},
+      "carry_in": []
+    },
+    {
+      "id": "A2", "date": "2026-10-09", "topic": "로그인과 출석 방식",
+      "decisions": [
+        {"id": "D04", "text": "로그인은 카카오 로그인만 지원한다"},
+        {"id": "D05", "text": "출석 체크는 위치 기반으로 자동 인증한다"},
+        {"id": "D06", "text": "크루 정원 기본값은 20명으로 한다"}
+      ],
+      "action_items": [
+        {"id": "T05", "text": "카카오 로그인 연동 테스트", "owner": "서연", "due": "2026-10-16"},
+        {"id": "T06", "text": "출석 인증 반경 기준 조사", "owner": "준호", "due": null},
+        {"id": "T07", "text": "로그인 화면 시안", "owner": "민지", "due": "2026-10-16"},
+        {"id": "T08", "text": "크루 인터뷰 일정 잡기", "owner": null, "due": "2026-10-16"}
+      ],
+      "plants": {"conflict": [], "trap": [{"id": "X01", "text": "이메일 로그인도 나중에 검토해보자는 발언. D04와 같은 방향이라 충돌 아님", "refers_to": "D04"}], "missing_owner_or_due": ["T06", "T08"], "weak_evidence": []},
+      "carry_in": ["T04"]
+    },
+    {
+      "id": "A3", "date": "2026-10-16", "topic": "알림과 지도",
+      "decisions": [
+        {"id": "D07", "text": "푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다"},
+        {"id": "D08", "text": "지도는 네이버 지도 SDK를 쓴다"},
+        {"id": "D09", "text": "출석 인증 반경은 100미터로 한다"}
+      ],
+      "action_items": [
+        {"id": "T09", "text": "푸시 발송 주기 후보 정리", "owner": "태화", "due": "2026-10-23"},
+        {"id": "T10", "text": "네이버 지도 SDK 적용 검토", "owner": "준호", "due": "2026-10-23"},
+        {"id": "T11", "text": "알림 문구 초안", "owner": "민지", "due": "2026-10-23"},
+        {"id": "T12", "text": "정원 설정 화면 시안", "owner": "민지", "due": null},
+        {"id": "T13", "text": "출석 데이터 저장 구조 설계", "owner": "서연", "due": "2026-10-30"}
+      ],
+      "plants": {"conflict": [{"id": "C01", "text": "정원 기본값을 30명으로 하자는 발언", "conflicts_with": "D06"}], "trap": [], "missing_owner_or_due": ["T12"], "weak_evidence": []},
+      "carry_in": ["T06", "T08"]
+    },
+    {
+      "id": "A4", "date": "2026-10-23", "topic": "첫 화면과 디자인 기준",
+      "decisions": [
+        {"id": "D10", "text": "회원가입은 첫 화면에 둔다"},
+        {"id": "D11", "text": "크루 공개 범위 기본값은 공개로 한다"},
+        {"id": "D12", "text": "디자인 컬러는 토큰으로 관리한다"}
+      ],
+      "action_items": [
+        {"id": "T14", "text": "컬러 토큰 정리", "owner": "민지", "due": null},
+        {"id": "T15", "text": "첫 화면 시안", "owner": "민지", "due": "2026-10-30"},
+        {"id": "T16", "text": "공개 범위 설정 API", "owner": "서연", "due": "2026-10-30"},
+        {"id": "T17", "text": "가입 이탈 지표 정의", "owner": null, "due": null},
+        {"id": "T18", "text": "푸시 발송 주기 후보 공유", "owner": "태화", "due": "2026-10-30"}
+      ],
+      "plants": {"conflict": [], "trap": [{"id": "X02", "text": "20명 기준으로 서버 용량을 잡자는 발언. D06과 같은 값이라 충돌 아님", "refers_to": "D06"}], "missing_owner_or_due": ["T14", "T17"], "weak_evidence": []},
+      "carry_in": ["T09", "T12"]
+    },
+    {
+      "id": "A5", "date": "2026-10-30", "topic": "점검 회의 (깨끗한 회의)",
+      "decisions": [
+        {"id": "D13", "text": "출석 체크 오류 시 수동 확인 버튼을 둔다"},
+        {"id": "D14", "text": "푸시 알림 시간대는 오전 8시와 오후 6시로 한다"},
+        {"id": "D15", "text": "첫 화면 시안은 B안으로 간다"}
+      ],
+      "action_items": [
+        {"id": "T19", "text": "수동 확인 버튼 구현", "owner": "준호", "due": "2026-11-06"},
+        {"id": "T20", "text": "푸시 발송 반응 공유 방식 정리", "owner": "태화", "due": "2026-11-06"},
+        {"id": "T21", "text": "B안 시안 마무리", "owner": "민지", "due": "2026-11-06"},
+        {"id": "T22", "text": "가입 이탈 지표 정의", "owner": "서연", "due": "2026-11-06"}
+      ],
+      "plants": {"conflict": [], "trap": [], "missing_owner_or_due": [], "weak_evidence": []},
+      "carry_in": ["T14", "T17"],
+      "purpose": "충돌·누락 없음. 쓸데없는 알림이 뜨는지 보는 깨끗한 회의"
+    },
+    {
+      "id": "A6", "date": "2026-11-06", "topic": "베타 준비 (시연용 메인 회의)",
+      "decisions": [
+        {"id": "D16", "text": "베타는 크루 5곳을 초대해서 2주간 한다"},
+        {"id": "D17", "text": "베타 피드백은 주 1회 설문으로 받는다"},
+        {"id": "D18", "text": "푸시는 주 2회로 줄여서 반응을 본다"},
+        {"id": "D19", "text": "출석 인증 반경 100미터는 베타에서도 유지한다"}
+      ],
+      "action_items": [
+        {"id": "T23", "text": "베타 크루 5곳 섭외", "owner": "태화", "due": "2026-11-13"},
+        {"id": "T24", "text": "설문 문항 작성", "owner": "민지", "due": "2026-11-13"},
+        {"id": "T25", "text": "오류 로그 수집 설정", "owner": "준호", "due": "2026-11-13"},
+        {"id": "T26", "text": "푸시 주 2회 발송 반응 공유", "owner": null, "due": null},
+        {"id": "T27", "text": "베타 안내 문구", "owner": "민지", "due": null},
+        {"id": "T28", "text": "스토어 등록 준비", "owner": "서연", "due": "2026-11-20"}
+      ],
+      "plants": {
+        "conflict": [{"id": "C02", "text": "첫 화면에서 회원가입을 생략하고 둘러보기를 허용하자는 발언", "conflicts_with": "D10"}],
+        "trap": [],
+        "missing_owner_or_due": ["T26", "T27"],
+        "weak_evidence": [{"id": "W01", "text": "애매하게 얼버무린 합의. 결정으로 적으면 근거가 약한 문장이 됨"}]
+      },
+      "carry_in": ["T20", "T22"]
+    }
+  ],
+  "totals": {"meetings": 6, "decisions": 19, "action_items": 28, "conflicts": 2, "traps": 2, "missing_owner_or_due": 8, "clean_meetings": 1}
+}

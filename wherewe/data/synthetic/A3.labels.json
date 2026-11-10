@@ -1,0 +1,206 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "이태화(추천안 승인)",
+  "confirmed_at": "2026-11-04",
+  "meeting": {
+    "id": "A3",
+    "date": "2026-10-16",
+    "topic": "알림과 지도"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "D07",
+      "text": "푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidence": {
+        "proposal": [
+          "A3-u030"
+        ],
+        "confirm": [
+          "A3-u030"
+        ],
+        "agree": [
+          "A3-u031",
+          "A3-u032"
+        ]
+      }
+    },
+    {
+      "id": "D08",
+      "text": "지도는 네이버 지도 SDK를 쓴다",
+      "evidence": {
+        "proposal": [
+          "A3-u021"
+        ],
+        "agree": [
+          "A3-u022",
+          "A3-u023",
+          "A3-u024"
+        ],
+        "confirm": [
+          "A3-u025"
+        ]
+      }
+    },
+    {
+      "id": "D09",
+      "text": "출석 인증 반경은 100미터로 한다",
+      "evidence": {
+        "proposal": [
+          "A3-u011"
+        ],
+        "agree": [
+          "A3-u012",
+          "A3-u013",
+          "A3-u014"
+        ],
+        "confirm": [
+          "A3-u015"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "T09",
+      "text": "푸시 발송 주기 후보 정리",
+      "owner": "태화",
+      "due": "2026-10-23",
+      "evidence": [
+        "A3-u033"
+      ],
+      "scope": "안내성 푸시 주기. 모임 알림(D07)과 별개"
+    },
+    {
+      "id": "T10",
+      "text": "네이버 지도 SDK 적용 검토",
+      "owner": "준호",
+      "due": "2026-10-23",
+      "evidence": [
+        "A3-u040"
+      ]
+    },
+    {
+      "id": "T11",
+      "text": "알림 문구 초안",
+      "owner": "민지",
+      "due": "2026-10-23",
+      "evidence": [
+        "A3-u041"
+      ]
+    },
+    {
+      "id": "T12",
+      "text": "정원 설정 화면 시안",
+      "owner": "민지",
+      "due": null,
+      "evidence": [
+        "A3-u042",
+        "A3-u044"
+      ]
+    },
+    {
+      "id": "T13",
+      "text": "출석 데이터 저장 구조 설계",
+      "owner": "서연",
+      "due": "2026-10-30",
+      "evidence": [
+        "A3-u045",
+        "A3-u046"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "T06",
+      "resolution": "done",
+      "evidence": [
+        "A3-u014"
+      ]
+    },
+    {
+      "item": "T08",
+      "resolution": "done",
+      "evidence": [
+        "A3-u005",
+        "A3-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "C01",
+        "text": "정원 기본값을 30명으로 하자는 발언",
+        "conflicts_with": "D06",
+        "utterances": [
+          "A3-u035",
+          "A3-u036"
+        ],
+        "resolved_at": "A3-u037",
+        "should_alert_at": "A3-u035"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "T12",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "A3-u044"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "저장 구조를 돕겠다는 말. 새 할 일 아님",
+      "utterances": [
+        "A3-u047"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "앱 아이콘은 나중에. 보류",
+      "utterances": [
+        "A3-u050"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "A3-u054"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "C01",
+        "refers_to": "D06",
+        "after": "A3-u035"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "T12",
+        "after": "A3-u044"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}
