@@ -22,3 +22,6 @@ __pycache__/
 # 편집기 설정, 백업
 .vscode/
 *.bak
+
+# 가상 회의 대본(.jsonl)은 재생에 필요해서 올린다
+!wherewe/data/**/*.jsonl
