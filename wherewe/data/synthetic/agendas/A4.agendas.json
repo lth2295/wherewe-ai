@@ -1,0 +1,63 @@
+{
+  "meetingId": 104,
+  "note": "회의 전에 사용자가 등록한 안건. 결정 내용은 쓰지 않고 질문 형태로만 둔다. 오프닝 발언에 나오지 않은 주제(A2 정원, A6 가입 생략·반경 유지)는 일부러 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "태화"
+    },
+    {
+      "userId": 2,
+      "name": "민지"
+    },
+    {
+      "userId": 3,
+      "name": "준호"
+    },
+    {
+      "userId": 4,
+      "name": "서연"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "첫 화면",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "회원가입을 어디에 둘지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "디자인 기준",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "디자인 컬러를 어떻게 관리할지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 3,
+      "position": 3,
+      "title": "크루 공개 범위",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 31,
+          "position": 1,
+          "text": "크루 공개 범위 기본값을 정한다"
+        }
+      ]
+    }
+  ]
+}

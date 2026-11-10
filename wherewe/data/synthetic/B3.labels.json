@@ -1,0 +1,193 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "B3",
+    "date": "2026-11-02",
+    "topic": "신입 모집과 모임 빈도"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DB06",
+      "text": "신입 회원은 분기마다 모집한다",
+      "evidence": {
+        "proposal": [
+          "B3-u011"
+        ],
+        "agree": [
+          "B3-u012",
+          "B3-u013",
+          "B3-u014"
+        ],
+        "confirm": [
+          "B3-u015"
+        ]
+      }
+    },
+    {
+      "id": "DB07",
+      "text": "후기 우수자에게 책을 증정한다",
+      "evidence": {
+        "proposal": [
+          "B3-u021"
+        ],
+        "confirm": [
+          "B3-u021"
+        ],
+        "agree": [
+          "B3-u022",
+          "B3-u023"
+        ]
+      }
+    },
+    {
+      "id": "DB08",
+      "text": "모임을 매주 토요일로 늘린다",
+      "evidence": {
+        "conflict": [
+          "B3-u024",
+          "B3-u025",
+          "B3-u026",
+          "B3-u027"
+        ],
+        "proposal": [
+          "B3-u027"
+        ],
+        "agree": [
+          "B3-u028",
+          "B3-u029"
+        ],
+        "confirm": [
+          "B3-u030"
+        ]
+      },
+      "note": "DB01과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TB06",
+      "text": "신입 모집 공지 작성",
+      "owner": null,
+      "due": "2026-11-13",
+      "evidence": [
+        "B3-u031",
+        "B3-u032",
+        "B3-u033"
+      ]
+    },
+    {
+      "id": "TB07",
+      "text": "증정 도서 예산 확인",
+      "owner": "도윤",
+      "due": "2026-11-07",
+      "evidence": [
+        "B3-u034"
+      ]
+    },
+    {
+      "id": "TB08",
+      "text": "후기 모음 정리",
+      "owner": "소라",
+      "due": null,
+      "evidence": [
+        "B3-u035",
+        "B3-u037"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [
+      {
+        "id": "C03",
+        "text": "모임을 매주로 늘리자는 발언",
+        "conflicts_with": "DB01",
+        "utterances": [
+          "B3-u024",
+          "B3-u025",
+          "B3-u026",
+          "B3-u027"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "B3-u024"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TB06",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "B3-u033"
+      },
+      {
+        "item": "TB08",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "B3-u037"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "단체 할인 가능 여부를 알아볼 수 있다는 가능성 언급",
+      "utterances": [
+        "B3-u038"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "SNS 계정은 나중에. 보류",
+      "utterances": [
+        "B3-u041"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "B3-u042"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "C03",
+        "refers_to": "DB01",
+        "after": "B3-u024"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TB06",
+        "after": "B3-u033"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TB08",
+        "after": "B3-u037"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}

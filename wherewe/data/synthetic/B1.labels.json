@@ -1,0 +1,153 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "B1",
+    "date": "2026-10-05",
+    "topic": "모임 방식과 회비"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DB01",
+      "text": "모임은 격주 토요일 오후 2시에 한다",
+      "evidence": {
+        "proposal": [
+          "B1-u009"
+        ],
+        "agree": [
+          "B1-u010",
+          "B1-u011",
+          "B1-u012"
+        ],
+        "confirm": [
+          "B1-u013"
+        ]
+      }
+    },
+    {
+      "id": "DB02",
+      "text": "회비는 월 5천 원으로 한다",
+      "evidence": {
+        "proposal": [
+          "B1-u019"
+        ],
+        "confirm": [
+          "B1-u019"
+        ],
+        "agree": [
+          "B1-u020",
+          "B1-u021"
+        ]
+      }
+    },
+    {
+      "id": "DB03",
+      "text": "읽을 책은 투표로 정한다",
+      "evidence": {
+        "agree": [
+          "B1-u025"
+        ],
+        "proposal": [
+          "B1-u026"
+        ],
+        "confirm": [
+          "B1-u026"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TB01",
+      "text": "모임 장소 섭외",
+      "owner": "지우",
+      "due": "2026-10-10",
+      "evidence": [
+        "B1-u027",
+        "B1-u028"
+      ]
+    },
+    {
+      "id": "TB02",
+      "text": "회비 계좌 개설",
+      "owner": "도윤",
+      "due": "2026-10-10",
+      "evidence": [
+        "B1-u029"
+      ]
+    },
+    {
+      "id": "TB03",
+      "text": "투표 양식 만들기",
+      "owner": null,
+      "due": null,
+      "evidence": [
+        "B1-u030",
+        "B1-u031",
+        "B1-u032"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TB03",
+        "missing": [
+          "owner",
+          "due"
+        ],
+        "should_alert_at": "B1-u031"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "계좌는 모임 전용으로 하자는 말. TB02의 세부",
+      "utterances": [
+        "B1-u034"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "초대 링크를 공유하겠다는 가벼운 말",
+      "utterances": [
+        "B1-u036"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "B1-u037"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TB03",
+        "after": "B1-u031"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}

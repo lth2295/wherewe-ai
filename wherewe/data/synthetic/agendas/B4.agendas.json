@@ -1,0 +1,42 @@
+{
+  "meetingId": 204,
+  "note": "회의 전에 사용자가 등록한 안건. 결정 내용은 쓰지 않고 질문 형태로만 둔다. 오프닝 발언에 나오지 않은 주제(A2 정원, A6 가입 생략·반경 유지)는 일부러 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "하늘"
+    },
+    {
+      "userId": 2,
+      "name": "지우"
+    },
+    {
+      "userId": 3,
+      "name": "도윤"
+    },
+    {
+      "userId": 4,
+      "name": "소라"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "신입 모집 구체화",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "모집 정원을 정한다"
+        },
+        {
+          "decisionPointId": 12,
+          "position": 2,
+          "text": "모집 공지를 어디에 올릴지 정한다"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "B2",
+    "date": "2026-10-19",
+    "topic": "첫 책과 후기 방식 (깨끗한 회의)"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DB04",
+      "text": "첫 책은 에세이로 한다",
+      "evidence": {
+        "agree": [
+          "B2-u008",
+          "B2-u009"
+        ],
+        "proposal": [
+          "B2-u010"
+        ],
+        "confirm": [
+          "B2-u010"
+        ]
+      }
+    },
+    {
+      "id": "DB05",
+      "text": "모임 후기는 단톡방에 올린다",
+      "evidence": {
+        "proposal": [
+          "B2-u016"
+        ],
+        "agree": [
+          "B2-u017",
+          "B2-u018",
+          "B2-u019"
+        ],
+        "confirm": [
+          "B2-u020"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TB04",
+      "text": "후기 양식 정리",
+      "owner": "소라",
+      "due": "2026-10-24",
+      "evidence": [
+        "B2-u021",
+        "B2-u022"
+      ]
+    },
+    {
+      "id": "TB05",
+      "text": "장소 예약 확정",
+      "owner": "지우",
+      "due": "2026-10-24",
+      "evidence": [
+        "B2-u023"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TB03",
+      "resolution": "done",
+      "evidence": [
+        "B2-u005",
+        "B2-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "명찰을 사볼까 한다는 의향. 확정 아님",
+      "utterances": [
+        "B2-u024"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "자기소개 방식은 분위기 봐서. 보류",
+      "utterances": [
+        "B2-u027"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "간식 건은 다음에. 보류",
+      "utterances": [
+        "B2-u029"
+      ]
+    },
+    {
+      "id": "N04",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "B2-u030"
+      ]
+    }
+  ],
+  "terms": [],
+  "purpose": "깨끗한 회의. 충돌·누락 없음. 알림이 뜨면 오탐",
+  "expected_alerts": {
+    "agent1": [],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03",
+      "N04"
+    ]
+  }
+}

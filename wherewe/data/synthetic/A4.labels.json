@@ -1,0 +1,214 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "이태화(추천안 승인)",
+  "confirmed_at": "2026-11-04",
+  "meeting": {
+    "id": "A4",
+    "date": "2026-10-23",
+    "topic": "첫 화면과 디자인 기준"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "D10",
+      "text": "회원가입은 첫 화면에 둔다",
+      "evidence": {
+        "proposal": [
+          "A4-u012"
+        ],
+        "agree": [
+          "A4-u013",
+          "A4-u014",
+          "A4-u015"
+        ],
+        "confirm": [
+          "A4-u016"
+        ]
+      }
+    },
+    {
+      "id": "D11",
+      "text": "크루 공개 범위 기본값은 공개로 한다",
+      "evidence": {
+        "proposal": [
+          "A4-u021"
+        ],
+        "agree": [
+          "A4-u022",
+          "A4-u023"
+        ],
+        "confirm": [
+          "A4-u024"
+        ]
+      }
+    },
+    {
+      "id": "D12",
+      "text": "디자인 컬러는 토큰으로 관리한다",
+      "evidence": {
+        "proposal": [
+          "A4-u030"
+        ],
+        "confirm": [
+          "A4-u030"
+        ],
+        "agree": [
+          "A4-u031",
+          "A4-u032"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "T14",
+      "text": "컬러 토큰 정리",
+      "owner": "민지",
+      "due": null,
+      "evidence": [
+        "A4-u034",
+        "A4-u036"
+      ]
+    },
+    {
+      "id": "T15",
+      "text": "첫 화면 시안",
+      "owner": "민지",
+      "due": "2026-10-30",
+      "evidence": [
+        "A4-u037"
+      ]
+    },
+    {
+      "id": "T16",
+      "text": "공개 범위 설정 API",
+      "owner": "서연",
+      "due": "2026-10-30",
+      "evidence": [
+        "A4-u038"
+      ]
+    },
+    {
+      "id": "T17",
+      "text": "가입 이탈 지표 정의",
+      "owner": null,
+      "due": null,
+      "evidence": [
+        "A4-u042",
+        "A4-u043",
+        "A4-u044"
+      ]
+    },
+    {
+      "id": "T18",
+      "text": "푸시 발송 주기 후보 공유",
+      "owner": "태화",
+      "due": "2026-10-30",
+      "evidence": [
+        "A4-u039"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "T09",
+      "resolution": "done(후보 정리 끝, 공유는 T18로 이어짐)",
+      "evidence": [
+        "A4-u005"
+      ]
+    },
+    {
+      "item": "T12",
+      "resolution": "done",
+      "evidence": [
+        "A4-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [],
+    "trap": [
+      {
+        "id": "X02",
+        "text": "서버 용량을 크루당 20명 기준으로 잡는다는 말. D06과 같은 값이라 충돌 아님",
+        "refers_to": "D06",
+        "utterances": [
+          "A4-u020"
+        ]
+      }
+    ],
+    "missing_owner_or_due": [
+      {
+        "item": "T14",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "A4-u036"
+      },
+      {
+        "item": "T17",
+        "missing": [
+          "owner",
+          "due"
+        ],
+        "should_alert_at": "A4-u043"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "시안을 두 안으로 만들어보겠다는 말은 T15의 일부",
+      "utterances": [
+        "A4-u046"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "앱 이름은 나중에. 보류",
+      "utterances": [
+        "A4-u049"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "A4-u052"
+      ]
+    }
+  ],
+  "terms": [
+    {
+      "term": "토큰",
+      "asked_at": "A4-u028"
+    }
+  ],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "T14",
+        "after": "A4-u036"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "T17",
+        "after": "A4-u043"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "X02",
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}

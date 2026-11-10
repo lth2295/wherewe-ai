@@ -1,0 +1,47 @@
+{
+  "meetingId": 106,
+  "note": "회의 전에 사용자가 등록한 안건. 결정 내용은 쓰지 않고 질문 형태로만 둔다. 오프닝 발언에 나오지 않은 주제(A2 정원, A6 가입 생략·반경 유지)는 일부러 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "태화"
+    },
+    {
+      "userId": 2,
+      "name": "민지"
+    },
+    {
+      "userId": 3,
+      "name": "준호"
+    },
+    {
+      "userId": 4,
+      "name": "서연"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "베타 운영",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "베타를 어떤 규모와 기간으로 할지 정한다"
+        },
+        {
+          "decisionPointId": 12,
+          "position": 2,
+          "text": "베타 피드백을 어떻게 받을지 정한다"
+        },
+        {
+          "decisionPointId": 13,
+          "position": 3,
+          "text": "베타에서 푸시를 어떻게 보낼지 정한다"
+        }
+      ]
+    }
+  ]
+}
