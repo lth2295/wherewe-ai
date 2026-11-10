@@ -1,0 +1,174 @@
+"""wherewe_ 표 읽고 쓰기. conn 은 autocommit 연결이고, 여러 줄을 한꺼번에 쓰는 곳은 conn.transaction() 안에서 쓴다.
+SQL 은 전부 여기에 둔다 (라우트는 SQL 을 모른다)."""
+from psycopg.rows import dict_row
+from psycopg.types.json import Jsonb
+
+BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
+MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, minutes_doc_id, started_at, ended_at, created_at"
+
+
+def _all(conn, sql, params=()):
+    with conn.cursor(row_factory=dict_row) as cur:
+        cur.execute(sql, params)
+        return cur.fetchall()
+
+
+def _one(conn, sql, params=()):
+    rows = _all(conn, sql, params)
+    return rows[0] if rows else None
+
+
+# ---- 회의·발언 ----
+def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1):
+    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date) "
+                      f"VALUES (%s, %s, %s, %s) RETURNING {MEETING_COLS}", (workspace_id, series, title, meeting_date))
+
+
+def get_meeting(conn, meeting_id):
+    return _one(conn, f"SELECT {MEETING_COLS} FROM wherewe_meetings WHERE id = %s", (meeting_id,))
+
+
+def list_meetings(conn, workspace_id=1, limit=50):
+    return _all(conn, f"SELECT {MEETING_COLS} FROM wherewe_meetings WHERE workspace_id = %s "
+                      f"ORDER BY id DESC LIMIT %s", (workspace_id, limit))
+
+
+def add_utterances(conn, meeting_id, lines):
+    """같은 줄 번호는 다시 넣어도 무시한다. 새로 들어간 줄 수를 돌려준다."""
+    added = 0
+    with conn.transaction(), conn.cursor() as cur:
+        for ln in lines:
+            cur.execute("INSERT INTO wherewe_utterances (meeting_id, seq, start_ms, end_ms, speaker, text) "
+                        "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                        (meeting_id, ln["seq"], ln.get("startMs"), ln.get("endMs"), ln.get("speaker"), ln["text"]))
+            added += cur.rowcount
+    return added
+
+
+def utterances(conn, meeting_id, after_seq=0, limit=500):
+    return _all(conn, "SELECT seq, start_ms AS \"startMs\", end_ms AS \"endMs\", speaker, text FROM wherewe_utterances "
+                      "WHERE meeting_id = %s AND seq > %s ORDER BY seq LIMIT %s", (meeting_id, after_seq, limit))
+
+
+# ---- 팀 AI 서버가 PUT 한 결과 ----
+def save_board(conn, meeting_id, kind, payload):
+    """'stored' 또는 'stale'. payload 에는 정수 version 이 있어야 한다.
+    live_summary·agenda_board 는 전체 상태라 version 이 같거나 큰 것만 덮어쓴다.
+    agenda_classification 은 바뀐 줄만 오므로 줄 번호별로 합친다 (팀 publisher.merge_classification 과 같은 규칙)."""
+    version = payload["version"]
+    if kind == "agenda_classification":
+        from server.publisher import merge_classification
+        with conn.transaction():
+            cur = conn.execute("INSERT INTO wherewe_boards (meeting_id, kind, version, payload) VALUES (%s, %s, %s, %s) "
+                               "ON CONFLICT DO NOTHING", (meeting_id, kind, version, Jsonb(payload)))
+            if cur.rowcount:
+                return "stored"
+            old = _one(conn, "SELECT version, payload FROM wherewe_boards WHERE meeting_id = %s AND kind = %s FOR UPDATE",
+                       (meeting_id, kind))
+            if old["version"] > version:
+                return "stale"
+            merged = merge_classification(old["payload"], payload)
+            conn.execute("UPDATE wherewe_boards SET version = %s, payload = %s, updated_at = now() "
+                         "WHERE meeting_id = %s AND kind = %s", (merged["version"], Jsonb(merged), meeting_id, kind))
+            return "stored"
+    cur = conn.execute("INSERT INTO wherewe_boards (meeting_id, kind, version, payload) VALUES (%s, %s, %s, %s) "
+                       "ON CONFLICT (meeting_id, kind) DO UPDATE SET version = EXCLUDED.version, payload = EXCLUDED.payload, "
+                       "updated_at = now() WHERE wherewe_boards.version <= EXCLUDED.version",
+                       (meeting_id, kind, version, Jsonb(payload)))
+    return "stored" if cur.rowcount else "stale"
+
+
+def get_board(conn, meeting_id, kind):
+    return _one(conn, "SELECT version, payload, updated_at FROM wherewe_boards WHERE meeting_id = %s AND kind = %s",
+                (meeting_id, kind))
+
+
+def board_versions(conn, meeting_id):
+    rows = _all(conn, "SELECT kind, version FROM wherewe_boards WHERE meeting_id = %s", (meeting_id,))
+    return {r["kind"]: r["version"] for r in rows}
+
+
+# ---- 실행 기록 ----
+def start_run(conn, kind, meeting_id=None, model=None):
+    return _one(conn, "INSERT INTO wherewe_agent_runs (kind, meeting_id, model) VALUES (%s, %s, %s) RETURNING id",
+                (kind, meeting_id, model))["id"]
+
+
+def log_tool_call(conn, run_id, step, tool, input=None, result=None, error=None):
+    conn.execute("INSERT INTO wherewe_tool_calls (run_id, step, tool, input, result, error) VALUES (%s, %s, %s, %s, %s, %s)",
+                 (run_id, step, tool, Jsonb(input or {}), Jsonb(result) if result is not None else None, error))
+
+
+def finish_run(conn, run_id, status, stop_reason, llm_calls=0, tool_calls=0, error=None, input_tokens=None, output_tokens=None):
+    conn.execute("UPDATE wherewe_agent_runs SET status = %s, stop_reason = %s, llm_calls = %s, tool_calls = %s, error = %s, "
+                 "input_tokens = %s, output_tokens = %s, finished_at = now() WHERE id = %s",
+                 (status, stop_reason, llm_calls, tool_calls, error, input_tokens, output_tokens, run_id))
+
+
+def get_run(conn, run_id):
+    run = _one(conn, "SELECT id, kind, meeting_id, status, model, llm_calls, tool_calls, input_tokens, output_tokens, "
+                     "stop_reason, error, started_at, finished_at FROM wherewe_agent_runs WHERE id = %s", (run_id,))
+    if run is None:
+        return None
+    run["toolCalls"] = _all(conn, "SELECT step, tool, input, result, error FROM wherewe_tool_calls "
+                                  "WHERE run_id = %s ORDER BY step", (run_id,))
+    return run
+
+
+# ---- ① 알림·보류, ② 확인 목록 ----
+def add_alert(conn, meeting_id, run_id, a):
+    """a 는 tools.emit_alert 가 쌓는 모양 (kind, text, evidenceSeqs, reason, itemId, pastRef, missing, atSeq)."""
+    return _one(conn, "INSERT INTO wherewe_alerts (meeting_id, run_id, kind, text, evidence_seqs, reason, item_id, past_ref, "
+                      "missing, at_seq) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                (meeting_id, run_id, a["kind"], a["text"], list(a["evidenceSeqs"]), a["reason"], a.get("itemId"),
+                 a.get("pastRef"), a.get("missing"), a.get("atSeq")))["id"]
+
+
+def list_alerts(conn, meeting_id):
+    return _all(conn, "SELECT id, run_id AS \"runId\", kind, text, evidence_seqs AS \"evidenceSeqs\", reason, item_id AS \"itemId\", "
+                      "past_ref AS \"pastRef\", missing, at_seq AS \"atSeq\", created_at AS \"createdAt\" "
+                      "FROM wherewe_alerts WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+def add_recheck(conn, meeting_id, run_id, r):
+    """r: tools.schedule_recheck 이 쌓는 모양 (itemId, afterSeq, reason, createdAtSeq). 같은 항목은 한 번만."""
+    cur = conn.execute("INSERT INTO wherewe_rechecks (meeting_id, run_id, item_id, after_seq, reason, created_at_seq) "
+                       "VALUES (%s, %s, %s, %s, %s, %s) ON CONFLICT DO NOTHING",
+                       (meeting_id, run_id, r["itemId"], r["afterSeq"], r["reason"], r.get("createdAtSeq")))
+    return bool(cur.rowcount)
+
+
+def list_rechecks(conn, meeting_id):
+    return _all(conn, "SELECT id, run_id AS \"runId\", item_id AS \"itemId\", after_seq AS \"afterSeq\", reason, "
+                      "created_at_seq AS \"createdAtSeq\" FROM wherewe_rechecks WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+def replace_review(conn, meeting_id, run_id, items):
+    """확인 목록은 덮어쓴다 (save_review_list 와 같음). 이번 실행의 목록만 남긴다."""
+    with conn.transaction():
+        conn.execute("DELETE FROM wherewe_review_items WHERE meeting_id = %s", (meeting_id,))
+        for it in items:
+            conn.execute("INSERT INTO wherewe_review_items (meeting_id, run_id, kind, target, why, evidence_seqs) "
+                         "VALUES (%s, %s, %s, %s, %s, %s)",
+                         (meeting_id, run_id, it.get("kind", ""), it["target"], it["why"], list(it.get("evidenceSeqs") or [])))
+
+
+def list_review(conn, meeting_id):
+    return _all(conn, "SELECT id, run_id AS \"runId\", kind, target, why, evidence_seqs AS \"evidenceSeqs\" "
+                      "FROM wherewe_review_items WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+# ---- 세 칸 답변 ----
+def add_answer(conn, question, result, meeting_id=None, run_id=None, workspace_id=1):
+    """result: answer3 가 돌려주는 모양 (status, meeting, past, general, notes, errorCode)."""
+    j = lambda v: Jsonb(v) if v is not None else None
+    return _one(conn, "INSERT INTO wherewe_answers (workspace_id, meeting_id, run_id, question, status, meeting_box, past_box, "
+                      "general_box, notes, error_code) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                (workspace_id, meeting_id, run_id, question, result["status"], j(result.get("meeting")), j(result.get("past")),
+                 j(result.get("general")), Jsonb(result.get("notes") or []), result.get("errorCode")))["id"]
+
+
+def get_answer(conn, answer_id):
+    return _one(conn, "SELECT id, workspace_id AS \"workspaceId\", meeting_id AS \"meetingId\", run_id AS \"runId\", question, status, "
+                      "meeting_box AS meeting, past_box AS past, general_box AS general, notes, error_code AS \"errorCode\", "
+                      "created_at AS \"createdAt\" FROM wherewe_answers WHERE id = %s", (answer_id,))

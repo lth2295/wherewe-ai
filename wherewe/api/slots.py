@@ -1,0 +1,68 @@
+"""AI 자리. 서버는 이 인터페이스만 부르고, 지금 들어 있는 것은 시험용 가짜(FakeAI)다.
+
+진짜 ①(wherewe/agents/agent1.py)·②(agent2.py)·세 칸 답변(answer3.py)을 붙일 때는 같은 이름의 메서드를 가진
+클래스를 만들어 make_router(ai=...) 로 바꿔 끼운다. 가짜도 실행 기록·도구 호출·알림·확인 목록을 진짜와 같은 표에
+같은 모양으로 쓰므로, 표 모양과 API 가 실제 흐름에서 맞는지는 지금 확인된다.
+
+가짜 규칙: 문구에 [시험용] 을 붙이고, 근거 줄은 실제 있는 줄 번호만 쓰며, 확정·공유 표현은 쓰지 않는다.
+"""
+from . import store
+
+GENERAL_MARK = "회의 내용이 아니라 일반 설명이에요"     # wherewe/agents/answer3.py 와 같은 문구
+
+
+class NoUtterances(Exception):
+    """줄이 하나도 없는 회의에는 근거를 댈 수 없어 가짜 알림도 못 만든다."""
+
+
+class FakeAI:
+    model = "fake"
+
+    def assistant(self, conn, meeting_id, mode="fixed"):
+        """① 가짜. 마지막 줄을 근거로 알림 하나와 보류 하나를 남긴다."""
+        lines = store.utterances(conn, meeting_id, limit=100000)
+        if not lines:
+            raise NoUtterances()
+        last = lines[-1]["seq"]
+        run_id = store.start_run(conn, "assistant_agent" if mode == "agent" else "assistant_fixed", meeting_id, self.model)
+        alert = {"kind": "weak_evidence", "text": "[시험용] 이 줄은 근거가 약해 보여요", "evidenceSeqs": [last],
+                 "reason": "시험용 가짜 알림이에요. 실제 판단이 아니에요", "itemId": "fake-1", "atSeq": last}
+        recheck = {"itemId": "fake-2", "afterSeq": last, "reason": "시험용 가짜 보류예요", "createdAtSeq": last}
+        steps = [("get_board", {}, {"ok": True}), ("get_utterances", {"seqs": [last]}, {"ok": True, "lines": [last]}),
+                 ("emit_alert", {"kind": alert["kind"], "evidence_seqs": [last]}, {"ok": True}),
+                 ("schedule_recheck", {"item_id": "fake-2", "after_seq": last}, {"ok": True})]
+        for i, (tool, inp, res) in enumerate(steps, 1):
+            store.log_tool_call(conn, run_id, i, tool, inp, res)
+        alert_id = store.add_alert(conn, meeting_id, run_id, alert)
+        store.add_recheck(conn, meeting_id, run_id, recheck)
+        store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=len(steps))
+        return {"runId": run_id, "alertIds": [alert_id]}
+
+    def review(self, conn, meeting_id):
+        """② 가짜. 마지막 줄을 가리키는 확인 항목 하나. 초안 문장은 쓰지 않는다."""
+        lines = store.utterances(conn, meeting_id, limit=100000)
+        run_id = store.start_run(conn, "review", meeting_id, self.model)
+        items = [{"kind": "weak_evidence", "target": "[시험용] 확인 항목", "why": "시험용 가짜 항목이에요",
+                  "evidenceSeqs": [lines[-1]["seq"]] if lines else []}]
+        store.log_tool_call(conn, run_id, 1, "get_board", {}, {"ok": True})
+        store.log_tool_call(conn, run_id, 2, "save_review_list", {"items": len(items)}, {"ok": True, "count": len(items)})
+        store.replace_review(conn, meeting_id, run_id, items)
+        store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=2)
+        return {"runId": run_id, "count": len(items)}
+
+    def ask(self, conn, question, meeting_id=None, workspace_id=1):
+        """세 칸 답변 가짜. 회의에 줄이 있으면 회의 칸과 일반 설명 칸을, 없으면 '나오지 않았어요'를 남긴다."""
+        lines = store.utterances(conn, meeting_id, limit=100000) if meeting_id else []
+        run_id = store.start_run(conn, "answer", meeting_id, self.model)
+        if lines:
+            result = {"status": "answered",
+                      "meeting": {"text": "[시험용 답변] 이 칸은 가짜 응답이에요", "cites": [lines[-1]["seq"]]},
+                      "past": None,
+                      "general": {"text": "[시험용] 일반 설명 칸도 가짜 응답이에요", "mark": GENERAL_MARK},
+                      "notes": []}
+        else:
+            result = {"status": "not_found", "meeting": None, "past": None, "general": None, "notes": []}
+        store.log_tool_call(conn, run_id, 1, "get_board", {}, {"ok": True})
+        answer_id = store.add_answer(conn, question, result, meeting_id=meeting_id, run_id=run_id, workspace_id=workspace_id)
+        store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=1)
+        return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
