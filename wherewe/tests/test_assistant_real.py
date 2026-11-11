@@ -1,0 +1,280 @@
+"""① 자동 동작 시험. 실제 Postgres 필요. 모델·검색은 가짜를 끼운다 (돈·모델 다운로드 없음).
+실행: python wherewe/tests/test_assistant_real.py   (WHEREWE_TEST_DATABASE_URL, DB 이름은 test 로 끝나야 함)
+"""
+import json, pathlib, sys, threading
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from wherewe.db.db import database_url, connect
+
+
+def _guard():
+    def stop(msg, code):
+        if __name__ == "__main__":
+            print(msg); sys.exit(code)
+        import pytest
+        if code == 0:
+            pytest.skip(msg, allow_module_level=True)
+        raise RuntimeError(msg)
+    url = database_url(test=True)
+    if not url:
+        stop("건너뜀: WHEREWE_TEST_DATABASE_URL (또는 RAG_TEST_DATABASE_URL) 이 없음", 0)
+    from psycopg.conninfo import conninfo_to_dict
+    name = conninfo_to_dict(url).get("dbname", "")
+    if not name.endswith("test"):
+        stop(f"중단: 시험 DB 이름은 test 로 끝나야 함 (지금 {name!r})", 2)
+    return url
+
+
+URL = _guard()
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+import server.service                       # noqa: F401  (팀 summary/ 경로를 넣어 준다. on_end 가 input_adapter 를 쓴다)
+from wherewe.db.migrate import migrate
+from wherewe.db.db import make_pool
+from wherewe.api import store
+from wherewe.api.routes import make_router
+from wherewe.api.live_assistant import LiveAssistant
+from wherewe.api.on_end import _after_end
+from wherewe.agents.run_agent1 import HeuristicLLM
+from rag.llm import Reply
+
+with connect(URL) as c:
+    migrate(c)
+    c.execute("TRUNCATE wherewe_meetings, wherewe_agent_runs, wherewe_answers RESTART IDENTITY CASCADE")
+
+POOLS = []
+
+
+def _fail_hook(t, v, tb):
+    import traceback
+    traceback.print_exception(t, v, tb)
+    for p in POOLS:
+        p.close()
+
+
+sys.excepthook = _fail_hook
+
+
+class Scripted:
+    """정해 둔 답을 차례로 돌려주는 모델. 다 쓰면 '안 함'."""
+    model = "scripted"
+
+    def __init__(self, *replies):
+        self.replies = list(replies)
+
+    def generate(self, system, user, timeout_s):
+        r = self.replies.pop(0) if self.replies else {"decision": "안 함", "reason": "끝"}
+        if isinstance(r, Exception):
+            raise r
+        return Reply(json.dumps(r, ensure_ascii=False), input_tokens=100, output_tokens=20)
+
+
+class Seen(HeuristicLLM):
+    model = "heuristic"
+
+
+def make(llm, search=None, mode="fixed"):
+    pool = make_pool(URL, max_size=4)
+    POOLS.append(pool)
+    live = LiveAssistant(pool, lambda: (llm, 5.0), search=search, mode=mode)
+    notified = []
+
+    def on_board(mid):
+        notified.append(mid)
+        live.notify(mid)
+    app = FastAPI()
+    app.include_router(make_router(pool, on_board=on_board))
+    return TestClient(app), pool, live, notified
+
+
+LINES = ["장소는 시청 앞 광장으로 해요", "정원은 30명으로 가요", "포스터는 누가 만들지 정해야 해요", "예산 얘기는 다음에 해요",
+         "포스터 시안은 이번 주 안에 봐요"]
+
+
+def board(version, seq, todos):
+    return {"version": version, "basedOnSeq": seq, "agendas": [{
+        "agendaId": 1, "status": "DISCUSSING", "decisionPoints": [], "todos": todos}]}
+
+
+T1 = {"id": "t1", "task": "포스터 제작", "assigneeName": "", "dueText": "", "evidenceSeqs": [3]}
+T2 = {"id": "t2", "task": "예산안 정리", "assigneeName": "", "dueText": "", "evidenceSeqs": [4]}
+
+
+def meeting(cl, title, lines=LINES, series=None):
+    mid = cl.post("/wherewe/meetings", json={"title": title, **({"series": series} if series else {})}).json()["id"]
+    if lines:
+        cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": [{"seq": i + 1, "text": t} for i, t in enumerate(lines)]})
+    return mid
+
+
+def put(cl, mid, b):
+    r = cl.put(f"/internal/meetings/{mid}/agenda-board", json=b)
+    assert r.status_code == 200, r.text
+    return r.json()["result"]
+
+
+def alerts(cl, mid):
+    return cl.get(f"/wherewe/meetings/{mid}/alerts").json()
+
+
+def runs(pool, mid, kind=None):
+    with pool.connection() as conn:
+        rows = store._all(conn, "SELECT id, kind, status, llm_calls, tool_calls, input_tokens, output_tokens, error FROM wherewe_agent_runs "
+                          "WHERE meeting_id = %s ORDER BY id", (mid,))
+    return [r for r in rows if kind is None or r["kind"] == kind]
+
+
+# ---- 1) 보드가 저장되면 자동으로 돌아 알림·기록이 남는다 ----
+cl, pool, live, notified = make(Seen())
+m1 = meeting(cl, "회의1")
+assert put(cl, m1, board(1, 4, [T1])) == "stored"
+assert live.wait_idle(20)
+a = alerts(cl, m1)["alerts"]
+assert notified == [m1]
+assert len(a) == 1 and a[0]["kind"] == "missing_owner_or_due" and a[0]["itemId"] == "todo@3", a
+assert a[0]["evidenceSeqs"] == [3] and a[0]["atSeq"] == 4
+r1 = runs(pool, m1)
+assert len(r1) == 1 and r1[0]["kind"] == "assistant_fixed" and r1[0]["status"] == "done"
+assert r1[0]["llm_calls"] >= 1 and r1[0]["input_tokens"] is not None
+with pool.connection() as conn:
+    tools = [t["tool"] for t in store._all(conn, "SELECT tool FROM wherewe_tool_calls WHERE run_id = %s ORDER BY step", (r1[0]["id"],))]
+assert "get_utterances" in tools and "emit_alert" in tools, tools
+
+# ---- 2) 같은 보드를 다시 받거나 같은 항목이 다시 보여도 중복 알림·중복 실행이 없다 ----
+assert put(cl, m1, board(1, 4, [T1])) == "stored"           # 같은 version 은 다시 저장된다 → 깨우지만 이미 처리한 보드
+assert live.wait_idle(20)
+assert len(alerts(cl, m1)["alerts"]) == 1 and len(runs(pool, m1)) == 1
+assert put(cl, m1, board(2, 5, [T1])) == "stored"           # 새 보드, 이미 알린 항목
+assert live.wait_idle(20)
+assert len(alerts(cl, m1)["alerts"]) == 1 and len(runs(pool, m1)) == 1, "이미 알린 항목은 다시 판단하지 않는다"
+
+# ---- 3) 낡은 보드(stale)는 깨우지 않는다 ----
+n = len(notified)
+assert put(cl, m1, board(1, 4, [T1])) == "stale"
+assert len(notified) == n
+
+# ---- 4) 새 항목이 생기면 그것만 판단한다 ----
+assert put(cl, m1, board(3, 5, [T1, T2])) == "stored"
+assert live.wait_idle(20)
+a = alerts(cl, m1)["alerts"]
+assert len(a) == 2 and a[1]["evidenceSeqs"] == [4], a
+assert len(runs(pool, m1)) == 2
+
+# ---- 5) 보류 → 때가 되면 다시 판단해 알림, 보류는 DB 에 남는다 ----
+llm = Scripted({"decision": "보류", "reason": "다음 줄을 더 봐요", "recheck_after_seq": 5},
+               {"decision": "알림", "kind": "missing_owner_or_due", "text": "담당과 기한이 아직 안 나왔어요",
+                "evidence_seqs": [3], "reason": "여전히 비어 있음"})
+cl5, pool5, live5, _ = make(llm)
+m5 = meeting(cl5, "보류")
+put(cl5, m5, board(1, 4, [T1]))
+assert live5.wait_idle(20)
+assert alerts(cl5, m5)["alerts"] == []
+rc = alerts(cl5, m5)["rechecks"]
+assert len(rc) == 1 and rc[0]["afterSeq"] == 5, rc
+put(cl5, m5, board(2, 5, [T1]))
+assert live5.wait_idle(20)
+a5 = alerts(cl5, m5)["alerts"]
+assert len(a5) == 1 and a5[0]["evidenceSeqs"] == [3]
+assert len(runs(pool5, m5)) == 2 and not llm.replies
+
+# ---- 6) 회의가 끝나면 finish 가 보류를 마무리한다 (보류로 끝낼 수 없다) ----
+llm = Scripted({"decision": "보류", "reason": "더 봐요", "recheck_after_seq": 99},
+               {"decision": "알림", "kind": "missing_owner_or_due", "text": "담당과 기한이 아직 안 나왔어요",
+                "evidence_seqs": [3], "reason": "끝까지 비어 있음"})
+cl6, pool6, live6, _ = make(llm)
+m6 = meeting(cl6, "마무리")
+put(cl6, m6, board(1, 4, [T1]))
+assert live6.wait_idle(20)
+assert alerts(cl6, m6)["alerts"] == []
+out = live6.finish(m6)
+assert out and out["alerts"] == 1 and out["error"] is None, out
+assert len(alerts(cl6, m6)["alerts"]) == 1
+assert live6.finish(m6) is None, "마무리는 한 번만 (세션이 정리됨)"
+
+# ---- 7) 모델이 터져도 서버는 계속 돌고 실행이 failed 로 남는다 ----
+cl7, pool7, live7, _ = make(Scripted(RuntimeError("총 호출 상한")))
+m7 = meeting(cl7, "모델 오류")
+put(cl7, m7, board(1, 4, [T1]))
+assert live7.wait_idle(20)
+r7 = runs(pool7, m7)
+assert len(r7) == 1 and r7[0]["status"] == "failed" and r7[0]["error"] == "RuntimeError", r7
+assert alerts(cl7, m7)["alerts"] == []
+put(cl7, m7, board(2, 5, [T1, T2]))                           # 일꾼 스레드가 살아 있다
+assert live7.wait_idle(20)
+assert len(runs(pool7, m7)) == 2
+
+# ---- 8) 판단할 후보가 없으면 실행 기록을 만들지 않는다 ----
+cl8, pool8, live8, _ = make(Seen())
+m8 = meeting(cl8, "빈 보드")
+put(cl8, m8, board(1, 4, []))
+assert live8.wait_idle(20)
+assert runs(pool8, m8) == [] and alerts(cl8, m8) == {"alerts": [], "rechecks": []}
+
+# ---- 9) 지난 회의록 검색: 앞선 회의록이 이어진 때만 연결되고, 실패해도 계속한다 ----
+class Spy:
+    def __init__(self, boom=None):
+        self.calls, self.boom = [], boom
+
+    def __call__(self, ws, docs, query, k):
+        self.calls.append([d["docId"] for d in docs])
+        if self.boom:
+            raise self.boom
+        return []
+
+
+spy = Spy()
+cl9, pool9, live9, _ = make(Seen(), search=spy)
+prev = cl9.post("/wherewe/meetings", json={"title": "지난", "series": "A", "meetingDate": "2026-11-01"}).json()["id"]
+cl9.put(f"/wherewe/meetings/{prev}/minutes-doc", json={"docId": 501})
+m9 = meeting(cl9, "이번", series="A")
+dec = {"decisionPointId": 1, "status": "DECIDED", "decisionText": "정원은 30명으로 정한다", "evidenceSeqs": [2]}
+b9 = board(1, 4, []); b9["agendas"][0]["decisionPoints"] = [dec]
+put(cl9, m9, b9)
+assert live9.wait_idle(20)
+assert spy.calls and all(c == [501] for c in spy.calls), spy.calls
+spy_b = Spy(boom=ConnectionError("x"))
+cl9b, pool9b, live9b, _ = make(Seen(), search=spy_b)
+prev = cl9b.post("/wherewe/meetings", json={"title": "지난", "series": "A", "meetingDate": "2026-11-01"}).json()["id"]
+cl9b.put(f"/wherewe/meetings/{prev}/minutes-doc", json={"docId": 502})
+m9b = meeting(cl9b, "이번", series="A")
+put(cl9b, m9b, b9)
+assert live9b.wait_idle(20)
+assert runs(pool9b, m9b) and runs(pool9b, m9b)[0]["status"] == "done", "검색이 실패해도 실행은 끝난다"
+
+# ---- 10) 종료 훅: ② 보다 먼저 ① 마무리가 불린다. ① 마무리가 터져도 ② 는 돈다 ----
+order = []
+
+
+class Reg:
+    def wait_idle(self, key, t): return True
+
+
+class Pub:
+    def wait_idle(self, t): return True
+
+
+_after_end(Reg(), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0, lambda m: order.append("finish"))
+assert order == ["end", "finish", "review"], order
+order.clear()
+
+
+def boom(m):
+    raise ValueError("x")
+
+
+_after_end(Reg(), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0, boom)
+assert order == ["end", "review"], order
+
+# ---- 11) 회의마다 따로 돈다 ----
+cl11, pool11, live11, _ = make(Seen())
+ma, mb = meeting(cl11, "가"), meeting(cl11, "나")
+put(cl11, ma, board(1, 4, [T1])); put(cl11, mb, board(1, 4, [T2]))
+assert live11.wait_idle(20)
+assert [x["evidenceSeqs"] for x in alerts(cl11, ma)["alerts"]] == [[3]] and [x["evidenceSeqs"] for x in alerts(cl11, mb)["alerts"]] == [[4]]
+
+for p in POOLS:
+    p.close()
+print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리")
