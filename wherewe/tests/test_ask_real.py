@@ -70,6 +70,16 @@ class SpySearch:
 POOLS = []
 
 
+def _fail_hook(t, v, tb):                       # 시험이 중간에 실패해도 풀을 닫아 프로세스가 끝나게 한다 (실패 내용도 바로 보인다)
+    import traceback
+    traceback.print_exception(t, v, tb)
+    for p in POOLS:
+        p.close()
+
+
+sys.excepthook = _fail_hook
+
+
 def client(llm, search):
     pool = make_pool(URL, max_size=3)
     POOLS.append(pool)
