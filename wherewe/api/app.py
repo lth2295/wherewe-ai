@@ -8,8 +8,14 @@ DB 주소는 WHEREWE_DATABASE_URL, 없으면 RAG_DATABASE_URL (루트 .env 하�
 """
 from server.main import app          # 팀 앱 (요약·안건 보드·RAG·회의록 초안). 저장소 루트가 import 경로에 있어야 한다
 
+import os
+
 from wherewe.db.db import LazyPool
 from .routes import make_router
 
 pool = LazyPool()
-app.include_router(make_router(pool))
+ai = None                                   # None 이면 시험용 가짜(FakeAI)
+if os.environ.get("WHEREWE_ASK") == "real":  # 세 칸 답변만 진짜로 (모델·검색은 팀 rag 설정을 따른다). ①② 는 아직 가짜
+    from .real_ai import RealAI
+    ai = RealAI()
+app.include_router(make_router(pool, ai=ai))
