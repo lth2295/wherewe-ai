@@ -96,8 +96,9 @@ def parse_lines(body):
     return out
 
 
-def make_router(pool, ai=None):
-    """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체."""
+def make_router(pool, ai=None, on_board=None):
+    """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체.
+    on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다."""
     from psycopg import OperationalError
     from psycopg.errors import UndefinedTable
     from psycopg_pool import PoolTimeout
@@ -139,6 +140,11 @@ def make_router(pool, ai=None):
                         return not_found("알 수 없는 회의")
                     result = store.save_board(conn, mid, kind, body)
                 log.info("결과 수신 meeting=%s kind=%s version=%s result=%s", mid, kind, body["version"], result)
+                if on_board is not None and kind == "agenda_board" and result == "stored":
+                    try:
+                        on_board(mid)
+                    except Exception as e:
+                        log.error("보드 후속 처리 호출 실패 meeting=%s error=%s", mid, type(e).__name__)
                 return {"accepted": True, "result": result}
             return put_result
         router.add_api_route(f"/internal/meetings/{{meeting_id}}/{suffix}", make(kind), methods=["PUT"],

@@ -13,8 +13,9 @@ import threading
 log = logging.getLogger("wherewe.on_end")
 
 
-def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=None):
-    """registry.receive_event 를 감싼다. mark_ended(meeting_id), run_review(meeting_id) 는 호출하는 쪽이 정한다."""
+def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=None, before_review=None):
+    """registry.receive_event 를 감싼다. mark_ended(meeting_id), run_review(meeting_id) 는 호출하는 쪽이 정한다.
+    before_review(meeting_id): ② 앞에서 부른다 (① 마무리). 실패해도 ② 는 돈다."""
     from input_adapter import adapt_event            # 팀 summary/ 의 입력 해석 (server.service 가 경로에 넣어 둔다)
     orig = registry.receive_event
     spawn = spawn or (lambda fn: threading.Thread(target=fn, name="wherewe-after-end", daemon=True).start())
@@ -25,7 +26,7 @@ def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=Non
             if out.get("result") == "accepted" and out.get("event") == "end":
                 key = adapt_event(msg)["meeting_id"]
                 if str(key).isdigit():
-                    spawn(lambda: _after_end(registry, publisher, key, int(key), mark_ended, run_review, wait_s))
+                    spawn(lambda: _after_end(registry, publisher, key, int(key), mark_ended, run_review, wait_s, before_review))
                 else:
                     log.warning("② 자동 실행 건너뜀: 회의 번호가 숫자가 아님")
         except Exception as e:                       # 훅이 망가져도 팀 서버의 응답은 그대로 나간다
@@ -35,13 +36,18 @@ def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=Non
     registry.receive_event = receive_event
 
 
-def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wait_s):
+def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wait_s, before_review=None):
     try:
         mark_ended(meeting_id)
         if not registry.wait_idle(key, wait_s):
             log.warning("팀 처리가 %s초 안에 안 끝남 meeting=%s", wait_s, meeting_id)
         if not publisher.wait_idle(wait_s):
             log.warning("결과 전송이 %s초 안에 안 끝남 meeting=%s", wait_s, meeting_id)
+        if before_review is not None:
+            try:
+                before_review(meeting_id)
+            except Exception as e:
+                log.error("② 앞 단계(① 마무리) 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
         run_review(meeting_id)
     except Exception as e:
         log.error("종료 후 ② 실행 실패 meeting=%s error=%s", meeting_id, type(e).__name__)

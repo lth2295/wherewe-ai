@@ -15,14 +15,24 @@ from .routes import make_router
 
 pool = LazyPool()
 ask_real = os.environ.get("WHEREWE_ASK") == "real"          # 세 칸 답변을 진짜로
-review_real = os.environ.get("WHEREWE_REVIEW") == "real"    # ② 를 진짜로. 켜면 회의가 끝날 때 자동으로 돈다. ① 은 아직 가짜
+review_real = os.environ.get("WHEREWE_REVIEW") == "real"    # ② 를 진짜로. 켜면 회의가 끝날 때 자동으로 돈다
+assistant_real = os.environ.get("WHEREWE_ASSISTANT") == "real"   # ① 을 진짜로. 켜면 보드가 저장될 때마다 자동으로 돈다
+assistant_mode = os.environ.get("WHEREWE_ASSISTANT_MODE", "fixed")   # fixed(기본) | agent
+if assistant_mode not in ("fixed", "agent"):
+    raise RuntimeError("WHEREWE_ASSISTANT_MODE 는 fixed 나 agent 여야 함")
 ai = None                                                   # None 이면 시험용 가짜(FakeAI)
 if ask_real or review_real:                                 # 모델·검색은 팀 rag 설정을 따른다
     from .real_ai import RealAI
     ai = RealAI(real_ask=ask_real, real_review=review_real)
-app.include_router(make_router(pool, ai=ai))
 
-if review_real:
+live = None
+if assistant_real:
+    from .real_ai import RagSearch, default_llm
+    from .live_assistant import LiveAssistant
+    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode)
+app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None))
+
+if review_real or assistant_real:
     from server.main import registry, publisher
     from . import store
     from .on_end import install
@@ -32,7 +42,9 @@ if review_real:
             store.mark_ended(conn, meeting_id)
 
     def _run_review(meeting_id):
-        with pool.connection() as conn:
-            ai.review(conn, meeting_id)
+        if review_real:
+            with pool.connection() as conn:
+                ai.review(conn, meeting_id)
 
-    install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")))
+    install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")),
+            before_review=live.finish if live else None)
