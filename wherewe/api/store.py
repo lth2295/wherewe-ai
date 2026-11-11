@@ -50,6 +50,25 @@ def utterances(conn, meeting_id, after_seq=0, limit=500):
                       "WHERE meeting_id = %s AND seq > %s ORDER BY seq LIMIT %s", (meeting_id, after_seq, limit))
 
 
+def set_minutes_doc(conn, meeting_id, doc_id):
+    """회의와 팀 RAG 문서(rag_documents.doc_id)를 이어 준다. doc_id 를 None 으로 주면 연결을 푼다."""
+    cur = conn.execute("UPDATE wherewe_meetings SET minutes_doc_id = %s WHERE id = %s", (doc_id, meeting_id))
+    return bool(cur.rowcount)
+
+
+def earlier_minutes(conn, meeting_id):
+    """지난 회의록 검색 범위: 같은 작업공간·같은 모임(series)에서 이 회의보다 앞서고 회의록 문서가 이어진 회의.
+    날짜가 둘 다 있으면 날짜로, 아니면 만든 순서(id)로 앞뒤를 가른다. series 가 없으면 빈 목록 (범위를 모르니 보지 않는다)."""
+    m = get_meeting(conn, meeting_id)
+    if m is None or not m["series"]:
+        return []
+    return _all(conn, "SELECT id, title, meeting_date AS \"meetingDate\", minutes_doc_id AS \"docId\" FROM wherewe_meetings "
+                      "WHERE workspace_id = %s AND series = %s AND id <> %s AND minutes_doc_id IS NOT NULL "
+                      "AND (CASE WHEN %s::date IS NOT NULL AND meeting_date IS NOT NULL THEN meeting_date < %s::date "
+                      "ELSE id < %s END) ORDER BY meeting_date NULLS LAST, id",
+                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+
+
 # ---- 팀 AI 서버가 PUT 한 결과 ----
 def save_board(conn, meeting_id, kind, payload):
     """'stored' 또는 'stale'. payload 에는 정수 version 이 있어야 한다.

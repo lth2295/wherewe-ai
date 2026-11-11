@@ -45,15 +45,25 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
 - 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, `runs/{id}`
+- 회의록 연결: `PUT /wherewe/meetings/{id}/minutes-doc` (본문 `{"docId": 숫자}`, 연결을 풀려면 `null`). 팀 RAG 문서(`rag_documents.doc_id`)와 회의를 이어 줘요. 문서를 RAG에 넣는 일 자체는 팀 `rag/`가 하고, 여기서는 번호만 이어요.
 - 오류 형식은 팀 서버와 같아요: `{"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}`
 
-## AI 자리 (지금은 가짜)
-①②와 질문 답변은 `wherewe/api/slots.py`의 `FakeAI`가 답해요. 답에 `[시험용]`이 붙고, 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`).
-가짜도 진짜와 같은 표에 같은 모양으로 쓰기 때문에, 진짜(`agents/agent1.py`, `agent2.py`, `answer3.py`)는 같은 이름의 메서드(`assistant`, `review`, `ask`)를 가진 클래스를 만들어 `make_router(pool, ai=...)`에 넘기면 바뀌어요. 아직 연결하지 않았어요.
+## AI 자리
+기본은 시험용 가짜예요. `wherewe/api/slots.py`의 `FakeAI`가 ①②와 질문 답변을 `[시험용]` 표시로 답하고 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`).
+
+**세 칸 답변만 진짜로 바꿀 수 있어요** (①②는 아직 가짜):
+- 켜기: 서버를 켜기 전에 `WHEREWE_ASK=real` (`.env`에 넣거나 `export`). 모델은 팀 설정 그대로 `RAG_LLM_PROVIDER`, `RAG_LLM_MODEL`, API 키를 써요.
+- 코드: `wherewe/api/real_ai.py`의 `RealAI.ask`. 순서는 고정이에요: 발언·보드 읽기 → 지난 회의록 검색 → 모델 한 번 호출 → `answer3`가 칸마다 근거 검사 → 기록.
+- 지난 회의록 검색 범위: 같은 작업공간·같은 모임(`series`)에서 이 회의보다 앞서고, 회의록 문서가 이어진(`minutes-doc`) 회의만. 모임(`series`)이 없으면 검색하지 않아요. 날짜가 둘 다 있으면 날짜로, 아니면 만든 순서로 앞뒤를 가려요.
+- 기록: 답변은 `wherewe_answers`, 실행 한 번은 `wherewe_agent_runs`(모델 호출 수, 토큰), 읽기·검색은 `wherewe_tool_calls`. 검색 기록에는 문서 번호와 점수만 남기고 본문은 안 남겨요.
+- 실패 처리: 모델 오류는 `status = failed`(답변과 실행 기록 모두 남음). 검색이 실패하면 회의 칸만으로 답하고 `notes`에 적어요. 근거 검사에서 칸이 버려진 것은 실패가 아니에요.
+- 바꿔 끼우는 방법은 그대로예요: `make_router(pool, ai=...)`. ①②(`agents/agent1.py`, `agent2.py`)는 아직 연결하지 않았어요.
 
 ## 시험
 - 표·API 시험 (실제 Postgres 필요, LLM 안 씀): `python wherewe/tests/test_api_db.py`
   - 시험 DB 주소는 `WHEREWE_TEST_DATABASE_URL` (없으면 `RAG_TEST_DATABASE_URL`). DB 이름이 `test`로 끝나지 않으면 개발 DB를 지울까 봐 멈춰요.
+- 세 칸 답변 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_ask_real.py`
+  - 검색 범위, 근거 틀린 칸 버리기, 모델 오류, 검색 오류, 회의 없이 묻기, 토큰 기록을 다뤄요. 진짜 모델과 진짜 pgvector 검색은 이 시험에서 쓰지 않아요.
 - 확인한 환경: PostgreSQL 16 (pgvector 없이). 이 표들은 vector를 쓰지 않아요. Docker의 pg17 + pgvector에서 `python -m wherewe.db.migrate`가 되는지는 아직 못 해 봤어요.
 
 ## 알아둘 것
