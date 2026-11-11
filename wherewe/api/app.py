@@ -20,10 +20,13 @@ assistant_real = os.environ.get("WHEREWE_ASSISTANT") == "real"   # ① 을 진�
 assistant_mode = os.environ.get("WHEREWE_ASSISTANT_MODE", "fixed")   # fixed(기본) | agent
 if assistant_mode not in ("fixed", "agent"):
     raise RuntimeError("WHEREWE_ASSISTANT_MODE 는 fixed 나 agent 여야 함")
+ask_mode = os.environ.get("WHEREWE_ASK_MODE", "fixed")      # 세 칸 답변 방식: fixed(기본) | agent(지난 회의록을 여러 번 찾음)
+if ask_mode not in ("fixed", "agent"):
+    raise RuntimeError("WHEREWE_ASK_MODE 는 fixed 나 agent 여야 함")
 ai = None                                                   # None 이면 시험용 가짜(FakeAI)
 if ask_real or review_real:                                 # 모델·검색은 팀 rag 설정을 따른다
     from .real_ai import RealAI
-    ai = RealAI(real_ask=ask_real, real_review=review_real)
+    ai = RealAI(real_ask=ask_real, real_review=review_real, ask_mode=ask_mode)
 
 live = None
 if assistant_real:

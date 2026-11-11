@@ -57,6 +57,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 지난 회의록 검색 범위: 같은 작업공간·같은 모임(`series`)에서 이 회의보다 앞서고, 회의록 문서가 이어진(`minutes-doc`) 회의만. 모임(`series`)이 없으면 검색하지 않아요. 날짜가 둘 다 있으면 날짜로, 아니면 만든 순서로 앞뒤를 가려요.
 - 기록: 답변은 `wherewe_answers`, 실행 한 번은 `wherewe_agent_runs`(모델 호출 수, 토큰), 읽기·검색은 `wherewe_tool_calls`. 검색 기록에는 문서 번호와 점수만 남기고 본문은 안 남겨요.
 - 실패 처리: 모델 오류는 `status = failed`(답변과 실행 기록 모두 남음). 검색이 실패하면 회의 칸만으로 답하고 `notes`에 적어요. 근거 검사에서 칸이 버려진 것은 실패가 아니에요.
+- 방식 고르기: `WHEREWE_ASK_MODE=fixed`(기본) 또는 `agent`. `agent`면 모델이 지난 회의록을 **자기가 고른 말로 최대 3번**까지 찾아 보고 답해요(`agents/answer_agent.py`). 회의 발언·보드는 고정 방식처럼 처음부터 모두 줘요. 칸 검사는 고정 방식과 같은 코드(`answer3.check_answer`)예요. 실행 기록 종류는 둘 다 `answer`이고, 에이전트는 `search_past_minutes` 도구 호출이 여러 줄 남고 모델 호출 수가 늘어요. 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델을 한 번만 불러요. 어느 방식이 더 나은지는 아직 숫자가 없어요(아래 비교 참고).
 - 바꿔 끼우는 방법은 그대로예요: `make_router(pool, ai=...)`.
 
 ### ② 마무리 확인 (자동 실행)
@@ -84,6 +85,8 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - ② 진짜 연결·종료 훅 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_review_real.py`
 - ① 자동 동작 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_assistant_real.py`
   - 보드 저장→알림·기록, 중복 없음, stale 무시, 보류와 재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리를 다뤄요.
+- 질문 답변 에이전트 시험 (DB 필요 없음, 모델·검색은 가짜): `python wherewe/tests/test_answer_agent.py`
+  - 다시 찾기, 조각 번호 이어짐, 중복, 찾기 한도, 검색 없음, 칸 검사, 검색·형식·모델 오류. 서버 연결(`WHEREWE_ASK_MODE=agent`)은 `test_ask_real.py` 7번에서 봐요.
 - 시험은 한 번에 하나씩 돌려요. 같은 시험 DB를 같이 쓰면 서로 표를 비워서 깨져요.
 - 확인한 환경: PostgreSQL 16 (pgvector 없이). 이 표들은 vector를 쓰지 않아요. Docker의 pg17 + pgvector에서 `python -m wherewe.db.migrate`가 되는지는 아직 못 해 봤어요.
 
@@ -92,3 +95,9 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 서버 간 인증(`verify_internal_request`)은 팀 코드 그대로 비어 있어요 (아무나 호출할 수 있음). 개발용으로만 쓰는 이유예요.
 - 팀 서버는 화자를 구분하지 않아서, `wherewe_utterances.speaker`는 지금 채우지 않아요.
 - 루트 `Dockerfile`은 아직 `wherewe/`를 이미지에 복사하지 않아요. 지금은 이 서버를 컴퓨터에서 직접 띄우는 용도이고, 배포 단계에서 `COPY wherewe/`를 추가해야 해요.
+
+## 질문 답변: 고정 방식 vs 에이전트 비교 (실행기)
+- 실행기: `python -m wherewe.eval.ask_compare --split dev|final --mode fixed|agent --provider openai` (`wherewe/eval/ask_compare.py`). 질문·채점·판정 프롬프트는 `run_eval.py`와 같고 방식만 바꿔요. `out/replay/<회의>/boards.jsonl`(재생한 보드)이 있어야 해요.
+- 개발용(`dev`) 질문 7개로만 에이전트 프롬프트를 다듬을 수 있어요. 최종(`final`) 43개는 에이전트로 **한 번만** 돌려요(끝나면 `DONE`으로 잠기고 `--force`로만 다시). 고정 방식은 이미 돌린 최종 결과를 `--baseline out/eval/final/answers.json`으로 받아 나란히 봐요.
+- 보고: 칸 구분·답 정확도·근거 일치·없음 정확도(분자/분모), 코드가 버린 칸, 모델 호출 수·토큰·달러, 찾기 횟수 분포, 결과가 달라진 질문 목록.
+- `--provider echo`는 모델 없이 모양만 확인해요(결과 폴더 이름에 `-echo`가 붙어 진짜 결과와 안 섞여요).
