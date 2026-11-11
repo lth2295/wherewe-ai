@@ -1,0 +1,238 @@
+"""② 진짜 연결과 종료 훅 시험. 실제 Postgres 필요. 모델·검색은 가짜를 끼운다 (돈·모델 다운로드 없음).
+실행: python wherewe/tests/test_review_real.py   (WHEREWE_TEST_DATABASE_URL, DB 이름은 test 로 끝나야 함)
+"""
+import json, pathlib, sys
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT))
+
+from wherewe.db.db import database_url, connect
+
+
+def _guard():
+    def stop(msg, code):
+        if __name__ == "__main__":
+            print(msg); sys.exit(code)
+        import pytest
+        if code == 0:
+            pytest.skip(msg, allow_module_level=True)
+        raise RuntimeError(msg)
+    url = database_url(test=True)
+    if not url:
+        stop("건너뜀: WHEREWE_TEST_DATABASE_URL (또는 RAG_TEST_DATABASE_URL) 이 없음", 0)
+    from psycopg.conninfo import conninfo_to_dict
+    name = conninfo_to_dict(url).get("dbname", "")
+    if not name.endswith("test"):
+        stop(f"중단: 시험 DB 이름은 test 로 끝나야 함 (지금 {name!r})", 2)
+    return url
+
+
+URL = _guard()
+
+from fastapi import FastAPI
+from fastapi.testclient import TestClient
+
+import server.service                       # noqa: F401  (팀 summary/ 경로를 넣어 준다. on_end 가 input_adapter 를 쓴다)
+from wherewe.db.migrate import migrate
+from wherewe.db.db import make_pool
+from wherewe.api import store
+from wherewe.api.routes import make_router
+from wherewe.api.real_ai import RealAI
+from wherewe.api.on_end import install
+from rag.llm import Reply
+
+with connect(URL) as c:
+    migrate(c)
+    c.execute("TRUNCATE wherewe_meetings, wherewe_agent_runs, wherewe_answers RESTART IDENTITY CASCADE")
+
+POOLS = []
+
+
+def _fail_hook(t, v, tb):                       # 시험이 중간에 실패해도 풀을 닫아 프로세스가 끝나게 한다 (실패 내용도 바로 보인다)
+    import traceback
+    traceback.print_exception(t, v, tb)
+    for p in POOLS:
+        p.close()
+
+
+sys.excepthook = _fail_hook
+
+
+class ScriptedLLM:
+    def __init__(self, *replies):
+        self.replies = list(replies)
+
+    def generate(self, system, user, timeout_s):
+        r = self.replies.pop(0)
+        if isinstance(r, Exception):
+            raise r
+        return Reply(json.dumps(r, ensure_ascii=False), input_tokens=100, output_tokens=20)
+
+
+class SpySearch:
+    def __init__(self, hits=None, boom=None):
+        self.calls, self.hits, self.boom = [], hits or [], boom
+
+    def __call__(self, workspace_id, docs, query, k):
+        self.calls.append({"docIds": [d["docId"] for d in docs], "query": query})
+        if self.boom:
+            raise self.boom
+        return self.hits
+
+
+def make(llm, search, real_review=True):
+    pool = make_pool(URL, max_size=3)
+    POOLS.append(pool)
+    ai = RealAI(llm=llm, timeout_s=5, search=search, real_ask=False, real_review=real_review)
+    app = FastAPI()
+    app.include_router(make_router(pool, ai=ai))
+    return TestClient(app), pool, ai
+
+
+LINES = ["장소는 시청 앞 광장으로 해요", "정원은 30명으로 가요", "포스터는 누가 만들지 정해야 해요", "예산 얘기는 다음에 해요"]
+BOARD = {"version": 3, "basedOnSeq": 4, "agendas": [{
+    "agendaId": 1, "status": "DECIDED",
+    "decisionPoints": [
+        {"decisionPointId": 1, "status": "DECIDED", "decisionText": "정원은 30명으로 정한다", "evidenceSeqs": [2]},
+        {"decisionPointId": 2, "status": "DECISION_CHECK", "decisionText": "장소는 광장으로 한다", "evidenceSeqs": [1]},
+        {"decisionPointId": 3, "status": "DECIDED", "decisionText": "예산은 500만원으로 한다", "evidenceSeqs": [4]}],
+    "todos": [{"id": "t1", "task": "포스터 제작", "assigneeName": "", "dueText": "", "evidenceSeqs": [3]}]}]}
+HIT = {"doc": 102, "title": "A-2 (2026-11-08)", "text": "정원은 50명으로 정했습니다", "score": 0.8}
+CONFLICT = {"conflicts": [{"decision": 0, "text": "지난 회의에서는 50명이었는데 이번에는 30명으로 나와 달라 보여요",
+                           "past_ref": "정원은 50명으로 정했습니다", "evidence_seqs": [2]}]}
+
+
+def meeting(cl, title, series=None, date=None, doc=None, lines=(), board=None):
+    body = {"title": title, **({"series": series} if series else {}), **({"meetingDate": date} if date else {})}
+    mid = cl.post("/wherewe/meetings", json=body).json()["id"]
+    if lines:
+        cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": [{"seq": i + 1, "text": t} for i, t in enumerate(lines)]})
+    if doc:
+        cl.put(f"/wherewe/meetings/{mid}/minutes-doc", json={"docId": doc})
+    if board:
+        assert cl.put(f"/internal/meetings/{mid}/agenda-board", json=board).status_code == 200
+    return mid
+
+
+def run(cl, mid):
+    out = cl.post(f"/wherewe/meetings/{mid}/review/run").json()
+    return out, cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"], cl.get(f"/wherewe/runs/{out['runId']}").json()
+
+
+# ---- 1) 보드가 아직 없으면 실패로 남기고 이전 목록은 건드리지 않는다 ----
+cl0, pool0, _ = make(ScriptedLLM(), SpySearch(), real_review=False)
+m0 = meeting(cl0, "보드 없음", lines=LINES)
+run(cl0, m0)                                                  # 가짜 ② 가 목록 한 줄을 남긴다
+before = cl0.get(f"/wherewe/meetings/{m0}/review-items").json()["items"]
+assert len(before) == 1 and before[0]["target"].startswith("[시험용]")
+cl1, _, _ = make(ScriptedLLM(), SpySearch())
+out, items, rn = run(cl1, m0)
+assert out["status"] == "failed" and out["errorCode"] == "LookupError" and out["count"] == 0
+assert items == before, "실패하면 이전 확인 목록이 그대로 남는다"
+assert rn["status"] == "failed" and rn["stop_reason"] == "error" and rn["error"] == "LookupError" and rn["kind"] == "review"
+
+# ---- 2) 정상 실행: 코드가 모으는 것 + 충돌 확인 + 기록 ----
+llm, spy = ScriptedLLM(CONFLICT), SpySearch([HIT])
+cl, pool, _ = make(llm, spy)
+meeting(cl, "A-2", "A", "2026-11-08", 102)
+meeting(cl, "A-미래", "A", "2026-11-20", 103)
+cur = meeting(cl, "A-현재", "A", "2026-11-10", lines=LINES, board=BOARD)
+out, items, rn = run(cl, cur)
+kinds = sorted(i["kind"] for i in items)
+assert out["status"] == "done" and kinds == ["citation", "conflict", "open_todo", "weak"], kinds
+by = {i["kind"]: i for i in items}
+assert by["open_todo"]["target"] == "포스터 제작" and "owner" in by["open_todo"]["why"] and by["open_todo"]["evidenceSeqs"] == [3]
+assert by["weak"]["target"] == "장소는 광장으로 한다" and by["citation"]["evidenceSeqs"] == [4] and "500" in by["citation"]["why"]
+assert "달라 보여요" in by["conflict"]["target"] and by["conflict"]["evidenceSeqs"] == [2]
+assert all(i["runId"] == out["runId"] for i in items)
+assert {c["docIds"][0] for c in spy.calls} == {102} and len(spy.calls) == 2, f"결정 2개를 검색, 범위는 앞선 회의 문서만: {spy.calls}"
+assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes", "save_review_list"]
+assert rn["status"] == "done" and rn["llm_calls"] == 1 and rn["input_tokens"] == 100 and rn["output_tokens"] == 20
+assert "정원은 50명" not in json.dumps(rn["toolCalls"], ensure_ascii=False), "검색 기록에 본문은 안 남긴다"
+assert not any(i["target"].startswith("[시험용]") for i in items)
+
+# ---- 3) 다시 돌리면 덮어쓴다 (쌓이지 않음) ----
+cl_b, _, _ = make(ScriptedLLM(CONFLICT), SpySearch([HIT]))
+out2, items2, _ = run(cl_b, cur)
+assert len(items2) == 4 and all(i["runId"] == out2["runId"] for i in items2)
+
+# ---- 4) 모델 오류 → 실패, 이전 목록 그대로 ----
+cl_c, _, _ = make(ScriptedLLM(RuntimeError("모델 시간 초과")), SpySearch([HIT]))
+out3, items3, rn3 = run(cl_c, cur)
+assert out3["status"] == "failed" and out3["errorCode"] == "RuntimeError" and rn3["status"] == "failed" and rn3["llm_calls"] == 1
+assert [i["id"] for i in items3] == [i["id"] for i in items2], "실패해도 직전 성공한 목록은 남는다"
+
+# ---- 5) 검색이 실패해도 나머지 확인은 계속한다 (충돌만 빈다) ----
+cl_d, _, _ = make(ScriptedLLM(), SpySearch(boom=ConnectionError("검색 DB 꺼짐")))
+out4, items4, rn4 = run(cl_d, cur)
+assert out4["status"] == "done" and sorted(i["kind"] for i in items4) == ["citation", "open_todo", "weak"]
+st = [t for t in rn4["toolCalls"] if t["tool"] == "search_past_minutes"][0]
+assert st["error"] == "검색 일부 실패" and st["result"]["errors"] == 2
+
+# ---- 6) 지난 회의록이 없는 회의: 검색 없이 돈다 ----
+spy6 = SpySearch([HIT])
+cl_e, _, _ = make(ScriptedLLM(), spy6)
+solo = meeting(cl_e, "혼자", lines=LINES, board=BOARD)
+out5, items5, rn5 = run(cl_e, solo)
+assert spy6.calls == [] and "search_past_minutes" not in [t["tool"] for t in rn5["toolCalls"]]
+assert sorted(i["kind"] for i in items5) == ["citation", "open_todo", "weak"]
+
+# ---- 7) 종료 훅 ----
+class Reg:
+    def __init__(self, result):
+        self.result, self.log = result, []
+
+    def receive_event(self, path_id, msg):
+        self.log.append("event")
+        return self.result
+
+    def wait_idle(self, key, timeout):
+        self.log.append(f"reg_idle:{key}")
+        return True
+
+
+class Pub:
+    def __init__(self, log):
+        self.log = log
+
+    def wait_idle(self, timeout):
+        self.log.append("pub_idle")
+        return True
+
+
+def hooked(result, boom=False):
+    reg = Reg(result)
+    calls = []
+    install(reg, Pub(reg.log), lambda m: (reg.log.append(f"mark:{m}"), calls.append(("mark", m))),
+            lambda m: (reg.log.append(f"review:{m}"), calls.append(("review", m)), (_ for _ in ()).throw(ValueError("터짐")) if boom else None),
+            wait_s=1, spawn=lambda fn: fn())
+    return reg, calls
+
+
+END = {"meetingId": 7, "event": "end", "atMs": 5000}
+reg, calls = hooked({"accepted": True, "result": "accepted", "event": "end"})
+assert reg.receive_event("7", END) == {"accepted": True, "result": "accepted", "event": "end"}
+assert reg.log == ["event", "mark:7", "reg_idle:7", "pub_idle", "review:7"], f"순서: 팀 처리 → 전송 끝 → ②: {reg.log}"
+reg, calls = hooked({"accepted": True, "result": "duplicate", "event": "end"})
+reg.receive_event("7", END); assert calls == [], "중복 알림은 훅을 안 건다"
+reg, calls = hooked({"accepted": False, "result": "ignored", "reason": "ended"})
+reg.receive_event("7", END); assert calls == [], "무시된 알림은 훅을 안 건다"
+reg, calls = hooked({"accepted": True, "result": "accepted", "event": "pause"})
+reg.receive_event("7", {**END, "event": "pause"}); assert calls == [], "end 가 아니면 안 건다"
+reg, calls = hooked({"accepted": True, "result": "accepted", "event": "end"})
+reg.receive_event("m-7", {**END, "meetingId": "m-7"}); assert calls == [], "숫자가 아닌 회의 번호는 건너뛴다"
+reg, calls = hooked({"accepted": True, "result": "accepted", "event": "end"}, boom=True)
+assert reg.receive_event("7", END)["accepted"] is True and ("review", 7) in calls, "② 가 터져도 팀 서버 응답은 그대로"
+
+# ---- 8) 상태가 ended 로 바뀐다 ----
+mm = meeting(cl, "끝날 회의")
+with pool.connection() as conn:
+    assert store.get_meeting(conn, mm)["status"] == "new"
+    assert store.mark_ended(conn, mm) is True
+    row = store.get_meeting(conn, mm)
+    assert row["status"] == "ended" and row["ended_at"] is not None
+    assert store.mark_ended(conn, mm) is False, "두 번째는 바꿀 게 없음"
+    assert store.mark_ended(conn, 99999) is False
+
+for p in POOLS:
+    p.close()
+print("OK: ② 진짜 연결·종료 훅 시험 통과")

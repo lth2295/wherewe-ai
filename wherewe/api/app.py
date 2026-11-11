@@ -14,8 +14,25 @@ from wherewe.db.db import LazyPool
 from .routes import make_router
 
 pool = LazyPool()
-ai = None                                   # None 이면 시험용 가짜(FakeAI)
-if os.environ.get("WHEREWE_ASK") == "real":  # 세 칸 답변만 진짜로 (모델·검색은 팀 rag 설정을 따른다). ①② 는 아직 가짜
+ask_real = os.environ.get("WHEREWE_ASK") == "real"          # 세 칸 답변을 진짜로
+review_real = os.environ.get("WHEREWE_REVIEW") == "real"    # ② 를 진짜로. 켜면 회의가 끝날 때 자동으로 돈다. ① 은 아직 가짜
+ai = None                                                   # None 이면 시험용 가짜(FakeAI)
+if ask_real or review_real:                                 # 모델·검색은 팀 rag 설정을 따른다
     from .real_ai import RealAI
-    ai = RealAI()
+    ai = RealAI(real_ask=ask_real, real_review=review_real)
 app.include_router(make_router(pool, ai=ai))
+
+if review_real:
+    from server.main import registry, publisher
+    from . import store
+    from .on_end import install
+
+    def _mark_ended(meeting_id):
+        with pool.connection() as conn:
+            store.mark_ended(conn, meeting_id)
+
+    def _run_review(meeting_id):
+        with pool.connection() as conn:
+            ai.review(conn, meeting_id)
+
+    install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")))
