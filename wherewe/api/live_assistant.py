@@ -1,0 +1,185 @@
+"""① 회의 중 도우미 자동 동작. 안건 보드가 새로 저장될 때마다 후보를 찾아 ① 을 돌리고, 결과를 DB 에 남긴다.
+
+흐름:
+  1) 팀 AI 서버가 보드를 PUT → 라우터가 DB 에 저장('stored')한 뒤 notify(회의) 를 부른다 (응답은 기다리지 않는다)
+  2) 일꾼 스레드 하나가 회의별로 '가장 최신 보드 하나'만 처리한다 (처리 중에 보드가 여러 번 와도 한 번으로 합친다)
+  3) 처리: 최신 보드·발언을 DB 에서 읽고 → agent1.step(board) → 새 알림은 wherewe_alerts, 새 보류는 wherewe_rechecks 에 저장
+     모델을 부르거나 알림·보류가 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
+  4) 회의가 끝나면 finish(회의) 가 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
+
+회의마다 Agent1 상태(본 후보·보류·판단 횟수)는 메모리에만 있다. 서버를 다시 켜면 그 회의의 상태는 사라지고,
+이미 알린 알림은 DB 에 남아 있지만 '안 함'으로 끝낸 후보는 다시 판단될 수 있다.
+"""
+import logging
+import threading
+from dataclasses import dataclass, field
+
+from . import store
+from .real_ai import _Counting
+from ..agents.agent1 import Agent1
+from ..agents.tools import Toolbox
+
+log = logging.getLogger("wherewe.live")
+
+
+@dataclass
+class _TracedToolbox(Toolbox):
+    """도구 호출을 순서대로 모아 둔다 (실행 기록의 tool_calls 로 옮겨 적는다)."""
+    trace: list = field(default_factory=list)
+
+    def call(self, name, **args):
+        res = super().call(name, **args)
+        self.trace.append((name, args, res))
+        return res
+
+
+class _Session:
+    def __init__(self, agent, tb, counter):
+        self.agent, self.tb, self.counter = agent, tb, counter
+        self.last_version = -1             # 마지막으로 처리한 보드의 version (같은 줄까지의 보드라도 내용이 바뀌면 version 이 오른다)
+        self.saved_alerts = 0
+        self.saved_rechecks = set()
+        self.lock = threading.Lock()
+
+
+class LiveAssistant:
+    def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None):
+        """llm_factory() -> (llm, timeout_s). search(workspace_id, docs, query, k) -> hits (RagSearch 와 같은 모양)."""
+        assert mode in ("agent", "fixed")
+        self.pool, self.llm_factory, self.search, self.mode = pool, llm_factory, search, mode
+        self.agent_factory = agent_factory or Agent1
+        self._sessions, self._pending = {}, []
+        self._cv = threading.Condition()
+        self._busy = False
+        self._thread = None
+
+    # ---------- 깨우기 ----------
+    def notify(self, meeting_id):
+        with self._cv:
+            if meeting_id not in self._pending:
+                self._pending.append(meeting_id)
+            if self._thread is None or not self._thread.is_alive():
+                self._thread = threading.Thread(target=self._loop, name="wherewe-live-assistant", daemon=True)
+                self._thread.start()
+            self._cv.notify_all()
+
+    def wait_idle(self, timeout=60.0):
+        with self._cv:
+            return self._cv.wait_for(lambda: not self._pending and not self._busy, timeout)
+
+    def _loop(self):
+        while True:
+            with self._cv:
+                if not self._cv.wait_for(lambda: self._pending, timeout=30.0):
+                    self._thread = None
+                    return                                   # 30초 동안 일이 없으면 스레드를 접는다
+                mid = self._pending.pop(0)
+                self._busy = True
+            try:
+                self.process(mid)
+            except Exception as e:
+                log.error("① 처리 실패 meeting=%s error=%s", mid, type(e).__name__)
+            finally:
+                with self._cv:
+                    self._busy = False
+                    self._cv.notify_all()
+
+    # ---------- 처리 ----------
+    def _session(self, conn, meeting_id, lines):
+        s = self._sessions.get(meeting_id)
+        if s is None:
+            llm, timeout = self.llm_factory()
+            counter = _Counting(llm)
+            docs = store.earlier_minutes(conn, meeting_id)
+            m = store.get_meeting(conn, meeting_id)
+            ws = m["workspace_id"] if m else 1
+            search_fn = None
+            if docs and self.search is not None:
+                def search_fn(query, k, _docs=docs, _ws=ws):
+                    try:
+                        return self.search(_ws, _docs, query, k)
+                    except Exception as e:                    # 검색이 안 되면 지난 회의록 근거 없이 계속한다
+                        log.error("① 지난 회의록 검색 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
+                        return []
+            tb = _TracedToolbox([], [], search_fn=search_fn)
+            s = _Session(self.agent_factory(counter, tb, mode=self.mode, timeout_s=timeout), tb, counter)
+            self._sessions[meeting_id] = s
+        tb = s.tb
+        tb.utterances = lines
+        names = sorted({u["speaker"] for u in lines if u.get("speaker")})
+        tb.names = names
+        return s
+
+    def _read(self, conn, meeting_id):
+        b = store.get_board(conn, meeting_id, "agenda_board")
+        lines = [{"seq": u["seq"], "text": u["text"], "speaker": u.get("speaker")}
+                 for u in store.utterances(conn, meeting_id, limit=100000)]
+        return b, lines
+
+    def process(self, meeting_id):
+        """가장 최신 보드 하나를 처리한다. 이미 처리한 보드(version 이 같거나 작음)면 아무것도 안 한다."""
+        with self.pool.connection() as conn:
+            b, lines = self._read(conn, meeting_id)
+            if not b:
+                return None
+            s = self._session(conn, meeting_id, lines)
+            with s.lock:
+                board = b["payload"]
+                if b["version"] <= s.last_version:
+                    return None
+                return self._run(conn, meeting_id, s, lambda: s.agent.step(board), b["version"])
+
+    def finish(self, meeting_id, wait_s=60.0):
+        """회의가 끝났을 때. 처리 중인 보드를 먼저 기다린 뒤, 남은 보류를 알림 또는 안 함으로 마무리한다."""
+        self.wait_idle(wait_s)
+        with self.pool.connection() as conn:
+            b, lines = self._read(conn, meeting_id)
+            s = self._sessions.get(meeting_id)
+            if not b or s is None:                           # 한 번도 처리한 적 없으면 마무리할 보류도 없다
+                return None
+            s = self._session(conn, meeting_id, lines)
+            with s.lock:
+                out = self._run(conn, meeting_id, s, lambda: s.agent.finish(b["payload"]), None)
+            self._sessions.pop(meeting_id, None)
+            return out
+
+    def _run(self, conn, meeting_id, s, action, version):
+        calls0, trace0 = s.counter.calls, len(s.tb.trace)
+        in0, out0 = s.counter.input_tokens, s.counter.output_tokens
+        error = None
+        try:
+            action()
+        except Exception as e:                               # 총 호출 상한 등. 여기까지 만든 알림은 남긴다
+            error = type(e).__name__
+            log.error("① 실행 오류 meeting=%s error=%s", meeting_id, error)
+        if version is not None:
+            s.last_version = max(s.last_version, version)
+        new_alerts = s.tb.alerts[s.saved_alerts:]
+        new_rechecks = [r for r in s.tb.rechecks if r["itemId"] not in s.saved_rechecks]
+        llm_calls = s.counter.calls - calls0
+        if not (new_alerts or new_rechecks or llm_calls or error):
+            return None
+        kind = "assistant_agent" if self.mode == "agent" else "assistant_fixed"
+        run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset")
+        trace = s.tb.trace[trace0:]
+        for i, (tool, args, res) in enumerate(trace, 1):
+            store.log_tool_call(conn, run_id, i, tool, _jsonable(args), _jsonable(res))
+        for a in new_alerts:
+            store.add_alert(conn, meeting_id, run_id, a)
+        for r in new_rechecks:
+            store.add_recheck(conn, meeting_id, run_id, r)
+            s.saved_rechecks.add(r["itemId"])
+        s.saved_alerts = len(s.tb.alerts)
+        store.finish_run(conn, run_id, "failed" if error else "done", "error" if error else "finished",
+                         llm_calls=llm_calls, tool_calls=len(trace), error=error,
+                         input_tokens=s.counter.input_tokens - in0, output_tokens=s.counter.output_tokens - out0)
+        return {"runId": run_id, "alerts": len(new_alerts), "rechecks": len(new_rechecks), "error": error}
+
+
+def _jsonable(x):
+    import json
+    try:
+        json.dumps(x)
+        return x
+    except TypeError:
+        return json.loads(json.dumps(x, default=str))
