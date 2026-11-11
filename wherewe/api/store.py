@@ -50,6 +50,13 @@ def utterances(conn, meeting_id, after_seq=0, limit=500):
                       "WHERE meeting_id = %s AND seq > %s ORDER BY seq LIMIT %s", (meeting_id, after_seq, limit))
 
 
+def mark_ended(conn, meeting_id):
+    """회의 끝 알림을 받았을 때 상태를 ended 로 바꾼다 (이미 ended 면 시각은 그대로)."""
+    cur = conn.execute("UPDATE wherewe_meetings SET status = 'ended', ended_at = COALESCE(ended_at, now()) "
+                       "WHERE id = %s AND status <> 'ended'", (meeting_id,))
+    return bool(cur.rowcount)
+
+
 def set_minutes_doc(conn, meeting_id, doc_id):
     """회의와 팀 RAG 문서(rag_documents.doc_id)를 이어 준다. doc_id 를 None 으로 주면 연결을 푼다."""
     cur = conn.execute("UPDATE wherewe_meetings SET minutes_doc_id = %s WHERE id = %s", (doc_id, meeting_id))

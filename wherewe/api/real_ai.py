@@ -1,4 +1,6 @@
-"""세 칸 답변을 진짜로 하는 AI 자리. ①·②는 아직 가짜(FakeAI)를 그대로 쓰고, ask 만 바꾼다.
+"""진짜 AI 자리. 켠 것만 진짜로 하고 나머지는 FakeAI 그대로다.
+  ask    세 칸 답변   (WHEREWE_ASK=real)
+  review ② 마무리 확인 (WHEREWE_REVIEW=real). ① 은 아직 가짜
 
 흐름 (고정 순서):
   1. 지금까지의 발언과 최신 안건 보드를 DB 에서 읽는다
@@ -17,6 +19,8 @@ from . import store
 from .slots import FakeAI
 from ..agents.answer3 import answer3
 from ..agents.agent1 import _board_brief
+from ..agents.agent2 import review as agent2_review
+from ..agents.tools import Toolbox
 
 log = logging.getLogger("wherewe.ask")
 TOP_K = 5
@@ -63,10 +67,11 @@ class RagSearch:
 
 
 class RealAI(FakeAI):
-    """ask 만 진짜. assistant·review 는 FakeAI 의 시험용 응답이 그대로 남아 있다."""
+    """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
-    def __init__(self, llm=None, timeout_s=None, search=None):
+    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False):
         self._llm, self._timeout, self.search = llm, timeout_s, search or RagSearch()
+        self.real_ask, self.real_review = real_ask, real_review
         self.model = os.environ.get("RAG_LLM_MODEL") or "unset"
 
     def _model(self):
@@ -76,6 +81,8 @@ class RealAI(FakeAI):
         return self._llm, self._timeout or 40.0
 
     def ask(self, conn, question, meeting_id=None, workspace_id=1):
+        if not self.real_ask:
+            return super().ask(conn, question, meeting_id, workspace_id)
         run_id = store.start_run(conn, "answer", meeting_id, self.model)
         step, tool_calls, notes = 0, 0, []
 
@@ -123,3 +130,66 @@ class RealAI(FakeAI):
                          input_tokens=counter.input_tokens if counter else None,
                          output_tokens=counter.output_tokens if counter else None)
         return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
+
+    def review(self, conn, meeting_id):
+        """② 진짜. 회의가 끝난 뒤 최신 안건 보드와 전체 발언으로 확인 목록을 만든다 (agents/agent2.py 를 그대로 쓴다).
+        ① 의 기록은 아직 가짜라 넘기지 않는다 (→ 빈 담당·기한을 전부 올리는 쪽으로 돈다).
+        지난 회의의 할 일(carry_over)은 DB 에 그 글이 없어 아직 보지 않는다.
+        실패하면 이전 확인 목록은 그대로 두고 실행 기록만 failed 로 남긴다."""
+        if not self.real_review:
+            return super().review(conn, meeting_id)
+        meeting = store.get_meeting(conn, meeting_id)
+        run_id = store.start_run(conn, "review", meeting_id, self.model)
+        step, counter, search_log = 0, None, {"calls": 0, "errors": 0, "hits": []}
+
+        def log_tool(tool, inp, res=None, error=None):
+            nonlocal step
+            step += 1
+            store.log_tool_call(conn, run_id, step, tool, inp, res, error)
+
+        try:
+            b = store.get_board(conn, meeting_id, "agenda_board")
+            log_tool("get_board", {}, {"found": bool(b), "version": b["version"] if b else None})
+            if not b:
+                raise LookupError("안건 보드가 아직 없음")
+            lines = [{"seq": u["seq"], "text": u["text"]} for u in store.utterances(conn, meeting_id, limit=100000)]
+            log_tool("get_utterances", {"all": True}, {"count": len(lines)})
+            docs = store.earlier_minutes(conn, meeting_id)
+            ws = meeting["workspace_id"] if meeting else 1
+
+            def search_fn(query, k):
+                search_log["calls"] += 1
+                try:
+                    hits = self.search(ws, docs, query, k)
+                except Exception as e:                  # 검색이 안 돼도 나머지 확인은 계속한다 (충돌 확인만 빈다)
+                    search_log["errors"] += 1
+                    log.error("② 지난 회의록 검색 실패 run=%s error=%s", run_id, type(e).__name__)
+                    return []
+                search_log["hits"].append(len(hits))
+                return hits
+
+            tb = Toolbox(b["payload"], lines, search_fn=search_fn if docs else None)
+            llm, timeout = self._model()
+            counter = _Counting(llm)
+            res = agent2_review(tb, counter, a1=None, prev_minutes=None, timeout_s=timeout)
+            if search_log["calls"]:
+                log_tool("search_past_minutes", {"calls": search_log["calls"]},
+                         {"hitCounts": search_log["hits"], "errors": search_log["errors"]},
+                         "검색 일부 실패" if search_log["errors"] else None)
+            if not res["saved"].get("ok", True):          # 저장 검증에서 막히면 빈 목록으로 덮어쓰지 않고 실패로 남긴다
+                raise ValueError("save_review_list 거절: " + str(res["saved"].get("error")))
+            items = res["items"]
+            store.replace_review(conn, meeting_id, run_id, items)
+            kinds = {}
+            for it in items:
+                kinds[it["kind"]] = kinds.get(it["kind"], 0) + 1
+            log_tool("save_review_list", {"items": len(items)}, {"count": len(items), "kinds": kinds})
+            store.finish_run(conn, run_id, "done", "finished", llm_calls=counter.calls, tool_calls=step,
+                             input_tokens=counter.input_tokens, output_tokens=counter.output_tokens)
+            return {"runId": run_id, "count": len(items), "status": "done", "modelErrors": res["modelErrors"]}
+        except Exception as e:
+            log.error("② 실패 run=%s error=%s", run_id, type(e).__name__)
+            store.finish_run(conn, run_id, "failed", "error", llm_calls=counter.calls if counter else 0, tool_calls=step,
+                             error=type(e).__name__, input_tokens=counter.input_tokens if counter else None,
+                             output_tokens=counter.output_tokens if counter else None)
+            return {"runId": run_id, "count": 0, "status": "failed", "errorCode": type(e).__name__}
