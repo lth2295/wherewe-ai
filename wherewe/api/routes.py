@@ -248,6 +248,21 @@ def make_router(pool, ai=None):
                 return not_found("알 수 없는 회의")
             return {"items": store.list_review(conn, mid)}
 
+    @router.put("/wherewe/meetings/{meeting_id}/minutes-doc", tags=["회의"])
+    @guarded
+    def set_minutes_doc(meeting_id: str, body: Any = Body(...)):
+        """확정 회의록이 들어 있는 팀 RAG 문서(rag_documents.doc_id)를 이 회의에 이어 준다. docId 를 null 로 주면 푼다.
+        지난 회의록 검색은 이렇게 이어진, 같은 모임(series)의 앞선 회의만 본다."""
+        mid = path_id(meeting_id, "meetingId")
+        body = need_dict(body)
+        if "docId" not in body:
+            raise InvalidInput("docId 가 필요함 (연결을 풀려면 null)")
+        doc_id = int_field(body, "docId", required=False)
+        with pool.connection() as conn:
+            if not store.set_minutes_doc(conn, mid, doc_id):
+                return not_found("알 수 없는 회의")
+        return {"meetingId": mid, "minutesDocId": doc_id}
+
     @router.post("/wherewe/ask", tags=["더 물어보기"])
     @guarded
     def ask(body: Any = Body(...)):
