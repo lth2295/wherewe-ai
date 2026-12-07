@@ -18,6 +18,7 @@ import os
 from . import store
 from .slots import FakeAI
 from ..agents.answer3 import answer3
+from ..agents.answer_agent import answer_agent
 from ..agents.agent1 import _board_brief
 from ..agents.agent2 import review as agent2_review
 from ..agents.tools import Toolbox
@@ -69,7 +70,9 @@ class RagSearch:
 class RealAI(FakeAI):
     """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
-    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False):
+    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed"):
+        assert ask_mode in ("fixed", "agent")
+        self.ask_mode = ask_mode
         self._llm, self._timeout, self.search = llm, timeout_s, search or RagSearch()
         self.real_ask, self.real_review = real_ask, real_review
         self.model = os.environ.get("RAG_LLM_MODEL") or "unset"
@@ -103,7 +106,8 @@ class RealAI(FakeAI):
             lines = [{"seq": u["seq"], "text": u["text"]} for u in store.utterances(conn, meeting_id, limit=100000)]
             log_tool("get_utterances", {"all": True}, {"count": len(lines)})
             docs = store.earlier_minutes(conn, meeting_id)
-        if docs:
+        agent = self.ask_mode == "agent"
+        if docs and not agent:                          # 고정 방식: 질문 그대로 한 번 찾는다
             try:
                 hits = self.search(workspace_id, docs, question, TOP_K)
                 log_tool("search_past_minutes", {"query": question, "docIds": [d["docId"] for d in docs], "k": TOP_K},
@@ -113,11 +117,25 @@ class RealAI(FakeAI):
                 log_tool("search_past_minutes", {"query": question}, None, type(e).__name__)
                 notes.append("지난 회의록 검색에 실패해 회의 내용만으로 답함")
 
+        def agent_search(query, k):                     # 에이전트 방식: 모델이 고른 말로 여러 번 찾는다 (실패는 에이전트가 notes 에 남김)
+            try:
+                found = self.search(workspace_id, docs, query, k)
+            except Exception as e:
+                log.error("지난 회의록 검색 실패 run=%s error=%s", run_id, type(e).__name__)
+                log_tool("search_past_minutes", {"query": query, "k": k}, None, type(e).__name__)
+                raise
+            log_tool("search_past_minutes", {"query": query, "docIds": [d["docId"] for d in docs], "k": k},
+                     {"count": len(found), "docs": [h["doc"] for h in found], "scores": [h["score"] for h in found]})
+            return found
+
         counter = None
         try:
             llm, timeout = self._model()
             counter = _Counting(llm)
-            result = answer3(counter, question, brief, lines, hits, timeout)
+            if agent:
+                result = answer_agent(counter, question, brief, lines, agent_search if docs else None, timeout)
+            else:
+                result = answer3(counter, question, brief, lines, hits, timeout)
         except Exception as e:                          # 설정 오류·모델 오류(answer3 가 다시 올린 RuntimeError 포함)
             log.error("답변 실패 run=%s error=%s", run_id, type(e).__name__)
             result = {"status": "failed", "errorCode": type(e).__name__, "meeting": None, "past": None, "general": None, "notes": []}
