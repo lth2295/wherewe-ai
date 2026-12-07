@@ -32,18 +32,17 @@ def make_search_fn(meeting, conn=None, embedder=None):
         return lambda q, k: []
     if os.environ.get("WHEREWE_OFFLINE_SEARCH"):         # 점검용: DB 없이 글자 2개 겹침으로 찾는다 (실제 평가에는 쓰지 않는다)
         return _offline(meeting)
-    from rag.search import search
+    from wherewe.team_api import connect, search_minutes
+    from wherewe.team_api import embedder as make_embedder
     if conn is None:
-        from rag.db import connect
         conn = connect()
     if embedder is None:
-        from rag.embedding import E5Embedder
-        embedder = E5Embedder(threads=2)
+        embedder = make_embedder(threads=2)
 
     dates = _dates()
 
     def fn(query, k=5):
-        hits = search(conn, embedder, WS, docs, query, max(1, min(k, 10)))
+        hits = search_minutes(conn, embedder, WS, docs, query, max(1, min(k, 10)))
         return [{"doc": h.doc_id, "title": f"{h.title} {dates.get(h.doc_id, '')}".strip(), "text": h.content, "score": round(h.score, 3)} for h in hits]
     return fn
 

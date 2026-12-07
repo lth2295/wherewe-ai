@@ -38,7 +38,7 @@ from wherewe.api import store
 from wherewe.api.routes import make_router
 from wherewe.api.real_ai import RealAI
 from wherewe.api.on_end import install
-from rag.llm import Reply
+from wherewe.team_api import Reply
 
 with connect(URL) as c:
     migrate(c)

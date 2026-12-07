@@ -36,7 +36,7 @@ from wherewe.db.migrate import migrate
 from wherewe.db.db import make_pool
 from wherewe.api.routes import make_router
 from wherewe.api.real_ai import RealAI
-from rag.llm import Reply
+from wherewe.team_api import Reply
 
 with connect(URL) as c:
     migrate(c)

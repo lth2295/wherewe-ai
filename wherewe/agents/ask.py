@@ -27,8 +27,8 @@ def main():
         from wherewe.agents.past_minutes import make_search_fn
         hits = make_search_fn(a.meeting)(a.question, 5)
     if a.provider == "openai":
-        from rag.llm import make_llm
-        llm, tmo = make_llm({**os.environ, "RAG_LLM_PROVIDER": "openai"})
+        from wherewe.team_api import make_llm
+        llm, tmo = make_llm(RAG_LLM_PROVIDER="openai")
     else:
         llm = type("Echo", (), {"generate": lambda s, sy, u, t: type("R", (), {"text": '{"meeting":{"text":"","cites":[]},"past":{"text":"","cites":[]},"general":{"text":""}}'})()})()
     r = answer3(llm, a.question, brief, lines, hits)
