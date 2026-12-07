@@ -160,8 +160,8 @@ def make_retrievers(conn, emb, bm25):
     def vector(q, docs, k):
         if conn is None:
             return None
-        from rag.search import search
-        return search(conn, emb, WS, docs, q, k)
+        from wherewe.team_api import search_minutes
+        return search_minutes(conn, emb, WS, docs, q, k)
 
     def bm(q, docs, k):
         return bm25.search(q, set(docs), k)
@@ -320,7 +320,7 @@ def main():
         from rag.embedding import E5Embedder
         from rag.config import CHUNK_TOKENS
         from rag.loaders.minutes import load_minutes
-        from rag.store import DocumentMeta, register, store
+        from wherewe.team_api import store_minutes
 
         conn = connect()
         emb = E5Embedder(threads=2)
@@ -328,9 +328,8 @@ def main():
             for m in ORDER:
                 mins = json.load(open(SYN / "minutes" / f"{m}.minutes.json"))
                 doc = mins["meetingId"]
-                register(conn, DocumentMeta(doc, "1", WS, "minutes", f"{m} 회의록"))
                 chunks = split_pieces(load_minutes(mins).pieces, emb.passage_tokens, min(CHUNK_TOKENS, emb.max_tokens))
-                n = store(conn, doc, "1", chunks, emb.embed_passages([c.embed_text for c in chunks]), emb.model_id)
+                n = store_minutes(conn, doc, "1", WS, f"{m} 회의록", chunks, emb.embed_passages([c.embed_text for c in chunks]), emb.model_id)
                 print(f"  {m} (docId {doc}): 조각 {n}개 저장")
     fns = make_retrievers(conn, emb, bm25)
     for rname, fn in fns.items():
@@ -348,10 +347,10 @@ def main():
     rw = None
     if a.rewrite:
         import os
-        from rag.llm import make_llm
-        llm, timeout_s = make_llm(dict(os.environ))
+        from wherewe.team_api import make_llm
+        llm, timeout_s = make_llm()
         if llm.name == "fake":
-            sys.exit("RAG_LLM_PROVIDER=openai 와 RAG_LLM_MODEL, OPENAI_API_KEY 가 필요함 (rag/.env)")
+            sys.exit("RAG_LLM_PROVIDER=openai 와 RAG_LLM_MODEL, OPENAI_API_KEY 가 필요함 (루트 .env)")
         rw = Rewriter(llm, timeout_s, HERE.parent / ".rewrite_cache.json", a.max_calls)
         print(f"\n질문 다시 쓰기: {llm.name} / {llm.model}, 호출 상한 {a.max_calls}번")
         for rname in ("vector", "hybrid"):

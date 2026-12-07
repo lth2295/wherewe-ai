@@ -4,7 +4,7 @@
   agent  모델이 도구를 골라 쓰고 스스로 멈춘다 (후보당 최대 6번)
   fixed  순서가 고정이다: 근거 줄 읽기 → (결정이면) 지난 회의록 검색 → 모델 1번 호출 → 코드가 알림/보류 실행
 
-모델 연결은 팀의 rag.llm 과 같은 generate(system, user, timeout_s) 하나만 쓴다.
+모델 연결은 팀의 shared.llm 과 같은 generate(system, user, timeout_s) 하나만 쓴다.
 도구 호출은 JSON 한 개를 돌려주는 방식이라 공급자가 바뀌어도 그대로 돈다.
 """
 import json

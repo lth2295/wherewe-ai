@@ -52,8 +52,8 @@ def main():
     ap.add_argument("--past", action="store_true"); ap.add_argument("--a1", default=None); ap.add_argument("--tag", default="")
     a = ap.parse_args()
     if a.provider == "openai":
-        from rag.llm import make_llm
-        llm, tmo = make_llm({**os.environ, "RAG_LLM_PROVIDER": "openai"})
+        from wherewe.team_api import make_llm
+        llm, tmo = make_llm(RAG_LLM_PROVIDER="openai")
     else:
         llm = type("Echo", (), {"generate": lambda s, sy, u, t: type("R", (), {"text": '{"conflicts": [], "items": []}'})()})()
     rows = [json.loads(l) for l in open(SYN / f"{a.meeting}.script.jsonl", encoding="utf-8") if '"speaker"' in l]
