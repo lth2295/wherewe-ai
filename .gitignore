@@ -25,3 +25,6 @@ __pycache__/
 
 # 가상 회의 대본(.jsonl)은 재생에 필요해서 올린다
 !wherewe/data/**/*.jsonl
+
+# 프런트 코드의 data 폴더 (가짜 저장소·대본)는 올린다
+!frontend/src/data/
