@@ -84,8 +84,8 @@ def main():
     ap.add_argument("--past", action="store_true", help="지난 회의록 검색을 연결 (docker DB 필요)")
     a = ap.parse_args()
     if a.provider == "openai":
-        from rag.llm import make_llm
-        real, tmo = make_llm({**os.environ, "RAG_LLM_PROVIDER": "openai"})
+        from wherewe.team_api import make_llm
+        real, tmo = make_llm(RAG_LLM_PROVIDER="openai")
         class Cap:                                   # 총 호출 상한 (비용 보호)
             name, model = real.name, real.model
             n = 0

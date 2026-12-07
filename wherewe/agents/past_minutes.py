@@ -1,6 +1,6 @@
 """search_past_minutes 의 실제 검색. 팀의 pgvector 검색(rag.search)을 그대로 쓴다.
 범위: 같은 시리즈(A끼리, B끼리)에서 지금 회의보다 앞선 회의록만. 미래 회의록은 못 본다.
-기본은 벡터만 (docs/wherewe-retrieval-experiments: 101줄에서는 방식 차이가 유의하지 않아 단순한 쪽).
+기본은 벡터만 (wherewe/docs/RETRIEVAL_EXPERIMENTS.md: 하이브리드·리랭크와 차이가 작아 단순한 쪽).
 """
 import json, os, pathlib, re
 
@@ -32,18 +32,17 @@ def make_search_fn(meeting, conn=None, embedder=None):
         return lambda q, k: []
     if os.environ.get("WHEREWE_OFFLINE_SEARCH"):         # 점검용: DB 없이 글자 2개 겹침으로 찾는다 (실제 평가에는 쓰지 않는다)
         return _offline(meeting)
-    from rag.search import search
+    from wherewe.team_api import connect, search_minutes
+    from wherewe.team_api import embedder as make_embedder
     if conn is None:
-        from rag.db import connect
         conn = connect()
     if embedder is None:
-        from rag.embedding import E5Embedder
-        embedder = E5Embedder(threads=2)
+        embedder = make_embedder(threads=2)
 
     dates = _dates()
 
     def fn(query, k=5):
-        hits = search(conn, embedder, WS, docs, query, max(1, min(k, 10)))
+        hits = search_minutes(conn, embedder, WS, docs, query, max(1, min(k, 10)))
         return [{"doc": h.doc_id, "title": f"{h.title} {dates.get(h.doc_id, '')}".strip(), "text": h.content, "score": round(h.score, 3)} for h in hits]
     return fn
 
