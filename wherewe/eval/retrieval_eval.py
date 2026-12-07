@@ -148,7 +148,69 @@ class TeamRetriever:
         return [Hit(self.line_items.get((h.doc_id, h.content), set()), h.content, h.score) for h in hits]
 
 
-RETRIEVERS = {"team": TeamRetriever}
+# ── 검색기: 내 회의 RAG (wherewe/meeting_rag) ──
+
+OWN_WS = {"A": 101, "B": 102}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
+
+
+class OwnRetriever:
+    """결정·할 일·발언 단위 색인. 검색기는 라벨을 보지 않는다. 결과 → 정답 번호 매핑만 여기서 map.json 으로 한다."""
+    cfg_kwargs: dict = {}
+
+    def __init__(self):
+        from datetime import datetime
+        from wherewe.db.db import connect as wconnect
+        from wherewe.db.migrate import migrate
+        from wherewe.meeting_rag.index import Config, index_meeting
+        from wherewe.meeting_rag.units import meeting_units
+        from wherewe.team_api import embedder
+        self.cfg = Config(**self.cfg_kwargs)
+        self.conn, self.emb = wconnect(), embedder(threads=2)
+        migrate(self.conn)
+        self.meetings, self.maps = {}, {}
+        for s, ms in SERIES.items():
+            for m in ms:
+                mins = json.load(open(SYN / "minutes" / f"{m}.minutes.json", encoding="utf-8"))
+                mp = json.load(open(SYN / "minutes" / f"{m}.minutes.map.json", encoding="utf-8"))
+                utts = [json.loads(line) for line in open(SYN / f"{m}.script.jsonl", encoding="utf-8")]
+                mid, day = mins["meetingId"], datetime.fromisoformat(mins["meetingStartAt"]).date()
+                self.meetings.setdefault(s, []).append(mid)
+                self.maps[mid] = mp["lines"]
+                units = meeting_units(mins, utts, day)
+                have = sorted(r[0] for r in self.conn.execute(
+                    "SELECT embed_text FROM wherewe_rag_units WHERE workspace_id = %s AND meeting_id = %s AND embed_model = %s",
+                    (OWN_WS[s], mid, self.emb.model_id)).fetchall())
+                if have != sorted(u.embed_text for u in units):          # 단위 만드는 법이 바뀌면 다시 넣는다
+                    index_meeting(self.conn, self.emb, OWN_WS[s], mid, day, units)
+                    print(f"  색인: {m} 단위 {len(units)}개")
+
+    def _refs(self, f):
+        refs = set(f.source.get("utterances", []))
+        for title, i in f.source.get("lines", []):
+            refs.update(self.maps[f.meeting_id].get(title, [])[i:i + 1])
+        return refs
+
+    def __call__(self, question, series, k):
+        from wherewe.meeting_rag.index import search
+        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg)
+        return [Hit(self._refs(f), f.text, f.score, {"kind": f.kind, "why": f.why}) for f in found]
+
+
+def _own(name, **kw):
+    return type(f"Own_{name}", (OwnRetriever,), {"name": name, "cfg_kwargs": kw})
+
+
+RETRIEVERS = {
+    "team": TeamRetriever,
+    # 아래는 기능을 하나씩 더한 순서. own 이 기본 설정 (wherewe/meeting_rag/index.py Config)
+    "own-minutes": _own("own-minutes", talk=False, filters=False, kinds=False, recency=False),  # 회의록 단위만, 벡터만
+    "own-base": _own("own-base", filters=False, kinds=False, recency=False),             # + 발언 단위 (앞 2줄·뒤 1줄 문맥)
+    "own-filters": _own("own-filters", kinds=False, recency=False),                      # + 회의 순서·날짜·사람 조건
+    "own-kinds": _own("own-kinds", recency=False),                                       # + 종류 가산·회의록 기록 우선
+    "own": _own("own"),                                                                   # + 상태 질문 최근 가산 (기본)
+    "own-merge2": _own("own-merge2", merge_gap=2, merge_max=2),                          # 비교용: 붙은 발언 2줄까지 합침
+    "own-merge3": _own("own-merge3", merge_gap=2, merge_max=3),                          # 비교용: 3줄까지 합침
+}
 
 
 def main():
