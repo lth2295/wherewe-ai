@@ -94,7 +94,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 팀 서버는 회의 상태를 메모리에 들고 있어서, 서버를 재시작하면 진행 중인 회의 처리는 이어지지 않아요 (DB에 쌓인 결과는 남아요).
 - 서버 간 인증(`verify_internal_request`)은 팀 코드 그대로 비어 있어요 (아무나 호출할 수 있음). 개발용으로만 쓰는 이유예요.
 - 팀 서버는 화자를 구분하지 않아서, `wherewe_utterances.speaker`는 지금 채우지 않아요.
-- 루트 `Dockerfile`은 아직 `wherewe/`를 이미지에 복사하지 않아요. 지금은 이 서버를 컴퓨터에서 직접 띄우는 용도이고, 배포 단계에서 `COPY wherewe/`를 추가해야 해요.
+- 이 저장소에는 배포용 이미지(`Dockerfile`)와 CI가 없어요. 팀 배포(CN팀 ECR) 전용이라 팀 변경을 가져올 때 뺐어요. 지금은 서버를 컴퓨터에서 직접 띄우는 용도예요.
 
 ## 질문 답변: 고정 방식 vs 에이전트 비교 (실행기)
 - 실행기: `python -m wherewe.eval.ask_compare --split dev|final --mode fixed|agent --provider openai` (`wherewe/eval/ask_compare.py`). 질문·채점·판정 프롬프트는 `run_eval.py`와 같고 방식만 바꿔요. `out/replay/<회의>/boards.jsonl`(재생한 보드)이 있어야 해요.

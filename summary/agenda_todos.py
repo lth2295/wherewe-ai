@@ -19,6 +19,8 @@ agenda_items.py 의 공통 뼈대를 쓰고, 이 파일은 프롬프트, 항목 
 규칙
   - 기한은 날짜로 바꾸지 않고 말한 그대로 둔다 (상대 표현을 날짜로 바꾸면 틀리기 쉽고, 틀린 날짜가 더 위험하다).
   - assigneeName 과 dueText 는 근거 줄의 글에 그대로 있어야 한다. 없으면 그 값을 null 로 바꾸고 unclear 를 켠다 (모델이 지어낸 값을 막는다).
+  - 기한은 언제 할지 일정·작업에 묶인 때다 ("수요일까지", "이따가 멘토링 할 때"). "바로바로", "그때그때", "나중에"처럼
+    방식·빈도나 막연한 때만 말한 dueText 는 코드가 null 로 바꾼다 (할 일 자체는 그대로 두고 unclear 도 바꾸지 않는다).
   - 화자를 구분하지 않으므로 "제가 할게요"는 이름이 없다 (UNASSIGNED).
   - 안건에 연결된 줄이 1개 이상이면 호출한다 (한 줄로도 할 일이 생긴다). 호출 전에 신호 단어로 거르지 않는다.
 
@@ -35,10 +37,13 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
-from agenda_items import AgendaItemExtractor, ItemCfg, unquote_trivial  # noqa: E402
+from agenda_items import AgendaItemExtractor, ItemCfg, unquote_trivial, replace_once, add_correction_rule  # noqa: E402
 from meeting_summary import build_char_stream, squash  # noqa: E402
 
 TASK = "agenda_todos"
+# 기한이 아닌 말: 방식·빈도("바로바로", "그때그때")나 막연한 때("나중에")만 있는 dueText. 공백을 뺀 글 전체가 이 꼴일 때만 지운다
+# (예: "나중에 회의 끝나고"처럼 구체적인 때가 붙으면 남긴다). 2026-12-02 기한 기준 (평가 정답표 b_items_truth.json 메모)
+_NOT_DUE = re.compile(r"(바로바로|그때그때|수시로|틈틈이|틈나는대로|틈날때마다|계속|항상|꾸준히|자주|매번|언제든지?|언제나|나중에|추후에?|이후에?|다음에)(요|에)?")
 MATCHED, UNASSIGNED, NOT_IN_ROSTER, AMBIGUOUS = "MATCHED", "UNASSIGNED", "NOT_IN_ROSTER", "AMBIGUOUS"
 
 SYSTEM_PROMPT = """너는 회의에서 한 안건에 나온 할 일을 뽑는 도구야. 입력은 STT가 만든 전사 줄이고, 줄마다 [번호 mm:ss]가 붙어 있어. [맞장구]가 붙은 줄은 짧은 호응이야.
@@ -50,7 +55,7 @@ SYSTEM_PROMPT = """너는 회의에서 한 안건에 나온 할 일을 뽑는 �
    3-1. 회의에 없는 외부 사람(거래처, 다른 부서, 담당 공무원 등)이 하기로 한 일이나 그 사람에게 맡긴 일도 할 일이야. 회의 참석자만 고르지 마. assigneeName에는 전사에 나온 그 사람의 이름이나 호칭을 그대로 써.
    3-2. 담당이 정해지지 않았어도 "~해야 해요", "~해야 합니다"처럼 구체적인 행동을 해야 한다고 말했고 아무도 반대하지 않았으면 할 일로 뽑아. 이때 assigneeName은 null이야. 구체적인 행동이 없는 일반적인 바람이나 의견("잘하면 좋겠다")은 뽑지 마.
    3-3. 보류하거나 취소하기로 한 일은 뽑지 마. 보류 뒤에 다시 하기로 했으면 다시 하기로 한 내용만 뽑아.
-4. task는 "~하기"처럼 해야 할 일을 짧은 한 문장으로 네 말로 정리해서 써. 말을 통째로 옮기지 마. 전사에 있는 내용만 쓰고, 전사에 없는 사실, 이름, 숫자를 쓰지 마. 숫자(금액, 날짜, 시간처럼 값이 있는 말)나 고유한 용어만 「」로 묶고 입력 원문과 똑같이 써(⟨ ⟩ 기호는 빼). 사람 이름, 호칭, "한 명"처럼 단위 앞의 한 글자 말은 「」로 묶지 말고 그냥 써. ⟨ ⟩로 묶인 글자는 STT가 확신하지 못한 부분이야. 그 부분을 근거로 쓰면 task에 "STT 불확실"이라고 밝혀. 숫자는 말한 한글 표기를 「」로 그대로 인용해.
+4. task는 해야 할 일을 짧은 한 문장의 해요체로 네 말로 정리해서 써. assigneeName이 있으면 "~하기로 했어요", null이면 "~해야 해요"로 끝내고, unclear가 true이면 "~하면 좋겠다는 말이 있었어요"로 끝내. "~하기", "~함" 같은 명사형으로 끝내지 마. 말을 통째로 옮기지 마. 전사에 있는 내용만 쓰고, 전사에 없는 사실, 이름, 숫자를 쓰지 마. 숫자(금액, 날짜, 시간처럼 값이 있는 말)나 고유한 용어만 「」로 묶고 입력 원문과 똑같이 써(⟨ ⟩ 기호는 빼). 사람 이름, 호칭, "한 명"처럼 단위 앞의 한 글자 말은 「」로 묶지 말고 그냥 써. ⟨ ⟩로 묶인 글자는 STT가 확신하지 못한 부분이야. 그 부분을 근거로 쓰면 task에 "STT 불확실"이라고 밝혀. 숫자는 말한 한글 표기를 「」로 그대로 인용해.
 5. assigneeName은 전사에 나온 이름을 글자 그대로 써. "님", "씨"는 빼도 돼. 이름이 전사에 없으면 null이야. "제가", "저는", "우리가"처럼 누구인지 알 수 없는 말은 이름이 아니야. 이름을 추측하거나 지어내지 마.
 6. dueText는 기한을 전사에 나온 말 그대로("수요일까지") 써. 날짜로 바꾸지 마. 기한이 없으면 null이야.
 7. unclear는 할 일인지 분명하지 않은 발언일 때 true야(예: "누가 좀 알아봐요"). 분명하면 false야.
@@ -61,6 +66,21 @@ SYSTEM_PROMPT = """너는 회의에서 한 안건에 나온 할 일을 뽑는 �
 
 출력은 JSON만. 형식:
 {"todos": [{"task": "...", "assigneeName": "이름 또는 null", "dueText": "기한 또는 null", "unclear": false, "evidence": [[첫 번호, 끝 번호]]}]}"""
+
+
+# v2: 받아쓰기 오류를 맥락으로 고쳐 쓰고(규칙 12, 정정 목록은 코드가 검사) 숫자·날짜·요일은 「」 없이 전사 표기 그대로 쓴다. 안건 요약 v8과 같은 방식.
+# 이름(assigneeName)과 기한(dueText)은 고치지 않고 근거 줄의 글자 그대로 둔다(기존 검사가 그대로 적용된다).
+_V2 = replace_once(SYSTEM_PROMPT,
+                   '숫자(금액, 날짜, 시간처럼 값이 있는 말)나 고유한 용어만 「」로 묶고 입력 원문과 똑같이 써(⟨ ⟩ 기호는 빼). ',
+                   '숫자, 날짜, 요일, 시간, 금액, 수량은 전사에 나온 표기 그대로 자연스럽게 쓰고 「」로 묶거나 괄호로 환산하지 마. '
+                   '「」 인용은 규칙 12의 풀리지 않는 말에만 쓰고, 인용할 때는 입력 원문과 똑같이 써(⟨ ⟩ 기호는 빼). ')
+_V2 = replace_once(_V2, '그 부분을 근거로 쓰면 task에 "STT 불확실"이라고 밝혀. 숫자는 말한 한글 표기를 「」로 그대로 인용해.',
+                   '그 부분을 근거로 쓰면 task에 "(받아쓰기 불확실)"을 붙여. 한글로 말한 숫자를 아라비아 숫자로 바꾸거나 값을 계산하지 마.')
+_V2 = replace_once(_V2, '전사에 없는 사실, 이름, 숫자를 쓰지 마.', '전사에 없는 사실, 이름, 숫자를 쓰지 마. 단, corrections의 to에 적은 고친 말은 써도 돼.')
+SYSTEM_PROMPT_V2 = add_correction_rule(
+    _V2, 12, "task",
+    '"evidence": [[첫 번호, 끝 번호]]}]}',
+    '"evidence": [[첫 번호, 끝 번호]], "corrections": [{"from": "받아쓴 말", "to": "고친 말", "line": 줄번호}]}]}')
 
 
 class TodoCfg(ItemCfg):
@@ -135,12 +155,14 @@ class AgendaTodos(AgendaItemExtractor):
     LETTER = "t"
     ROOT = "todos"
     SYSTEM_PROMPT = SYSTEM_PROMPT
+    SYSTEM_PROMPT_V2 = SYSTEM_PROMPT_V2
     echo = staticmethod(echo_llm)
 
     def __init__(self, classifier, cfg, llm=None, id_prefix=None, now=time.time):
         super().__init__(classifier, cfg, llm=llm, id_prefix=id_prefix, now=now)
         self.roster = []              # [{"user_id", "name"}]
         self.scrubbed = 0             # 근거 줄에 없어서 null 로 바꾼 이름·기한 수
+        self.not_due = 0              # 방식·빈도·막연한 때라서 null 로 바꾼 기한 수
 
     def set_roster(self, attendees):
         """참석자 명단을 통째로 바꾼다. userId 가 겹치면 먼저 온 항목만 쓴다."""
@@ -185,6 +207,9 @@ class AgendaTodos(AgendaItemExtractor):
         if due is not None and squash(due) not in stream:
             due, unclear = None, True
             self.scrubbed += 1
+        if due is not None and _NOT_DUE.fullmatch(squash(due)):     # 방식·빈도·막연한 때는 기한이 아니다
+            due = None
+            self.not_due += 1
         task = unquote_trivial(d["task"].strip(), [name] + [p["name"] for p in self.roster])
         return [], {"task": task, "assignee_name": name, "assignee_user_id": None, "due_text": due, "unclear": unclear}
 
@@ -230,6 +255,7 @@ class AgendaTodos(AgendaItemExtractor):
         with self.lock:
             out["unclear"] = sum(1 for st in self.ag.values() for it in st["items"] if it["data"]["unclear"])
             out["scrubbed"] = self.scrubbed
+            out["notDue"] = self.not_due
             out["roster"] = len(self.roster)
         return out
 
@@ -370,6 +396,16 @@ def selftest():
     b = items(t)
     assert len(b) == 1 and (b[0]["assigneeName"], b[0]["dueText"], b[0]["unclear"], b[0]["assigneeStatus"]) == (None, None, True, UNASSIGNED), b
     assert t.scrubbed == 2 and t.rejected == 0
+    # 6-1) 방식·빈도·막연한 때만 말한 기한은 지우고(할 일과 unclear 는 그대로), 일정·작업에 묶인 때는 남긴다 (2026-12-02 기한 기준)
+    for due, keep in (("바로바로", False), ("그때그때요", False), ("나중에", False), ("수시로", False),
+                      ("이따가 멘토링 할 때", True), ("나중에 회의 끝나고", True), ("바로", True), ("수요일까지", True)):
+        mk = ans(("QA 일정표 공유", None, due, False, [[1, 1]]))
+        c, t = fresh(llm=lambda u, mk=mk: mk)
+        feed(c, [ln(1, 0, f"배포 일정 QA 일정표 {due} 공유해 주세요"), L2], 5000)
+        t.process()
+        b = items(t)
+        assert len(b) == 1 and b[0]["dueText"] == (due if keep else None) and b[0]["unclear"] is False, (due, b)
+        assert t.not_due == (0 if keep else 1) and t.scrubbed == 0 and t.info()["notDue"] == t.not_due, due
     ok = ans(("QA 일정표 공유", "철수님", "수요일까지", False, [[1, 1]]))
     c, t = fresh(llm=lambda u: ok, roster=ROSTER)
     feed(c, [L1, L2], 5000)
@@ -516,7 +552,63 @@ def selftest():
     t.process()
     info = t.info()
     assert set(info) == {"agendas", "items", "edited", "needsCheck", "calls", "errors", "rejected", "halted", "unclear", "scrubbed",
-                         "roster"} and info["unclear"] == 1 and info["roster"] == 2, info
+                         "notDue", "roster", "promptVersion"} and info["unclear"] == 1 and info["roster"] == 2 and info["promptVersion"] == "v1", info
+
+    # 15-2) 프롬프트 v2: 받아쓰기 오류를 맥락으로 고쳐 쓰고 정정 목록을 코드가 검사한다. 이름·기한은 고치지 않는다
+    import agenda_items as _ai
+    assert TodoCfg().prompt_version == "v1" and TodoCfg(prompt_version="v2").prompt_version == "v2"
+    try:
+        TodoCfg(prompt_version="v3")
+        assert False, "잘못된 프롬프트 버전을 못 잡음"
+    except ValueError:
+        pass
+    assert "corrections" not in SYSTEM_PROMPT, "현행(v1) 프롬프트에는 정정 목록 문구가 없어야 함"
+    assert SYSTEM_PROMPT_V2 != SYSTEM_PROMPT and '"corrections": [{"from"' in SYSTEM_PROMPT_V2 and "12. 전사는 STT 원본" in SYSTEM_PROMPT_V2
+    assert "(받아쓰기 불확실)" in SYSTEM_PROMPT_V2 and "숫자는 말한 한글 표기를 「」로 그대로 인용해" not in SYSTEM_PROMPT_V2
+    assert '"STT 불확실"' not in SYSTEM_PROMPT_V2 and "고유한 용어만 「」로 묶고" not in SYSTEM_PROMPT_V2
+    assert all(x in SYSTEM_PROMPT_V2 for x in ("assigneeName은 전사에 나온 이름을 글자 그대로", "dueText는 기한을 전사에 나온 말 그대로", "해요체"))
+    sent = []
+    _orig_call = _ai.call_llm
+    _ai.call_llm = lambda provider, model, prompt, user, task=None: sent.append(prompt) or "{}"
+    try:
+        c, _x = fresh()
+        AgendaTodos(c, TodoCfg(provider="openai", model="m", prompt_version="v2")).llm("x")
+        AgendaTodos(c, TodoCfg(provider="openai", model="m")).llm("x")
+    finally:
+        _ai.call_llm = _orig_call
+    assert sent == [SYSTEM_PROMPT_V2, SYSTEM_PROMPT], "버전에 맞는 프롬프트를 모델에 보내야 함"
+
+    V2LINES = [ln(1, 0, "배포 에스티티 정확도 점검은 제가 할게요"), ln(2, 4000, "배포 결과는 수요일에 공유할게요")]
+    TFIX = [{"from": "에스티티", "to": "STT", "line": 1}]
+
+    def todo_ans(task, corr=None, due="수요일", ev=((1, 2),)):
+        d = {"task": task, "assigneeName": None, "dueText": due, "unclear": False, "evidence": [list(e) for e in ev]}
+        if corr is not None:
+            d["corrections"] = corr
+        return json.dumps({"todos": [d]}, ensure_ascii=False)
+
+    # (가) 정상: 고친 말이 문장에 들어가고 받아쓴 원문은 남지 않는다. 기한은 전사 그대로
+    c, t = fresh(llm=lambda u: todo_ans("STT 정확도를 점검하고 결과를 수요일에 공유해야 해요", TFIX), prompt_version="v2")
+    feed(c, V2LINES, 9000)
+    assert t.process() == 1
+    b = items(t)
+    assert len(b) == 1 and "STT" in b[0]["task"] and "에스티티" not in b[0]["task"] and b[0]["dueText"] == "수요일" and t.rejected == 0, b
+    # (나) 몰래 고친 것(문장에 받아쓴 원문이 남음)은 탈락하고 오류를 알려 한 번 더 부른다
+    answers = [todo_ans("에스티티 정확도를 점검해야 해요", TFIX), todo_ans("STT 정확도를 점검해야 해요", TFIX)]
+    seen = []
+    c, t = fresh(llm=lambda u: seen.append(u) or answers[len(seen) - 1], prompt_version="v2")
+    feed(c, V2LINES, 9000)
+    assert t.process() == 2 and "[검증 오류]" in seen[1] and "STT" in items(t)[0]["task"]
+    # (다) 이름은 고칠 수 없다: 근거 줄에 없는 이름은 기존처럼 지우고 불분명으로 표시한다(정정으로 이름을 만들 수 없다)
+    d = json.loads(todo_ans("STT 정확도를 점검하기로 했어요", TFIX))
+    d["todos"][0]["assigneeName"] = "민수"
+    c, t = fresh(llm=lambda u: json.dumps(d, ensure_ascii=False), prompt_version="v2")
+    feed(c, V2LINES, 9000)
+    assert t.process() == 1 and items(t)[0]["assigneeName"] is None and items(t)[0]["unclear"] is True and t.scrubbed == 1
+    # (라) 기본(v1)은 정정 목록을 보지 않는다. 같은 답이어도 지금처럼 통과한다
+    c, t = fresh(llm=lambda u: todo_ans("에스티티 정확도를 점검해야 해요", TFIX))
+    feed(c, V2LINES, 9000)
+    assert t.process() == 1 and len(items(t)) == 1 and t.calls == 1
 
     # 16) 로그에는 전사, 이름, 할 일 문장이 남지 않는다
     logging.getLogger("ai-service").removeHandler(h)
@@ -524,6 +616,9 @@ def selftest():
     for secret in ("기밀단어", "철수", "영희", "QA 일정표", "배포 일정", "수요일까지", "고친 할 일"):
         assert secret not in text, f"로그에 내용이 남음: {secret}"
     assert records, "로그가 하나도 없음 (검사가 의미 없음)"
+    # 어미: 담당이 있으면 "~하기로 했어요", 없으면 "~해야 해요", 불분명하면 "~하면 좋겠다는 말이 있었어요"
+    assert all(x in SYSTEM_PROMPT for x in ("하기로 했어요", "해야 해요", "하면 좋겠다는 말이 있었어요", "해요체")), "할 일 프롬프트는 해요체 규칙이다"
+    assert '"~하기"처럼' not in SYSTEM_PROMPT
     print("agenda_todos selftest OK")
 
 

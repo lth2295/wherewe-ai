@@ -9,8 +9,8 @@
   4. 답변은 wherewe_answers, 실행 한 번은 wherewe_agent_runs, 읽기·검색은 wherewe_tool_calls 에 남긴다
 
 모델과 검색은 밖에서 끼워 넣을 수 있다 (시험용). 안 끼우면 팀 rag 설정을 쓴다:
-  모델  RAG_LLM_PROVIDER / RAG_LLM_MODEL / 키 (rag.llm.make_llm)
-  검색  팀 rag.search (pgvector). 질문 임베딩 모델을 처음 쓸 때 불러온다
+  모델  RAG_LLM_PROVIDER / RAG_LLM_MODEL / 키 (wherewe/team_api.py)
+  검색  팀 rag.search (pgvector, wherewe/team_api.py). 질문 임베딩 모델을 처음 쓸 때 불러온다
 """
 import logging
 import os
@@ -42,8 +42,8 @@ class _Counting:
 
 
 def default_llm():
-    from rag.llm import make_llm
-    return make_llm(os.environ)
+    from ..team_api import make_llm
+    return make_llm()
 
 
 class RagSearch:
@@ -53,16 +53,14 @@ class RagSearch:
         self.url, self.conn, self.embedder = url, None, None
 
     def __call__(self, workspace_id, docs, query, k=TOP_K):
-        from rag.search import search
+        from ..team_api import connect, embedder, search_minutes
         if self.conn is None or self.conn.closed:
-            from rag.db import connect
             from ..db.db import database_url
             self.conn = connect(url=self.url or database_url())
         if self.embedder is None:
-            from rag.embedding import E5Embedder
-            self.embedder = E5Embedder(threads=2)
+            self.embedder = embedder(threads=2)
         label = {d["docId"]: f"{d['title']} ({d['meetingDate']})" if d["meetingDate"] else d["title"] for d in docs}
-        hits = search(self.conn, self.embedder, workspace_id, [d["docId"] for d in docs], query, k)
+        hits = search_minutes(self.conn, self.embedder, workspace_id, [d["docId"] for d in docs], query, k)
         return [{"doc": h.doc_id, "title": label.get(h.doc_id, h.title), "text": h.content, "score": round(h.score, 3)}
                 for h in hits]
 

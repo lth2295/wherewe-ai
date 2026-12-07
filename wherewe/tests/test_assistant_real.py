@@ -39,7 +39,7 @@ from wherewe.api.routes import make_router
 from wherewe.api.live_assistant import LiveAssistant
 from wherewe.api.on_end import _after_end
 from wherewe.agents.run_agent1 import HeuristicLLM
-from rag.llm import Reply
+from wherewe.team_api import Reply
 
 with connect(URL) as c:
     migrate(c)

@@ -79,8 +79,8 @@ def main():
     from wherewe.agents.run_agent1 import load_boards
     line_items, item_ev = build_gold()
     if a.provider == "openai":
-        from rag.llm import make_llm
-        llm, tmo = make_llm({**os.environ, "RAG_LLM_PROVIDER": "openai"})
+        from wherewe.team_api import make_llm
+        llm, tmo = make_llm(RAG_LLM_PROVIDER="openai")
     else:
         llm = type("E", (), {"generate": lambda s, sy, u, t: type("R", (), {"text": '{"same": false}' if "same" in sy else
                   '{"meeting":{"text":"","cites":[]},"past":{"text":"","cites":[]},"general":{"text":""}}'})()})()
