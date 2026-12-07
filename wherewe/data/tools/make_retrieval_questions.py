@@ -145,8 +145,9 @@ def main():
                     "gold": gold, "latest": latest})
     doc = {
         "version": "retrieval-v2",
-        "status": "draft_unconfirmed",
-        "confirmed_by": None,
+        "status": "confirmed",
+        "confirmed_by": "lth2295 (Claude 초안 검토·승인)",
+        "confirmed_at": "2026-12-07",
         "note": "전부 가상 데이터. 기준은 wherewe/docs/RETRIEVAL_EVAL.md. 질문은 시리즈가 끝난 뒤 묻고, 범위는 같은 시리즈 회의 전체",
         "categories": {"P": "말바꿈", "O": "담당·기한", "M": "묶기", "V": "바뀐 것·최신", "W": "이유·논의", "N": "없음"},
         "questions": out,
@@ -154,7 +155,7 @@ def main():
     path = SYN / "questions_retrieval.json"
     with open(path, "w", encoding="utf-8") as f:
         f.write("{\n")
-        for k in ("version", "status", "confirmed_by", "note", "categories"):
+        for k in ("version", "status", "confirmed_by", "confirmed_at", "note", "categories"):
             f.write(f"  {json.dumps(k)}: {json.dumps(doc[k], ensure_ascii=False)},\n")
         f.write('  "questions": [\n')
         f.write(",\n".join("    " + json.dumps(q, ensure_ascii=False) for q in out))

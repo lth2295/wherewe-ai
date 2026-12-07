@@ -1,7 +1,8 @@
 {
   "version": "retrieval-v2",
-  "status": "draft_unconfirmed",
-  "confirmed_by": null,
+  "status": "confirmed",
+  "confirmed_by": "lth2295 (Claude 초안 검토·승인)",
+  "confirmed_at": "2026-12-07",
   "note": "전부 가상 데이터. 기준은 wherewe/docs/RETRIEVAL_EVAL.md. 질문은 시리즈가 끝난 뒤 묻고, 범위는 같은 시리즈 회의 전체",
   "categories": {"P": "말바꿈", "O": "담당·기한", "M": "묶기", "V": "바뀐 것·최신", "W": "이유·논의", "N": "없음"},
   "questions": [
