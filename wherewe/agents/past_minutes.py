@@ -1,6 +1,6 @@
 """search_past_minutes 의 실제 검색. 팀의 pgvector 검색(rag.search)을 그대로 쓴다.
 범위: 같은 시리즈(A끼리, B끼리)에서 지금 회의보다 앞선 회의록만. 미래 회의록은 못 본다.
-기본은 벡터만 (docs/wherewe-retrieval-experiments: 101줄에서는 방식 차이가 유의하지 않아 단순한 쪽).
+기본은 벡터만 (wherewe/docs/RETRIEVAL_EXPERIMENTS.md: 하이브리드·리랭크와 차이가 작아 단순한 쪽).
 """
 import json, os, pathlib, re
 
