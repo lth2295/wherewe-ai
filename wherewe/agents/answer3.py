@@ -69,6 +69,11 @@ def answer3(llm, question, board_brief, lines, past_hits, timeout_s=40.0):
         raise
     except Exception as e:
         return {"status": "failed", "errorCode": type(e).__name__, "meeting": None, "past": None, "general": None, "notes": []}
+    return check_answer(raw, lines, past_hits)
+
+
+def check_answer(raw, lines, past_hits):
+    """모델이 쓴 JSON 글을 칸마다 검사해 결과로 만든다. 고정 방식(answer3)과 에이전트 방식이 같은 검사를 쓴다."""
     obj = _parse(raw or "") or {}
     seqmap = {u["seq"]: u["text"] for u in lines}
     meeting, n1 = _check(obj.get("meeting"), set(seqmap), lambda cs: " ".join(seqmap[c] for c in cs), "회")

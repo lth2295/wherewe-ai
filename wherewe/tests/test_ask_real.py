@@ -80,11 +80,11 @@ def _fail_hook(t, v, tb):                       # 시험이 중간에 실패해�
 sys.excepthook = _fail_hook
 
 
-def client(llm, search):
+def client(llm, search, ask_mode="fixed"):
     pool = make_pool(URL, max_size=3)
     POOLS.append(pool)
     app = FastAPI()
-    app.include_router(make_router(pool, ai=RealAI(llm=llm, timeout_s=5, search=search)))
+    app.include_router(make_router(pool, ai=RealAI(llm=llm, timeout_s=5, search=search, ask_mode=ask_mode)))
     return TestClient(app)
 
 
@@ -179,6 +179,32 @@ cl = client(llm, SpySearch())
 out, ans, run = ask(cl, "회의록이 뭐예요?")
 assert out["status"] == "not_found" and ans["general"]["text"].startswith("회의록은") and ans["meeting"] is None
 assert run["toolCalls"] == [] and run["meeting_id"] is None
+
+# ---- 7) 에이전트 방식: 모델이 고른 말로 찾고, 범위·기록·호출 수가 고정 방식과 같은 규칙을 따른다 ----
+tool = {"tool": "search_past_minutes", "args": {"query": "행사 개최 장소", "k": 3}}
+past_ans = {"meeting": {"text": "", "cites": []}, "past": {"text": "행사 장소는 시청 앞 광장이었어요 [지1]", "cites": [1]}, "general": {"text": ""}}
+llm = ScriptedLLM(tool, past_ans)
+spy = SpySearch([hit])
+cl = client(llm, spy, ask_mode="agent")
+out, ans, run = ask(cl, "행사 장소가 어디였죠?", cur)
+assert spy.calls == [{"ws": 1, "docIds": [101, 102], "query": "행사 개최 장소"}], f"모델이 고른 말로 같은 범위에서 찾음: {spy.calls}"
+assert out["status"] == "answered" and ans["past"]["cites"] == [1]
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes"]
+assert run["toolCalls"][2]["input"]["query"] == "행사 개최 장소" and "광장" not in json.dumps(run["toolCalls"][2]["result"], ensure_ascii=False)
+assert run["llm_calls"] == 2 and run["status"] == "done"
+# 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델도 한 번만 부른다
+llm = ScriptedLLM(tool)               # 모델이 찾으려 해도 찾을 곳이 없다: 검색은 불리지 않고, 도구 요청은 답이 아니라서 '나오지 않았어요'
+spy = SpySearch([hit])
+cl = client(llm, spy, ask_mode="agent")
+solo = meeting(cl, "시리즈 없음", lines=LINES)
+out, ans, run = ask(cl, "정원 기본값이 뭐였죠?", solo)
+assert spy.calls == [] and run["llm_calls"] == 1 and out["status"] == "not_found", (spy.calls, out)
+# 검색이 터지면 그때까지로 답하고 notes 에 남긴다. 실패로 끝내지 않는다
+llm = ScriptedLLM(tool, {"meeting": {"text": "정원 기본값은 30명이에요", "cites": [2]}, "past": {"text": "", "cites": []}, "general": {"text": ""}})
+cl = client(llm, SpySearch(boom=ConnectionError("검색 DB 꺼짐")), ask_mode="agent")
+out, ans, run = ask(cl, "정원 기본값이 뭐였죠?", cur)
+assert out["status"] == "answered" and any("검색에 실패" in n for n in ans["notes"]) and run["toolCalls"][2]["error"] == "ConnectionError"
+assert run["status"] == "done"
 
 for p in POOLS:                       # 닫지 않으면 연결 풀 일꾼이 남아 프로세스가 끝나지 않는다
     p.close()
