@@ -1,0 +1,182 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "D3",
+    "date": "2026-11-17",
+    "topic": "온보딩 일정과 실습"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DD07",
+      "text": "온보딩 기간을 4주에서 6주로 늘린다",
+      "evidence": {
+        "proposal": [
+          "D3-u012"
+        ],
+        "confirm": [
+          "D3-u012"
+        ],
+        "agree": [
+          "D3-u013"
+        ]
+      },
+      "note": "DD01과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DD08",
+      "text": "2주 차에 실습 과제를 넣는다",
+      "evidence": {
+        "proposal": [
+          "D3-u007"
+        ],
+        "confirm": [
+          "D3-u008"
+        ],
+        "agree": [
+          "D3-u009"
+        ]
+      }
+    },
+    {
+      "id": "DD09",
+      "text": "첫날 오리엔테이션은 오전에만 하고 오후는 버디와 보낸다",
+      "evidence": {
+        "proposal": [
+          "D3-u015"
+        ],
+        "confirm": [
+          "D3-u015"
+        ],
+        "agree": [
+          "D3-u016"
+        ]
+      },
+      "note": "DD03(대면)을 바꾸지 않고 덧붙인 결정"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TD08",
+      "text": "실습 과제 후보 세 개 뽑기",
+      "owner": "도윤",
+      "due": "2026-11-20",
+      "evidence": [
+        "D3-u020",
+        "D3-u021"
+      ]
+    },
+    {
+      "id": "TD09",
+      "text": "6주 일정표 다시 짜기",
+      "owner": "예린",
+      "due": "2026-11-23",
+      "evidence": [
+        "D3-u022"
+      ]
+    },
+    {
+      "id": "TD10",
+      "text": "수습 평가 날짜를 인사팀과 맞추기",
+      "owner": "수빈",
+      "due": "2026-11-19",
+      "evidence": [
+        "D3-u023"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TD03",
+      "resolution": "done",
+      "evidence": [
+        "D3-u002"
+      ]
+    },
+    {
+      "item": "TD04",
+      "resolution": "done(성호)",
+      "evidence": [
+        "D3-u003"
+      ]
+    },
+    {
+      "item": "TD05",
+      "resolution": "ongoing(이어서)",
+      "evidence": [
+        "D3-u004"
+      ]
+    },
+    {
+      "item": "TD07",
+      "resolution": "done",
+      "evidence": [
+        "D3-u005"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CD03",
+        "text": "기간을 늘리자는 발언",
+        "conflicts_with": "DD01",
+        "utterances": [
+          "D3-u010",
+          "D3-u011",
+          "D3-u012"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "D3-u010"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "신입 발표회는 형식을 더 보고 정하기로. 정하지 않음",
+      "utterances": [
+        "D3-u017",
+        "D3-u018",
+        "D3-u019"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "D3-u024"
+      ]
+    }
+  ],
+  "terms": [],
+  "notes": [
+    "TD06(버디 가이드 문서)은 이 회의에서도 다음 회의에서도 보고되지 않는다"
+  ],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CD03",
+        "refers_to": "DD01",
+        "after": "D3-u010"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02"
+    ]
+  }
+}
