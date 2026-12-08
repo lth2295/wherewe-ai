@@ -1,17 +1,34 @@
 // A8 회의록 작성 (+ A9 전체 발언 기록) + A10 확정 확인
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { blankCount, confirmMinutes } from '../data/store'
+import { blankCount, confirmMinutes, refreshReview } from '../data/store'
 import type { Meeting } from '../data/types'
 import { Modal } from '../components/ui'
 import { AgendaResult, MinutesBody, SaveState } from '../components/MinutesDoc'
+import { ReviewList } from '../components/ReviewList'
 
 export function MinutesEdit({ m }: { m: Meeting }) {
   const nav = useNavigate()
   const [asking, setAsking] = useState(false)
+  const sid = m.server?.id
+  useEffect(() => {
+    // 확인 목록을 서버에서 다시 읽는다. ② 가 아직 돌면 4초마다 (② 를 끄고 띄운 서버라도 3분이면 그만 읽는다)
+    if (sid == null) return
+    let alive = true
+    let n = 0
+    let t: ReturnType<typeof setTimeout> | undefined
+    const tick = () => {
+      refreshReview(m.id)
+        .catch(() => false)
+        .then((done) => { if (alive && !done && ++n < 45) t = setTimeout(tick, 4000) })
+    }
+    tick()
+    return () => { alive = false; clearTimeout(t) }
+  }, [m.id, sid])
   const doc = m.doc ?? []
   const count = (word: string) => doc.find((s) => s.title.includes(word))?.items.length ?? 0
   const blanks = blankCount(m.doc)
+  const unchecked = (m.review ?? []).filter((r) => !r.checked).length
   const confirm = () => {
     confirmMinutes(m.id)
     nav('/', { replace: true, state: { toast: '회의록을 확정했어요' } })
@@ -28,17 +45,7 @@ export function MinutesEdit({ m }: { m: Meeting }) {
           <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
         </div>
       </div>
-      {m.review && m.review.length > 0 && (
-        <section className="panel soft col" style={{ gap: 8 }} aria-label="마무리 확인">
-          <p className="label">확인해 볼 곳 {m.review.length}개</p>
-          {m.review.map((r) => (
-            <div key={r.id}>
-              <p style={{ fontWeight: 700 }}>{r.target}</p>
-              <p className="small muted">{r.why}{r.evidenceSeqs.length > 0 && ` · 발언 ${r.evidenceSeqs.join(', ')}번`}</p>
-            </div>
-          ))}
-        </section>
-      )}
+      <ReviewList m={m} />
       <AgendaResult m={m} />
       <MinutesBody m={m} edit />
       {asking && (
@@ -51,6 +58,7 @@ export function MinutesEdit({ m }: { m: Meeting }) {
               {count('이야기 중') > 0 && ` · 이야기 중 나온 안건 ${count('이야기 중')}개`}
             </p>
             {blanks > 0 && <p>비어 있는 칸 {blanks}개는 빈 채로 저장돼요</p>}
+            {unchecked > 0 && <p>확인이 필요한 항목 {m.review!.length}개 중 {unchecked}개를 아직 확인하지 않았어요. 확인하지 않아도 확정할 수 있어요</p>}
           </div>
           <div className="row" style={{ gap: 8, justifyContent: 'flex-end' }}>
             <button className="btn" onClick={() => setAsking(false)}>더 고치기</button>
