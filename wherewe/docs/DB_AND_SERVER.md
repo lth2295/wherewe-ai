@@ -33,7 +33,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 | 표 | 내용 |
 |---|---|
 | `wherewe_meetings` | 회의. `workspace_id`는 1 고정, 계정 표는 없음. 진행자(`host`)·안건 목록(`agendas`)도 둠 |
-| `wherewe_minutes` | 회의록 본문 (회의마다 1줄). 화면의 절·줄 모양 그대로(`doc`), `draft`/`confirmed`, 저장할 때마다 오르는 `version` |
+| `wherewe_minutes` | 회의록 본문 (회의마다 1줄). 화면의 절·줄 모양 그대로(`doc`), `draft`/`confirmed`, 저장할 때마다 오르는 `version`, 팀 RAG에 넣은 상태(`rag_status`: `sent`/`ready`/`failed`/`not_sent`, `rag_error`) |
 | `wherewe_utterances` | 발언 줄. `seq`가 근거 줄 번호와 같음 |
 | `wherewe_boards` | 팀 서버가 보낸 가장 최신 결과 (요약, 분류, 안건 보드). 회의·종류마다 1줄 |
 | `wherewe_agent_runs` / `wherewe_tool_calls` | ①② 질문 답변의 실행 기록과 도구 호출 (입력, 결과, 호출 수, 멈춘 이유) |
@@ -41,7 +41,19 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 | `wherewe_review_items` | ②의 확인 목록 (실행할 때마다 덮어씀) |
 | `wherewe_answers` | 세 칸 답변 (회의 / 지난 회의록 / 일반 설명) |
 
-확정 회의록 검색은 팀의 `rag_documents`·`rag_chunks`를 그대로 써요. `wherewe_meetings.minutes_doc_id`가 그 문서 번호를 가리킬 자리이고, 아직 채우는 코드는 없어요.
+확정 회의록 검색은 팀의 `rag_documents`·`rag_chunks`를 그대로 써요. `wherewe_meetings.minutes_doc_id`가 그 문서 번호를 가리켜요.
+
+### 확정 회의록을 팀 RAG에 넣기 (`wherewe/api/minutes_rag.py`)
+- 회의록을 확정하면(`PUT .../minutes`, `status: confirmed`) 이 서버가 백엔드 역할로 회의록을 팀 확정 회의록 형식(`formatVersion 1.0`)으로 바꿔 팀 RAG 접수 대기열에 넣어요 (`team_api.submit_minutes`, 팀 `POST /internal/rag/documents`와 같은 일).
+- 팀 작업자가 조각을 나누고 임베딩한 뒤 `POST /internal/wherewe/rag-documents`로 결과를 알려 주면, 지금 확정본의 `version`과 같을 때만 `rag_status`를 적고 `ready`면 `minutes_doc_id`를 채워요. 그때부터 같은 모임의 다음 회의에서 질문하기·①·②가 이 회의록을 지난 회의록으로 찾아요.
+- 바꾸는 규칙: 절 제목의 `1. ` 번호는 떼고, 줄은 `- 글`, 머리말이 있으면 `- 머리말: 글`, 할 일(제목에 "할 일"이 든 절의 줄, 다른 절의 할 일 표시 줄)은 `- 할 일 (담당 X, 기한 Y)`. 빈 절은 `해당 내용 없음`(팀 RAG가 넣지 않는 줄).
+- 문서 번호는 **10억 + 회의 번호**예요. 같은 DB에 평가용 회의록(번호 101~990003)이 들어 있어서 겹치지 않게 떼었어요.
+- 켜지는 조건: 서버에 `RAG_DATABASE_URL`이 있을 때(팀 RAG가 켜질 때와 같음). 결과를 받을 주소는 `BACKEND_BASE_URL`이라서, 이 값이 없으면 보내지 않고 `not_sent`와 이유를 남겨요. 접수가 실패해도 회의록 확정은 그대로 성공이에요.
+- 다시 보내기: `POST /wherewe/meetings/{id}/minutes/rag` (못 보냈거나 실패했을 때, 이 기능 전에 확정한 회의록). 확정 전이면 409 `NOT_CONFIRMED`, RAG가 꺼져 있으면 503.
+  - 팀에 같은 버전이 이미 있으면 팀은 작업도 콜백도 만들지 않아요. 그래서 팀 문서가 이미 `ready`면 바로 잇고, 처리 중이면 그 콜백을 기다려요.
+- 화면: 회의록 열람 화면 위에 "다음 회의에서 AI가 이 회의록을 찾아볼 수 있어요 / 정리하는 중 / 넣지 못했어요 (다시 넣기)"가 보여요. 넣는 중이면 5초마다 다시 읽어요.
+- 모델은 부르지 않아요 (임베딩은 팀의 로컬 모델).
+- 한계: WhereWe 표만 비우고 회의 번호를 1부터 다시 쓰면 팀 RAG에 남은 같은 번호 문서와 섞이므로, 그때는 `rag_documents`에서 10억이 넘는 문서도 같이 지워야 해요 (같은 번호·같은 버전이면 옛 문서를 "이미 넣음"으로 보고 이어 버려요). `test_minutes_rag.py`는 시작할 때 지워요.
 
 ## API
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
@@ -51,7 +63,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
   - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.
   - 회의 목록(`GET /wherewe/meetings`)에 `minutes_status`, `minutes_version`이 붙어요.
-  - 확정해도 아직 팀 RAG에 넣지는 않아요 (아래 `minutes-doc` 연결은 따로).
+  - 확정하면 팀 RAG에 넣고, 처리가 끝나면 `minutes-doc` 연결을 자동으로 채워요 (위 "확정 회의록을 팀 RAG에 넣기").
 - 회의록 연결: `PUT /wherewe/meetings/{id}/minutes-doc` (본문 `{"docId": 숫자}`, 연결을 풀려면 `null`). 팀 RAG 문서(`rag_documents.doc_id`)와 회의를 이어 줘요. 문서를 RAG에 넣는 일 자체는 팀 `rag/`가 하고, 여기서는 번호만 이어요.
 - 오류 형식은 팀 서버와 같아요: `{"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}`
 
@@ -72,7 +84,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 자동 실행 순서 (`wherewe/api/on_end.py`, 팀 `server/`는 안 고쳐요): 팀 서버가 `end` 알림을 새로 받아들이면 → 회의 상태를 `ended`로 바꾸고 → 팀 처리 대기열이 빌 때까지, 결과 전송이 끝날 때까지 기다린 뒤 → ②를 돌려요. 중복·무시된 알림, `end`가 아닌 알림, 숫자가 아닌 회의 번호에서는 안 돌아요. 기다리는 최대 시간은 `WHEREWE_END_WAIT_S`(기본 120초)예요.
 - ②가 읽는 것: 최신 `agenda_board`와 전체 발언. 돌리는 코드는 `agents/agent2.py` 그대로예요. 보드가 아직 없으면 실패로 남아요.
 - ①의 기록 넘겨받기: ①이 그 회의를 끝까지 깨끗이 마쳤으면 ①의 알림과 끝까지 보류한 후보만 확인 목록에 올려요. ①이 "안 함"으로 거른 빈 담당·기한은 다시 올리지 않아요. ①이 안 돌았거나, 마무리 전에 멈췄거나(서버 재시작 등), 모델 오류나 실패한 실행이 있었으면 넘겨받지 않고 빈 담당·기한을 전부 올려요. "안 함"은 DB에 남지 않아서, 중간에 멈춘 ①의 기록만으로는 무엇을 걸렀는지 알 수 없기 때문이에요. 어느 쪽으로 돌았는지는 ② 실행 기록의 `get_assistant_record` 줄(`used`, `why`)에 남아요.
-- 지난 회의 할 일(`carry_over`): 같은 모임(`series`)에서 바로 앞 회의의 마지막 `agenda_board`에 있던 할 일을 가져와요 (앞뒤는 지난 회의록 검색과 같은 규칙: 날짜가 둘 다 있고 다르면 날짜, 같은 날이거나 날짜가 없으면 만든 순서). 모델이 오늘 발언을 보고 할 일마다 끝남·이어서·담당 정해짐·언급 없음을 고르고, "이어서"이면서 근거 줄이 실제로 있는 것만 확인 목록에 올라가요. 가져온 회의 번호와 개수는 실행 기록의 `get_previous_todos` 줄에 남아요.
+- 지난 회의 할 일(`carry_over`): 같은 모임(`series`)에서 바로 앞 회의(확정 회의록이나 보드가 있는 회의)의 할 일을 가져와요. 그 회의에 **확정 회의록**이 있으면 회의록의 할 일(제목에 "할 일"이 든 절의 줄 전부 + 다른 절의 할 일 표시 줄, 사람이 고친 담당·기한 포함)을, 없으면 마지막 `agenda_board`의 할 일을 써요. 초안 회의록은 쓰지 않아요 (앞뒤는 지난 회의록 검색과 같은 규칙: 날짜가 둘 다 있고 다르면 날짜, 같은 날이거나 날짜가 없으면 만든 순서). 모델이 오늘 발언을 보고 할 일마다 끝남·이어서·담당 정해짐·언급 없음을 고르고, "이어서"이면서 근거 줄이 실제로 있는 것만 확인 목록에 올라가요. 가져온 회의 번호·어디서 가져왔는지(`source`: `minutes` | `board`)·개수는 실행 기록의 `get_previous_todos` 줄에 남아요.
 - 같은 할 일 묶기: 빈 담당·기한(`open_todo`, ①의 알림 포함)과 지난 할 일 이어서(`carry_over`)가 오늘 보드의 같은 할 일을 가리키면 저장 전에 한 항목으로 묶어요. 같은 할 일 = 근거 줄이 가장 많이 겹치는 오늘 할 일이 같음 (안 겹치거나 두 할 일과 똑같이 겹치면 묶지 않음). 먼저 나온 항목의 종류·글을 남기고, 뒤 항목의 이유는 `why`에 ` · `로 이어 붙이고 근거 줄은 합쳐요. 모델 호출은 없어요 (`agents/agent2.merge_same_todo`). 12-08 진짜 모델 실행의 확인 목록에 적용하면 3개 → 2개예요 (회원가입 건너뛰기가 ① 알림과 이어서 진행으로 두 번 나오던 것).
   - 확정 회의록이 아니라 회의 중 받아 둔 보드를 써요. 팀 RAG에는 회의록이 조각으로만 있어서 "할 일" 칸을 그대로 읽기 어렵기 때문이에요. 사람이 회의록에서 고친 할 일은 반영되지 않아요.
   - 모임이 없는 회의(화면에서 만든 회의는 아직 `series`를 보내지 않아요)나 앞선 회의에 보드가 없으면 보지 않고, 모델도 부르지 않아요.
@@ -90,6 +102,8 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 
 ## 시험
 - 표·API 시험 (실제 Postgres 필요, LLM 안 씀): `python wherewe/tests/test_api_db.py`
+- 확정 회의록 RAG 넣기 시험 (실제 Postgres 필요, 모델·임베딩 안 씀): `python wherewe/tests/test_minutes_rag.py`
+  - 팀 형식 바꾸기(팀 검사·팀 RAG가 넣는 줄), 확정 때만 보내기, 콜백(옛 version 버림, 잇기, 실패), 못 보냄·오류에도 확정 성공, 다시 보내기, 진짜 팀 접수 함수가 시험 DB 대기열에 넣음.
   - 시험 DB 주소는 `WHEREWE_TEST_DATABASE_URL` (없으면 `RAG_TEST_DATABASE_URL`). DB 이름이 `test`로 끝나지 않으면 개발 DB를 지울까 봐 멈춰요.
 - 세 칸 답변 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_ask_real.py`
   - 검색 범위, 근거 틀린 칸 버리기, 모델 오류, 검색 오류, 회의 없이 묻기, 토큰 기록을 다뤄요. 진짜 모델과 진짜 pgvector 검색은 이 시험에서 쓰지 않아요.

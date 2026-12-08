@@ -18,7 +18,7 @@ npm run dev   # http://localhost:5173
 ## 서버에 붙여 쓰기
 
 개발 서버는 `/wherewe`, `/internal` 요청을 WhereWe 서버로 넘긴다 (`vite.config.ts`, 기본 `http://127.0.0.1:8000`, 바꾸려면 `WHEREWE_API`).
-서버 띄우는 법은 `wherewe/docs/DB_AND_SERVER.md`. 팀 서버가 만든 보드가 이 서버로 오도록 `BACKEND_BASE_URL` 을 서버 자신의 주소로 둔다.
+서버 띄우는 법은 `wherewe/docs/DB_AND_SERVER.md`. 팀 서버가 만든 보드가 이 서버로 오도록 `BACKEND_BASE_URL` 을 서버 자신의 주소로 둔다. 확정한 회의록을 팀 RAG 에 넣은 결과도 이 주소로 받는다.
 
 ```bash
 # 저장소 맨 위에서 (모델을 안 부르는 echo, 비용 0)
@@ -39,6 +39,7 @@ cd frontend && npm run dev
 | 회의록 작성 위 "확인해 볼 곳" | ② 확인 목록 `GET .../review-items` (종료 뒤 3분 동안 읽는다) |
 | 더 물어보기 | `POST /wherewe/ask` → `GET /wherewe/answers/{id}` |
 | 회의록 초안·고치기·확정 | `PUT .../minutes` (고친 뒤 0.8초 기다렸다 올림, 확정은 바로). 화면 위에 "서버에 저장됨 / 저장하는 중 / 오류"가 보인다 |
+| 확정한 회의록 열람 위 "다음 회의에서 찾아볼 수 있어요" | 서버가 확정 회의록을 팀 RAG 에 넣은 상태 (`GET .../minutes` 의 `ragStatus`, 넣는 중이면 5초마다). 넣지 못했으면 "다시 넣기" → `POST .../minutes/rag` |
 | 홈 목록 | `GET /wherewe/meetings` 를 30초마다·창으로 돌아올 때 읽어, 회의록이 있는 서버 회의를 받아 온다 (`GET .../minutes`, `.../utterances`, `.../review-items`) |
 
 - 서버와 주고받는 일은 대본을 트는 탭 하나만 한다. 어디까지 보냈는지는 회의 안(`server`)에 적어 두어 탭이 바뀌어도 이어진다.

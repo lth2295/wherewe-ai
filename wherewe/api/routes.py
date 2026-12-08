@@ -20,6 +20,7 @@ from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from . import store
+from .minutes_rag import CALLBACK_PATH, meeting_of
 from .slots import FakeAI, NoUtterances
 
 log = logging.getLogger("wherewe.api")
@@ -167,9 +168,11 @@ def parse_doc(v):
     return out
 
 
-def make_router(pool, ai=None, on_board=None):
+def make_router(pool, ai=None, on_board=None, on_confirm=None):
     """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체.
-    on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다."""
+    on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다.
+    on_confirm(conn, meeting_id): 회의록을 확정했을 때 부른다 (minutes_rag.MinutesIndexer: 팀 RAG 에 넣기).
+    실패해도 회의록 저장은 그대로다. 없으면 확정해도 RAG 에 넣지 않는다."""
     from psycopg import OperationalError
     from psycopg.errors import UndefinedColumn, UndefinedTable
     from psycopg_pool import PoolTimeout
@@ -314,12 +317,61 @@ def make_router(pool, ai=None, on_board=None):
             if meeting_or_none(conn, mid) is None:
                 return not_found("알 수 없는 회의")
             result, row = store.save_minutes(conn, mid, doc, status, template, base)
+            if result == "saved" and status == "confirmed" and on_confirm is not None:
+                send_to_rag(conn, mid)
+                row = store.get_minutes(conn, mid)
         log.info("회의록 저장 meeting=%s 결과=%s", mid, result)
         if result == "saved":
             return row
         code, detail = (("MINUTES_CONFIRMED", "이미 확정한 회의록은 고칠 수 없음") if result == "confirmed"
                         else ("VERSION_CONFLICT", "그사이 다른 곳에서 회의록을 고쳤음. 다시 읽고 고쳐야 함"))
         return JSONResponse(status_code=409, content={"error": code, "detail": detail, "current": jsonable_encoder(row)})
+
+    def send_to_rag(conn, mid):
+        try:
+            return on_confirm(conn, mid)
+        except Exception as e:                   # 넣기가 실패해도 회의록 저장은 성공으로 둔다
+            log.error("확정 회의록 RAG 보내기 실패 meeting=%s error=%s", mid, type(e).__name__)
+            store.set_minutes_rag(conn, mid, "not_sent", f"보내기 오류 ({type(e).__name__})")
+            return "not_sent"
+
+    @router.post("/wherewe/meetings/{meeting_id}/minutes/rag", tags=["회의록"])
+    @guarded
+    def resend_minutes_rag(meeting_id: str):
+        """확정 회의록을 팀 RAG 에 다시 보낸다 (못 보냈거나 실패했을 때, 이 기능 전에 확정한 회의록)."""
+        mid = path_id(meeting_id, "meetingId")
+        if on_confirm is None:
+            return err(503, "NOT_READY", "RAG 넣기가 꺼져 있음 (RAG_DATABASE_URL 없음)")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            mn = store.get_minutes(conn, mid)
+            if mn is None or mn["status"] != "confirmed":
+                return err(409, "NOT_CONFIRMED", "확정한 회의록만 RAG 에 넣음")
+            send_to_rag(conn, mid)
+            return store.get_minutes(conn, mid)
+
+    @router.post(CALLBACK_PATH, tags=["팀 AI 서버 결과 받기"])
+    @guarded
+    def rag_callback(body: Any = Body(...)):
+        """팀 RAG 작업자의 처리 결과 콜백 {sourceType, docId, docVersion, status: ready|failed, errorCode, chunkCount}.
+        지금 확정본의 version 과 같을 때만 적는다. ready 면 회의와 RAG 문서를 잇는다 (minutes_doc_id)."""
+        body = need_dict(body)
+        doc_id = int_field(body, "docId")
+        mid = meeting_of(doc_id)
+        if body.get("sourceType") != "minutes" or mid is None:
+            return not_found("WhereWe 가 넣은 회의록 문서가 아님")
+        version = str(body.get("docVersion", ""))
+        if not (version.isascii() and version.isdigit()):
+            raise InvalidInput("docVersion 은 숫자 글이어야 함")
+        status = body.get("status")
+        if status not in ("ready", "failed"):
+            raise InvalidInput("status 는 ready 나 failed 여야 함")
+        error = body.get("errorCode") if isinstance(body.get("errorCode"), str) else None
+        with pool.connection() as conn:
+            applied = store.minutes_rag_result(conn, mid, int(version), status == "ready", doc_id, error)
+        log.info("회의록 RAG 결과 meeting=%s version=%s status=%s 적음=%s", mid, version, status, applied)
+        return {"accepted": True, "result": "stored" if applied else "stale"}
 
     @router.get("/wherewe/meetings/{meeting_id}/board", tags=["회의"])
     @guarded

@@ -110,7 +110,12 @@ export interface ServerLink {
   minutesDirty?: boolean // 아직 서버에 올리지 못한 고침이 있음
   minutesError?: string | null
   imported?: boolean // 다른 브라우저에서 만든 회의를 서버에서 받아 옴 (회의 중 상태는 없다)
+  ragStatus?: RagStatus | null // 확정 회의록을 다음 회의 검색(팀 RAG)에 넣은 상태
+  ragError?: string | null
 }
+
+// sent: 넣는 중, ready: 다음 회의에서 찾을 수 있음, failed: 팀 처리 실패, not_sent: 보내지 못함
+export type RagStatus = 'sent' | 'ready' | 'failed' | 'not_sent'
 
 export interface ReviewNote {
   id: number
