@@ -76,6 +76,36 @@ def earlier_minutes(conn, meeting_id):
                 (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
 
 
+def previous_todos(conn, meeting_id):
+    """바로 앞 회의(같은 작업공간·같은 모임, earlier_minutes 와 같은 앞뒤 규칙)의 마지막 안건 보드에 있던 할 일.
+    확정 회의록 글은 팀 RAG 에 조각으로만 있어서, 회의 중 받아 둔 보드를 지난 할 일 목록으로 쓴다.
+    없으면 None. 할 일 글에는 담당·기한을 붙인다 (② 가 오늘 어떻게 됐는지 판단할 때 읽는다)."""
+    m = get_meeting(conn, meeting_id)
+    if m is None or not m["series"]:
+        return None
+    prev = _one(conn, "SELECT w.id, w.title, b.payload FROM wherewe_meetings w "
+                      "JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
+                      "WHERE w.workspace_id = %s AND w.series = %s AND w.id <> %s "
+                      "AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL THEN w.meeting_date < %s::date "
+                      "ELSE w.id < %s END) ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
+                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+    if prev is None:
+        return None
+    todos = []
+    for a in (prev["payload"] or {}).get("agendas") or []:
+        for t in a.get("todos") or []:
+            task = (t.get("task") or "").strip()
+            if not task:
+                continue
+            extra = []
+            if t.get("assigneeName"):
+                extra.append(f"담당 {t['assigneeName']}")
+            if t.get("dueText"):
+                extra.append(f"기한 {t['dueText']}")
+            todos.append(task + (f" ({', '.join(extra)})" if extra else ""))
+    return {"meetingId": prev["id"], "title": prev["title"], "todos": todos}
+
+
 # ---- 팀 AI 서버가 PUT 한 결과 ----
 def save_board(conn, meeting_id, kind, payload):
     """'stored' 또는 'stale'. payload 에는 정수 version 이 있어야 한다.

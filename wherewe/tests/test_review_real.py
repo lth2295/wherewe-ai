@@ -145,7 +145,7 @@ assert by["weak"]["target"] == "장소는 광장으로 한다" and by["citation"
 assert "달라 보여요" in by["conflict"]["target"] and by["conflict"]["evidenceSeqs"] == [2]
 assert all(i["runId"] == out["runId"] for i in items)
 assert {c["docIds"][0] for c in spy.calls} == {102} and len(spy.calls) == 2, f"결정 2개를 검색, 범위는 앞선 회의 문서만: {spy.calls}"
-assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "get_assistant_record", "search_past_minutes", "save_review_list"]
+assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "get_assistant_record", "get_previous_todos", "search_past_minutes", "save_review_list"]
 assert rn["toolCalls"][2]["result"] == {"used": False, "why": "no_assistant", "alerts": 0, "held": 0}, "① 이 안 돌았으면 넘기지 않는다"
 assert rn["status"] == "done" and rn["llm_calls"] == 1 and rn["input_tokens"] == 100 and rn["output_tokens"] == 20
 assert "정원은 50명" not in json.dumps(rn["toolCalls"], ensure_ascii=False), "검색 기록에 본문은 안 남긴다"
@@ -224,6 +224,45 @@ assert cl_e.post(f"/wherewe/meetings/{m66}/assistant/run").status_code == 200
 _, items66, rn66 = run(cl_e, m66)
 assert record(rn66)["used"] and record(rn66)["alerts"] == 1, record(rn66)
 assert not any("[시험용]" in i["target"] for i in items66)
+
+# ---- 6-2) 지난 회의 할 일: 같은 모임 바로 앞 회의의 마지막 보드에서 가져와 ② 가 오늘 이어 가는지 본다 ----
+class RecLLM(ScriptedLLM):
+    def __init__(self, *replies):
+        super().__init__(*replies)
+        self.prompts = []
+
+    def generate(self, system, user, timeout_s):
+        self.prompts.append(user)
+        return super().generate(system, user, timeout_s)
+
+
+def todo_board(*todos):
+    return {"version": 1, "basedOnSeq": 1, "agendas": [{"agendaId": 1, "status": "DECIDED", "decisionPoints": [], "todos": [
+        {"id": f"p{i}", "task": t, "assigneeName": who, "dueText": due, "evidenceSeqs": [1]} for i, (t, who, due) in enumerate(todos)]}]}
+
+
+CARRY = {"items": [{"todo": "포스터 제작 (담당 민지, 기한 금요일)", "state": "ongoing", "evidence_seqs": [3]},
+                   {"todo": "예산안 정리", "state": "done", "evidence_seqs": [4]},
+                   {"todo": "없는 줄 근거", "state": "ongoing", "evidence_seqs": [99]}]}
+llm7 = RecLLM(CARRY)
+cl_f, _, _ = make(llm7, SpySearch())
+c1 = meeting(cl_f, "C-1", "C", "2026-11-01", lines=["첫 줄"], board=todo_board(("포스터 제작", "민지", "금요일"), ("예산안 정리", "", "")))
+meeting(cl_f, "D-1", "D", "2026-11-02", lines=["첫 줄"], board=todo_board(("다른 모임 할 일", "", "")))
+c2 = meeting(cl_f, "C-2", "C", "2026-11-08", lines=LINES, board=BOARD)
+meeting(cl_f, "C-3", "C", "2026-11-15", lines=["첫 줄"], board=todo_board(("미래 할 일", "", "")))
+out7, items7, rn7 = run(cl_f, c2)
+pt = [t for t in rn7["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"]
+assert pt == {"meetingId": c1, "count": 2}, pt
+assert len(llm7.prompts) == 1 and "포스터 제작 (담당 민지, 기한 금요일)" in llm7.prompts[0] and "- 예산안 정리" in llm7.prompts[0]
+assert "미래 할 일" not in llm7.prompts[0] and "다른 모임 할 일" not in llm7.prompts[0], "앞선 같은 모임 회의만"
+co = [i for i in items7 if i["kind"] == "carry_over"]
+assert len(co) == 1 and co[0]["target"].startswith("포스터 제작") and co[0]["evidenceSeqs"] == [3], co
+assert out7["status"] == "done" and rn7["llm_calls"] == 1
+
+c0 = meeting(cl_f, "C-0", "C", "2026-10-25", lines=LINES, board=BOARD)    # 앞선 회의가 없으면 모델을 부르지 않는다
+_, items8, rn8 = run(cl_f, c0)
+assert [t for t in rn8["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": None, "count": 0}
+assert rn8["llm_calls"] == 0 and not any(i["kind"] == "carry_over" for i in items8)
 
 # ---- 7) 종료 훅 ----
 class Reg:
