@@ -1,0 +1,92 @@
+// WhereWe 서버(wherewe/api) 호출. 개발 서버는 /wherewe, /internal 을 서버로 넘긴다 (vite.config.ts).
+// 서버 모양은 wherewe/api/routes.py, 팀 서버 입력 모양은 summary/input_adapter.py 를 따른다.
+
+export class ApiError extends Error {
+  status: number
+  code: string
+  constructor(status: number, code: string, detail: string) {
+    super(`${status} ${code}: ${detail}`)
+    this.status = status
+    this.code = code
+  }
+}
+
+async function call<T>(method: string, path: string, body?: unknown, timeoutMs = 15000): Promise<T> {
+  const ctrl = new AbortController()
+  const t = setTimeout(() => ctrl.abort(), timeoutMs)
+  try {
+    const res = await fetch(path, {
+      method,
+      headers: body === undefined ? undefined : { 'Content-Type': 'application/json' },
+      body: body === undefined ? undefined : JSON.stringify(body),
+      signal: ctrl.signal,
+    })
+    const text = await res.text()
+    const data = text ? JSON.parse(text) : null
+    if (!res.ok) throw new ApiError(res.status, data?.error ?? 'HTTP', data?.detail ?? res.statusText)
+    return data as T
+  } finally {
+    clearTimeout(t)
+  }
+}
+
+// ---------- 서버가 돌려주는 모양 ----------
+export interface ServerMeeting { id: number; title: string; status: string; meeting_date: string | null }
+
+export interface EvidenceItem { id?: string; text: string; evidenceSeqs: number[] }
+export interface BoardDecisionPoint { decisionPointId: number; status: string; decisionText: string | null; evidenceSeqs: number[] }
+export interface BoardTodo { id: string; task: string; assigneeName: string | null; dueText: string | null; evidenceSeqs: number[] }
+export interface BoardAgenda {
+  agendaId: number | string
+  status: string
+  summary?: EvidenceItem[]
+  todos?: BoardTodo[]
+  decisionPoints?: BoardDecisionPoint[]
+}
+export interface Board { basedOnSeq?: number; currentAgendaId: number | string | null; agendas: BoardAgenda[] }
+export interface BoardResponse { version: number; board: Board; updatedAt: string }
+
+export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string }
+export interface ReviewItem { id: number; kind: string; target: string; why: string; evidenceSeqs: number[] }
+export interface ServerBox { text: string; cites?: number[]; mark?: string }
+export interface ServerAnswer {
+  id: number
+  status: 'answered' | 'not_found' | 'failed'
+  meeting: ServerBox | null
+  past: ServerBox | null
+  general: ServerBox | null
+}
+export interface TeamStatus { queued: number }
+
+// 팀 서버에 넣는 줄 (팀 입력 형식)
+export interface TeamLine { seq: number; startMs: number; endMs: number; text: string }
+export interface TeamAgenda {
+  agendaId: number
+  position: number
+  title: string
+  decisionPoints: { decisionPointId: number; position: number; text: string }[]
+}
+
+// ---------- 호출 ----------
+export const api = {
+  listMeetings: () => call<{ meetings: ServerMeeting[] }>('GET', '/wherewe/meetings', undefined, 4000),
+  createMeeting: (title: string, meetingDate: string) =>
+    call<ServerMeeting>('POST', '/wherewe/meetings', { title, meetingDate }),
+  saveUtterances: (id: number, lines: TeamLine[]) =>
+    call<{ added: number }>('POST', `/wherewe/meetings/${id}/utterances`, { lines }),
+  board: (id: number) => call<BoardResponse>('GET', `/wherewe/meetings/${id}/board`),
+  alerts: (id: number) => call<{ alerts: ServerAlert[] }>('GET', `/wherewe/meetings/${id}/alerts`),
+  reviewItems: (id: number) => call<{ items: ReviewItem[] }>('GET', `/wherewe/meetings/${id}/review-items`),
+  ask: (question: string, meetingId: number) =>
+    call<{ answerId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
+  answer: (answerId: number) => call<ServerAnswer>('GET', `/wherewe/answers/${answerId}`),
+
+  // 팀 서버 (회의 진행)
+  event: (id: number, event: 'start' | 'end', atMs: number) =>
+    call('POST', `/internal/meetings/${id}/events`, { meetingId: id, event, atMs, wall: new Date().toISOString() }),
+  agendas: (id: number, agendas: TeamAgenda[]) =>
+    call('PUT', `/internal/meetings/${id}/agendas`, { meetingId: id, version: 1, agendas }),
+  batch: (id: number, batch: number, lines: TeamLine[]) =>
+    call('POST', `/internal/meetings/${id}/batches`, { meetingId: id, batch, lines, edits: [] }),
+  teamStatus: (id: number) => call<TeamStatus>('GET', `/internal/meetings/${id}/status`),
+}
