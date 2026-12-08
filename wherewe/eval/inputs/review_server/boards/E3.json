@@ -1,0 +1,459 @@
+{
+ "version": 1796737796230,
+ "basedOnSeq": 28,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer81x756-3",
+     "text": "저녁 단골들이 「9시」 마감을 아쉬워해 「10시」로 돌리자는 제안이 나왔지만, 포스 기록상 「9시」 이후 매출은 하루 「3만 원」도 안 되고 그 한 시간 때문에 마감 청소가 늦어지고 인건비가 더 나간다는 말이 나옴. 평일 마감은 「9시」로 간다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer81x7b2-o1",
+     "text": "마감을 다시 늦추자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer81x7b2-o2",
+     "text": "저녁 단골들이 현재 마감을 아쉬워한다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer81x7b2-o3",
+     "text": "평일 마감은 현행대로 유지하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer81x7b2-o4",
+     "text": "마감 이후 매출이 하루 「3만 원」도 안 되고, 한 시간 더 운영하면 마감 청소가 늦어지고 인건비도 더 든다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer81x7e9-t1",
+     "task": "평일 마감은 「9시」로 유지해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     7,
+     8,
+     9,
+     10
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "평일 마감은 그대로 9시로 유지하기로 했어요.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer81x756-5",
+     "text": "음료만 사 가는 손님이 대부분이라 한 번에 쓰는 돈이 적고, 크로플을 넣으면 음료와 같이 사 갈 것 같다는 말이 나옴. 냉동 생지라 굽기만 하면 된다는 이유로 크로플을 새로 넣자는 제안이 나옴.",
+     "evidenceSeqs": [
+      19,
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer81x756-6",
+     "text": "크로플 기계 대여를 「금요일까지」 알아봐 달라는 말이 나왔고, 메뉴 사진은 「토요일까지」 있어야 한다고 함. 촬영자는 기계가 들어오는 것을 보고 정하자는 말이 나옴.",
+     "evidenceSeqs": [
+      23,
+      26,
+      27,
+      28
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer81x7b2-o7",
+     "text": "크로플을 새로 넣어 음료와 함께 판매하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer81x7b2-o8",
+     "text": "현재는 음료만 사 가는 손님이 대부분이라 한 번에 쓰는 돈이 적고, 냉동 생지는 굽기만 하면 된다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer81x7e9-t3",
+     "task": "디저트로 크로플을 새로 넣어야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      21
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer81x7e9-t4",
+     "task": "크로플 기계 대여를 알아보기로 했어요.",
+     "assigneeName": "가람",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer81x7e9-t5",
+     "task": "크로플 메뉴 사진을 찍어야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "토요일까지",
+     "evidenceSeqs": [
+      26
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     20,
+     21
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "디저트로 크로플을 새로 넣기로 했어요.",
+     "evidenceSeqs": [
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "평일 마감은 그대로 9시로 유지하기로 했어요.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer81x756-3",
+      "text": "저녁 단골들이 「9시」 마감을 아쉬워해 「10시」로 돌리자는 제안이 나왔지만, 포스 기록상 「9시」 이후 매출은 하루 「3만 원」도 안 되고 그 한 시간 때문에 마감 청소가 늦어지고 인건비가 더 나간다는 말이 나옴. 평일 마감은 「9시」로 간다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer81x7b2-o1",
+      "text": "마감을 다시 늦추자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer81x7b2-o2",
+      "text": "저녁 단골들이 현재 마감을 아쉬워한다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer81x7b2-o3",
+      "text": "평일 마감은 현행대로 유지하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer81x7b2-o4",
+      "text": "마감 이후 매출이 하루 「3만 원」도 안 되고, 한 시간 더 운영하면 마감 청소가 늦어지고 인건비도 더 든다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer81x7e9-t1",
+      "task": "평일 마감은 「9시」로 유지해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      20,
+      21
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "디저트로 크로플을 새로 넣기로 했어요.",
+      "evidenceSeqs": [
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer81x756-5",
+      "text": "음료만 사 가는 손님이 대부분이라 한 번에 쓰는 돈이 적고, 크로플을 넣으면 음료와 같이 사 갈 것 같다는 말이 나옴. 냉동 생지라 굽기만 하면 된다는 이유로 크로플을 새로 넣자는 제안이 나옴.",
+      "evidenceSeqs": [
+       19,
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer81x756-6",
+      "text": "크로플 기계 대여를 「금요일까지」 알아봐 달라는 말이 나왔고, 메뉴 사진은 「토요일까지」 있어야 한다고 함. 촬영자는 기계가 들어오는 것을 보고 정하자는 말이 나옴.",
+      "evidenceSeqs": [
+       23,
+       26,
+       27,
+       28
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer81x7b2-o7",
+      "text": "크로플을 새로 넣어 음료와 함께 판매하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer81x7b2-o8",
+      "text": "현재는 음료만 사 가는 손님이 대부분이라 한 번에 쓰는 돈이 적고, 냉동 생지는 굽기만 하면 된다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer81x7e9-t3",
+      "task": "디저트로 크로플을 새로 넣어야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       21
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer81x7e9-t4",
+      "task": "크로플 기계 대여를 알아보기로 했어요.",
+      "assigneeName": "가람",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer81x7e9-t5",
+      "task": "크로플 메뉴 사진을 찍어야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "토요일까지",
+      "evidenceSeqs": [
+       26
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

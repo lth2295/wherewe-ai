@@ -1,0 +1,59 @@
+{
+ "meeting": "D1",
+ "source": "out/agent1/D1/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12014,
+  "output_tokens": 5768,
+  "costUSD": 0.00409
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 자료를 사내 위키 한 곳에 모으는 일의 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    16
+   ],
+   "reason": "자료를 모으는 할 일로 언급됐지만 담당자와 기한이 뒤이어 나오지 않았어요.",
+   "itemId": "todo@16",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 17
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "위키 온보딩 페이지 틀 작업의 기한이 발언에 없어요.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "할 일로 언급됐지만 기한이 발언과 보드에 없어요.",
+   "itemId": "scan@24",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "노트북이랑 계정 발급 절차 확인은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    27,
+    29
+   ],
+   "reason": "할 일로 언급됐지만 담당자가 발언에 없고 보드에도 없어요.",
+   "itemId": "scan@27",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "held": []
+}

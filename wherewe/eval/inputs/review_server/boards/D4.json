@@ -1,0 +1,389 @@
+{
+ "version": 1796737386188,
+ "basedOnSeq": 19,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqzh0j5d-3",
+     "text": "과제 후보를 「세 개」(3개로 읽힘) 뽑았지만, 준비하고 봐 줄 선배 시간이 생각보다 많이 들고 신입이 실제 코드와 상관없는 것을 만들게 된다는 걱정이 나옴. 실습 과제를 빼고 「2주 차부터」 팀 코드 리뷰에 참여하는 것으로 바꾸겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqzh0j64-o1",
+     "text": "과제를 준비하고 봐 주는 데 선배 시간이 많이 들고, 신입이 실제 코드와 상관없는 것을 만들게 된다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      4
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqzh0j64-o2",
+     "text": "실습 과제를 빼고 신입을 2주 차부터 팀 코드 리뷰에 참여시키자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqzh0j64-o3",
+     "text": "팀 코드 리뷰에 참여하면 신입이 실제 일을 보면서 배울 수 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqzh0j05-t1",
+     "task": "실습 과제를 빼고 2주 차부터 팀 코드 리뷰에 참여하는 방식으로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "2주 차부터",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     6,
+     7
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "실습 과제는 빼고, 2주 차부터 팀 코드 리뷰에 참여하기로 정했어요.",
+     "evidenceSeqs": [
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqzh0j5d-6",
+     "text": "수습 평가 날짜가 인사팀에서 「6주 차」로 정해져 별도 조정이 필요 없고, 과제가 빠지면 과제 때문에 늘린 「6주」는 필요 없으며 마지막 주 평가 준비는 버디와 하면 된다는 의견이 나옴. 온보딩 기간을 「5주」로 줄이고 「6주」로 짜 둔 일정표를 「5주」로 고쳐 「금요일」까지 위키에 올려 달라는 말이 나옴.",
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11,
+      13,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqzh0j64-o8",
+     "text": "온보딩 기간을 5주로 줄이자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqzh0j64-o9",
+     "text": "과제가 빠지면 6주까지 필요하지 않고, 마지막 주 평가 준비는 버디와 하면 된다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqzh0j05-t4",
+     "task": "온보딩 기간을 「5주」로 줄여야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqzh0j05-t5",
+     "task": "「5주」 일정표를 고쳐 위키에 올리기로 했어요.",
+     "assigneeName": "예린",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      13,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     12,
+     13
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "온보딩 기간은 5주로 줄이기로 했어요.",
+     "evidenceSeqs": [
+      11,
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      6,
+      7
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "실습 과제는 빼고, 2주 차부터 팀 코드 리뷰에 참여하기로 정했어요.",
+      "evidenceSeqs": [
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqzh0j5d-3",
+      "text": "과제 후보를 「세 개」(3개로 읽힘) 뽑았지만, 준비하고 봐 줄 선배 시간이 생각보다 많이 들고 신입이 실제 코드와 상관없는 것을 만들게 된다는 걱정이 나옴. 실습 과제를 빼고 「2주 차부터」 팀 코드 리뷰에 참여하는 것으로 바꾸겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqzh0j64-o1",
+      "text": "과제를 준비하고 봐 주는 데 선배 시간이 많이 들고, 신입이 실제 코드와 상관없는 것을 만들게 된다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       4
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqzh0j64-o2",
+      "text": "실습 과제를 빼고 신입을 2주 차부터 팀 코드 리뷰에 참여시키자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqzh0j64-o3",
+      "text": "팀 코드 리뷰에 참여하면 신입이 실제 일을 보면서 배울 수 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqzh0j05-t1",
+      "task": "실습 과제를 빼고 2주 차부터 팀 코드 리뷰에 참여하는 방식으로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "2주 차부터",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      12,
+      13
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "온보딩 기간은 5주로 줄이기로 했어요.",
+      "evidenceSeqs": [
+       11,
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqzh0j5d-6",
+      "text": "수습 평가 날짜가 인사팀에서 「6주 차」로 정해져 별도 조정이 필요 없고, 과제가 빠지면 과제 때문에 늘린 「6주」는 필요 없으며 마지막 주 평가 준비는 버디와 하면 된다는 의견이 나옴. 온보딩 기간을 「5주」로 줄이고 「6주」로 짜 둔 일정표를 「5주」로 고쳐 「금요일」까지 위키에 올려 달라는 말이 나옴.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       13,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqzh0j64-o8",
+      "text": "온보딩 기간을 5주로 줄이자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqzh0j64-o9",
+      "text": "과제가 빠지면 6주까지 필요하지 않고, 마지막 주 평가 준비는 버디와 하면 된다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqzh0j05-t4",
+      "task": "온보딩 기간을 「5주」로 줄여야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqzh0j05-t5",
+      "task": "「5주」 일정표를 고쳐 위키에 올리기로 했어요.",
+      "assigneeName": "예린",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       13,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

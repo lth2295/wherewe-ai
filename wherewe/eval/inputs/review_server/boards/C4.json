@@ -1,0 +1,399 @@
+{
+ "version": 1796736889980,
+ "basedOnSeq": 28,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqp0dtf1-5",
+     "text": "포스터 시안은 「두 개」(2개로 읽힘)까지 만들었지만 이름이 정해지지 않아 마무리하지 못했다는 말이 나왔고, 이름 투표 결과 「온기마켓」은 「열두 표」(12표로 읽힘), 「골목장터」는 「일곱 표」(7표로 읽힘)이었음. 행사 이름을 「온기마켓」으로 하겠다는 말과 겨울 장터에 잘 어울린다는 의견이 나옴.",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqp0dtf1-6",
+     "text": "포스터에 이름을 넣어 「다음 주 수요일까지」 인쇄하겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      28
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqp0dt9d-o8",
+     "text": "온기마켓이 겨울 장터랑 잘 어울린다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqp0dt0b-t3",
+     "task": "행사 이름을 「온기마켓」으로 정해야 해요",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqp0dt0b-t4",
+     "task": "「온기마켓」을 넣어 포스터를 인쇄해야 해요",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 수요일",
+     "evidenceSeqs": [
+      8,
+      28
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     8,
+     9,
+     10
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "행사 이름은 온기마켓으로 정하기로 했어요.",
+     "evidenceSeqs": [
+      8,
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqp0dtf1-4",
+     "text": "강당은 「오전 10시부터 오후 5시까지」 쓸 수 있고 (10:00~17:00으로 읽힘), 셀러들이 자리를 잡는 데 「한 시간」 걸릴 거라는 말이 나옴 (1시간으로 읽힘). 해가 일찍 져 「오후 4시」 이후엔 사람이 없다는 이유로 운영 시간은 「오전 11시부터 오후 4시까지」라는 내용이 나옴 (11:00~16:00으로 읽힘).",
+     "evidenceSeqs": [
+      2,
+      11,
+      12,
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqp0dt9d-o4",
+     "text": "운영 시간을 오전 11시부터 오후 4시까지로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqp0dt9d-o5",
+     "text": "강당은 오전 10시부터 오후 5시까지 쓸 수 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      2
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqp0dt9d-o6",
+     "text": "셀러들이 자리를 잡는 데 한 시간이 걸린다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqp0dt9d-o7",
+     "text": "해가 일찍 져서 오후 4시 이후에는 사람이 없다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqp0dt0b-t2",
+     "task": "운영 시간을 「오전 11시」부터 「오후 4시」까지로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "운영 시간은 오전 11시부터 오후 4시까지로 정했어요.",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      8,
+      9,
+      10
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "행사 이름은 온기마켓으로 정하기로 했어요.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqp0dtf1-5",
+      "text": "포스터 시안은 「두 개」(2개로 읽힘)까지 만들었지만 이름이 정해지지 않아 마무리하지 못했다는 말이 나왔고, 이름 투표 결과 「온기마켓」은 「열두 표」(12표로 읽힘), 「골목장터」는 「일곱 표」(7표로 읽힘)이었음. 행사 이름을 「온기마켓」으로 하겠다는 말과 겨울 장터에 잘 어울린다는 의견이 나옴.",
+      "evidenceSeqs": [
+       5,
+       6,
+       7,
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqp0dtf1-6",
+      "text": "포스터에 이름을 넣어 「다음 주 수요일까지」 인쇄하겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       28
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqp0dt9d-o8",
+      "text": "온기마켓이 겨울 장터랑 잘 어울린다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqp0dt0b-t3",
+      "task": "행사 이름을 「온기마켓」으로 정해야 해요",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqp0dt0b-t4",
+      "task": "「온기마켓」을 넣어 포스터를 인쇄해야 해요",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 수요일",
+      "evidenceSeqs": [
+       8,
+       28
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "운영 시간은 오전 11시부터 오후 4시까지로 정했어요.",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqp0dtf1-4",
+      "text": "강당은 「오전 10시부터 오후 5시까지」 쓸 수 있고 (10:00~17:00으로 읽힘), 셀러들이 자리를 잡는 데 「한 시간」 걸릴 거라는 말이 나옴 (1시간으로 읽힘). 해가 일찍 져 「오후 4시」 이후엔 사람이 없다는 이유로 운영 시간은 「오전 11시부터 오후 4시까지」라는 내용이 나옴 (11:00~16:00으로 읽힘).",
+      "evidenceSeqs": [
+       2,
+       11,
+       12,
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqp0dt9d-o4",
+      "text": "운영 시간을 오전 11시부터 오후 4시까지로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqp0dt9d-o5",
+      "text": "강당은 오전 10시부터 오후 5시까지 쓸 수 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       2
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqp0dt9d-o6",
+      "text": "셀러들이 자리를 잡는 데 한 시간이 걸린다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqp0dt9d-o7",
+      "text": "해가 일찍 져서 오후 4시 이후에는 사람이 없다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqp0dt0b-t2",
+      "task": "운영 시간을 「오전 11시」부터 「오후 4시」까지로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

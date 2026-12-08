@@ -1,0 +1,545 @@
+{
+ "version": 1796737143934,
+ "basedOnSeq": 27,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqtaxm54-7",
+     "text": "버디 매칭표를 만들어 달라는 요청이 나왔고, 기한은 「금요일까지」라고 함.",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxm54-8",
+     "text": "버디 가이드 문서는 「제가 쓸게요」라는 말이 나왔고, 기한은 「다음 주 월요일까지」라고 함.",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqtaxmcf-o9",
+     "text": "버디를 같은 팀으로 붙이지 않는 편이 좋겠다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxmcf-o10",
+     "text": "같은 팀 선배에게 물으면 평가에 영향이 있을까 봐 오히려 묻기 어렵다는 걱정이 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      3
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxmcf-o11",
+     "text": "버디를 다른 팀 선배로 붙이자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxmcf-o12",
+     "text": "다른 팀 선배에게는 평가 걱정 없이 물어볼 수 있고 회사 전체 분위기도 알 수 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqtaxm87-t3",
+     "task": "버디를 같은 팀이 아닌 다른 팀 선배로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqtaxm87-t4",
+     "task": "버디 매칭표를 금요일까지 만들기로 했어요.",
+     "assigneeName": "도윤",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqtaxm87-t5",
+     "task": "버디 가이드 문서를 다음 주 월요일까지 써야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 월요일까지",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     8,
+     9,
+     10,
+     11,
+     12
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "버디는 같은 팀이 아니라 다른 팀 선배로 붙이기로 했어요.",
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqtaxm54-11",
+     "text": "버디 하는 선배들이 자기 일도 바쁜데 시간을 낼 수 있을지 우려가 나왔고, 작년에 해 본 사람들이 티가 안 나는 일이라 제일 힘들었다는 말이 나옴. 버디 활동은 「주 1시간까지」 업무 시간으로 인정한다는 말이 나옴 (주 1시간으로 읽힘).",
+     "evidenceSeqs": [
+      13,
+      14,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxm54-12",
+     "text": "팀장님들께 버디 시간 인정 공지를 하겠다는 말이 나왔고, 언제쯤 나가는지 묻자 인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠다는 답이 나옴.",
+     "evidenceSeqs": [
+      25,
+      26,
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqtaxmcf-o13",
+     "text": "버디를 맡은 선배들이 바쁜 와중에 시간을 내기 어렵고, 활동이 티가 나지 않아 힘들 수 있다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxmcf-o14",
+     "text": "버디 활동을 주 1시간까지 업무 시간으로 인정하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqtaxmcf-o15",
+     "text": "공지 문구를 언제쯤 내보낼 수 있느냐는 질문이 있었어요.",
+     "kind": "QUESTION",
+     "evidenceSeqs": [
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqtaxm87-t6",
+     "task": "버디 활동은 주 「1시간」까지 업무 시간으로 인정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqtaxm87-t7",
+     "task": "팀장님들께 버디 시간 인정 공지를 해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      25
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqtaxm87-t8",
+     "task": "인사팀과 공지 문구를 맞춰야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      27
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "버디 활동은 「주 1시간까지」 업무 시간으로 인정하기로 했어요.",
+     "evidenceSeqs": [
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "버디는 같은 팀이 아니라 다른 팀 선배로 붙이기로 했어요.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqtaxm54-7",
+      "text": "버디 매칭표를 만들어 달라는 요청이 나왔고, 기한은 「금요일까지」라고 함.",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxm54-8",
+      "text": "버디 가이드 문서는 「제가 쓸게요」라는 말이 나왔고, 기한은 「다음 주 월요일까지」라고 함.",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqtaxmcf-o9",
+      "text": "버디를 같은 팀으로 붙이지 않는 편이 좋겠다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxmcf-o10",
+      "text": "같은 팀 선배에게 물으면 평가에 영향이 있을까 봐 오히려 묻기 어렵다는 걱정이 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxmcf-o11",
+      "text": "버디를 다른 팀 선배로 붙이자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxmcf-o12",
+      "text": "다른 팀 선배에게는 평가 걱정 없이 물어볼 수 있고 회사 전체 분위기도 알 수 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqtaxm87-t3",
+      "task": "버디를 같은 팀이 아닌 다른 팀 선배로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqtaxm87-t4",
+      "task": "버디 매칭표를 금요일까지 만들기로 했어요.",
+      "assigneeName": "도윤",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqtaxm87-t5",
+      "task": "버디 가이드 문서를 다음 주 월요일까지 써야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 월요일까지",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "버디 활동은 「주 1시간까지」 업무 시간으로 인정하기로 했어요.",
+      "evidenceSeqs": [
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqtaxm54-11",
+      "text": "버디 하는 선배들이 자기 일도 바쁜데 시간을 낼 수 있을지 우려가 나왔고, 작년에 해 본 사람들이 티가 안 나는 일이라 제일 힘들었다는 말이 나옴. 버디 활동은 「주 1시간까지」 업무 시간으로 인정한다는 말이 나옴 (주 1시간으로 읽힘).",
+      "evidenceSeqs": [
+       13,
+       14,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxm54-12",
+      "text": "팀장님들께 버디 시간 인정 공지를 하겠다는 말이 나왔고, 언제쯤 나가는지 묻자 인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠다는 답이 나옴.",
+      "evidenceSeqs": [
+       25,
+       26,
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqtaxmcf-o13",
+      "text": "버디를 맡은 선배들이 바쁜 와중에 시간을 내기 어렵고, 활동이 티가 나지 않아 힘들 수 있다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxmcf-o14",
+      "text": "버디 활동을 주 1시간까지 업무 시간으로 인정하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqtaxmcf-o15",
+      "text": "공지 문구를 언제쯤 내보낼 수 있느냐는 질문이 있었어요.",
+      "kind": "QUESTION",
+      "evidenceSeqs": [
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqtaxm87-t6",
+      "task": "버디 활동은 주 「1시간」까지 업무 시간으로 인정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqtaxm87-t7",
+      "task": "팀장님들께 버디 시간 인정 공지를 해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       25
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqtaxm87-t8",
+      "task": "인사팀과 공지 문구를 맞춰야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       27
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

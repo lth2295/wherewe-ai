@@ -1,0 +1,10 @@
+{
+ "meeting": "C2",
+ "usage": {
+  "calls": 28,
+  "input_tokens": 31485,
+  "output_tokens": 10871,
+  "costUSD": 0.00858
+ },
+ "errors": 0
+}

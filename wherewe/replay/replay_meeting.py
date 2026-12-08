@@ -77,6 +77,15 @@ def main():
 
     from server.publisher import Publisher
     from server.service import Registry, cfg_from_env
+    import meeting_summary            # 팀 코드는 summary/ 를 경로에 넣고 이 이름으로 부른다 (summary.meeting_summary 는 다른 사본)
+
+    usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+
+    def count_usage(provider, model, task, tin, tout):      # 팀 코드의 토큰 연결점 (server/main.py 와 같은 자리)
+        usage["calls"] += 1
+        usage["input_tokens"] += tin
+        usage["output_tokens"] += tout
+    meeting_summary.USAGE_HOOK = count_usage
 
     out = Path(a.out) / a.meeting
     out.mkdir(parents=True, exist_ok=True)
@@ -113,13 +122,14 @@ def main():
         json.dump(max(boards, key=lambda b: b.get("version", 0)), open(out / "final_board.json", "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
     st = reg.status(str(mid))
+    st["usage"] = dict(usage, costUSD=round(usage["input_tokens"] * 0.10 / 1e6 + usage["output_tokens"] * 0.50 / 1e6, 5))
     json.dump(st, open(out / "status.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     kinds = {}
     for g in got:
         kinds[g["url"]] = kinds.get(g["url"], 0) + 1
     print(f"줄 {len(lines)}개, 묶음 {len(batches(mid, lines))}개 재생. 받은 PUT: {kinds}")
     print(f"저장: {out}")
-    for k in ("llmCalls", "errors", "agendaClassification", "agendaSummary", "agendaStatus", "agendaOpinions", "agendaTodos", "agendaOffTopic"):
+    for k in ("usage", "llmCalls", "errors", "agendaClassification", "agendaSummary", "agendaStatus", "agendaOpinions", "agendaTodos", "agendaOffTopic"):
         print(" ", k, json.dumps(st.get(k), ensure_ascii=False, default=str)[:300])
 
 

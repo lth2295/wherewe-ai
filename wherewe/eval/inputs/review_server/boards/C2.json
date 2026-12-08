@@ -1,0 +1,477 @@
+{
+ "version": 1796736622695,
+ "basedOnSeq": 24,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqjalb17-4",
+     "text": "모집 글을 올리기 전부터 문의가 「서른 곳」 넘게 왔음(30곳으로 읽힘). 잔디광장은 천막 하나에 「3미터」씩 잡으면 「스물네 칸」까지 나온다고 했고(24칸으로 읽힘), 셀러를 「24팀」으로 늘리자는 제안에 이어 「24팀」까지 받는 걸로 바꾸겠다는 말이 나옴(24팀으로 읽힘).",
+     "evidenceSeqs": [
+      6,
+      7,
+      8,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqjalbb2-o1",
+     "text": "셀러를 「24팀」으로 늘리자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o2",
+     "text": "모집 글을 올리기 전인데도 문의가 「서른 곳」 넘게 왔고, 잔디광장에는 천막 하나에 「3미터」씩 잡으면 「스물네 칸」까지 나온다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqjalb76-t1",
+     "task": "셀러를 「24」팀까지 받는 걸로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     8,
+     9
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "셀러 모집 팀 수를 24팀으로 늘리기로 했어요.",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqjalb17-5",
+     "text": "신청이 많을 때 선착순으로 하면 비슷한 품목이 몰릴 수 있고, 옆 동네는 「절반이 옷이었대요」(50%로 읽힘)라는 사례가 나옴. 수공예와 중고 물품, 먹거리를 골고루 섞어야 구경하는 재미가 있으며, 신청서를 받아 품목을 보고 고르는 방식이 언급되고 그게 낫겠다는 의견이 나옴.",
+     "evidenceSeqs": [
+      12,
+      13,
+      14,
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalb17-6",
+     "text": "신청서에 품목과 사진을 적는 칸을 넣어야겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalb17-7",
+     "text": "신청서 양식은 「제가 만들게요」라고 했고, 「이번 주 일요일까지요」라는 일정이 언급됨.",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqjalbb2-o8",
+     "text": "선착순으로 하면 비슷한 품목만 몰릴 수 있다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o9",
+     "text": "옆 동네는 「절반」이 옷이었다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o10",
+     "text": "수공예와 중고 물품, 먹거리를 골고루 섞어야 한다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o11",
+     "text": "품목을 골고루 섞으면 구경하는 재미가 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o12",
+     "text": "선착순 대신 신청서를 받아 품목을 보고 고르자는 제안이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqjalbb2-o13",
+     "text": "신청서에 품목과 사진을 적는 칸을 넣자는 제안이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqjalb76-t4",
+     "task": "신청서를 받아 품목을 보고 셀러를 골라야 해요",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqjalb76-t5",
+     "task": "신청서에 품목과 사진 칸을 넣어 양식을 만들어야 해요",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "이번 주 일요일까지",
+     "evidenceSeqs": [
+      17,
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "신청서를 받아 품목을 보고 셀러를 고르기로 했어요.",
+     "evidenceSeqs": [
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      8,
+      9
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "셀러 모집 팀 수를 24팀으로 늘리기로 했어요.",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqjalb17-4",
+      "text": "모집 글을 올리기 전부터 문의가 「서른 곳」 넘게 왔음(30곳으로 읽힘). 잔디광장은 천막 하나에 「3미터」씩 잡으면 「스물네 칸」까지 나온다고 했고(24칸으로 읽힘), 셀러를 「24팀」으로 늘리자는 제안에 이어 「24팀」까지 받는 걸로 바꾸겠다는 말이 나옴(24팀으로 읽힘).",
+      "evidenceSeqs": [
+       6,
+       7,
+       8,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqjalbb2-o1",
+      "text": "셀러를 「24팀」으로 늘리자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o2",
+      "text": "모집 글을 올리기 전인데도 문의가 「서른 곳」 넘게 왔고, 잔디광장에는 천막 하나에 「3미터」씩 잡으면 「스물네 칸」까지 나온다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqjalb76-t1",
+      "task": "셀러를 「24」팀까지 받는 걸로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "신청서를 받아 품목을 보고 셀러를 고르기로 했어요.",
+      "evidenceSeqs": [
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqjalb17-5",
+      "text": "신청이 많을 때 선착순으로 하면 비슷한 품목이 몰릴 수 있고, 옆 동네는 「절반이 옷이었대요」(50%로 읽힘)라는 사례가 나옴. 수공예와 중고 물품, 먹거리를 골고루 섞어야 구경하는 재미가 있으며, 신청서를 받아 품목을 보고 고르는 방식이 언급되고 그게 낫겠다는 의견이 나옴.",
+      "evidenceSeqs": [
+       12,
+       13,
+       14,
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalb17-6",
+      "text": "신청서에 품목과 사진을 적는 칸을 넣어야겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalb17-7",
+      "text": "신청서 양식은 「제가 만들게요」라고 했고, 「이번 주 일요일까지요」라는 일정이 언급됨.",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqjalbb2-o8",
+      "text": "선착순으로 하면 비슷한 품목만 몰릴 수 있다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o9",
+      "text": "옆 동네는 「절반」이 옷이었다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o10",
+      "text": "수공예와 중고 물품, 먹거리를 골고루 섞어야 한다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o11",
+      "text": "품목을 골고루 섞으면 구경하는 재미가 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o12",
+      "text": "선착순 대신 신청서를 받아 품목을 보고 고르자는 제안이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqjalbb2-o13",
+      "text": "신청서에 품목과 사진을 적는 칸을 넣자는 제안이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqjalb76-t4",
+      "task": "신청서를 받아 품목을 보고 셀러를 골라야 해요",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqjalb76-t5",
+      "task": "신청서에 품목과 사진 칸을 넣어 양식을 만들어야 해요",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "이번 주 일요일까지",
+      "evidenceSeqs": [
+       17,
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+ "meeting": "D4",
+ "source": "out/agent1/D4/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8456,
+  "output_tokens": 7941,
+  "costUSD": 0.00482
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "실습 과제를 빼고 2주 차부터 팀 코드 리뷰에 참여하는 방식으로 바꾸는 일은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "방식을 바꾸는 할 일로 보이며, 이후 담당자가 언급되지 않았어요.",
+   "itemId": "todo@6",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 7
+  },
+  {
+   "kind": "conflict",
+   "text": "실습 과제를 빼고 2주 차부터 팀 코드 리뷰에 참여하기로 바꾼다는 발언이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "지난 회의록은 2주 차에 실습 과제를 넣는다고 했어요.",
+   "itemId": "scan@6",
+   "pastRef": "2주 차에 실습 과제를 넣는다",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 5주로 줄이는 작업의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    11,
+    13
+   ],
+   "reason": "5주로 줄이고 일정표를 고치는 작업이 언급됐지만 기한은 나오지 않았어요.",
+   "itemId": "todo@11",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 13
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "일정표를 5주로 수정하는 일의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "일정표를 다시 고치겠다는 할 일은 있지만 담당과 기한이 언급되지 않았어요.",
+   "itemId": "todo@13",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 13
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 5주로 줄이는 일의 기한이 발언과 보드에 없습니다.",
+   "evidenceSeqs": [
+    11
+   ],
+   "reason": "기한이 발언과 보드에 모두 없습니다.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "코드 리뷰 참여 안내 작성의 담당자가 없어 보여요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "작성 기한은 있지만 담당자가 발언과 보드에 없습니다.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "held": []
+}

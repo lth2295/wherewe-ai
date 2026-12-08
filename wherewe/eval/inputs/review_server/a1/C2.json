@@ -1,0 +1,88 @@
+{
+ "meeting": "C2",
+ "source": "out/agent1/C2/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10429,
+  "output_tokens": 8231,
+  "costUSD": 0.00516
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "예산 자료 수령의 담당자가 발언에 없어요.",
+   "evidenceSeqs": [
+    4
+   ],
+   "reason": "예산 자료를 아직 받지 못했고 다음 주에 받을 예정이라고 했지만 담당자가 없어요.",
+   "itemId": "scan@4",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "셀러 모집 인원은 지난 회의록의 20팀과 달라 보여요.",
+   "evidenceSeqs": [
+    8,
+    11
+   ],
+   "reason": "새 발언에서 셀러 모집 인원을 24팀으로 바꾸겠다고 했어요.",
+   "itemId": "scan@7",
+   "pastRef": "셀러는 20팀까지 받는다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "수공예·중고 물품·먹거리를 골고루 섞는 일은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    14
+   ],
+   "reason": "골고루 섞어야 한다는 실행 과제지만 담당과 기한이 뒤에서 나오지 않았어요.",
+   "itemId": "todo@14",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 16
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신청서에 품목과 사진 칸을 넣는 할 일에 담당과 기한이 없습니다.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "발언에 나온 새 할 일이며 보드에 등록되어 있지 않습니다.",
+   "itemId": "scan@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "장소와 이름이 정해진 뒤 홍보를 진행할 담당과 기한이 없습니다.",
+   "evidenceSeqs": [
+    27,
+    28
+   ],
+   "reason": "홍보 진행은 할 일로 언급됐지만 담당·기한이 없고 보드에도 없습니다.",
+   "itemId": "scan@27",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "held": []
+}

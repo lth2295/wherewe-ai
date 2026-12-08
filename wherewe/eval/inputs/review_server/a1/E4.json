@@ -1,0 +1,57 @@
+{
+ "meeting": "E4",
+ "source": "out/agent1/E4/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8967,
+  "output_tokens": 5017,
+  "costUSD": 0.00341
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플을 언제 팔지 정하는 할 일에 담당자와 기한이 없습니다.",
+   "evidenceSeqs": [
+    5
+   ],
+   "reason": "발언과 보드에 담당자·기한이 없습니다.",
+   "itemId": "scan@5",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "겨울 음료 가격을 6천 원으로 돌린다는 발언이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "지난 회의록에는 겨울 음료 가격을 6천5백 원으로 바꾼다고 기록돼 있어요.",
+   "itemId": "scan@10",
+   "pastRef": "겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "계산대 가격 POP를 6천 원으로 바꾸는 일의 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "발언에 담당자가 없고 보드에도 해당 할 일이 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "held": []
+}

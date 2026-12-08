@@ -1,0 +1,735 @@
+{
+ "version": 1796736516390,
+ "basedOnSeq": 29,
+ "currentAgendaId": 3,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqfx8mc8-1",
+     "text": "「12월 둘째 주 토요일」은 김장이 끝나고 연말 선물을 사려는 사람이 많을 때라는 이유로 제안됐고, 셋째 주는 연말 모임이 많아 사람이 덜 올 거라는 말이 나옴. 이어 「12월 12일 토요일」로 하겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      4,
+      5,
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqfx8m6e-o1",
+     "text": "12월 둘째 주 토요일에 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o2",
+     "text": "김장이 끝나고 연말 선물을 사려는 사람이 많을 때라는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o3",
+     "text": "셋째 주에는 연말 모임이 많아 사람이 덜 올 거라는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o4",
+     "text": "12월 12일 토요일을 날짜로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     7
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "플리마켓 날짜는 12월 12일 토요일로 정했어요.",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqfx8mc8-6",
+     "text": "근린공원 잔디광장이 제일 넓고 구청에 신청하면 무료라는 설명이 나왔으며, 주차는 불편하지만 걸어오는 동네 사람 위주라 괜찮다는 의견과 「그럼 장소는 근린공원 잔디광장으로 해요」라는 말이 나옴.",
+     "evidenceSeqs": [
+      11,
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8mc8-7",
+     "text": "구청에 공원 사용 허가를 어떻게 받는지 물어봐야 한다는 말이 나왔고, 「그건 제가 할게요」라며 「다음 주 수요일까지요」라는 일정이 언급됨.",
+     "evidenceSeqs": [
+      27,
+      28
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqfx8m6e-o12",
+     "text": "근린공원 잔디광장을 장소로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o13",
+     "text": "근린공원 잔디광장이 가장 넓고 구청에 신청하면 무료라는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o14",
+     "text": "동네 사람들이 주로 걸어올 것 같아서 주차가 불편해도 괜찮을 것 같다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqfx8mb3-t3",
+     "task": "구청에 공원 사용 허가를 받는 방법을 물어봐야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 수요일까지",
+     "evidenceSeqs": [
+      27,
+      28
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     13,
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "플리마켓 장소는 근린공원 잔디광장으로 정했어요.",
+     "evidenceSeqs": [
+      11,
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqfx8mc8-8",
+     "text": "처음이라 너무 많으면 관리가 힘들다는 이유로 「스무 팀 정도요」라는 의견이 나왔고, 셀러는 「20팀까지」 받겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8mc8-9",
+     "text": "셀러 모집 글 초안을 써 보겠다는 말과 「월요일까지요」라는 기한이 나옴.",
+     "evidenceSeqs": [
+      29
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqfx8m6e-o10",
+     "text": "셀러를 「스무 팀 정도」까지 받자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o11",
+     "text": "처음이라 셀러가 너무 많으면 관리가 힘들다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqfx8mb3-t4",
+     "task": "셀러를 「20팀」까지 받아야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxeqfx8mb3-t5",
+     "task": "셀러 모집 글 초안을 써야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "월요일까지",
+     "evidenceSeqs": [
+      29
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     16,
+     17,
+     18
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "셀러는 스무 팀까지 받기로 했어요.",
+     "evidenceSeqs": [
+      16,
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 4,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxeqfx8mc8-5",
+     "text": "참가비를 받는지 질문이 나왔고, 조금이라도 받으면 신청 후 오지 않는 사람이 줄며 만 원은 부담이 크지 않다는 의견이 나옴.",
+     "evidenceSeqs": [
+      19,
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxeqfx8m6e-o8",
+     "text": "셀러 참가비를 팀당 「만 원」으로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxeqfx8m6e-o9",
+     "text": "참가비를 조금이라도 받으면 신청해 놓고 오지 않는 사람이 줄고, 「만 원」은 부담이 크지 않다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxeqfx8mb3-t2",
+     "task": "셀러 참가비를 팀당 「만 원」으로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     22,
+     23
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 41,
+     "status": "DECIDED",
+     "decisionText": "셀러 참가비는 팀당 「만 원」으로 정했어요.",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "플리마켓 날짜는 12월 12일 토요일로 정했어요.",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqfx8mc8-1",
+      "text": "「12월 둘째 주 토요일」은 김장이 끝나고 연말 선물을 사려는 사람이 많을 때라는 이유로 제안됐고, 셋째 주는 연말 모임이 많아 사람이 덜 올 거라는 말이 나옴. 이어 「12월 12일 토요일」로 하겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       4,
+       5,
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqfx8m6e-o1",
+      "text": "12월 둘째 주 토요일에 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o2",
+      "text": "김장이 끝나고 연말 선물을 사려는 사람이 많을 때라는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o3",
+      "text": "셋째 주에는 연말 모임이 많아 사람이 덜 올 거라는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o4",
+      "text": "12월 12일 토요일을 날짜로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": []
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      13,
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "플리마켓 장소는 근린공원 잔디광장으로 정했어요.",
+      "evidenceSeqs": [
+       11,
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqfx8mc8-6",
+      "text": "근린공원 잔디광장이 제일 넓고 구청에 신청하면 무료라는 설명이 나왔으며, 주차는 불편하지만 걸어오는 동네 사람 위주라 괜찮다는 의견과 「그럼 장소는 근린공원 잔디광장으로 해요」라는 말이 나옴.",
+      "evidenceSeqs": [
+       11,
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8mc8-7",
+      "text": "구청에 공원 사용 허가를 어떻게 받는지 물어봐야 한다는 말이 나왔고, 「그건 제가 할게요」라며 「다음 주 수요일까지요」라는 일정이 언급됨.",
+      "evidenceSeqs": [
+       27,
+       28
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqfx8m6e-o12",
+      "text": "근린공원 잔디광장을 장소로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o13",
+      "text": "근린공원 잔디광장이 가장 넓고 구청에 신청하면 무료라는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o14",
+      "text": "동네 사람들이 주로 걸어올 것 같아서 주차가 불편해도 괜찮을 것 같다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqfx8mb3-t3",
+      "task": "구청에 공원 사용 허가를 받는 방법을 물어봐야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 수요일까지",
+      "evidenceSeqs": [
+       27,
+       28
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      16,
+      17,
+      18
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "셀러는 스무 팀까지 받기로 했어요.",
+      "evidenceSeqs": [
+       16,
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqfx8mc8-8",
+      "text": "처음이라 너무 많으면 관리가 힘들다는 이유로 「스무 팀 정도요」라는 의견이 나왔고, 셀러는 「20팀까지」 받겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8mc8-9",
+      "text": "셀러 모집 글 초안을 써 보겠다는 말과 「월요일까지요」라는 기한이 나옴.",
+      "evidenceSeqs": [
+       29
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqfx8m6e-o10",
+      "text": "셀러를 「스무 팀 정도」까지 받자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o11",
+      "text": "처음이라 셀러가 너무 많으면 관리가 힘들다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqfx8mb3-t4",
+      "task": "셀러를 「20팀」까지 받아야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxeqfx8mb3-t5",
+      "task": "셀러 모집 글 초안을 써야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "월요일까지",
+      "evidenceSeqs": [
+       29
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 4,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      22,
+      23
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 41,
+      "status": "DECIDED",
+      "decisionText": "셀러 참가비는 팀당 「만 원」으로 정했어요.",
+      "evidenceSeqs": [
+       22,
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxeqfx8mc8-5",
+      "text": "참가비를 받는지 질문이 나왔고, 조금이라도 받으면 신청 후 오지 않는 사람이 줄며 만 원은 부담이 크지 않다는 의견이 나옴.",
+      "evidenceSeqs": [
+       19,
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxeqfx8m6e-o8",
+      "text": "셀러 참가비를 팀당 「만 원」으로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxeqfx8m6e-o9",
+      "text": "참가비를 조금이라도 받으면 신청해 놓고 오지 않는 사람이 줄고, 「만 원」은 부담이 크지 않다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxeqfx8mb3-t2",
+      "task": "셀러 참가비를 팀당 「만 원」으로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}
