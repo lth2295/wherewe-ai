@@ -196,6 +196,17 @@ assert len(items) == 1 and items[0]["runId"] == r1["runId"] and items[0]["eviden
 r2 = cl.post(f"/wherewe/meetings/{mid}/review/run").json()
 items = cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"]
 assert len(items) == 1 and items[0]["runId"] == r2["runId"], "확인 목록은 덮어쓴다 (쌓이지 않음)"
+it = items[0]["id"]
+assert items[0]["checked"] is False and items[0]["resolution"] is None
+r = cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": True, "resolution": "바뀐 결정이에요"})
+assert r.status_code == 200 and r.json()["checked"] is True and r.json()["resolution"] == "바뀐 결정이에요", r.text
+assert cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"][0]["checked"] is True, "확인 표시는 남는다"
+r = cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": False, "resolution": "고칠게요"})
+assert r.json()["checked"] is False and r.json()["resolution"] is None, "끄면 고른 버튼도 지운다"
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": "yes"}).status_code == 400
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": True, "resolution": "가" * 41}).status_code == 400
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/99999", json={"checked": True}).status_code == 404
+assert cl.put(f"/wherewe/meetings/{empty}/review-items/{it}", json={"checked": True}).status_code == 404, "다른 회의의 항목은 못 고친다"
 r3 = cl.post(f"/wherewe/meetings/{empty}/review/run")
 assert r3.status_code == 200 and cl.get(f"/wherewe/meetings/{empty}/review-items").json()["items"][0]["evidenceSeqs"] == []
 

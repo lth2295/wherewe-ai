@@ -121,6 +121,20 @@ def parse_agendas(body):
     return out
 
 
+def parse_carry_over(body):
+    """회의 준비에서 고른 앞 회의 할 일: {"meetingId": 앞 회의 id, "done": [끝남으로 고른 할 일 글]}. 없으면 None."""
+    v = body.get("carryOver")
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        raise InvalidInput("carryOver 는 객체여야 함")
+    mid = int_field(v, "meetingId")
+    done = v.get("done") if v.get("done") is not None else []
+    if not isinstance(done, list) or len(done) > 200 or not all(isinstance(x, str) and 0 < len(x) <= 500 for x in done):
+        raise InvalidInput("carryOver.done 은 할 일 글(1~500자) 목록이어야 함 (200개까지)")
+    return {"meetingId": mid, "done": done}
+
+
 def _opt_text(d, key, limit):
     v = d.get(key)
     if v is None:
@@ -233,6 +247,7 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
         series = text_field(body, "series", 100, required=False)
         host = text_field(body, "host", 100, required=False)
         agendas = parse_agendas(body)
+        carry_over = parse_carry_over(body)
         date = None
         if body.get("meetingDate") is not None:
             try:
@@ -240,9 +255,20 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
             except ValueError:
                 raise InvalidInput("meetingDate 는 YYYY-MM-DD 형식이어야 함")
         with pool.connection() as conn:
-            m = store.create_meeting(conn, title, series, date, host=host, agendas=agendas)
+            m = store.create_meeting(conn, title, series, date, host=host, agendas=agendas, carry_over=carry_over)
         log.info("회의 만들기 meeting=%s", m["id"])
         return m
+
+    @router.get("/wherewe/previous-todos", tags=["회의"])
+    @guarded
+    def get_previous_todos(series: str = ""):
+        """회의 준비(A4)에서 보여 줄 앞 회의 할 일: 그 모임의 가장 나중 회의 (확정 회의록이 있으면 회의록, 없으면 마지막 보드)."""
+        series = series.strip()
+        if not series or len(series) > 100:
+            raise InvalidInput("series 가 필요함 (100자까지)")
+        with pool.connection() as conn:
+            prev = store.latest_series_todos(conn, series)
+        return prev or {"meetingId": None, "title": None, "source": None, "todos": []}
 
     @router.get("/wherewe/meetings", tags=["회의"])
     @guarded
@@ -450,6 +476,22 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
             if meeting_or_none(conn, mid) is None:
                 return not_found("알 수 없는 회의")
             return {"items": store.list_review(conn, mid)}
+
+    @router.put("/wherewe/meetings/{meeting_id}/review-items/{item_id}", tags=["② 마무리 확인"])
+    @guarded
+    def check_review_item(meeting_id: str, item_id: str, body: Any = Body(...)):
+        """확인 목록 한 줄을 사람이 확인했다고 표시한다 (A8). resolution 은 고른 버튼 이름 (예: 바뀐 결정이에요). 확정은 하지 않는다."""
+        mid = path_id(meeting_id, "meetingId")
+        iid = path_id(item_id, "itemId")
+        body = need_dict(body)
+        if not isinstance(body.get("checked"), bool):
+            raise InvalidInput("checked 는 true/false 여야 함")
+        resolution = text_field(body, "resolution", 40, required=False)
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            row = store.check_review(conn, mid, iid, body["checked"], resolution)
+        return row if row else not_found("알 수 없는 확인 항목")
 
     @router.put("/wherewe/meetings/{meeting_id}/minutes-doc", tags=["회의"])
     @guarded
