@@ -40,4 +40,19 @@ assert answer3(Junk(), "q", "", lines, hits)["status"] == "not_found"
 txt = {"meeting": {"text": "30명으로 하자는 제안이 나왔어요 [회1]", "cites": ["회1"]}, "past": {"text": "20명이에요 [지1]", "cites": ["[지1]"]}, "general": {"text": ""}}
 r = answer3(One(txt), "q", "", lines, hits)
 assert r["status"] == "answered" and r["meeting"]["cites"] == [1] and r["past"]["cites"] == [1], r
-print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단)")
+
+# 날짜 표기: 팀 회의록 조각은 기한을 2026-11-11 로 쓴다. 답이 "11월 11일까지"·"2026-11-11까지"여도 근거가 있다 (답변 평가에서 찾은 결함)
+team_hits = [{"title": "플리마켓 둘째 회의 (2026-11-12)", "text": "구청에 공원 사용 허가 방법 문의 (현우, 2026-11-11)"}]
+for say in ["현우가 11월 11일까지 맡았어요 [지1]", "현우가 2026-11-11까지예요 [지1]", "기한은 2026-11-11로 적혀 있어요 [지1]",
+            "11월 12일 회의에서 현우가 맡았어요 [지1]"]:
+    r = answer3(One({"meeting": None, "past": {"text": say, "cites": [1]}, "general": None}), "q", "", lines, team_hits)
+    assert r["status"] == "answered", (say, r["notes"])
+# 그래도 근거에 없는 날짜·숫자는 버린다
+for say in ["현우가 11월 13일까지 맡았어요 [지1]", "현우가 2026-11-21까지예요 [지1]", "11월 26일 회의에서 정했어요 [지1]", "3명이 맡았어요 [지1]",
+            "기한은 1로 적혀 있어요 [지1]"]:
+    r = answer3(One({"meeting": None, "past": {"text": say, "cites": [1]}, "general": None}), "q", "", lines, team_hits)
+    assert r["status"] == "not_found" and "근거 글에 없는 말" in r["notes"][0], (say, r)
+# 단위는 글자 그대로: 근거 "20명" 에 "20개" 는 없다
+r = answer3(One({"meeting": None, "past": {"text": "20개로 정했어요 [지1]", "cites": [1]}, "general": None}), "q", "", lines, hits)
+assert r["status"] == "not_found", r
+print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기)")

@@ -78,7 +78,7 @@ def check_answer(raw, lines, past_hits):
     seqmap = {u["seq"]: u["text"] for u in lines}
     meeting, n1 = _check(obj.get("meeting"), set(seqmap), lambda cs: " ".join(seqmap[c] for c in cs), "회")
     past, n2 = _check(obj.get("past"), set(range(1, len(past_hits) + 1)),
-                      lambda cs: " ".join(past_hits[c - 1].get("text", "") for c in cs), "지")
+                      lambda cs: " ".join(f"{past_hits[c - 1].get('title', '')} {past_hits[c - 1].get('text', '')}" for c in cs), "지")   # 제목(회의 이름·날짜)도 모델에 보인 근거다
     g = (obj.get("general") or {}).get("text", "").strip()
     general = {"text": g, "mark": GENERAL_MARK} if g else None
     notes = [f"{k} 칸을 버림: {n}" for k, n in (("meeting", n1), ("past", n2)) if n]

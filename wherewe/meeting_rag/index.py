@@ -91,16 +91,21 @@ def index_meeting(conn, emb, workspace_id: int, meeting_id: int, day: date, unit
     return len(units)
 
 
-def link_reports(conn, workspace_id: int, meetings: list[tuple[int, list[dict]]], linker) -> int:
+def link_reports(conn, workspace_id: int, meetings: list[tuple[int, list[dict]]], linker, start: int | None = None) -> int:
     """회의 순서대로 [(meeting_id, 발언 목록)]. k 번째 회의의 발언과 그 앞 회의들의 할 일을 linker(LLM)로 잇는다.
-    이 워크스페이스의 보고 연결을 지우고 새로 만든다. 만든 연결 수."""
+    start 가 없으면 이 워크스페이스의 보고 연결을 지우고 새로 만든다 (평가기).
+    start 가 있으면 meetings[start:] 회의로 들어가는 보고 연결만 지우고 그 회의들만 잇는다 (서버: 모임 하나, 새로 색인한 회의부터).
+    만든 연결 수."""
     from .links import PROMPT_ID
     from .units import kdate
-    conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = 'report'", (workspace_id,))
+    if start is None:
+        conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = 'report'", (workspace_id,))
+    else:
+        _unlink_into(conn, workspace_id, "report", [mid for mid, _ in meetings[start:]])
     todos, n = [], 0
-    for mid, utts in meetings:
+    for k, (mid, utts) in enumerate(meetings):
         talk = _talk_ids(conn, workspace_id, mid)
-        for ln in linker(todos, utts):
+        for ln in (linker(todos, utts) if start is None or k >= start else []):
             for r, u in enumerate(x for x in ln.utterances if x in talk):     # 맞장구처럼 색인 안 된 발언은 건너뛴다
                 n += _link(conn, workspace_id, "report", int(ln.src), talk[u], ln.status, r, PROMPT_ID)
         for uid, text, day in conn.execute(
@@ -111,23 +116,34 @@ def link_reports(conn, workspace_id: int, meetings: list[tuple[int, list[dict]]]
     return n
 
 
-def link_supersede(conn, workspace_id: int, meeting_ids: list[int], linker) -> int:
+def link_supersede(conn, workspace_id: int, meeting_ids: list[int], linker, start: int | None = None) -> int:
     """회의 순서대로 meeting_ids. k 번째 회의의 결정과 그 앞 회의들의 결정·할 일을 linker(LLM)로 잇는다.
-    from = 바뀐 지난 단위, to = 바꾼 이번 결정. 이 워크스페이스의 바뀜 연결을 지우고 새로 만든다. 만든 연결 수."""
+    from = 바뀐 지난 단위, to = 바꾼 이번 결정. start 는 link_reports 와 같다. 만든 연결 수."""
     from .links import SUPERSEDE_PROMPT_ID
     from .units import kdate
-    conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = 'supersede'", (workspace_id,))
+    if start is None:
+        conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = 'supersede'", (workspace_id,))
+    else:
+        _unlink_into(conn, workspace_id, "supersede", list(meeting_ids[start:]))
     earlier, n = [], 0
-    for mid in meeting_ids:
+    for k, mid in enumerate(meeting_ids):
         rows = conn.execute("SELECT id, kind, text, meeting_date FROM wherewe_rag_units WHERE workspace_id = %s AND meeting_id = %s "
                             "AND kind IN (%s, %s) ORDER BY id", (workspace_id, mid, DECISION, TODO)).fetchall()
         decs = [(str(uid), _bare(text)) for uid, kind, text, _ in rows if kind == DECISION]
-        for ln in linker(earlier, decs):
+        for ln in (linker(earlier, decs) if start is None or k >= start else []):
             for old in ln.utterances:
                 n += _link(conn, workspace_id, "supersede", int(old), int(ln.src), None, 0, SUPERSEDE_PROMPT_ID)
         earlier += [(str(uid), f"{'결정' if kind == DECISION else '할 일'}: {_bare(text)} ({kdate(day)} 회의)")
                     for uid, kind, text, day in rows]
     return n
+
+
+def _unlink_into(conn, workspace_id: int, kind: str, meeting_ids: list[int]):
+    """meeting_ids 회의의 단위로 들어가는(to) kind 연결을 지운다"""
+    if meeting_ids:
+        conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = %s AND to_unit_id IN "
+                     "(SELECT id FROM wherewe_rag_units WHERE workspace_id = %s AND meeting_id = ANY(%s))",
+                     (workspace_id, kind, workspace_id, meeting_ids))
 
 
 def _bare(text: str) -> str:
