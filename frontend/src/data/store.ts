@@ -1,10 +1,15 @@
-// 가짜 저장소. 브라우저 localStorage 에 두고 탭끼리 나눠 쓴다.
+// 화면 저장소. 브라우저 localStorage 에 두고 탭끼리 나눠 쓴다.
 // 진행자 탭에서 회의를 시작하면 참석자·공용 보드 탭도 storage 이벤트로 같은 상태를 본다.
-// 진짜 서버를 붙일 때는 이 파일의 함수들을 API 호출로 바꾸면 된다.
+// WhereWe 서버가 켜져 있으면 새로 만든 회의는 서버로 진행한다 (아래 "서버와 주고받기").
+//   대본 줄 → 발언 저장 + 팀 서버 줄 묶음, 안건 보드·① 알림·② 확인 목록 ← 서버, 질문 → POST /wherewe/ask
+// 서버가 꺼져 있거나 서버 없이 만든 회의는 예전처럼 대본에 붙은 가짜 결과로 돈다.
+// 로그인·회의록 편집·양식은 서버에 아직 API 가 없어 계속 이 저장소에만 둔다.
 
 import { useSyncExternalStore } from 'react'
 import { SCRIPT, PAST_SOURCE } from './script'
-import type { Agenda, DB, Live, Meeting, MinutesSection, QA, Role, Template, User } from './types'
+import { api, ApiError } from './api'
+import { alertsToNotices, answerToQA, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
+import type { Agenda, DB, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
 import { MISC } from './types'
 
 const KEY = 'wherewe-demo-v1'
@@ -127,6 +132,8 @@ export function resetDemo(empty = false) {
 }
 
 // ---------- 회의 ----------
+const newLink = (): ServerLink => ({ id: null, started: false, sent: 0, ended: false, settled: false, boardVersion: null, error: null })
+
 export function createMeeting(title: string, agendas: string[], host: string): string {
   const id = `m-${uid()}`
   update((db) => {
@@ -135,6 +142,7 @@ export function createMeeting(title: string, agendas: string[], host: string): s
       agendas: agendas.map((t) => ({ id: `a-${uid()}`, title: t })),
       status: 'new', minutes: 'none', startedAt: null, endedAt: null, utterances: [], live: emptyLive(), doc: null,
       templateName: db.template?.name ?? '기본 양식',
+      ...(serverOn ? { server: newLink() } : {}), // 서버 번호는 대본을 트는 탭이 받아 온다 (syncServer)
     })
   })
   return id
@@ -200,13 +208,17 @@ function takeDriver(): boolean {
 
 export function tick() {
   const running = cache.meetings.filter((m) => m.status === 'running' && m.live.step < SCRIPT.length)
-  if (!running.length || !takeDriver()) return
-  update((db) => {
-    for (const r of running) {
-      const m = db.meetings.find((x) => x.id === r.id)
-      if (m) playLine(m)
-    }
-  })
+  const toSync = serverOn && cache.meetings.some(needsSync)
+  if ((!running.length && !toSync) || !takeDriver()) return
+  if (running.length) {
+    update((db) => {
+      for (const r of running) {
+        const m = db.meetings.find((x) => x.id === r.id)
+        if (m) playLine(m)
+      }
+    })
+  }
+  if (toSync) void syncServer()
 }
 
 function playLine(m: Meeting) {
@@ -219,6 +231,10 @@ function playLine(m: Meeting) {
   if (line.markDone !== undefined) {
     const doneId = agendaIdOf(m, line.markDone)
     if (doneId !== MISC && !live.done.includes(doneId)) live.done.push(doneId)
+  }
+  if (m.server) { // 서버 회의: 결정·알림·요약은 대본이 아니라 서버가 낸다
+    live.step += 1
+    return
   }
   if (line.decision) {
     const main = line.decision.main ?? seq
@@ -332,10 +348,14 @@ export function blankCount(doc: MinutesSection[] | null): number {
 export const saveTemplate = (t: Template) => update((db) => { db.template = t })
 
 // ---------- 더 물어보기 (세 칸 답변) ----------
-// 진짜는 POST /wherewe/ask. 지금은 대본에 맞춘 가짜 답을 낸다.
+// 서버 회의는 POST /wherewe/ask. 아니면 대본에 맞춘 가짜 답을 낸다.
 export function ask(meetingId: string, question: string, quote?: string) {
   const m = cache.meetings.find((x) => x.id === meetingId)
   if (!m) return
+  if (m.server?.id) {
+    void askServer(meetingId, m.server.id, question, quote)
+    return
+  }
   const said = (n: number) => m.utterances.some((u) => u.seq === n)
   const q = `${quote ?? ''} ${question}`
   const qa: QA = { id: uid(), question, quote }
@@ -374,5 +394,146 @@ export function ask(meetingId: string, question: string, quote?: string) {
   }
   update((db) => {
     db.chats[meetingId] = [...(db.chats[meetingId] ?? []), qa]
+  })
+}
+
+const putQA = (meetingId: string, qa: QA) =>
+  update((db) => {
+    const list = db.chats[meetingId] ?? []
+    const i = list.findIndex((x) => x.id === qa.id)
+    db.chats[meetingId] = i < 0 ? [...list, qa] : list.map((x) => (x.id === qa.id ? qa : x))
+  })
+
+async function askServer(meetingId: string, serverId: number, question: string, quote?: string) {
+  const qa: QA = { id: uid(), question, quote, pending: true }
+  putQA(meetingId, qa)
+  try {
+    const full = quote ? `「${quote}」 ${question}` : question
+    const { answerId } = await api.ask(full, serverId)
+    putQA(meetingId, answerToQA(qa, await api.answer(answerId)))
+  } catch (e) {
+    putQA(meetingId, { ...qa, pending: false, meeting: { text: `답을 받지 못했어요 (${errText(e)})` } })
+  }
+}
+
+// ---------- 서버와 주고받기 ----------
+// 대본을 트는 탭(driver) 하나만 서버와 주고받는다. 어디까지 보냈는지는 회의 안(server)에 두어 탭이 바뀌어도 이어진다.
+let serverOn = false
+let syncing = false
+const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수
+const SETTLE_LIMIT_MS = 90_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다
+const REVIEW_POLL_MS = 180_000 // 종료 뒤 ② 확인 목록을 기다리는 시간
+
+export const useServerOn = () => useSyncExternalStore(subscribe, () => serverOn)
+
+async function checkServer() {
+  try {
+    await api.listMeetings()
+    if (!serverOn) { serverOn = true; emit() }
+  } catch {
+    if (serverOn) { serverOn = false; emit() }
+  }
+}
+void checkServer()
+setInterval(() => { if (!serverOn) void checkServer() }, 5000)
+
+function needsSync(m: Meeting): boolean {
+  const s = m.server
+  if (!s || m.minutes === 'confirmed') return false
+  if (m.status !== 'ended') return true
+  return !s.settled || (m.endedAt !== null && Date.now() - m.endedAt < REVIEW_POLL_MS)
+}
+
+function errText(e: unknown): string {
+  if (e instanceof ApiError) return e.message
+  if (e instanceof Error) return e.name === 'AbortError' ? '시간 초과' : e.message
+  return String(e)
+}
+
+const patchLink = (id: string, patch: Partial<ServerLink>) =>
+  withMeeting(id, (m) => { if (m.server) Object.assign(m.server, patch) })
+
+export async function syncServer() {
+  if (syncing || !serverOn) return
+  syncing = true
+  try {
+    for (const m of cache.meetings.filter(needsSync)) {
+      try {
+        await syncOne(m.id)
+        if (cache.meetings.find((x) => x.id === m.id)?.server?.error) patchLink(m.id, { error: null })
+      } catch (e) {
+        patchLink(m.id, { error: errText(e) })
+        if (!(e instanceof ApiError)) { serverOn = false; emit() } // 연결이 끊김
+      }
+    }
+  } finally {
+    syncing = false
+  }
+}
+
+const current = (id: string) => cache.meetings.find((x) => x.id === id)
+
+async function syncOne(id: string) {
+  let m = current(id)
+  if (!m?.server) return
+  // 1) 서버 회의 만들기
+  if (m.server.id === null) {
+    const created = await api.createMeeting(m.title, m.date)
+    patchLink(id, { id: created.id })
+    m = current(id)!
+  }
+  const sid = m.server!.id!
+  if (m.status === 'new') return
+  // 2) 시작 알림과 안건 목록
+  if (!m.server!.started) {
+    await api.event(sid, 'start', 0)
+    await api.agendas(sid, teamAgendas(m))
+    patchLink(id, { started: true })
+  }
+  // 3) 새 발언: WhereWe 발언 저장 + 팀 서버 줄 묶음 (한 줄 = 묶음 하나, 묶음 번호 = 줄 번호)
+  const fresh = m.utterances.filter((u) => u.seq > m!.server!.sent)
+  if (fresh.length) {
+    await api.saveUtterances(sid, fresh.map(teamLine))
+    for (const u of fresh) {
+      await api.batch(sid, u.seq, [teamLine(u)])
+      patchLink(id, { sent: u.seq })
+    }
+  }
+  // 4) 종료 알림
+  m = current(id)!
+  if (m.status === 'ended' && !m.server!.ended) {
+    await api.event(sid, 'end', m.server!.sent * LINE_MS + 1000)
+    patchLink(id, { ended: true })
+  }
+  // 5) 결과 받기: 안건 보드, ① 알림, (종료 뒤) ② 확인 목록
+  await pullResults(id, sid)
+  m = current(id)!
+  if (m.server!.ended && !m.server!.settled) {
+    const st = await api.teamStatus(sid).catch(() => ({ queued: 1 }))
+    const n = st.queued === 0 ? (quiet.get(id) ?? 0) + 1 : 0
+    quiet.set(id, n)
+    const late = m.endedAt !== null && Date.now() - m.endedAt > SETTLE_LIMIT_MS
+    if (n >= 3 || late) { // 대기열이 연달아 비었으면 팀 publisher 가 마지막 보드까지 보낸 뒤다
+      await pullResults(id, sid)
+      patchLink(id, { settled: true, ...(late && n < 3 ? { error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
+    }
+  }
+}
+
+async function pullResults(id: string, sid: number) {
+  const board = await api.board(sid).catch((e) => {
+    if (e instanceof ApiError && e.status === 404) return null // 아직 보드가 없음
+    throw e
+  })
+  const { alerts } = await api.alerts(sid)
+  const ended = current(id)?.server?.ended
+  const review = ended ? (await api.reviewItems(sid)).items : null
+  withMeeting(id, (m) => {
+    if (board && board.version !== m.server!.boardVersion) {
+      Object.assign(m.live, boardToLive(m, board))
+      m.server!.boardVersion = board.version
+    }
+    m.live.notices = alertsToNotices(m, alerts)
+    if (review) m.review = review.map((r) => ({ id: r.id, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs }))
   })
 }

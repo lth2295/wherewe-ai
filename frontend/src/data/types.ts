@@ -1,6 +1,6 @@
 // 화면이 쓰는 데이터 모양.
 // 회의 중 데이터(결정·할 일·알림)는 wherewe API(안건 보드, /alerts, /review-items, /ask)와 맞춰 두었다.
-// 지금은 모두 가짜 저장소(store.ts)가 채운다.
+// 서버가 켜져 있으면 새로 만든 회의는 서버(wherewe/api)가 채우고, 아니면 가짜 저장소(store.ts)가 채운다.
 
 export type Role = 'host' | 'guest'
 
@@ -38,7 +38,7 @@ export interface Todo {
 }
 
 // ① 먼저 알려드려요
-export type NoticeKind = 'term' | 'past' | 'missing' | 'conflict'
+export type NoticeKind = 'term' | 'past' | 'missing' | 'conflict' | 'check'
 export interface Notice {
   id: string
   kind: NoticeKind
@@ -91,6 +91,26 @@ export interface Meeting {
   live: Live
   doc: MinutesSection[] | null
   templateName: string
+  server?: ServerLink // 서버로 진행하는 회의만 있다
+  review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
+}
+
+// 서버와 어디까지 주고받았는지. 탭끼리 나눠 쓰도록 회의 안에 둔다.
+export interface ServerLink {
+  id: number | null // 서버 회의 번호 (만들기 전이면 null)
+  started: boolean // 시작 알림·안건 목록을 보냈는지
+  sent: number // 팀 서버에 보낸 마지막 줄 번호
+  ended: boolean // 종료 알림을 보냈는지
+  settled: boolean // 종료 뒤 팀 처리가 끝나 마지막 보드까지 받았는지
+  boardVersion: number | null
+  error: string | null // 마지막 오류 (화면에 짧게 보인다)
+}
+
+export interface ReviewNote {
+  id: number
+  target: string
+  why: string
+  evidenceSeqs: number[]
 }
 
 export interface Template {
@@ -119,6 +139,7 @@ export interface QA {
   meeting?: AnswerBox
   past?: AnswerBox
   general?: AnswerBox
+  pending?: boolean // 서버 답을 기다리는 중
 }
 
 export interface DB {

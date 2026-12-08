@@ -25,6 +25,17 @@ export function MinutesEdit({ m }: { m: Meeting }) {
         </div>
         <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
       </div>
+      {m.review && m.review.length > 0 && (
+        <section className="panel soft col" style={{ gap: 8 }} aria-label="마무리 확인">
+          <p className="label">확인해 볼 곳 {m.review.length}개</p>
+          {m.review.map((r) => (
+            <div key={r.id}>
+              <p style={{ fontWeight: 700 }}>{r.target}</p>
+              <p className="small muted">{r.why}{r.evidenceSeqs.length > 0 && ` · 발언 ${r.evidenceSeqs.join(', ')}번`}</p>
+            </div>
+          ))}
+        </section>
+      )}
       <AgendaResult m={m} />
       <MinutesBody m={m} edit />
       {asking && (

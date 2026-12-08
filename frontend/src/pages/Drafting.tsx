@@ -16,14 +16,16 @@ export function Drafting({ m }: { m: Meeting }) {
     '양식 섹션에 맞춰 초안 쓰는 중',
     '미정 안건 이야기를 주제별로 나누고, 문장마다 근거 발언 연결',
   ]
+  const waiting = !!m.server && !m.server.settled // 서버 회의: 팀 서버가 마지막 보드를 보낼 때까지 기다린다
   useEffect(() => {
     if (step >= steps.length) {
+      if (waiting) return
       buildDraft(m.id) // 상태가 draft 로 바뀌면 회의록 작성 화면이 뜬다
       return
     }
     const t = setTimeout(() => setStep(step + 1), STEP_MS)
     return () => clearTimeout(t)
-  }, [step, steps.length, m.id])
+  }, [step, steps.length, m.id, waiting])
 
   return (
     <div className="page">
@@ -54,6 +56,9 @@ export function Drafting({ m }: { m: Meeting }) {
               )
             })}
           </div>
+          {waiting && step >= steps.length && (
+            <p className="small muted" aria-live="polite">서버가 회의 마지막 정리를 끝내길 기다리는 중이에요{m.server?.error ? ` · ${m.server.error}` : ''}</p>
+          )}
         </div>
       </div>
     </div>
