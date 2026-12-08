@@ -58,4 +58,26 @@ r = review(tb, Seq(['{"items":[{"todo":"질문지 초안","state":"ongoing","evi
            past_todos=["질문지 초안"])
 todo_items = [i for i in r["items"] if i["kind"] in ("open_todo", "carry_over")]
 assert len(todo_items) == 1 and todo_items[0]["alsoKinds"] == ["carry_over"] and todo_items[0]["evidenceSeqs"] == [3, 4], r["items"]
-print("② 시험 통과 (근거 없는 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기)")
+# 보드에 없는 할 일이라도 근거 줄이 똑같은 알림은 묶는다 (A3 [29] 두 번). 줄이 다르면 안 묶는다
+same = [{"kind": "open_todo", "target": "알림 시각 담당 없음", "why": "x", "evidenceSeqs": [29]},
+        {"kind": "open_todo", "target": "알림 시각은 나중에", "why": "y", "evidenceSeqs": [29]},
+        {"kind": "open_todo", "target": "다른 줄", "why": "z", "evidenceSeqs": [29, 30]}]
+got = merge_same_todo(same, {"agendas": []})
+assert len(got) == 2 and got[0]["why"] == "x · y" and got[1]["target"] == "다른 줄", got
+
+# 보류 키가 마지막 보드에 없으면 그 줄의 발언으로 보인다 (A2 todo@14)
+tb = Toolbox(board, utt, search_fn=None)
+r = review(tb, Seq([]), a1={"alerts": [], "held": ["todo@2", "todo@99"]})
+h = [i for i in r["items"] if i["kind"] == "held"]
+assert h[0]["target"].startswith("발언 2번에서 나온 할 일: 그럼 그렇게 가요") and h[0]["evidenceSeqs"] == [2], h
+assert h[1]["target"] == "todo@99" and h[1]["evidenceSeqs"] == [], "없는 줄이면 키 그대로"
+
+# 결정을 다시 적은 할 일은 지난 할 일로 넘기지 않는다 (담당 없음 + 근거가 정해진 결정 안). 담당이 있거나 근거가 밖이면 넘긴다
+from wherewe.api.store import board_todos
+bb = {"agendas": [{"decisionPoints": [{"status": "DECIDED", "evidenceSeqs": [40, 41]}, {"status": "DECISION_CHECK", "evidenceSeqs": [70]}],
+                   "todos": [{"task": "MVP에 세 가지 넣기", "evidenceSeqs": [40]},
+                             {"task": "MVP 문서 정리", "assigneeName": "민지", "evidenceSeqs": [41]},
+                             {"task": "흐름도 초안", "dueText": "금요일", "evidenceSeqs": [41, 53]},
+                             {"task": "확인 중인 결정", "evidenceSeqs": [70]}]}]}
+assert board_todos(bb) == ["MVP 문서 정리 (담당 민지)", "흐름도 초안 (기한 금요일)", "확인 중인 결정"], board_todos(bb)
+print("② 시험 통과 (근거 없는 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기)")

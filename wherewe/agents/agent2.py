@@ -61,12 +61,18 @@ def _todo_of(ev, todos):
 
 def merge_same_todo(items, board):
     """같은 할 일을 가리키는 항목(①의 빈 담당 알림 + 지난 할 일 이어서 진행 등)을 하나로 묶는다. 모델 호출 없음.
-    같은 할 일 = 근거 줄이 오늘 보드의 같은 할 일과 가장 많이 겹침. 먼저 나온 항목을 남기고(종류·글 그대로),
+    같은 할 일 = 근거 줄이 오늘 보드의 같은 할 일과 가장 많이 겹침. 보드에서 가를 수 없으면 근거 줄이 똑같은 open_todo 끼리만 같음.
+    먼저 나온 항목을 남기고(종류·글 그대로),
     뒤 항목의 이유는 why 에 붙이고 근거 줄은 합친다. 뒤 항목의 종류는 alsoKinds 에 남긴다 (평가 채점용)."""
     todos = [set(t.get("evidenceSeqs") or []) for a in board.get("agendas", []) for t in a.get("todos", [])]
     out, first = [], {}
     for it in items:
-        k = _todo_of(it.get("evidenceSeqs") or [], todos) if it["kind"] in TODO_KINDS else None
+        k = None
+        if it["kind"] in TODO_KINDS:
+            ev = it.get("evidenceSeqs") or []
+            k = _todo_of(ev, todos)
+            if k is None and ev and it["kind"] == "open_todo":   # 보드에 없는 할 일이라도 근거 줄이 똑같은 빈 담당 알림은 같은 것
+                k = ("same_lines", tuple(sorted(ev)))         # (지난 할 일 둘이 같은 줄을 근거로 들면 글이 사라지므로 carry_over 는 안 묶음)
         if k is None or k not in first:
             if k is not None:
                 first[k] = len(out)
@@ -79,6 +85,13 @@ def merge_same_todo(items, board):
         if it["kind"] != m["kind"] and it["kind"] not in m.setdefault("alsoKinds", []):
             m["alsoKinds"].append(it["kind"])
     return out
+
+
+def _held_from_line(key, tb):
+    """보류 키(todo@줄번호)가 마지막 보드에 없을 때(보드가 바뀜) 그 줄의 발언으로 보이게 한다. 못 찾으면 None."""
+    m = re.fullmatch(r"todo@(\d+)", key or "")
+    u = next((u for u in tb.utterances if m and u["seq"] == int(m.group(1))), None)
+    return {"task": f"발언 {u['seq']}번에서 나온 할 일: {u['text'][:50]}", "evidenceSeqs": [u["seq"]]} if u else None
 
 
 def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True):
@@ -118,7 +131,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
                 by_key[f"dp@{d['decisionPointId']}"] = {"task": d.get("decisionText") or d.get("text") or f"dp@{d['decisionPointId']}",
                                                         "evidenceSeqs": d.get("evidenceSeqs") or []}
         for key in a1.get("held", []):
-            t = by_key.get(key)
+            t = by_key.get(key) or _held_from_line(key, tb)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
     for a in board.get("agendas", []):
         for d in a.get("decisionPoints", []):

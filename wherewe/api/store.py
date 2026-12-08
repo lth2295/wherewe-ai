@@ -101,13 +101,23 @@ def previous_todos(conn, meeting_id):
     return {"meetingId": prev["id"], "title": prev["title"], "todos": board_todos(prev["payload"])}
 
 
+def decision_echo(todo, agenda):
+    """팀 보드가 정해진 결정을 할 일로 한 번 더 적은 것: 담당이 없고, 근거 줄이 같은 안건의 정해진(DECIDED) 결정 근거 안에 모두 들어감.
+    예) 결정 "MVP에는 … 넣기로" [40,41] → 할 일 "「MVP」에는 … 포함하기" [40]. 지난 할 일로 넘기지 않는다."""
+    ev = set(todo.get("evidenceSeqs") or [])
+    if not ev or todo.get("assigneeName"):
+        return False
+    return any(d.get("status") == "DECIDED" and ev <= set(d.get("evidenceSeqs") or []) for d in agenda.get("decisionPoints") or [])
+
+
 def board_todos(payload):
-    """안건 보드의 할 일 글 목록. 담당·기한이 있으면 붙인다 (평가 wherewe/eval/review_server.py 도 같은 함수를 쓴다)."""
+    """안건 보드의 할 일 글 목록. 담당·기한이 있으면 붙인다. 결정을 다시 적은 것(decision_echo)은 뺀다.
+    (평가 wherewe/eval/review_server.py 도 같은 함수를 쓴다)"""
     todos = []
     for a in (payload or {}).get("agendas") or []:
         for t in a.get("todos") or []:
             task = (t.get("task") or "").strip()
-            if not task:
+            if not task or decision_echo(t, a):
                 continue
             extra = []
             if t.get("assigneeName"):
