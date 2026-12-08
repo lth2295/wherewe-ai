@@ -54,6 +54,8 @@ class Config:
     todo_meta: bool = True       # (색인) 할 일 임베딩 글에 담당·기한을 붙인다. 색인 설정이다 (eval 이 읽는다)
     todo_record_only: bool = False  # 할 일 질문이면 기록 우선 가산을 할 일에만 준다 (같은 낱말의 결정이 할 일을 앞서지 않게)
     embed_topic: str = "all"     # (색인) 임베딩 머리말의 회의 주제: "all" 모든 단위, "notodo" 할 일만 빼고, "talk" 발언만, "none" 안 붙임
+    read_topics: bool = False    # (평가기) 질문 읽기에 회의 목록(날짜·주제)을 같이 준다 (qr3). 검색 자체는 쓰지 않는다
+    read_meeting: bool = False   # (qr3) 질문 읽기가 고른 회의 번호를 회의 순서 조건으로 쓴다 (규칙이 읽은 회의·날짜가 없을 때만)
     reason_top: bool = False     # 이유 질문이면 이유 발언을 결정 바로 앞이 아니라 결과 맨 위에 둔다
                                  # (이유 질문에서는 결정에 가산이 없어 결정 자체가 6~9위라, 그 앞에 둬도 5위 안에 못 든다. v4 final)
 
@@ -209,7 +211,7 @@ def people_in(conn, workspace_id, meeting_ids) -> list[str]:
 
 
 def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, k: int = 10,
-           cfg: Config = Config(), rewrites=(), flags: dict | None = None) -> list[Found]:
+           cfg: Config = Config(), rewrites=(), flags: dict | None = None, meeting: int | None = None) -> list[Found]:
     """rewrites: 같은 질문을 다른 말로 쓴 문장들 (rewrite.QueryRewriter). 조건·종류는 원래 질문에서만 읽는다.
     flags: (v4) LLM 이 읽은 질문 종류 {"todo", "status", "reason", "past"}. cfg.read 이고 값이 있으면 규칙 대신 쓴다."""
     if not meeting_ids:
@@ -222,6 +224,8 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
         q.want_status = flags["status"] or (keep and q.want_status)
         q.want_reason = flags["reason"] or (keep and q.want_reason)
         past = flags["past"]
+    if cfg.read_meeting and meeting and q.meeting_ordinal is None and q.month_day is None:
+        q.meeting_ordinal = meeting
     params = {"ws": workspace_id, "ids": list(meeting_ids), "model": emb.model_id}
     if not cfg.rewrite_all and (q.want_reason or q.want_status):
         rewrites = ()

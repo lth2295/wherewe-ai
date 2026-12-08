@@ -195,6 +195,7 @@ class OwnRetriever:
             cache = base if not REWRITE_SAMPLE else base.with_suffix(f".s{REWRITE_SAMPLE}.json")
             self.rewriter = cls(llm, tmo, cache)
         self.meetings, self.maps, self.linker, self.reader, self.superseder = {}, {}, None, None, None
+        self.topics = {}                    # (qr3) 시리즈별 [(날짜 글, 회의 주제)]
         from wherewe.meeting_rag.units import DECISION, topic_units
         from wherewe.meeting_rag.index import link_reasons
         for s, ms in SERIES.items():
@@ -205,6 +206,8 @@ class OwnRetriever:
                 utts = [json.loads(line) for line in open(SYN / f"{m}.script.jsonl", encoding="utf-8")]
                 mid, day = mins["meetingId"], datetime.fromisoformat(mins["meetingStartAt"]).date()
                 self.meetings.setdefault(s, []).append(mid)
+                from wherewe.meeting_rag.units import kdate, topic_of
+                self.topics.setdefault(s, []).append((kdate(day), topic_of(mins)))
                 self.maps[mid] = mp["lines"]
                 units = meeting_units(mins, utts, day, todo_meta=self.cfg.todo_meta, embed_topic=self.cfg.embed_topic)
                 reasons = []
@@ -271,10 +274,13 @@ class OwnRetriever:
 
     def __call__(self, question, series, k):
         from wherewe.meeting_rag.index import search
-        rw, flags = (self.rewriter(question) if self.rewriter else ()), None
-        if self.cfg.read and self.rewriter:
-            rw, flags = rw.rewrites, rw.flags
-        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg, rw, flags)
+        rw, flags, meeting = (), None, None
+        if self.rewriter and self.cfg.read:
+            r = self.rewriter(question, self.topics[series] if self.cfg.read_topics else None)
+            rw, flags, meeting = r.rewrites, r.flags, r.meeting
+        elif self.rewriter:
+            rw = self.rewriter(question)
+        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg, rw, flags, meeting)
         return [Hit(self._refs(f), f.text, f.score, {"kind": f.kind, "why": f.why}) for f in found]
 
 
@@ -330,6 +336,10 @@ RETRIEVERS = {
     "own-v5-rtop": _own("own-v5-rtop", **V4, reason_top=True),                                    # + 이유 발언을 맨 위에 (결정 2개)
     "own-v5-tp-notodo": _own("own-v5-tp-notodo", **V4, embed_topic="notodo"),                    # + 회의 주제 머리말을 할 일에서만 뺌
     "own-v5-rt-nt": _own("own-v5-rt-nt", **V4, reason_top=True, embed_topic="notodo"),           # 이유 맨 위 + 할 일 머리말 주제 뺌
+    "own-v5-qr3": _own("own-v5-qr3", **V4, reason_top=True, read_topics=True),                   # 이유 맨 위 + 질문 읽기에 회의 목록
+    "own-v5-qr3m": _own("own-v5-qr3m", **V4, reason_top=True, read_topics=True, read_meeting=True),   # + 고른 회의를 조건으로
+    "own-v5-qr3m-nt": _own("own-v5-qr3m-nt", **V4, reason_top=True, read_topics=True, read_meeting=True,
+                           embed_topic="notodo"),                                                 # + 할 일 머리말 주제 뺌
     "own-v5-rtop1": _own("own-v5-rtop1", **{**V4, "reasons": 1}, reason_top=True),               # + 이유 발언을 맨 위에 (결정 1개)
 }
 

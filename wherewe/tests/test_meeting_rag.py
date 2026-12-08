@@ -7,7 +7,7 @@ from wherewe.meeting_rag.index import Found, _dedupe, _merge_talk, _mix, _put_be
 from wherewe.meeting_rag.links import Topic                                # noqa: E402
 from wherewe.meeting_rag.links import DecisionLinker, ReportLinker, MeetingReader      # noqa: E402
 from wherewe.meeting_rag.query import parse                     # noqa: E402
-from wherewe.meeting_rag.rewrite import QueryReader, clean, parse_read   # noqa: E402
+from wherewe.meeting_rag.rewrite import QueryReader, clean, parse_read, read3_input   # noqa: E402
 from wherewe.meeting_rag.units import meeting_units, topic_of, topic_units   # noqa: E402
 
 MINUTES = {"sections": [
@@ -152,6 +152,15 @@ with tempfile.TemporaryDirectory() as tmp:
     llm = FakeLLM('{"type": "todo", "past": false, "rewrites": ["담당자"]}')
     qr = QueryReader(llm, 5, os.path.join(tmp, "q.json"))
     assert qr("누가 해?").flags["todo"] and qr("누가 해?").rewrites == ["담당자"] and llm.n == 1, "같은 질문은 캐시"
+    ms = [("11월 3일", "첫 모임"), ("11월 10일", "설문")]
+    llm3 = FakeLLM('{"type": "fact", "past": false, "meeting": 2, "rewrites": ["설문"]}')
+    qr3 = QueryReader(llm3, 5, os.path.join(tmp, "q3.json"))
+    assert qr3("설문 회의에서 뭐 정했어?", ms).meeting == 2 and qr3("설문 회의에서 뭐 정했어?", ms).rewrites == ["설문"] and llm3.n == 1
+    assert qr3("설문 회의에서 뭐 정했어?").meeting is None and llm3.n == 2, "회의 목록이 없으면 qr2 로 따로 캐시"
+    assert read3_input("질문?", [("11월 3일", "첫 모임"), ("11월 10일", "")]) == "회의 목록:\n1. 11월 3일 회의: 첫 모임\n2. 11월 10일 회의: 주제 없음\n\n질문: 질문?"
+    assert parse_read('{"type": "fact", "meeting": 3}', 2).meeting is None, "없는 회의 번호는 버림"
+    assert parse_read('{"type": "fact", "meeting": "1"}', 2).meeting is None and parse_read('{"type": "fact", "meeting": true}', 2).meeting is None
+    assert parse_read('{"type": "fact", "meeting": 1}').meeting is None, "회의 목록 없이 읽으면 번호를 쓰지 않음"
     sl = DecisionLinker(FakeLLM('{"replaces": [{"new": "d1", "old": "p2"}, {"new": "d1", "old": "p9"}, {"new": "d3", "old": "p1"},'
                                 ' {"new": "d1", "old": "p2"}]}'), 5, os.path.join(tmp, "s.json"))
     out = sl([("11", "결정: 장소는 공원 (11월 5일 회의)"), ("12", "결정: 셀러 12팀 (11월 5일 회의)")], [("21", "셀러를 24팀까지 받는다")])
@@ -171,4 +180,4 @@ assert [f.id for f in r] == [1, 3, 2], "같은 할 일은 한 자리만, 나머�
 
 print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
       " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
-      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정)")
+      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정, 회의 목록 질문 읽기 검증·캐시)")
