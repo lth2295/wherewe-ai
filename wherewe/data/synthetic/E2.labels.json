@@ -1,0 +1,220 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "E2",
+    "date": "2026-10-12",
+    "topic": "뱅쇼 시음과 단골 적립"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DE05",
+      "text": "뱅쇼는 알코올 없는 버전으로만 판다",
+      "evidence": {
+        "proposal": [
+          "E2-u009"
+        ],
+        "confirm": [
+          "E2-u010"
+        ],
+        "agree": [
+          "E2-u011"
+        ]
+      }
+    },
+    {
+      "id": "DE06",
+      "text": "겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다",
+      "evidence": {
+        "proposal": [
+          "E2-u013"
+        ],
+        "confirm": [
+          "E2-u014"
+        ],
+        "agree": [
+          "E2-u015"
+        ]
+      },
+      "note": "DE03과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DE07",
+      "text": "단골 적립은 도장 열 개에 음료 한 잔 무료로 한다",
+      "evidence": {
+        "proposal": [
+          "E2-u017"
+        ],
+        "confirm": [
+          "E2-u018"
+        ],
+        "agree": [
+          "E2-u019"
+        ]
+      }
+    },
+    {
+      "id": "DE08",
+      "text": "겨울 음료를 사도 적립 도장을 똑같이 하나 찍어 준다",
+      "evidence": {
+        "proposal": [
+          "E2-u020"
+        ],
+        "confirm": [
+          "E2-u020"
+        ],
+        "agree": [
+          "E2-u021"
+        ]
+      },
+      "note": "DE07 과 같은 주제(적립)의 결정. 이유를 말하지 않음"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TE05",
+      "text": "단골 적립 스탬프 카드 디자인·인쇄 맡기기",
+      "owner": "윤서",
+      "due": "2026-10-23",
+      "evidence": [
+        "E2-u025",
+        "E2-u026"
+      ],
+      "note": "회의 주제(단골 적립)와 이름이 겹치는 할 일"
+    },
+    {
+      "id": "TE06",
+      "text": "메뉴판에 겨울 음료 넣기",
+      "owner": "소연",
+      "due": null,
+      "evidence": [
+        "E2-u027",
+        "E2-u029"
+      ]
+    },
+    {
+      "id": "TE07",
+      "text": "무알코올 뱅쇼 원가 계산",
+      "owner": "가람",
+      "due": "2026-10-14",
+      "evidence": [
+        "E2-u030",
+        "E2-u031"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TE01",
+      "resolution": "done",
+      "evidence": [
+        "E2-u002"
+      ]
+    },
+    {
+      "item": "TE02",
+      "resolution": "ongoing(견적 받는 중)",
+      "evidence": [
+        "E2-u003"
+      ]
+    },
+    {
+      "item": "TE03",
+      "resolution": "done",
+      "evidence": [
+        "E2-u004"
+      ]
+    },
+    {
+      "item": "TE04",
+      "resolution": "assigned(지훈)",
+      "evidence": [
+        "E2-u005"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CE01",
+        "text": "와인이 들어간 뱅쇼를 낮 손님에게 권하기 어렵다는 발언",
+        "conflicts_with": "DE02",
+        "utterances": [
+          "E2-u007"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "E2-u007",
+        "note": "메뉴는 그대로 두고 알코올만 뺌 (DE05)"
+      },
+      {
+        "id": "CE02",
+        "text": "6천 원이면 남는 게 없다는 발언",
+        "conflicts_with": "DE03",
+        "utterances": [
+          "E2-u012",
+          "E2-u013"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "E2-u012"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TE06",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "E2-u029"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NE03",
+      "why": "크리스마스 케이크 예약은 다음에 다시. 정하지 않음",
+      "utterances": [
+        "E2-u022",
+        "E2-u023",
+        "E2-u024"
+      ]
+    },
+    {
+      "id": "NE04",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "E2-u032"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CE02",
+        "refers_to": "DE03",
+        "after": "E2-u012"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TE06",
+        "after": "E2-u029"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NE03",
+      "NE04"
+    ]
+  }
+}

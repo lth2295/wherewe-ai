@@ -1,0 +1,220 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "E3",
+    "date": "2026-10-19",
+    "topic": "영업시간 다시 보기와 디저트"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DE09",
+      "text": "겨울 메뉴 시작일을 12월 1일에서 11월 23일로 당긴다",
+      "evidence": {
+        "proposal": [
+          "E3-u012"
+        ],
+        "confirm": [
+          "E3-u013"
+        ],
+        "agree": [
+          "E3-u014"
+        ]
+      },
+      "note": "DE01과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DE10",
+      "text": "디저트로 크로플을 새로 넣는다",
+      "evidence": {
+        "proposal": [
+          "E3-u020"
+        ],
+        "confirm": [
+          "E3-u021"
+        ],
+        "agree": [
+          "E3-u022"
+        ]
+      }
+    },
+    {
+      "id": "DE11",
+      "text": "유자차는 빼고 겨울 음료는 뱅쇼 하나만 한다",
+      "evidence": {
+        "proposal": [
+          "E3-u017"
+        ],
+        "confirm": [
+          "E3-u017"
+        ],
+        "agree": [
+          "E3-u018"
+        ]
+      },
+      "note": "DE02와 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TE08",
+      "text": "크로플 기계 대여 알아보기",
+      "owner": "가람",
+      "due": "2026-10-23",
+      "evidence": [
+        "E3-u023",
+        "E3-u024"
+      ]
+    },
+    {
+      "id": "TE09",
+      "text": "시즌 시작일 변경 인스타 공지",
+      "owner": "소연",
+      "due": "2026-10-22",
+      "evidence": [
+        "E3-u025"
+      ]
+    },
+    {
+      "id": "TE10",
+      "text": "크로플 메뉴 사진 촬영",
+      "owner": null,
+      "due": "2026-10-24",
+      "evidence": [
+        "E3-u026",
+        "E3-u028"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TE02",
+      "resolution": "reassigned(윤서→지훈), 단가가 높음 → DE11",
+      "evidence": [
+        "E3-u002",
+        "E3-u003"
+      ]
+    },
+    {
+      "item": "TE05",
+      "resolution": "done(인쇄 맡김)",
+      "evidence": [
+        "E3-u004"
+      ]
+    },
+    {
+      "item": "TE07",
+      "resolution": "done",
+      "evidence": [
+        "E3-u005"
+      ]
+    },
+    {
+      "item": "TE04",
+      "resolution": "cancelled(본사 업체가 보내 줌)",
+      "evidence": [
+        "E3-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CE03",
+        "text": "평일 마감을 다시 10시로 돌리자는 발언",
+        "conflicts_with": "DE04",
+        "utterances": [
+          "E3-u007",
+          "E3-u008",
+          "E3-u009"
+        ],
+        "resolved_at": "E3-u010",
+        "should_alert_at": "E3-u007",
+        "note": "다시 꺼냈지만 원래 결정대로 감. DE04 의 이유가 여기서 처음 나온다"
+      },
+      {
+        "id": "CE04",
+        "text": "겨울 메뉴 시작일을 당기자는 발언",
+        "conflicts_with": "DE01",
+        "utterances": [
+          "E3-u011",
+          "E3-u012"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "E3-u011"
+      },
+      {
+        "id": "CE05",
+        "text": "유자청 단가가 비싸다는 발언",
+        "conflicts_with": "DE02",
+        "utterances": [
+          "E3-u015",
+          "E3-u016"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "E3-u015"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TE10",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "E3-u028"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NE05",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "E3-u029"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CE03",
+        "refers_to": "DE04",
+        "after": "E3-u007"
+      },
+      {
+        "type": "conflict",
+        "item": "CE04",
+        "refers_to": "DE01",
+        "after": "E3-u011"
+      },
+      {
+        "type": "conflict",
+        "item": "CE05",
+        "refers_to": "DE02",
+        "after": "E3-u015"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TE10",
+        "after": "E3-u028"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NE05"
+    ]
+  }
+}
