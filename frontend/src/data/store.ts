@@ -467,6 +467,7 @@ setInterval(() => {
   if (!serverOn) void checkServer()
   else {
     void saveAllMinutes()
+    void refreshRag()
     if (Date.now() - lastPull > PULL_MS && document.visibilityState === 'visible') { lastPull = Date.now(); void checkServer() }
   }
 }, 5000)
@@ -601,7 +602,7 @@ function applyServerMinutes(m: Meeting, mn: ServerMinutes) {
   m.doc = mn.doc
   m.minutes = mn.status
   if (mn.templateName) m.templateName = mn.templateName
-  if (m.server) Object.assign(m.server, { minutesVersion: mn.version, minutesDirty: false })
+  if (m.server) Object.assign(m.server, { minutesVersion: mn.version, minutesDirty: false, ragStatus: mn.ragStatus, ragError: mn.ragError })
 }
 
 export async function saveMinutes(id: string) {
@@ -619,6 +620,8 @@ export async function saveMinutes(id: string) {
       if (!x.server) return
       x.server.minutesVersion = saved.version
       x.server.minutesError = null
+      x.server.ragStatus = saved.ragStatus
+      x.server.ragError = saved.ragError
       if (JSON.stringify([x.doc, x.minutes]) === sent) x.server.minutesDirty = false // 올리는 사이 또 고쳤으면 다음에 또 올린다
     })
   } catch (e) {
@@ -693,4 +696,35 @@ async function importMeeting(sm: ServerMeeting): Promise<Meeting> {
   }
   applyServerMinutes(m, mn)
   return m
+}
+
+// ---------- 확정 회의록을 다음 회의 검색에 넣은 상태 ----------
+// 확정하면 서버가 팀 RAG 에 넣는다. 넣는 중(sent)인 회의만 5초마다 상태를 다시 읽는다.
+let refreshing = false
+async function refreshRag() {
+  if (refreshing) return
+  refreshing = true
+  try {
+    for (const m of cache.meetings) {
+      const s = m.server
+      if (m.minutes !== 'confirmed' || !s?.id || s.ragStatus !== 'sent' || s.minutesDirty) continue
+      const mn = await api.minutes(s.id)
+      withMeeting(m.id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: mn.ragStatus, ragError: mn.ragError }) })
+    }
+  } catch {
+    /* 다음에 다시 읽는다 */
+  } finally {
+    refreshing = false
+  }
+}
+
+export async function resendRag(id: string) {
+  const sid = current(id)?.server?.id
+  if (!sid) return
+  try {
+    const mn = await api.resendRag(sid)
+    withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: mn.ragStatus, ragError: mn.ragError }) })
+  } catch (e) {
+    withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: 'not_sent', ragError: errText(e) }) })
+  }
 }

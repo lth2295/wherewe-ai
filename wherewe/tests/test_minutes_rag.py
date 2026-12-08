@@ -52,20 +52,24 @@ from wherewe.db.migrate import migrate
 with connect(URL) as c:
     migrate(c)
     c.execute("TRUNCATE wherewe_meetings, wherewe_agent_runs, wherewe_answers RESTART IDENTITY CASCADE")
+    # 회의 번호를 1부터 다시 쓰므로, 예전에 넣은 WhereWe 회의록 문서(10억 + 회의 번호)도 지운다 (같은 번호로 착각하지 않게)
+    c.execute("DELETE FROM rag_jobs WHERE source_type = 'minutes' AND doc_id > %s", (DOC_OFFSET,))
+    c.execute("DELETE FROM rag_documents WHERE source_type = 'minutes' AND doc_id > %s", (DOC_OFFSET,))
 
 pool = make_pool(URL, max_size=3)
 
 
 class FakeSubmit:
-    def __init__(self, fail=False):
+    def __init__(self, fail=False, reply=None):
         self.calls, self.fail = [], fail
+        self.reply = reply or {"enqueued": True, "ignored": False, "status": "queued"}
 
     def __call__(self, doc_id, version, workspace_id, title, minutes, callback_url):
         if self.fail:
             raise ConnectionError("RAG DB 꺼짐")
         self.calls.append({"docId": doc_id, "version": version, "ws": workspace_id, "title": title,
                            "minutes": minutes, "callback": callback_url})
-        return "accepted"
+        return self.reply
 
 
 def client(on_confirm):
@@ -180,18 +184,35 @@ assert client(None).post(f"/wherewe/meetings/{m6}/minutes/rag").status_code == 5
 assert client(None).put(f"/wherewe/meetings/{m8}/minutes",
                         json={"doc": DOC, "status": "confirmed", "baseVersion": 1}).json()["ragStatus"] is None, "꺼져 있으면 보내지 않음"
 
+# ---- 5-1) 팀에 같은 버전이 이미 있을 때: 콜백이 다시 오지 않으므로 ready 면 바로 잇고, 처리 중이면 기다린다 ----
+m9 = new(client(MinutesIndexer("http://x", submit=FakeSubmit(reply={"enqueued": False, "ignored": False, "status": "ready"}))), "F-9")
+got = confirm(client(MinutesIndexer("http://x", submit=FakeSubmit(reply={"enqueued": False, "ignored": False, "status": "ready"}))), m9)
+assert got["ragStatus"] == "ready", got
+assert cl.get(f"/wherewe/meetings/{m9}").json()["minutes_doc_id"] == DOC_OFFSET + m9
+m10 = new(cl, "F-10")
+got = confirm(client(MinutesIndexer("http://x", submit=FakeSubmit(reply={"enqueued": False, "ignored": False, "status": "embedding"}))), m10)
+assert got["ragStatus"] == "sent" and cl.get(f"/wherewe/meetings/{m10}").json()["minutes_doc_id"] is None
+m11 = new(cl, "F-11")
+got = confirm(client(MinutesIndexer("http://x", submit=FakeSubmit(reply={"enqueued": False, "ignored": True, "status": "ready"}))), m11)
+assert got["ragStatus"] == "not_sent" and "더 새 버전" in got["ragError"]
+
 # ---- 6) 진짜 팀 접수 함수: 시험 DB 의 팀 대기열에 회의록이 들어간다 (임베딩은 하지 않음) ----
 from wherewe.team_api import submit_minutes
 
 doc_id = DOC_OFFSET + m2
 with connect(URL) as conn:
     try:
-        assert submit_minutes(doc_id, 2, 1, "F-2 회의록", call["minutes"], "http://127.0.0.1:8000" + CALLBACK_PATH, conn=conn) == "accepted"
+        cb_url = "http://127.0.0.1:8000" + CALLBACK_PATH
+        assert submit_minutes(doc_id, 2, 1, "F-2 회의록", call["minutes"], cb_url, conn=conn) == \
+            {"enqueued": True, "ignored": False, "status": "queued"}
         job = conn.execute("SELECT doc_version, workspace_id, payload FROM rag_jobs WHERE source_type = 'minutes' AND doc_id = %s",
                            (doc_id,)).fetchone()
         assert job[0] == "2" and job[1] == 1 and job[2]["minutes"]["meetingId"] == m2 and job[2]["callbackUrl"].endswith(CALLBACK_PATH)
-        assert submit_minutes(doc_id, 1, 1, "F-2 회의록", call["minutes"], "http://127.0.0.1:8000" + CALLBACK_PATH, conn=conn) == "ignored", \
-            "더 낮은 version 은 팀이 무시한다"
+        assert submit_minutes(doc_id, 1, 1, "F-2 회의록", call["minutes"], cb_url, conn=conn)["ignored"], "더 낮은 version 은 팀이 무시한다"
+        assert submit_minutes(doc_id, 2, 1, "F-2 회의록", call["minutes"], cb_url, conn=conn) == \
+            {"enqueued": False, "ignored": False, "status": "queued"}, "같은 version 은 작업을 다시 넣지 않는다"
+        conn.execute("UPDATE rag_documents SET status = 'ready' WHERE source_type = 'minutes' AND doc_id = %s", (doc_id,))
+        assert submit_minutes(doc_id, 2, 1, "F-2 회의록", call["minutes"], cb_url, conn=conn)["status"] == "ready"
         bad = {**call["minutes"], "sections": "x"}
         try:
             submit_minutes(doc_id, 3, 1, "F-2 회의록", bad, "http://x/cb", conn=conn)

@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom'
 import type { Meeting } from '../data/types'
 import { minutesOf } from '../data/format'
-import { AgendaResult, MinutesBody, SaveState } from '../components/MinutesDoc'
+import { AgendaResult, MinutesBody, RagState, SaveState } from '../components/MinutesDoc'
 
 export function MinutesView({ m }: { m: Meeting }) {
   const nav = useNavigate()
@@ -17,6 +17,7 @@ export function MinutesView({ m }: { m: Meeting }) {
         </div>
         <button className="btn" onClick={() => nav('/')}>홈으로</button>
       </div>
+      <RagState m={m} />
       <AgendaResult m={m} />
       <MinutesBody m={m} edit={false} />
     </div>

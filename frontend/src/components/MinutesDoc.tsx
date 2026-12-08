@@ -1,6 +1,6 @@
 // 회의록 문서와 오른쪽 근거 패널. 작성(A8)과 열람(A12, B8)이 같이 쓴다.
 import { useState } from 'react'
-import { addManualItem, blankCount, editItem, removeItem } from '../data/store'
+import { addManualItem, blankCount, editItem, removeItem, resendRag } from '../data/store'
 import type { Meeting, MinutesItem } from '../data/types'
 import { EvidenceLines } from './ui'
 import { around, atOf } from '../data/format'
@@ -107,6 +107,20 @@ export function SaveState({ m }: { m: Meeting }) {
   if (s.minutesError) return <span style={{ color: 'var(--accent-ink)' }} role="status">{s.minutesError}</span>
   if (s.minutesDirty) return <>서버에 저장하는 중</>
   return <>서버에 저장됨</>
+}
+
+// 확정 회의록을 다음 회의 검색(팀 RAG)에 넣은 상태. 서버가 넣기를 꺼 두었으면(상태 없음) 보이지 않는다.
+export function RagState({ m }: { m: Meeting }) {
+  const s = m.server
+  if (!s || m.minutes !== 'confirmed' || !s.ragStatus) return null
+  if (s.ragStatus === 'ready') return <p className="small muted" role="status">다음 회의에서 AI가 이 회의록을 찾아볼 수 있어요</p>
+  if (s.ragStatus === 'sent') return <p className="small muted" role="status">다음 회의에서 찾아볼 수 있게 정리하는 중이에요</p>
+  return (
+    <p className="small" role="status" style={{ color: 'var(--accent-ink)' }}>
+      다음 회의 검색에 넣지 못했어요{s.ragError ? ` (${s.ragError})` : ''}{' '}
+      <button className="btn" style={{ fontSize: 13, minHeight: 28, padding: '0 10px' }} onClick={() => void resendRag(m.id)}>다시 넣기</button>
+    </p>
+  )
 }
 
 function BlankNote({ m }: { m: Meeting }) {

@@ -54,7 +54,9 @@ def check_minutes(minutes):
 def submit_minutes(doc_id, version, workspace_id, title, minutes, callback_url, conn=None):
     """확정 회의록 하나를 팀 RAG 접수 대기열에 넣는다 (팀 POST /internal/rag/documents 와 같은 일).
     팀 작업자가 처리한 뒤 callback_url 로 {docId, docVersion, status: ready|failed, errorCode, chunkCount} 를 보낸다.
-    돌려주는 값: "accepted" | "ignored" (이미 더 높은 버전이 있음). 콜백 주소 허용 목록은 팀 설정 RAG_CALLBACK_ALLOWED_HOSTS."""
+    돌려주는 값: {"enqueued": 새로 작업을 넣었는지, "ignored": 팀에 더 높은 버전이 있어 무시됨, "status": 팀 문서 상태}.
+    같은 버전을 다시 보내면 팀은 작업을 넣지 않고 콜백도 보내지 않는다 (enqueued=False, status 는 지금 상태, 예: ready).
+    콜백 주소 허용 목록은 팀 설정 RAG_CALLBACK_ALLOWED_HOSTS."""
     from rag.jobs import IngestRequest, submit
     from rag.loaders.minutes import check_format, meeting_time
     from rag.store import DocumentMeta
@@ -63,7 +65,10 @@ def submit_minutes(doc_id, version, workspace_id, title, minutes, callback_url, 
     doc = DocumentMeta(doc_id, str(version), workspace_id, MINUTES, title, meeting_started_at=meeting_time(minutes))
     req = IngestRequest(doc, callback_url, minutes=minutes)
     allowed = allowed_hosts_from_env(os.environ, "RAG_CALLBACK_ALLOWED_HOSTS")
+    def run(c):
+        r = submit(c, req, allowed)
+        return {"enqueued": r.enqueue, "ignored": r.ignored, "status": r.status}
     if conn is not None:
-        return "ignored" if submit(conn, req, allowed).ignored else "accepted"
+        return run(conn)
     with connect() as c:
-        return "ignored" if submit(c, req, allowed).ignored else "accepted"
+        return run(c)

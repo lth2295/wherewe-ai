@@ -72,7 +72,8 @@ class MinutesIndexer:
         self.submit = submit
 
     def __call__(self, conn, meeting_id):
-        """돌려주는 값: sent | not_sent (이유는 회의록 표 rag_error). 확정본이 없으면 None."""
+        """돌려주는 값: sent | ready | not_sent (이유는 회의록 표 rag_error). 확정본이 없으면 None.
+        팀에 같은 버전이 이미 있으면 팀은 작업·콜백을 만들지 않으므로, 팀 문서가 ready 면 여기서 바로 잇는다."""
         m, mn = store.get_meeting(conn, meeting_id), store.get_minutes(conn, meeting_id)
         if m is None or mn is None or mn["status"] != "confirmed":
             return None
@@ -83,8 +84,13 @@ class MinutesIndexer:
                                  team_minutes(m, mn), self.callback_base + CALLBACK_PATH)
         except Exception as e:                   # RAG 가 꺼졌거나 DB 오류: 회의록 저장은 그대로 두고 이유만 남긴다
             return self._not_sent(conn, meeting_id, f"접수 실패 ({type(e).__name__})")
-        store.set_minutes_rag(conn, meeting_id, "sent", None if result == "accepted" else result)
         log.info("확정 회의록 RAG 접수 meeting=%s version=%s 결과=%s", meeting_id, mn["version"], result)
+        if result["ignored"]:
+            return self._not_sent(conn, meeting_id, "팀 RAG 에 더 새 버전이 있어 무시됨")
+        if not result["enqueued"] and result["status"] == "ready":
+            store.minutes_rag_result(conn, meeting_id, mn["version"], True, doc_id_of(meeting_id))
+            return "ready"
+        store.set_minutes_rag(conn, meeting_id, "sent")      # 새 작업이거나 팀이 아직 처리 중 → 콜백을 기다린다
         return "sent"
 
     @staticmethod
