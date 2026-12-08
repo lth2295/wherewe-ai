@@ -6,6 +6,7 @@
   3. 점수 = 코사인 유사도 + 조건 맞춤 가산 + 종류 가산 + (상태 질문이면) 최근 회의 가산
   4. (v3) 할 일이 후보에 있으면, 색인할 때 이어 둔 나중 회의의 보고 발언을 그 할 일 바로 앞에 둔다
   5. (v3) 상위 결과에 회의록 기록과 발언이 둘 다 들어가게 한다
+  6. (v4) 질문 종류를 LLM 으로 읽고(rewrite.QueryReader), 바뀐 결정은 바꾼 결정을 앞에 두고, 같은 할 일은 한 자리만
 설정(Config)으로 각 부분을 끄고 켤 수 있다. 단계별 효과는 docs/RETRIEVAL_EXPERIMENTS.md 에 적는다.
 """
 import json, re
@@ -42,6 +43,13 @@ class Config:
     reasons: int = 0             # 이유 질문이면 상위 결정 이만큼에 이어 둔 이유 발언을 그 결정 바로 앞에 둔다 (0 이면 끔)
     topic_record: bool = False   # 미결 주제 단위도 "기록 우선" 가산을 받는다
     topics: bool = False         # (색인) 미결 주제 단위를 만든다. 검색 설정이 아니라 색인 설정이다 (eval 이 읽는다)
+    # ── v4 ── 기본은 v3 까지와 같게 둔다. v4 설정은 eval/retrieval_eval.py 의 own-v4
+    read: str = ""               # 질문 종류(할 일·상태·이유·예전)를 LLM 답(rewrite.QueryReader)으로 읽는다. 답이 깨지면 규칙으로
+                                 # "llm" LLM 답만, "or" 규칙과 LLM 중 하나라도 그렇다면 (예전 값은 LLM 만 읽는다)
+    fuse: str = "max"            # 다시 쓴 질문 유사도 합치기: "max" 원래·다시 쓴 것 중 가장 높은 것, "avg" 원래와 (다시 쓴 것 중 최고)의 평균
+    dedupe: bool = False         # 같은 할 일(지난 회의 할 일 줄과 다음 회의 미완료 줄)은 가장 높은 하나만 남긴다
+    supersede: bool = False      # 바뀐 결정·할 일이 후보에 있으면, 바꾼 나중 결정을 그 바로 앞에 둔다 (예전 값을 묻는 질문 빼고)
+    record_todo: bool = True     # 기록 우선 가산을 할 일 단위에도 준다. False 면 결정에만 (할 일 질문이면 할 일 가산은 그대로)
 
 
 @dataclass
@@ -95,6 +103,36 @@ def link_reports(conn, workspace_id: int, meetings: list[tuple[int, list[dict]]]
     return n
 
 
+def link_supersede(conn, workspace_id: int, meeting_ids: list[int], linker) -> int:
+    """회의 순서대로 meeting_ids. k 번째 회의의 결정과 그 앞 회의들의 결정·할 일을 linker(LLM)로 잇는다.
+    from = 바뀐 지난 단위, to = 바꾼 이번 결정. 이 워크스페이스의 바뀜 연결을 지우고 새로 만든다. 만든 연결 수."""
+    from .links import SUPERSEDE_PROMPT_ID
+    from .units import kdate
+    conn.execute("DELETE FROM wherewe_rag_links WHERE workspace_id = %s AND kind = 'supersede'", (workspace_id,))
+    earlier, n = [], 0
+    for mid in meeting_ids:
+        rows = conn.execute("SELECT id, kind, text, meeting_date FROM wherewe_rag_units WHERE workspace_id = %s AND meeting_id = %s "
+                            "AND kind IN (%s, %s) ORDER BY id", (workspace_id, mid, DECISION, TODO)).fetchall()
+        decs = [(str(uid), _bare(text)) for uid, kind, text, _ in rows if kind == DECISION]
+        for ln in linker(earlier, decs):
+            for old in ln.utterances:
+                n += _link(conn, workspace_id, "supersede", int(old), int(ln.src), None, 0, SUPERSEDE_PROMPT_ID)
+        earlier += [(str(uid), f"{'결정' if kind == DECISION else '할 일'}: {_bare(text)} ({kdate(day)} 회의)")
+                    for uid, kind, text, day in rows]
+    return n
+
+
+def _bare(text: str) -> str:
+    return re.sub(r"^\[[^\]]+\] (결정|할 일|미완료): ", "", text).replace(" · 미완료", "")
+
+
+def _todo_key(f) -> str:
+    """같은 할 일인지 가리는 열쇠: 회의 날짜·담당·기한·남은 것 표시를 뗀 일 이름"""
+    what = _bare(f.text)
+    what = re.sub(r"\s*\(담당 [^()]*\)$", "", what)
+    return re.sub(r"\s*:\s*[^:]*$", "", what).strip() if f.text.split("] ", 1)[-1].startswith("미완료:") else what.strip()
+
+
 def link_reasons(conn, workspace_id: int, meeting_id: int, reasons) -> int:
     """links.MeetingReader 가 돌려준 이유 연결을 넣는다. Link.src 는 이 회의 결정 단위의 순번(0부터, 문자열)."""
     from .links import PROMPT_ID
@@ -141,10 +179,15 @@ def _vec(v) -> str:
     return "[" + ",".join(f"{x:.6f}" for x in v) + "]"
 
 
-def _rows(conn, where: str, params: dict, limit: int):
-    """유사도는 질문 벡터들(q0, q1, ...) 중 가장 가까운 쪽. 다시 쓴 질문이 없으면 q0 하나."""
+def _rows(conn, where: str, params: dict, limit: int, fuse: str = "max"):
+    """유사도는 질문 벡터들(q0, q1, ...) 중 가장 가까운 쪽. 다시 쓴 질문이 없으면 q0 하나.
+    fuse="avg" 면 원래 질문(q0)과 다시 쓴 것 중 가장 가까운 쪽의 평균 (다시 쓴 문장이 엉뚱할 때 덜 흔들리게, v4)"""
     nq = sum(1 for key in params if key.startswith("q") and key[1:].isdigit())
-    sim = "GREATEST(" + ", ".join(f"1 - (embedding <=> %(q{i})s::vector)" for i in range(nq)) + ")"
+    s = [f"1 - (embedding <=> %(q{i})s::vector)" for i in range(nq)]
+    if fuse == "avg" and nq > 1:
+        sim = f"(({s[0]}) + GREATEST({', '.join(s[1:])})) / 2"
+    else:
+        sim = "GREATEST(" + ", ".join(s) + ")"
     sql = (f"SELECT id, meeting_id, meeting_date, kind, text, owner, due, speaker, source, {sim} AS sim "
            f"FROM wherewe_rag_units WHERE workspace_id = %(ws)s AND meeting_id = ANY(%(ids)s) "
            f"AND embed_model = %(model)s {where} ORDER BY sim DESC LIMIT {int(limit)}")
@@ -160,18 +203,26 @@ def people_in(conn, workspace_id, meeting_ids) -> list[str]:
 
 
 def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, k: int = 10,
-           cfg: Config = Config(), rewrites=()) -> list[Found]:
-    """rewrites: 같은 질문을 다른 말로 쓴 문장들 (rewrite.QueryRewriter). 조건·종류는 원래 질문에서만 읽는다."""
+           cfg: Config = Config(), rewrites=(), flags: dict | None = None) -> list[Found]:
+    """rewrites: 같은 질문을 다른 말로 쓴 문장들 (rewrite.QueryRewriter). 조건·종류는 원래 질문에서만 읽는다.
+    flags: (v4) LLM 이 읽은 질문 종류 {"todo", "status", "reason", "past"}. cfg.read 이고 값이 있으면 규칙 대신 쓴다."""
     if not meeting_ids:
         return []
     q = parse(question, people_in(conn, workspace_id, meeting_ids) if cfg.filters else ())
+    past = False
+    if cfg.read and flags:
+        keep = cfg.read == "or"
+        q.want_todo = flags["todo"] or q.want_no_owner or q.want_no_due or (keep and q.want_todo)
+        q.want_status = flags["status"] or (keep and q.want_status)
+        q.want_reason = flags["reason"] or (keep and q.want_reason)
+        past = flags["past"]
     params = {"ws": workspace_id, "ids": list(meeting_ids), "model": emb.model_id}
     if not cfg.rewrite_all and (q.want_reason or q.want_status):
         rewrites = ()
     for i, text in enumerate([question, *rewrites]):
         params[f"q{i}"] = _vec(emb.embed_query(text))
     kind_where = "" if cfg.talk else f"AND kind <> '{TALK}'"
-    found = {f.id: f for f in _rows(conn, kind_where, params, POOL)}
+    found = {f.id: f for f in _rows(conn, kind_where, params, POOL, cfg.fuse)}
 
     dates = sorted({d for (d,) in conn.execute(
         "SELECT DISTINCT meeting_date FROM wherewe_rag_units WHERE workspace_id = %s AND meeting_id = ANY(%s)",
@@ -196,7 +247,7 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
         if q.people:
             conds.append("(owner = ANY(%(pp)s)" + ("" if q.want_todo else " OR speaker = ANY(%(pp)s)") + ")")
             extra["pp"] = q.people
-        for f in _rows(conn, f"{kind_where} AND " + " AND ".join(conds), {**params, **extra}, FILTER_POOL):
+        for f in _rows(conn, f"{kind_where} AND " + " AND ".join(conds), {**params, **extra}, FILTER_POOL, cfg.fuse):
             found.setdefault(f.id, f)
 
     n = len(dates)
@@ -213,7 +264,8 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
             if q.want_reason and f.kind == TALK:
                 f.score += cfg.kind_bonus
                 f.why.append("이유")
-            if not (q.want_reason or q.want_status) and (f.kind in (DECISION, TODO) or (cfg.topic_record and f.kind == TOPIC)):
+            record = f.kind == DECISION or (f.kind == TODO and (cfg.record_todo or q.want_todo)) or (cfg.topic_record and f.kind == TOPIC)
+            if not (q.want_reason or q.want_status) and record:
                 f.score += cfg.record_bonus
                 f.why.append("기록")
         if cfg.recency and q.want_status and n > 1 and f.sim >= best - cfg.recency_band:
@@ -230,10 +282,40 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
         for did, reps in _linked(conn, workspace_id, "reason", [f.id for f in decs]).items():
             for i, (_, rep) in enumerate(reps[:3]):
                 _put_before(found, found[did], rep, i, "이유")
+    if cfg.supersede and not past:
+        olds = sorted((f for f in found.values() if f.kind in (DECISION, TODO)), key=lambda f: -f.score)[:k]
+        newer = _linked(conn, workspace_id, "supersede", [f.id for f in olds])
+        for f in olds:
+            chain, seen = newer.get(f.id), {f.id}
+            while chain:                                 # 여러 번 바뀌었으면 가장 나중 결정까지 따라간다
+                last = chain[0][1]
+                if last.id in seen:
+                    break
+                seen.add(last.id)
+                nxt = _linked(conn, workspace_id, "supersede", [last.id]).get(last.id)
+                if not nxt:
+                    _put_before(found, found[f.id], last, 0, "바뀜")
+                chain = nxt
     ranked = sorted(found.values(), key=lambda f: -f.score)
+    if cfg.dedupe:
+        ranked = _dedupe(ranked)
     if cfg.mix:
         ranked = _mix(ranked, cfg.mix, cfg.mix_band)
     return (_merge_talk(ranked, cfg.merge_gap, cfg.merge_max) if cfg.talk and cfg.merge_gap else ranked)[:k]
+
+
+def _dedupe(ranked: list[Found]) -> list[Found]:
+    """같은 할 일이 여러 자리를 차지하지 않게, 할 일 단위는 일 이름마다 가장 높은 하나만 앞에 두고 나머지는 뒤로 보낸다"""
+    head, tail, seen = [], [], set()
+    for f in ranked:
+        key = _todo_key(f) if f.kind == TODO else None
+        if key and key in seen:
+            tail.append(f)
+            continue
+        if key:
+            seen.add(key)
+        head.append(f)
+    return head + tail
 
 
 def _put_before(found: dict, anchor: Found, f: Found, i: int, why: str):

@@ -1,10 +1,12 @@
-"""검색 평가. 기준: v2 wherewe/docs/RETRIEVAL_EVAL.md, v3 wherewe/docs/RETRIEVAL_EVAL_V3.md (둘 다 고정).
+"""검색 평가. 기준: v2 RETRIEVAL_EVAL.md, v3 RETRIEVAL_EVAL_V3.md, v4 RETRIEVAL_EVAL_V4.md (wherewe/docs, 모두 고정).
 검색 자체는 LLM 을 부르지 않는다 (own-rw 계열만 질문 다시 쓰기에 LLM 을 쓰고, 결과는 캐시한다).
 
   python wherewe/eval/retrieval_eval.py --retriever team --split dev
   python wherewe/eval/retrieval_eval.py --retriever team --split final     # 최종은 방식마다 한 번만
   python wherewe/eval/retrieval_eval.py --retriever own-v3 --split all     # v3 개발용 = v2 질문 전체
   python wherewe/eval/retrieval_eval.py --retriever own-v3 --set v3 --split final
+  python wherewe/eval/retrieval_eval.py --retriever own-v4 --set v3 --split all     # v4 개발용 = v2 전체 + v3 전체
+  python wherewe/eval/retrieval_eval.py --retriever own-v4 --set v4 --split final
 
 검색기는 retrieve(question, series, k) -> [Hit] 하나만 있으면 된다. Hit.refs 는 그 결과가 담은
 항목 번호(D04, TB06)나 발언 번호(A2-u018)들이다. 새 검색기는 RETRIEVERS 에 등록한다.
@@ -17,9 +19,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe/data/synthetic"
 SERIES = {"A": ["A1", "A2", "A3", "A4", "A5", "A6"], "B": ["B1", "B2", "B3", "B4"]}
-if (SYN / "C1.labels.json").exists():                 # v3 최종용 시리즈 (v3 규칙을 고정한 뒤에 만든 회의)
-    SERIES["C"] = sorted(p.name.split(".")[0] for p in SYN.glob("C*.labels.json"))
-QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json"}
+for _s in ("C", "D"):                                 # C: v3 최종용, D: v4 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
+    if (SYN / f"{_s}1.labels.json").exists():
+        SERIES[_s] = sorted(p.name.split(".")[0] for p in SYN.glob(f"{_s}*.labels.json"))
+QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json"}
 WS = 1
 KMAX = 10
 
@@ -156,12 +159,14 @@ class TeamRetriever:
 
 # ── 검색기: 내 회의 RAG (wherewe/meeting_rag) ──
 
-OWN_WS = {"A": 101, "B": 102, "C": 103}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
+OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
 
 
 REWRITE_CACHE = ROOT / "wherewe/eval/cache/query_rewrite.json"     # 저장소에 올린다 (다시 돌려도 돈이 안 들고 결과가 같게)
 LINK_CACHE = ROOT / "wherewe/eval/cache/report_links.json"         # 할 일 ↔ 보고 발언 잇기 (LLM) 결과. 저장소에 올린다
 READ_CACHE = ROOT / "wherewe/eval/cache/meeting_read.json"          # 결정 이유·미결 주제 뽑기 (LLM) 결과. 저장소에 올린다
+QREAD_CACHE = ROOT / "wherewe/eval/cache/query_read.json"           # (v4) 질문 다시 쓰기 + 질문 종류 (LLM). 저장소에 올린다
+SUPERSEDE_CACHE = ROOT / "wherewe/eval/cache/supersede_links.json"  # (v4) 결정 ↔ 바꾼 결정 (LLM). 저장소에 올린다
 REWRITE_SAMPLE = 0      # --rw-sample N: 다시 쓰기를 새로 받아 따로 저장 (LLM 답이 매번 달라 결과가 흔들리는 폭을 잴 때)
 
 
@@ -182,12 +187,13 @@ class OwnRetriever:
         migrate(self.conn)
         self.rewriter = None
         if self.rewrite:
-            from wherewe.meeting_rag.rewrite import QueryRewriter
+            from wherewe.meeting_rag.rewrite import QueryReader, QueryRewriter
             from wherewe.team_api import make_llm
             llm, tmo = make_llm()
-            cache = REWRITE_CACHE if not REWRITE_SAMPLE else REWRITE_CACHE.with_suffix(f".s{REWRITE_SAMPLE}.json")
-            self.rewriter = QueryRewriter(llm, tmo, cache)
-        self.meetings, self.maps, self.linker, self.reader = {}, {}, None, None
+            base, cls = (QREAD_CACHE, QueryReader) if self.cfg.read else (REWRITE_CACHE, QueryRewriter)
+            cache = base if not REWRITE_SAMPLE else base.with_suffix(f".s{REWRITE_SAMPLE}.json")
+            self.rewriter = cls(llm, tmo, cache)
+        self.meetings, self.maps, self.linker, self.reader, self.superseder = {}, {}, None, None, None
         from wherewe.meeting_rag.units import DECISION, topic_units
         from wherewe.meeting_rag.index import link_reasons
         for s, ms in SERIES.items():
@@ -219,6 +225,8 @@ class OwnRetriever:
                 talks.append((mid, utts))
             if self.cfg.reports:
                 self._link(s, talks, changed)
+            if self.cfg.supersede:
+                self._supersede(s, changed)
 
     def _llm(self):
         from wherewe.team_api import make_llm
@@ -242,6 +250,18 @@ class OwnRetriever:
             n = link_reports(self.conn, OWN_WS[s], talks, self.linker)
             print(f"  잇기: 시리즈 {s} 할 일 ↔ 보고 {n}개")
 
+    def _supersede(self, s, changed):
+        """결정 ↔ 바꾼 결정 연결 (v4). 단위를 다시 넣었거나 지시문이 바뀌었으면 새로 만든다 (LLM 답은 캐시에서 꺼낸다)."""
+        from wherewe.meeting_rag.index import link_supersede
+        from wherewe.meeting_rag.links import SUPERSEDE_PROMPT_ID, DecisionLinker
+        have = self.conn.execute("SELECT count(*), count(*) FILTER (WHERE prompt_id <> %s) FROM wherewe_rag_links "
+                                 "WHERE workspace_id = %s AND kind = 'supersede'", (SUPERSEDE_PROMPT_ID, OWN_WS[s])).fetchone()
+        if changed or have[0] == 0 or have[1] > 0:
+            if self.superseder is None:
+                self.superseder = DecisionLinker(*self._llm(), SUPERSEDE_CACHE)
+            n = link_supersede(self.conn, OWN_WS[s], self.meetings[s], self.superseder)
+            print(f"  잇기: 시리즈 {s} 결정 ↔ 바꾼 결정 {n}개")
+
     def _refs(self, f):
         refs = set(f.source.get("utterances", []))
         for title, i in f.source.get("lines", []):
@@ -250,8 +270,10 @@ class OwnRetriever:
 
     def __call__(self, question, series, k):
         from wherewe.meeting_rag.index import search
-        rw = self.rewriter(question) if self.rewriter else ()
-        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg, rw)
+        rw, flags = (self.rewriter(question) if self.rewriter else ()), None
+        if self.cfg.read and self.rewriter:
+            rw, flags = rw.rewrites, rw.flags
+        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg, rw, flags)
         return [Hit(self._refs(f), f.text, f.score, {"kind": f.kind, "why": f.why}) for f in found]
 
 
@@ -282,6 +304,18 @@ RETRIEVERS = {
     "own-v3-top-r": _own("own-v3-top-r", rewrite=True, reports="status", topics=True, topic_record=True),
     "own-v3-all": _own("own-v3-all", rewrite=True, reports="status", reasons=2, topics=True),
     "own-v3": _own("own-v3", rewrite=True, reports="status", reasons=2, topics=True),    # v3 본 설정 (= own-v3-all)
+    # ── v4 (개발용 = v2 질문 전체 + v3 질문 전체). own-v3 에 하나씩 더한다 ──
+    "own-v4-read": _own("own-v4-read", rewrite=True, reports="status", reasons=2, topics=True, read="llm"),   # + 질문 종류 LLM
+    "own-v4-or": _own("own-v4-or", rewrite=True, reports="status", reasons=2, topics=True, read="or"),     # 질문 종류 규칙 OR LLM
+    "own-v4-dd": _own("own-v4-dd", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True),  # + 같은 할 일 한 자리
+    "own-v4-avg": _own("own-v4-avg", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
+                       fuse="avg"),                                                                             # + 다시 쓰기 평균
+    "own-v4-rec": _own("own-v4-rec", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
+                       record_todo=False),                                                                      # + 기록 우선은 결정에만
+    "own-v4-sup": _own("own-v4-sup", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
+                       supersede=True),                                                                         # + 바뀐 결정 잇기
+    "own-v4": _own("own-v4", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
+                   record_todo=False, supersede=True),                                                          # v4 본 설정
 }
 
 
@@ -298,8 +332,8 @@ def main():
 
     doc = json.load(open(SYN / QUESTION_SETS[a.set], encoding="utf-8"))
     qs = [q for q in doc["questions"] if a.split == "all" or q["split"] == a.split]
-    if a.set == "v3" and a.split == "final" and doc.get("status") != "confirmed":
-        sys.exit("v3 질문이 아직 확정되지 않았다 (status confirmed 가 아님)")
+    if a.set != "v2" and a.split == "final" and doc.get("status") != "confirmed":
+        sys.exit(f"{a.set} 질문이 아직 확정되지 않았다 (status confirmed 가 아님)")
     stem = ("" if a.set == "v2" else f"{a.set}-") + a.split
     out = ROOT / "out/retrieval" / a.retriever / (f"{stem}.json" if not a.rw_sample else f"{stem}.s{a.rw_sample}.json")
     if a.split == "final" and out.exists() and not a.force:
@@ -319,7 +353,7 @@ def main():
         cost = {"calls": rw.calls, "input_tokens": rw.input_tokens, "output_tokens": rw.output_tokens,
                 "usd": round((rw.input_tokens * PRICE_IN + rw.output_tokens * PRICE_OUT) / 1e6, 6),
                 "note": "이번 실행에서 새로 부른 것만. 캐시에서 꺼낸 질문은 0"}
-    idx = [x for x in (getattr(retr, "linker", None), getattr(retr, "reader", None)) if x is not None]
+    idx = [x for x in (getattr(retr, "linker", None), getattr(retr, "reader", None), getattr(retr, "superseder", None)) if x is not None]
     index_cost = None
     if idx:
         ti, to = sum(x.input_tokens for x in idx), sum(x.output_tokens for x in idx)

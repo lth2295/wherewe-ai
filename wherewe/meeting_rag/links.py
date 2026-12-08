@@ -3,6 +3,7 @@
   보고 (ReportLinker)   지난 회의의 할 일 → 이번 회의에서 그 일의 진행을 말한 발언
   이유 (MeetingReader)  이번 회의의 결정 → 그 결정의 이유·근거를 말한 발언
   미결 (MeetingReader)  이야기했지만 정하지 않고 넘어간 주제 → 요약 한 줄 + 그 논의 발언
+  바뀜 (DecisionLinker, v4) 이번 회의의 결정 → 그 결정이 바꾸거나 없앤 지난 회의의 결정·할 일
 
 왜 필요한가 (v2 final 에서 본 것)
 - "컬러 토큰 정리 다 됐어?"의 답은 다음 회의의 "끝났어요" 발언인데, 질문과 거의 같은 글인 옛 할 일 줄이 이기고
@@ -35,9 +36,17 @@ READ_SYSTEM = """너는 회의 기록 정리 도우미다. 한 회의의 결정 
 받은 번호만 쓴다. JSON 만 답한다.
 형식: {"reasons": [{"decision": "d번호", "utterances": ["u번호"]}], "topics": [{"title": "", "summary": "", "utterances": ["u번호"]}]}"""
 
+SUPERSEDE_SYSTEM = """너는 회의 기록 정리 도우미다. 지난 회의들에서 정한 결정·할 일 목록과 이번 회의의 결정 목록을 받는다.
+이번 회의 결정 가운데, 지난 결정을 다른 내용으로 바꾸거나 지난 결정·할 일을 필요 없게 만든 것을 찾는다.
+- 같은 것(같은 항목·같은 값의 대상)에 대해 내용이 달라졌을 때만 잇는다. 주제만 비슷하거나, 지난 결정에 새 내용을 덧붙이기만 한 것은 잇지 않는다.
+- 받은 번호만 쓴다.
+JSON 만 답한다. 형식: {"replaces": [{"new": "d번호", "old": "p번호"}]}
+없으면 {"replaces": []}"""
+
 REPORT_PROMPT_ID = "ln1-" + hashlib.sha1(REPORT_SYSTEM.encode("utf-8")).hexdigest()[:8]
 READ_PROMPT_ID = "rd1-" + hashlib.sha1(READ_SYSTEM.encode("utf-8")).hexdigest()[:8]
-PROMPT_ID = REPORT_PROMPT_ID + "+" + READ_PROMPT_ID       # 연결 표에 남기는 값
+SUPERSEDE_PROMPT_ID = "sp1-" + hashlib.sha1(SUPERSEDE_SYSTEM.encode("utf-8")).hexdigest()[:8]
+PROMPT_ID = REPORT_PROMPT_ID + "+" + READ_PROMPT_ID       # 연결 표에 남기는 값 (v3)
 STATUSES = ("done", "ongoing", "assigned", "cancelled")
 
 
@@ -126,6 +135,25 @@ class MeetingReader(_Cached):
             if title and us:
                 topics.append(Topic(title, summary, us))
         return reasons, topics
+
+
+class DecisionLinker(_Cached):
+    def __call__(self, earlier: list[tuple[str, str]], decisions: list[tuple[str, str]]) -> list[Link]:
+        """earlier: [(열쇠, "결정|할 일: 글 (N월 N일 회의)")] 지난 회의들, decisions: [(열쇠, 결정 글)] 이번 회의.
+        돌려주는 Link 는 src=이번 결정 열쇠, utterances=[바뀐 지난 항목 열쇠] (발언이 아니라 단위 열쇠)"""
+        if not earlier or not decisions:
+            return []
+        pmap = {f"p{i}": key for i, (key, _) in enumerate(earlier, 1)}
+        dmap = {f"d{i}": key for i, (key, _) in enumerate(decisions, 1)}
+        user = ("지난 결정·할 일\n" + "\n".join(f"p{i}: {d}" for i, (_, d) in enumerate(earlier, 1)) +
+                "\n\n이번 회의 결정\n" + "\n".join(f"d{i}: {d}" for i, (_, d) in enumerate(decisions, 1)))
+        data = _json(self._ask(SUPERSEDE_SYSTEM, SUPERSEDE_PROMPT_ID, user))
+        out = {}
+        for it in _list(data.get("replaces")):
+            new, old = dmap.get(str(it.get("new", ""))), pmap.get(str(it.get("old", "")))
+            if new and old and old not in out.setdefault(new, []):
+                out[new].append(old)
+        return [Link(k, v) for k, v in out.items()]
 
 
 def _json(text):

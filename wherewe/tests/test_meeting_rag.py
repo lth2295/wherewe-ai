@@ -3,11 +3,11 @@ import pathlib, sys
 from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from wherewe.meeting_rag.index import Found, _merge_talk, _mix, _put_before   # noqa: E402
+from wherewe.meeting_rag.index import Found, _dedupe, _merge_talk, _mix, _put_before, _todo_key   # noqa: E402
 from wherewe.meeting_rag.links import Topic                                # noqa: E402
-from wherewe.meeting_rag.links import ReportLinker, MeetingReader      # noqa: E402
+from wherewe.meeting_rag.links import DecisionLinker, ReportLinker, MeetingReader      # noqa: E402
 from wherewe.meeting_rag.query import parse                     # noqa: E402
-from wherewe.meeting_rag.rewrite import clean                   # noqa: E402
+from wherewe.meeting_rag.rewrite import QueryReader, clean, parse_read   # noqa: E402
 from wherewe.meeting_rag.units import meeting_units, topic_of, topic_units   # noqa: E402
 
 MINUTES = {"sections": [
@@ -132,5 +132,33 @@ found = {1: unit(1, "todo", .7)}
 _put_before(found, found[1], unit(9, "talk", .2), 0, "보고")
 assert found[9].score > found[1].score and found[9].why == ["보고"], "보고 발언은 할 일 바로 앞"
 
+# ── v4 ──
+r = parse_read('{"type": "progress", "past": false, "rewrites": ["1. 서류 제출 여부", "서류 냈는지"]}')
+assert r.flags == {"todo": False, "status": True, "reason": False, "past": False} and r.rewrites == ["서류 제출 여부", "서류 냈는지"]
+assert parse_read("{깨진").flags is None, "깨진 답이면 규칙으로 읽게 None"
+assert parse_read('{"type": "뭔가", "rewrites": ["a"]}').flags is None and parse_read('{"type": "뭔가", "rewrites": ["a"]}').rewrites == ["a"]
+assert parse_read('{"type": "fact", "past": true}').flags == {"todo": False, "status": False, "reason": False, "past": True}
+with tempfile.TemporaryDirectory() as tmp:
+    llm = FakeLLM('{"type": "todo", "past": false, "rewrites": ["담당자"]}')
+    qr = QueryReader(llm, 5, os.path.join(tmp, "q.json"))
+    assert qr("누가 해?").flags["todo"] and qr("누가 해?").rewrites == ["담당자"] and llm.n == 1, "같은 질문은 캐시"
+    sl = DecisionLinker(FakeLLM('{"replaces": [{"new": "d1", "old": "p2"}, {"new": "d1", "old": "p9"}, {"new": "d3", "old": "p1"},'
+                                ' {"new": "d1", "old": "p2"}]}'), 5, os.path.join(tmp, "s.json"))
+    out = sl([("11", "결정: 장소는 공원 (11월 5일 회의)"), ("12", "결정: 셀러 12팀 (11월 5일 회의)")], [("21", "셀러를 24팀까지 받는다")])
+    assert [(x.src, x.utterances) for x in out] == [("21", ["12"])], "없는 번호는 버리고 같은 연결은 한 번"
+    assert sl([], [("21", "x")]) == []
+
+
+def todo(i, text, score):
+    return Found(i, 1, D, "todo", text, None, None, None, {}, score, score, [])
+
+
+a = todo(1, "[11월 12일 회의] 미완료: 예산 자료 구하기: 이어서 진행 중", .9)
+b = todo(2, "[11월 5일 회의] 할 일: 예산 자료 구하기 (담당 재민, 기한 미정) · 미완료", .8)
+assert _todo_key(a) == _todo_key(b) == "예산 자료 구하기"
+r = _dedupe([a, b, unit(3, "decision", .7)])
+assert [f.id for f in r] == [1, 3, 2], "같은 할 일은 한 자리만, 나머지는 뒤로"
+
 print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
-      " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기)")
+      " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
+      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리)")
