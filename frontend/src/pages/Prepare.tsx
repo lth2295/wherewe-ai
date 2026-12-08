@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createMeeting, saveAgendas, seriesNames, startMeeting, useDB } from '../data/store'
-import type { Meeting } from '../data/types'
+import type { Meeting, InputMode } from '../data/types'
 import { IconClose, IconMic } from '../components/ui'
 
 type Mic = 'idle' | 'asking' | 'ok' | 'quiet' | 'denied'
@@ -55,6 +55,7 @@ export function Prepare({ m }: { m?: Meeting }) {
   const known = seriesNames(meetings)
   const [agendas, setAgendas] = useState(m?.agendas.map((a) => ({ ...a })) ?? [{ id: 'n0', title: '' }])
   const [err, setErr] = useState('')
+  const [input, setInput] = useState<InputMode>(m?.input ?? 'live')
   const mic = useMicLevel()
 
   const set = (i: number, t: string) => setAgendas(agendas.map((a, j) => (j === i ? { ...a, title: t } : a)))
@@ -63,8 +64,8 @@ export function Prepare({ m }: { m?: Meeting }) {
     if (!title.trim()) return setErr('회의 이름을 넣어 주세요')
     if (!list.length) return setErr('안건을 하나 이상 넣어 주세요')
     let id = m?.id
-    if (id) saveAgendas(id, title.trim(), list, series.trim())
-    else id = createMeeting(title.trim(), list.map((a) => a.title), user?.name ?? '나', series.trim())
+    if (id) saveAgendas(id, title.trim(), list, series.trim(), input)
+    else id = createMeeting(title.trim(), list.map((a) => a.title), user?.name ?? '나', series.trim(), input)
     startMeeting(id)
     nav(`/meetings/${id}`, { replace: true })
   }
@@ -110,6 +111,18 @@ export function Prepare({ m }: { m?: Meeting }) {
           </div>
         </div>
         <div className="side col" style={{ gap: 16 }}>
+          <div className="panel col" style={{ gap: 10, padding: 20 }} role="radiogroup" aria-label="진행 방식">
+            <p className="label">진행 방식</p>
+            {([['live', '실제 회의', '발언을 직접 넣거나 마이크로 받아요'], ['script', '데모 대본', '준비된 가짜 회의를 2.5초에 한 줄씩 틀어 줘요']] as const).map(([v, name, desc]) => (
+              <label key={v} className="row" style={{ gap: 10, alignItems: 'flex-start', cursor: 'pointer' }}>
+                <input type="radio" name="input" checked={input === v} onChange={() => setInput(v)} style={{ marginTop: 4 }} />
+                <span className="col" style={{ gap: 2 }}>
+                  <span style={{ fontSize: 15, fontWeight: 700 }}>{name}</span>
+                  <span className="small muted">{desc}</span>
+                </span>
+              </label>
+            ))}
+          </div>
           <div className="panel grow col" style={{ gap: 12, padding: 20 }}>
             <p className="label">마이크 확인</p>
             <div className="row center" style={{ gap: 12 }}>

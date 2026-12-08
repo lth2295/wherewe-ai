@@ -13,7 +13,7 @@ import { api, ApiError } from './api'
 import { alertsToNotices, answerToQA, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
 import { clock } from './format'
 import type { ServerMeeting, ServerMinutes } from './api'
-import type { Agenda, DB, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
+import type { Agenda, DB, InputMode, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
 import { MISC } from './types'
 
 const KEY = 'wherewe-demo-v1'
@@ -138,11 +138,11 @@ export function resetDemo(empty = false) {
 // ---------- 회의 ----------
 const newLink = (): ServerLink => ({ id: null, started: false, sent: 0, ended: false, settled: false, boardVersion: null, error: null })
 
-export function createMeeting(title: string, agendas: string[], host: string, series = ''): string {
+export function createMeeting(title: string, agendas: string[], host: string, series = '', input: InputMode = 'script'): string {
   const id = `m-${uid()}`
   update((db) => {
     db.meetings.unshift({
-      id, title, date: new Date().toISOString().slice(0, 10), host,
+      id, title, date: new Date().toISOString().slice(0, 10), host, input,
       ...(series ? { series } : {}),
       agendas: agendas.map((t) => ({ id: `a-${uid()}`, title: t })),
       status: 'new', minutes: 'none', startedAt: null, endedAt: null, utterances: [], live: emptyLive(), doc: null,
@@ -153,8 +153,22 @@ export function createMeeting(title: string, agendas: string[], host: string, se
   return id
 }
 
-export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '') {
-  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined })
+export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '', input: InputMode = 'script') {
+  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined; m.input = input })
+}
+
+// 실제 회의: 진행자가 넣은 발언 한 줄. 지금 안건과 회의 시작부터 잰 시각을 붙인다.
+// 서버 회의면 다음 tick 에 다른 줄과 같이 서버·팀 서버로 보낸다 (syncOne).
+export function addUtterance(id: string, text: string) {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (!t) return
+  withMeeting(id, (m) => {
+    if (m.status !== 'running' || m.input !== 'live') return
+    const now = new Date()
+    const at = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+    const seq = (m.utterances.at(-1)?.seq ?? 0) + 1
+    m.utterances.push({ seq, at, agendaId: m.live.currentAgendaId ?? MISC, text: t, ms: Math.max(0, now.getTime() - (m.startedAt ?? now.getTime())) })
+  })
 }
 
 // 지금까지 쓴 모임 이름 (최근 회의 순, 중복 없이). 회의 준비에서 고를 수 있게 보여 준다.
@@ -217,7 +231,7 @@ function takeDriver(): boolean {
 }
 
 export function tick() {
-  const running = cache.meetings.filter((m) => m.status === 'running' && m.live.step < SCRIPT.length)
+  const running = cache.meetings.filter((m) => m.status === 'running' && m.input !== 'live' && m.live.step < SCRIPT.length)
   const toSync = serverOn && cache.meetings.some(needsSync)
   if ((!running.length && !toSync) || !takeDriver()) return
   if (running.length) {
@@ -538,7 +552,8 @@ async function syncOne(id: string) {
   // 4) 종료 알림
   m = current(id)!
   if (m.status === 'ended' && !m.server!.ended) {
-    await api.event(sid, 'end', m.server!.sent * LINE_MS + 1000)
+    const last = m.utterances.at(-1)
+    await api.event(sid, 'end', (last?.ms ?? m.server!.sent * LINE_MS) + 1000)
     patchLink(id, { ended: true })
   }
   // 5) 결과 받기: 안건 보드, ① 알림, (종료 뒤) ② 확인 목록
