@@ -4,7 +4,8 @@
   1) 팀 AI 서버가 보드를 PUT → 라우터가 DB 에 저장('stored')한 뒤 notify(회의) 를 부른다 (응답은 기다리지 않는다)
   2) 일꾼 스레드 하나가 회의별로 '가장 최신 보드 하나'만 처리한다 (처리 중에 보드가 여러 번 와도 한 번으로 합친다)
   3) 처리: 최신 보드·발언을 DB 에서 읽고 → agent1.step(board) → 새 알림은 wherewe_alerts, 새 보류는 wherewe_rechecks 에 저장
-     모델을 부르거나 알림·보류가 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
+     후보마다 내린 판단(알림·보류·안 함과 이유)은 wherewe_assistant_decisions 에 저장 (화면 E1 용. ② 는 읽지 않는다)
+     모델을 부르거나 알림·보류·판단이 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
   4) 회의가 끝나면 finish(회의) 가 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
      마무리는 늘 실행 기록을 하나 만들고, 마지막 도구 호출 자리에 'end_of_meeting'(끝까지 보류로 남은 후보, 모델 오류 수)을 적는다.
      ② 는 이 표시가 있어야 ① 의 기록(알림·보류)을 믿고 넘겨받는다 (store.assistant_record)
@@ -41,6 +42,7 @@ class _Session:
         self.last_version = -1             # 마지막으로 처리한 보드의 version (같은 줄까지의 보드라도 내용이 바뀌면 version 이 오른다)
         self.saved_alerts = 0
         self.saved_rechecks = set()
+        self.saved_log = 0                 # agent1.log 중 DB 에 옮겨 적은 판단 수
         self.lock = threading.Lock()
 
 
@@ -158,8 +160,9 @@ class LiveAssistant:
             s.last_version = max(s.last_version, version)
         new_alerts = s.tb.alerts[s.saved_alerts:]
         new_rechecks = [r for r in s.tb.rechecks if r["itemId"] not in s.saved_rechecks]
+        new_log = list(getattr(s.agent, "log", [])[s.saved_log:])
         llm_calls = s.counter.calls - calls0
-        if not (new_alerts or new_rechecks or llm_calls or error or end):
+        if not (new_alerts or new_rechecks or new_log or llm_calls or error or end):
             return None
         kind = "assistant_agent" if self.mode == "agent" else "assistant_fixed"
         run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset")
@@ -172,6 +175,9 @@ class LiveAssistant:
             store.add_recheck(conn, meeting_id, run_id, r)
             s.saved_rechecks.add(r["itemId"])
         s.saved_alerts = len(s.tb.alerts)
+        for d in new_log:
+            store.add_decision(conn, meeting_id, run_id, {**d, "itemText": _item_text(s.tb.board, d.get("key"))})
+        s.saved_log += len(new_log)
         if end:                                              # ② 가 읽는 마무리 표시 (실제 도구 호출은 아니다)
             store.log_tool_call(conn, run_id, len(trace) + 1, "end_of_meeting", {},
                                 {"held": sorted(getattr(s.agent, "held", ())),
@@ -180,6 +186,20 @@ class LiveAssistant:
                          llm_calls=llm_calls, tool_calls=len(trace), error=error,
                          input_tokens=s.counter.input_tokens - in0, output_tokens=s.counter.output_tokens - out0)
         return {"runId": run_id, "alerts": len(new_alerts), "rechecks": len(new_rechecks), "error": error}
+
+
+def _item_text(board, key):
+    """후보 이름(todo@3, dp@12)이 가리키는 보드 항목 글. agents/agent1.candidates 의 이름 규칙을 거꾸로 따른다."""
+    key = str(key or "")
+    for a in (board or {}).get("agendas", []):
+        for t in a.get("todos", []):
+            ev = t.get("evidenceSeqs") or []
+            if key == (f"todo@{min(ev)}" if ev else f"todo:{t.get('task')}"):
+                return t.get("task")
+        for d in a.get("decisionPoints", []):
+            if key == f"dp@{d.get('decisionPointId')}":
+                return d.get("decisionText")
+    return None
 
 
 def _jsonable(x):

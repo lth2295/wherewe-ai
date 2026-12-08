@@ -41,6 +41,7 @@ cd frontend && npm run dev
 | 먼저 알려드려요 | ① 알림 `GET .../alerts` |
 | 회의 마무리 | 팀 서버에 종료 알림 → 팀 대기열이 빌 때까지 기다린 뒤 초안을 만든다 (최대 90초) |
 | 회의록 작성 위 "확인해 볼 곳" | ② 확인 목록 `GET .../review-items` (종료 뒤 3분 동안 읽는다) |
+| AI가 한 일 보기 (회의록 작성·열람의 버튼, `/meetings/:id/ai-log`) | 회의별 실행 목록 `GET .../runs` → 마지막 ② 실행의 도구 호출 `GET /wherewe/runs/{id}`, ① 판단 기록 `GET .../assistant-decisions`. 열 때와 "다시 읽기"를 누를 때만 읽는다 |
 | 더 물어보기 | `POST /wherewe/ask` → `GET /wherewe/answers/{id}` |
 | 회의록 초안·고치기·확정 | `PUT .../minutes` (고친 뒤 0.8초 기다렸다 올림, 확정은 바로). 화면 위에 "서버에 저장됨 / 저장하는 중 / 오류"가 보인다 |
 | 확정한 회의록 열람 위 "다음 회의에서 찾아볼 수 있어요" | 서버가 확정 회의록을 팀 RAG 에 넣은 상태 (`GET .../minutes` 의 `ragStatus`, 넣는 중이면 5초마다). 넣지 못했으면 "다시 넣기" → `POST .../minutes/rag` |
@@ -67,6 +68,7 @@ cd frontend && npm run dev
 | A12·B8 회의록 열람 | `pages/MinutesView.tsx` |
 | C2~C5 공용 보드 | `pages/Board.tsx` |
 | D3~D7 회의록 양식 | `pages/Templates.tsx` |
+| E1 AI가 한 일 보기 (시연·평가용) | `pages/AgentLog.tsx`, `data/agentlog.ts` (기록 → 문장) |
 
 ## 아직 가짜인 것
 

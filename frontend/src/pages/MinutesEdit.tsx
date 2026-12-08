@@ -23,7 +23,10 @@ export function MinutesEdit({ m }: { m: Meeting }) {
           <h1 className="title">{m.title}</h1>
           <p className="muted" style={{ fontSize: 14 }}>회의록 작성 · {m.templateName} · <SaveState m={m} /></p>
         </div>
-        <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
+        <div className="row" style={{ gap: 8 }}>
+          {m.server && <button className="btn" onClick={() => nav(`/meetings/${m.id}/ai-log`)}>AI가 한 일 보기</button>}
+          <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
+        </div>
       </div>
       {m.review && m.review.length > 0 && (
         <section className="panel soft col" style={{ gap: 8 }} aria-label="마무리 확인">
