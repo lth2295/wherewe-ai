@@ -12,6 +12,7 @@ import { MinutesEdit } from './pages/MinutesEdit'
 import { MinutesView } from './pages/MinutesView'
 import { Board } from './pages/Board'
 import { Templates } from './pages/Templates'
+import { AgentLog } from './pages/AgentLog'
 
 // 진행 중인 회의의 가짜 대본을 튼다. 탭이 여러 개여도 한 탭만 튼다 (store.tick).
 function useScriptDriver() {
@@ -44,6 +45,13 @@ function MeetingRoute() {
   return <MinutesView m={m} />
 }
 
+// E1 AI가 한 일 보기 (시연·평가용, 역할과 상관없이 연다)
+function AgentLogRoute() {
+  const { id } = useParams()
+  const m = useMeeting(id)
+  return m ? <AgentLog m={m} /> : <Navigate to="/" replace />
+}
+
 export default function App() {
   useScriptDriver()
   return (
@@ -55,6 +63,7 @@ export default function App() {
         <Route path="/" element={<NeedLogin><Home /></NeedLogin>} />
         <Route path="/meetings/new" element={<NeedLogin><Prepare /></NeedLogin>} />
         <Route path="/meetings/:id" element={<NeedLogin><MeetingRoute /></NeedLogin>} />
+        <Route path="/meetings/:id/ai-log" element={<NeedLogin><AgentLogRoute /></NeedLogin>} />
         <Route path="/templates" element={<NeedLogin><Templates /></NeedLogin>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

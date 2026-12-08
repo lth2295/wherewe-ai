@@ -15,7 +15,10 @@ export function MinutesView({ m }: { m: Meeting }) {
           <h1 className="title">{m.title}</h1>
           <p className="muted" style={{ fontSize: 14 }}>{mm}/{dd}{mins ? ` · ${mins}분` : ''} · {m.templateName} · 확정됨{m.server && <> · <SaveState m={m} /></>}</p>
         </div>
-        <button className="btn" onClick={() => nav('/')}>홈으로</button>
+        <div className="row" style={{ gap: 8 }}>
+          {m.server && <button className="btn" onClick={() => nav(`/meetings/${m.id}/ai-log`)}>AI가 한 일 보기</button>}
+          <button className="btn" onClick={() => nav('/')}>홈으로</button>
+        </div>
       </div>
       <RagState m={m} />
       <AgendaResult m={m} />

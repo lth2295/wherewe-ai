@@ -81,6 +81,34 @@ export interface ServerAnswer {
   past: ServerBox | null
   general: ServerBox | null
 }
+// AI가 한 일 보기 (E1)
+export interface RunSummary {
+  id: number
+  kind: 'assistant_agent' | 'assistant_fixed' | 'review' | 'answer'
+  status: 'running' | 'done' | 'failed'
+  model: string | null
+  llmCalls: number
+  toolCalls: number
+  stopReason: string | null
+  error: string | null
+  startedAt: string
+  finishedAt: string | null
+}
+export interface ToolCall { step: number; tool: string; input: Record<string, unknown>; result: Record<string, unknown> | null; error: string | null }
+export interface RunDetail { id: number; kind: string; status: string; tool_calls: number; llm_calls: number; stop_reason: string | null; toolCalls: ToolCall[] }
+export interface AssistantDecision {
+  id: number
+  runId: number | null
+  itemKey: string
+  itemType: 'todo' | 'decision' | 'scan' | 'other'
+  itemText: string | null
+  decision: '알림' | '보류' | '안 함'
+  reason: string
+  atSeq: number | null
+  final: boolean
+  toolCalls: number
+  modelError: boolean
+}
 export interface TeamStatus { queued: number }
 
 // 팀 서버에 넣는 줄 (팀 입력 형식)
@@ -114,6 +142,9 @@ export const api = {
   ask: (question: string, meetingId: number) =>
     call<{ answerId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
   answer: (answerId: number) => call<ServerAnswer>('GET', `/wherewe/answers/${answerId}`),
+  runs: (id: number) => call<{ runs: RunSummary[] }>('GET', `/wherewe/meetings/${id}/runs`),
+  run: (runId: number) => call<RunDetail>('GET', `/wherewe/runs/${runId}`),
+  decisions: (id: number) => call<{ decisions: AssistantDecision[] }>('GET', `/wherewe/meetings/${id}/assistant-decisions`),
 
   // 팀 서버 (회의 진행)
   event: (id: number, event: 'start' | 'end', atMs: number) =>
