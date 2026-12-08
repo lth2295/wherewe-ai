@@ -136,6 +136,9 @@ def main():
     if not a.estimate:
         from wherewe.team_api import make_llm
         base, _ = make_llm(RAG_LLM_PROVIDER="openai")
+    tag = f"{a.set}_s{''.join(map(str, a.samples))}"
+    if a.set == "final" and not a.estimate and (RESULTS / f"{tag}.json").exists():
+        sys.exit(f"최종은 한 번만 돌린다: {RESULTS / f'{tag}.json'} 가 이미 있음 (기준 문서 6절)")
     total = {"calls": 0, "in": 0, "out": 0, "cached": 0}
     results = []
     for s in a.samples:
@@ -153,7 +156,6 @@ def main():
               f"${total['in'] * PRICE_IN + total['calls'] * 300 * PRICE_OUT:.4f}), 캐시 {total['cached']}번")
         return
     RESULTS.mkdir(parents=True, exist_ok=True)
-    tag = f"{a.set}_s{''.join(map(str, a.samples))}"
     json.dump({"set": a.set, "samples": a.samples, "newCalls": total, "costUSD": round(cost, 5), "results": results},
               open(RESULTS / f"{tag}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"새 호출 {total['calls']}번 (입력 {total['in']} / 출력 {total['out']} 토큰, ${cost:.4f}), 캐시 {total['cached']}번")
