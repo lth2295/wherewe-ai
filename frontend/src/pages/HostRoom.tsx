@@ -1,10 +1,11 @@
 // A5 진행자 회의 (시작 직후 · 진행 중) + A6 마무리 확인
-import { useState, type ReactNode } from 'react'
-import { endMeeting, setBoardView, setCurrentAgenda, toggleCancel, toggleDone } from '../data/store'
+import { useCallback, useState, type ReactNode } from 'react'
+import { addUtterance, endMeeting, setBoardView, setCurrentAgenda, toggleCancel, toggleDone, useServerOn } from '../data/store'
+import { speechSupported, useSpeech } from '../data/speech'
 import type { Decision, Meeting } from '../data/types'
 import { MISC } from '../data/types'
 import { Notices } from '../components/Notices'
-import { EvidenceLines, IconCheck, IconSpark, Modal } from '../components/ui'
+import { EvidenceLines, IconCheck, IconMic, IconSpark, Modal } from '../components/ui'
 import { agendaChips, clock, linesOf, useNow } from '../data/format'
 
 export function RoomHead({ m, children }: { m: Meeting; children?: ReactNode }) {
@@ -39,7 +40,70 @@ function DecisionCard({ m, d, latest, onCancel }: { m: Meeting; d: Decision; lat
   )
 }
 
+const SPEECH_OK = 'wherewe-speech-ok' // 음성 인식 안내에 동의했는지 (이 브라우저에만)
+const speechAgreed = () => { try { return localStorage.getItem(SPEECH_OK) === '1' } catch { return false } }
+
+// 실제 회의: 발언을 한 줄씩 넣는다. 직접 입력하거나, 동의하면 브라우저 음성 인식으로 받는다.
+function LiveInput({ m, speech }: { m: Meeting; speech: ReturnType<typeof useSpeech> }) {
+  const [text, setText] = useState('')
+  const [asking, setAsking] = useState(false)
+  const serverOn = useServerOn()
+  const recent = m.utterances.slice(-3)
+  const titleOf = (id: string) => (id === MISC ? '미정 안건' : m.agendas.find((a) => a.id === id)?.title ?? '')
+  const send = () => { addUtterance(m.id, text); setText('') }
+  const mic = () => {
+    if (speech.on) return speech.stop()
+    if (speechAgreed()) return speech.start()
+    setAsking(true)
+  }
+  const agree = () => {
+    try { localStorage.setItem(SPEECH_OK, '1') } catch { /* 저장 못 해도 이번에는 켠다 */ }
+    setAsking(false)
+    speech.start()
+  }
+  return (
+    <section className="panel col" style={{ gap: 10 }} aria-label="발언 넣기">
+      <div className="row wrap center between" style={{ gap: 8 }}>
+        <p className="label">발언 {m.utterances.length}줄 · 지금 안건 「{titleOf(m.live.currentAgendaId ?? MISC)}」에 붙어요</p>
+        {!m.server && <p className="small muted">{serverOn ? '서버 없이 만든 회의라 AI 정리 없이 발언만 남아요' : '서버가 꺼져 있어 AI 정리 없이 발언만 남아요'}</p>}
+      </div>
+      {recent.length > 0 && (
+        <div className="col" style={{ gap: 4 }}>
+          {recent.map((u) => <p key={u.seq} className="small"><span className="muted">{u.at} · </span>{u.text}</p>)}
+        </div>
+      )}
+      {speech.on && <p className="small muted" aria-live="polite">듣는 중{speech.interim ? ` · ${speech.interim}` : ''}</p>}
+      {speech.error && <p className="small" role="alert" style={{ color: 'var(--accent-ink)' }}>{speech.error}</p>}
+      <div className="row center" style={{ gap: 8 }}>
+        <input className="input thin grow" aria-label="발언" value={text} placeholder="누가 한 말을 적고 Enter (예: 장소는 시청 앞 광장으로 해요)"
+          onChange={(e) => setText(e.target.value)}
+          onKeyDown={(e) => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); send() } }} />
+        <button className="btn primary" onClick={send} disabled={!text.trim()}>넣기</button>
+        <button className={'btn' + (speech.on ? ' outline' : '')} onClick={mic} disabled={!speechSupported()}
+          title={speechSupported() ? undefined : '이 브라우저는 음성 인식을 지원하지 않아요 (Chrome 에서 돼요)'}>
+          <IconMic size={18} />{speech.on ? '마이크 끄기' : '마이크로 받기'}
+        </button>
+      </div>
+      {asking && (
+        <Modal onClose={() => setAsking(false)}>
+          <h2>마이크로 발언을 받을까요?</h2>
+          <p className="body">브라우저의 음성 인식을 써요. 회의 소리가 브라우저 회사(Chrome 은 Google)의 서버로 가서 글로 바뀌어요.
+            바뀐 글만 이 회의에 남고, 소리는 WhereWe 가 저장하지 않아요.</p>
+          <div className="box"><p>말한 사람은 구분하지 못해요. 잘못 알아들은 줄은 회의록에서 고칠 수 있어요</p></div>
+          <div className="row" style={{ gap: 8, justifyContent: 'flex-end' }}>
+            <button className="btn" onClick={() => setAsking(false)}>직접 입력할게요</button>
+            <button className="btn primary" style={{ padding: '0 18px' }} onClick={agree}>동의하고 켜기</button>
+          </div>
+        </Modal>
+      )}
+    </section>
+  )
+}
+
 export function HostRoom({ m }: { m: Meeting }) {
+  const onFinal = useCallback((t: string) => addUtterance(m.id, t), [m.id])
+  const speech = useSpeech(onFinal)
+  const live_ = m.input === 'live'
   const [ending, setEnding] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
   const live = m.live
@@ -52,7 +116,7 @@ export function HostRoom({ m }: { m: Meeting }) {
   return (
     <div className="page">
       <div className="row wrap center between" style={{ gap: 12 }}>
-        <RoomHead m={m}><p className="rec">녹음 중</p></RoomHead>
+        <RoomHead m={m}>{(!live_ || speech.on) && <p className="rec">{live_ ? '듣는 중' : '녹음 중'}</p>}</RoomHead>
         <div className="row center" style={{ gap: 12 }}>
           <div className="row center" style={{ gap: 8 }}>
             <p className="label">공용 보드</p>
@@ -117,6 +181,8 @@ export function HostRoom({ m }: { m: Meeting }) {
         </div>
       </div>
 
+      {live_ && <LiveInput m={m} speech={speech} />}
+
       {ending && (
         <Modal onClose={() => setEnding(false)}>
           <h2>회의를 마무리할까요?</h2>
@@ -127,7 +193,7 @@ export function HostRoom({ m }: { m: Meeting }) {
           </div>
           <div className="row" style={{ gap: 8, justifyContent: 'flex-end' }}>
             <button className="btn" onClick={() => setEnding(false)}>취소</button>
-            <button className="btn primary" style={{ padding: '0 18px' }} onClick={() => endMeeting(m.id)}>마무리하고 종료</button>
+            <button className="btn primary" style={{ padding: '0 18px' }} onClick={() => { speech.stop(); endMeeting(m.id) }}>마무리하고 종료</button>
           </div>
         </Modal>
       )}

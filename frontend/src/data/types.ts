@@ -16,7 +16,11 @@ export interface Utterance {
   at: string // 발언 시각 "14:31"
   agendaId: string
   text: string
+  ms?: number // 회의 시작부터 잰 시각(밀리초). 실제 회의만 있다 (대본은 줄 번호로 정한다)
 }
+
+// 회의 진행 방식. script: 데모 대본을 틀어 준다, live: 진행자가 발언을 직접 넣는다 (입력 또는 브라우저 음성 인식)
+export type InputMode = 'script' | 'live'
 
 export interface Decision {
   id: string
@@ -92,6 +96,7 @@ export interface Meeting {
   doc: MinutesSection[] | null
   templateName: string
   series?: string // 이어지는 모임 이름. 서버는 같은 모임의 앞 회의에서 할 일·회의록을 이어서 본다
+  input?: InputMode // 없으면 script (예전에 만든 회의)
   server?: ServerLink // 서버로 진행하는 회의만 있다
   review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
 }

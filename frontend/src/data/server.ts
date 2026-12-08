@@ -17,12 +17,11 @@ export function teamAgendas(m: Meeting): TeamAgenda[] {
   }))
 }
 
-export const teamLine = (u: Utterance): TeamLine => ({
-  seq: u.seq,
-  startMs: (u.seq - 1) * LINE_MS,
-  endMs: (u.seq - 1) * LINE_MS + LINE_MS - 200,
-  text: u.text,
-})
+// 실제 회의 줄은 넣은 시각(ms)을, 대본 줄은 줄 번호로 정한 시각을 쓴다
+export const teamLine = (u: Utterance): TeamLine => {
+  const start = u.ms ?? (u.seq - 1) * LINE_MS
+  return { seq: u.seq, startMs: start, endMs: start + LINE_MS - 200, text: u.text }
+}
 
 function localAgendaId(m: Meeting, serverId: number | string | null | undefined): string {
   if (serverId === null || serverId === undefined) return MISC
