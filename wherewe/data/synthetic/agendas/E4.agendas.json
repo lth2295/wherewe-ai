@@ -1,0 +1,51 @@
+{
+  "meetingId": 504,
+  "status": "draft",
+  "note": "회의 전에 사용자가 등록한 안건 (2차 ② 평가용, LLM 초안 → 사용자 검토·확정). 결정 내용은 쓰지 않고 질문 형태로만 둔다. 회의 제목과 여는 말에 나온 주제만 등록하고, 회의 중에 새로 나온 주제는 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "지훈"
+    },
+    {
+      "userId": 2,
+      "name": "소연"
+    },
+    {
+      "userId": 3,
+      "name": "가람"
+    },
+    {
+      "userId": 4,
+      "name": "윤서"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "크로플",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "크로플 판매 방식을 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "크리스마스 케이크",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "크리스마스 케이크 예약 판매를 할지 정한다"
+        }
+      ]
+    }
+  ]
+}

@@ -90,6 +90,8 @@ def main():
     reg = Registry(cfg_from_env(env), publisher=pub, env=env)
     lines = load_lines(a.meeting, not a.no_backchannel)
     ag = json.load(open(SYN / "agendas" / f"{a.meeting}.agendas.json", encoding="utf-8"))
+    if a.provider != "echo" and ag.get("status", "confirmed") != "confirmed":     # 평가 입력은 사용자가 확정한 안건만
+        sys.exit(f"{a.meeting} 안건이 아직 확정되지 않음 (status={ag['status']})")
 
     assert reg.receive_event(str(mid), {"meetingId": mid, "event": "start", "atMs": 0, "wall": "2026-10-02T19:00:00.000+09:00"})["accepted"]
     r = reg.receive_agendas(str(mid), {"meetingId": mid, "version": 1, "attendees": ag["attendees"], "agendas": ag["agendas"]})
