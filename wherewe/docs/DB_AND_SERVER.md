@@ -58,6 +58,11 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 기록: 답변은 `wherewe_answers`, 실행 한 번은 `wherewe_agent_runs`(모델 호출 수, 토큰), 읽기·검색은 `wherewe_tool_calls`. 검색 기록에는 문서 번호와 점수만 남기고 본문은 안 남겨요.
 - 실패 처리: 모델 오류는 `status = failed`(답변과 실행 기록 모두 남음). 검색이 실패하면 회의 칸만으로 답하고 `notes`에 적어요. 근거 검사에서 칸이 버려진 것은 실패가 아니에요.
 - 방식 고르기: `WHEREWE_ASK_MODE=fixed`(기본) 또는 `agent`. `agent`면 모델이 지난 회의록을 **자기가 고른 말로 최대 3번**까지 찾아 보고 답해요(`agents/answer_agent.py`). 회의 발언·보드는 고정 방식처럼 처음부터 모두 줘요. 칸 검사는 고정 방식과 같은 코드(`answer3.check_answer`)예요. 실행 기록 종류는 둘 다 `answer`이고, 에이전트는 `search_past_minutes` 도구 호출이 여러 줄 남고 모델 호출 수가 늘어요. 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델을 한 번만 불러요. 어느 방식이 더 나은지는 아직 숫자가 없어요(아래 비교 참고).
+- 지난 회의 검색 고르기: `WHEREWE_PAST_SEARCH=team`(기본, 팀 RAG 회의록 조각) 또는 `meeting`(회의 RAG v5, `wherewe/meeting_rag/serve.py`). 세 칸 답변에만 써요. ①②는 팀 RAG 그대로예요.
+  - `meeting`이면 검색 직전에, 검색 범위의 회의 중 아직 색인하지 않았거나 바뀐 회의(회의록 버전·발언 수·만드는 법)만 색인해요. 회의록 글은 팀 `rag_chunks`를 칸별로 다시 모으고(팀 RAG에서 `ready`인 회의록만), 발언은 `wherewe_utterances`예요. 색인 기록은 `wherewe_rag_index_state`(마이그레이션 `0005`).
+  - 색인에 LLM을 써요: 새로 색인하는 회의마다 회의 읽기 1번, 그 회의부터 뒤 회의마다 보고 잇기·바뀜 잇기 1번씩. 같은 입력은 서버가 떠 있는 동안 다시 부르지 않아요. 질문마다 질문 읽기 1번이 더 들어요. 이 호출·토큰도 실행 기록(`wherewe_agent_runs`)에 더하고, 검색 도구 기록에 `via`(meeting/team)·새로 색인한 회의 수·LLM 호출 수를 남겨요.
+  - 색인·검색이 실패하면 팀 RAG로 찾아요(`via: team`, `fallbackFrom`). 질문 읽기만 실패하면 규칙으로 읽고 회의 RAG로 찾아요(`readError`).
+  - 새 회의가 들어온 뒤 첫 질문은 색인 때문에 몇 초 더 걸려요. 회의록을 이을 때 미리 색인하는 것은 아직 없어요.
 - 바꿔 끼우는 방법은 그대로예요: `make_router(pool, ai=...)`.
 
 ### ② 마무리 확인 (자동 실행)
@@ -85,6 +90,8 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
   - 시험 DB 주소는 `WHEREWE_TEST_DATABASE_URL` (없으면 `RAG_TEST_DATABASE_URL`). DB 이름이 `test`로 끝나지 않으면 개발 DB를 지울까 봐 멈춰요.
 - 세 칸 답변 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_ask_real.py`
   - 검색 범위, 근거 틀린 칸 버리기, 모델 오류, 검색 오류, 회의 없이 묻기, 토큰 기록을 다뤄요. 진짜 모델과 진짜 pgvector 검색은 이 시험에서 쓰지 않아요.
+- 서버 회의 RAG 시험 (실제 Postgres + pgvector 필요, 임베딩·모델은 가짜를 끼움): `python wherewe/tests/test_meeting_rag_server.py`
+  - 회의록 조각에서 칸 다시 모으기, 처음 색인과 LLM 호출 수, 바뀐 것이 없으면 다시 안 하기, 발언이 늘면 그 회의만 다시 하기, 처리 중인 회의록 빼기, 질문 읽기 실패, 색인 실패 → 팀 RAG, 세 칸 답변에 연결(토큰 합산)을 다뤄요. 시험 DB의 평가용 색인(작업공간 101~)은 건드리지 않아요.
 - ② 진짜 연결·종료 훅 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_review_real.py`
 - ① 자동 동작 시험 (실제 Postgres 필요, 모델·검색은 가짜를 끼움): `python wherewe/tests/test_assistant_real.py`
   - 보드 저장→알림·기록, 중복 없음, stale 무시, 보류와 재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리를 다뤄요.

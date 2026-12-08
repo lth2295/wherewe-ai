@@ -69,15 +69,15 @@ class _Cached:
 
     def __init__(self, llm, timeout_s, cache_path, max_calls=50):
         self.llm, self.timeout_s, self.max_calls = llm, timeout_s, max_calls
-        self.path = pathlib.Path(cache_path)
-        self.cache = json.loads(self.path.read_text(encoding="utf-8")) if self.path.exists() else {}
+        self.path = pathlib.Path(cache_path) if cache_path else None      # None 이면 파일에 남기지 않는다 (서버)
+        self.cache = json.loads(self.path.read_text(encoding="utf-8")) if self.path and self.path.exists() else {}
         self.calls = self.input_tokens = self.output_tokens = 0
         self._lock = threading.Lock()
 
     def _ask(self, system, prompt_id, user):
         k = f"{getattr(self.llm, 'model', None) or self.llm.name}|{prompt_id}|" + hashlib.sha1(user.encode("utf-8")).hexdigest()
         if k not in self.cache:
-            if self.calls >= self.max_calls:
+            if self.max_calls is not None and self.calls >= self.max_calls:
                 raise RuntimeError(f"색인 LLM 호출 상한 {self.max_calls}번에 도달")
             r = self.llm.generate(system, user, self.timeout_s)
             with self._lock:
@@ -85,8 +85,9 @@ class _Cached:
                 self.input_tokens += r.input_tokens or 0
                 self.output_tokens += r.output_tokens or 0
                 self.cache[k] = r.text
-                self.path.parent.mkdir(parents=True, exist_ok=True)
-                self.path.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1), encoding="utf-8")
+                if self.path:
+                    self.path.parent.mkdir(parents=True, exist_ok=True)
+                    self.path.write_text(json.dumps(self.cache, ensure_ascii=False, indent=1), encoding="utf-8")
         return self.cache[k]
 
 

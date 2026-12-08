@@ -11,6 +11,8 @@
 모델과 검색은 밖에서 끼워 넣을 수 있다 (시험용). 안 끼우면 팀 rag 설정을 쓴다:
   모델  RAG_LLM_PROVIDER / RAG_LLM_MODEL / 키 (wherewe/team_api.py)
   검색  팀 rag.search (pgvector, wherewe/team_api.py). 질문 임베딩 모델을 처음 쓸 때 불러온다
+        세 칸 답변만 ask_search 로 바꿔 끼울 수 있다 (회의 RAG: wherewe/meeting_rag/serve.py). ② 는 search 를 그대로 쓴다
+        검색이 LLM 을 쓰면(회의 RAG 의 색인·질문 읽기) 그 호출·토큰도 실행 기록에 더한다
 """
 import logging
 import os
@@ -68,10 +70,11 @@ class RagSearch:
 class RealAI(FakeAI):
     """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
-    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed"):
+    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed", ask_search=None):
         assert ask_mode in ("fixed", "agent")
         self.ask_mode = ask_mode
         self._llm, self._timeout, self.search = llm, timeout_s, search or RagSearch()
+        self.ask_search = ask_search or self.search
         self.real_ask, self.real_review = real_ask, real_review
         self.model = os.environ.get("RAG_LLM_MODEL") or "unset"
 
@@ -86,6 +89,14 @@ class RealAI(FakeAI):
             return super().ask(conn, question, meeting_id, workspace_id)
         run_id = store.start_run(conn, "answer", meeting_id, self.model)
         step, tool_calls, notes = 0, 0, []
+        used = {"calls": 0, "in": 0, "out": 0}           # 검색이 쓴 LLM (회의 RAG)
+
+        def search_info(found):
+            info = dict(getattr(found, "info", None) or {})
+            used["calls"] += info.get("llmCalls", 0)
+            used["in"] += info.get("inputTokens", 0)
+            used["out"] += info.get("outputTokens", 0)
+            return info
 
         def log_tool(tool, inp, res=None, error=None):
             nonlocal step, tool_calls
@@ -107,9 +118,10 @@ class RealAI(FakeAI):
         agent = self.ask_mode == "agent"
         if docs and not agent:                          # 고정 방식: 질문 그대로 한 번 찾는다
             try:
-                hits = self.search(workspace_id, docs, question, TOP_K)
+                hits = self.ask_search(workspace_id, docs, question, TOP_K)
                 log_tool("search_past_minutes", {"query": question, "docIds": [d["docId"] for d in docs], "k": TOP_K},
-                         {"count": len(hits), "docs": [h["doc"] for h in hits], "scores": [h["score"] for h in hits]})
+                         {"count": len(hits), "docs": [h["doc"] for h in hits], "scores": [h["score"] for h in hits],
+                          **search_info(hits)})
             except Exception as e:                      # 검색이 실패해도 회의 칸은 답할 수 있다
                 log.error("지난 회의록 검색 실패 run=%s error=%s", run_id, type(e).__name__)
                 log_tool("search_past_minutes", {"query": question}, None, type(e).__name__)
@@ -117,13 +129,14 @@ class RealAI(FakeAI):
 
         def agent_search(query, k):                     # 에이전트 방식: 모델이 고른 말로 여러 번 찾는다 (실패는 에이전트가 notes 에 남김)
             try:
-                found = self.search(workspace_id, docs, query, k)
+                found = self.ask_search(workspace_id, docs, query, k)
             except Exception as e:
                 log.error("지난 회의록 검색 실패 run=%s error=%s", run_id, type(e).__name__)
                 log_tool("search_past_minutes", {"query": query, "k": k}, None, type(e).__name__)
                 raise
             log_tool("search_past_minutes", {"query": query, "docIds": [d["docId"] for d in docs], "k": k},
-                     {"count": len(found), "docs": [h["doc"] for h in found], "scores": [h["score"] for h in found]})
+                     {"count": len(found), "docs": [h["doc"] for h in found], "scores": [h["score"] for h in found],
+                      **search_info(found)})
             return found
 
         counter = None
@@ -141,10 +154,10 @@ class RealAI(FakeAI):
         answer_id = store.add_answer(conn, question, result, meeting_id=meeting_id, run_id=run_id, workspace_id=workspace_id)
         failed = result["status"] == "failed"
         store.finish_run(conn, run_id, "failed" if failed else "done", "error" if failed else "finished",
-                         llm_calls=counter.calls if counter else 0, tool_calls=tool_calls,
+                         llm_calls=(counter.calls if counter else 0) + used["calls"], tool_calls=tool_calls,
                          error=result.get("errorCode") if failed else None,
-                         input_tokens=counter.input_tokens if counter else None,
-                         output_tokens=counter.output_tokens if counter else None)
+                         input_tokens=(counter.input_tokens if counter else 0) + used["in"] if counter or used["calls"] else None,
+                         output_tokens=(counter.output_tokens if counter else 0) + used["out"] if counter or used["calls"] else None)
         return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
 
     def review(self, conn, meeting_id):

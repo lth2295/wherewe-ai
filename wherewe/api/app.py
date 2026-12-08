@@ -23,10 +23,18 @@ if assistant_mode not in ("fixed", "agent"):
 ask_mode = os.environ.get("WHEREWE_ASK_MODE", "fixed")      # 세 칸 답변 방식: fixed(기본) | agent(지난 회의록을 여러 번 찾음)
 if ask_mode not in ("fixed", "agent"):
     raise RuntimeError("WHEREWE_ASK_MODE 는 fixed 나 agent 여야 함")
+past_search = os.environ.get("WHEREWE_PAST_SEARCH", "team")   # 세 칸 답변의 지난 회의 검색: team(기본, 팀 RAG) | meeting(회의 RAG v5)
+if past_search not in ("team", "meeting"):
+    raise RuntimeError("WHEREWE_PAST_SEARCH 는 team 이나 meeting 이어야 함")
 ai = None                                                   # None 이면 시험용 가짜(FakeAI)
 if ask_real or review_real:                                 # 모델·검색은 팀 rag 설정을 따른다
-    from .real_ai import RealAI
-    ai = RealAI(real_ask=ask_real, real_review=review_real, ask_mode=ask_mode)
+    from .real_ai import RagSearch, RealAI
+    team_search = RagSearch()
+    ask_search = None
+    if past_search == "meeting":                            # 회의 RAG 가 실패하면 팀 RAG 로 찾는다
+        from wherewe.meeting_rag.serve import MeetingRagSearch
+        ask_search = MeetingRagSearch(fallback=team_search)
+    ai = RealAI(real_ask=ask_real, real_review=review_real, ask_mode=ask_mode, search=team_search, ask_search=ask_search)
 
 live = None
 if assistant_real:
