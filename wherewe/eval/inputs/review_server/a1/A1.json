@@ -1,0 +1,86 @@
+{
+ "meeting": "A1",
+ "source": "out/agent1/A1/fixed_past_scan_dev.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
+   "evidenceSeqs": [
+    40
+   ],
+   "reason": "할 일의 담당과 기한이 발언과 보드에 없습니다.",
+   "itemId": "scan@40",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 42
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    49
+   ],
+   "reason": "실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
+   "itemId": "todo@49",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 51
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    54
+   ],
+   "reason": "보드에 없는 할 일이며 발언에 담당자가 없습니다.",
+   "itemId": "scan@54",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 54
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "러닝 크루 인터뷰 질문지 정리하기는 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    57,
+    60,
+    62
+   ],
+   "reason": "할 일 목록에 올렸고 담당이 없는 상태임을 확인했으며, 기한도 언급되지 않았어요.",
+   "itemId": "todo@57",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 62
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "인터뷰 질문지 담당자가 비어 있고, 다음 회의에 다시 논의하기로 했어요.",
+   "evidenceSeqs": [
+    62,
+    63
+   ],
+   "reason": "담당이 비어 있음을 확인했고 다음 회의에 다시 논의한다고 했어요.",
+   "itemId": "todo@62",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 65
+  }
+ ],
+ "held": []
+}

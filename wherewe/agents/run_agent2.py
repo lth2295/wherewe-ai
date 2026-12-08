@@ -39,7 +39,7 @@ def score(meeting, items):
     exp = expected(meeting)
     rows, used = [], set()
     for kind, iid, ev in exp:
-        hit = [i for i, it in enumerate(items) if it["kind"] == kind and (set(it["evidenceSeqs"]) & ev)]
+        hit = [i for i, it in enumerate(items) if (it["kind"] == kind or kind in it.get("alsoKinds", ())) and (set(it["evidenceSeqs"]) & ev)]
         used |= set(hit)
         rows.append({"item": iid, "kind": kind, "found": bool(hit)})
     wrong = [{"kind": it["kind"], "target": it["target"][:50], "evidenceSeqs": it["evidenceSeqs"]} for i, it in enumerate(items) if i not in used]

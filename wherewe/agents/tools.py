@@ -188,7 +188,10 @@ class Toolbox:
             bad = self._bad_seqs(it.get("evidenceSeqs") or [])
             if bad:
                 return {"ok": False, "error": f"없는 줄 번호: {bad}"}
-            rows.append({"kind": it.get("kind", ""), "target": it["target"], "why": it["why"], "evidenceSeqs": it.get("evidenceSeqs") or []})
+            row = {"kind": it.get("kind", ""), "target": it["target"], "why": it["why"], "evidenceSeqs": it.get("evidenceSeqs") or []}
+            if it.get("alsoKinds"):    # 같은 할 일로 묶인 다른 종류 (agent2.merge_same_todo). DB 에는 남기지 않고 평가 채점만 쓴다
+                row["alsoKinds"] = list(it["alsoKinds"])
+            rows.append(row)
         self.review_list = rows        # 검토 목록은 덮어쓴다. 문장은 쓰지 않는다.
         return {"ok": True, "count": len(rows)}
 
@@ -199,3 +202,12 @@ AGENT1_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_
                 "emit_alert", "schedule_recheck"]
 AGENT2_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
                 "verify_citation", "save_review_list"]
+
+
+def decision_echo(todo, agenda):
+    """팀 보드가 정해진 결정을 할 일로 한 번 더 적은 것: 담당이 없고, 근거 줄이 같은 안건의 정해진(DECIDED) 결정 근거 안에 모두 들어감.
+    예) 결정 "MVP에는 … 넣기로" [40,41] → 할 일 "「MVP」에는 … 포함하기" [40]. 지난 할 일로 넘기지 않고(store.board_todos), ②가 이 할 일에 대한 빈 담당 알림도 거른다(agent2)."""
+    ev = set(todo.get("evidenceSeqs") or [])
+    if not ev or todo.get("assigneeName"):
+        return False
+    return any(d.get("status") == "DECIDED" and ev <= set(d.get("evidenceSeqs") or []) for d in agenda.get("decisionPoints") or [])

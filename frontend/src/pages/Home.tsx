@@ -71,6 +71,7 @@ export function Home() {
               <div key={m.id} className={'tr' + (isLive ? ' hot' : '') + (clickable(m) ? ' link' : '')}
                 onClick={clickable(m) ? () => open(m) : undefined}>
                 <p style={{ fontSize: 16, fontWeight: isLive ? 700 : 400, color: preparing ? 'var(--sub)' : undefined }}>
+                  {m.series && <span style={{ fontWeight: 400, fontSize: 14, color: 'var(--sub)' }}>{m.series} · </span>}
                   {m.title}
                   {isLive && (
                     <span style={{ fontWeight: 400, fontSize: 14, color: 'var(--sub)' }}>

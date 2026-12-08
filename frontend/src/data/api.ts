@@ -70,8 +70,8 @@ export interface TeamAgenda {
 // ---------- 호출 ----------
 export const api = {
   listMeetings: () => call<{ meetings: ServerMeeting[] }>('GET', '/wherewe/meetings', undefined, 4000),
-  createMeeting: (title: string, meetingDate: string) =>
-    call<ServerMeeting>('POST', '/wherewe/meetings', { title, meetingDate }),
+  createMeeting: (title: string, meetingDate: string, series?: string) =>
+    call<ServerMeeting>('POST', '/wherewe/meetings', { title, meetingDate, ...(series ? { series } : {}) }),
   saveUtterances: (id: number, lines: TeamLine[]) =>
     call<{ added: number }>('POST', `/wherewe/meetings/${id}/utterances`, { lines }),
   board: (id: number) => call<BoardResponse>('GET', `/wherewe/meetings/${id}/board`),

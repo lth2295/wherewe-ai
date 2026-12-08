@@ -1,0 +1,22 @@
+{
+ "meeting": "B2",
+ "source": "out/agent1/B2/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "장소 예약 기한이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    23
+   ],
+   "reason": "지난 회의록의 장소 섭외 날짜와 이번 주 토요일 기한이 다릅니다.",
+   "itemId": "scan@23",
+   "pastRef": "모임 장소 섭외 (지우, 2026-10-10)",
+   "missing": null,
+   "atSeq": 24
+  }
+ ],
+ "held": []
+}

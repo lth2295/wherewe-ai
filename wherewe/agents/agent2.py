@@ -4,12 +4,13 @@
   1) 결정이 지난 회의록과 달라 보이는지 (검색 결과가 근거. 검색에 안 나온 줄은 근거가 못 된다)
   2) 지난 회의의 할 일이 오늘 어떻게 됐는지 (끝남 / 이어서 / 담당 정해짐 / 언급 없음)
 항목 종류: conflict, open_todo, held, citation, weak, carry_over
+같은 할 일을 가리키는 open_todo·carry_over 는 저장 전에 하나로 묶는다 (merge_same_todo).
 """
 import json
 import re
 
 from .agent1 import _parse
-from .tools import CONFLICT_PHRASE
+from .tools import CONFLICT_PHRASE, decision_echo
 
 MAX_DECISION_SEARCHES = 6
 
@@ -47,9 +48,56 @@ def prev_todos(minutes_path):
     return []
 
 
-def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None):
+TODO_KINDS = ("open_todo", "carry_over")      # 오늘 보드의 할 일 하나를 가리키는 항목 종류
+
+
+def _todo_of(ev, todos):
+    """근거 줄이 가장 많이 겹치는 오늘 할 일의 번호. 안 겹치거나 둘 이상이 똑같이 겹치면 None (묶지 않는다)."""
+    scores = sorted(((len(set(ev) & t), i) for i, t in enumerate(todos)), reverse=True)
+    if not scores or scores[0][0] == 0 or (len(scores) > 1 and scores[1][0] == scores[0][0]):
+        return None
+    return scores[0][1]
+
+
+def merge_same_todo(items, board):
+    """같은 할 일을 가리키는 항목(①의 빈 담당 알림 + 지난 할 일 이어서 진행 등)을 하나로 묶는다. 모델 호출 없음.
+    같은 할 일 = 근거 줄이 오늘 보드의 같은 할 일과 가장 많이 겹침. 보드에서 가를 수 없으면 근거 줄이 똑같은 open_todo 끼리만 같음.
+    먼저 나온 항목을 남기고(종류·글 그대로),
+    뒤 항목의 이유는 why 에 붙이고 근거 줄은 합친다. 뒤 항목의 종류는 alsoKinds 에 남긴다 (평가 채점용)."""
+    todos = [set(t.get("evidenceSeqs") or []) for a in board.get("agendas", []) for t in a.get("todos", [])]
+    out, first = [], {}
+    for it in items:
+        k = None
+        if it["kind"] in TODO_KINDS:
+            ev = it.get("evidenceSeqs") or []
+            k = _todo_of(ev, todos)
+            if k is None and ev and it["kind"] == "open_todo":   # 보드에 없는 할 일이라도 근거 줄이 똑같은 빈 담당 알림은 같은 것
+                k = ("same_lines", tuple(sorted(ev)))         # (지난 할 일 둘이 같은 줄을 근거로 들면 글이 사라지므로 carry_over 는 안 묶음)
+        if k is None or k not in first:
+            if k is not None:
+                first[k] = len(out)
+            out.append(dict(it))
+            continue
+        m = out[first[k]]
+        if it["why"] not in m["why"]:
+            m["why"] += " · " + it["why"]
+        m["evidenceSeqs"] = sorted(set(m["evidenceSeqs"]) | set(it["evidenceSeqs"]))
+        if it["kind"] != m["kind"] and it["kind"] not in m.setdefault("alsoKinds", []):
+            m["alsoKinds"].append(it["kind"])
+    return out
+
+
+def _held_from_line(key, tb):
+    """보류 키(todo@줄번호)가 마지막 보드에 없을 때(보드가 바뀜) 그 줄의 발언으로 보이게 한다. 못 찾으면 None."""
+    m = re.fullmatch(r"todo@(\d+)", key or "")
+    u = next((u for u in tb.utterances if m and u["seq"] == int(m.group(1))), None)
+    return {"task": f"발언 {u['seq']}번에서 나온 할 일: {u['text'][:50]}", "evidenceSeqs": [u["seq"]]} if u else None
+
+
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True):
     """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None.
-    지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다."""
+    지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다.
+    merge=False 는 평가에서 묶기 전 목록을 볼 때만 쓴다."""
     tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
     tb.calls["agent2"] = 0
     board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
@@ -67,12 +115,23 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None)
         return None
 
     # 1) 코드로 모으는 것
-    if a1 is None:                                           # ①의 기록이 없으면 빈 담당·기한을 전부 올린다
+    todo_list = [(t, decision_echo(t, a)) for a in board.get("agendas", []) for t in a.get("todos", [])]
+    echo_ids = {t["id"] for t, e in todo_list if e and t.get("id")}
+
+    def on_echo(ev):                                         # 근거 줄이 가리키는 오늘 할 일이 결정을 다시 적은 것인가
+        k = _todo_of(ev, [set(t.get("evidenceSeqs") or []) for t, _ in todo_list])
+        return k is not None and todo_list[k][1]
+
+    if a1 is None:                                           # ①의 기록이 없으면 빈 담당·기한을 전부 올린다 (결정을 다시 적은 할 일은 뺌)
         for it in tb.get_open_items().get("items", []):
+            if it["id"] in echo_ids:
+                continue
             items.append({"kind": "open_todo", "target": it["task"], "why": f"{'·'.join(it['missing'])} 비어 있음", "evidenceSeqs": it["evidenceSeqs"]})
     else:                                                    # ①이 알렸거나 보류한 것만 올린다. ①이 '안 함'으로 거른 것은 다시 올리지 않는다
         for al in a1.get("alerts", []):
             kind = "conflict" if al["kind"] == "conflict" else "open_todo"
+            if kind == "open_todo" and on_echo(al.get("evidenceSeqs") or []):   # 결정을 다시 적은 할 일의 빈 담당 알림은 거른다
+                continue
             items.append({"kind": kind, "target": al["text"], "why": "①이 회의 중 알림: " + al["reason"], "evidenceSeqs": al["evidenceSeqs"]})
         by_key = {}
         for a in board.get("agendas", []):
@@ -83,7 +142,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None)
                 by_key[f"dp@{d['decisionPointId']}"] = {"task": d.get("decisionText") or d.get("text") or f"dp@{d['decisionPointId']}",
                                                         "evidenceSeqs": d.get("evidenceSeqs") or []}
         for key in a1.get("held", []):
-            t = by_key.get(key)
+            t = by_key.get(key) or _held_from_line(key, tb)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
     for a in board.get("agendas", []):
         for d in a.get("decisionPoints", []):
@@ -121,5 +180,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None)
             if it.get("state") == "ongoing" and ev:
                 items.append({"kind": "carry_over", "target": it.get("todo", ""), "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": ev})
 
+    if merge:
+        items = merge_same_todo(items, board)
     res = tb.save_review_list(items=items) if items else {"ok": True, "count": 0}
     return {"items": tb.review_list, "llmCalls": calls["llm"], "modelErrors": calls["errors"], "saved": res}

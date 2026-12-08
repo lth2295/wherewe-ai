@@ -1,0 +1,3210 @@
+{
+ "set": "final",
+ "samples": [
+  0,
+  1,
+  2
+ ],
+ "newCalls": {
+  "calls": 27,
+  "in": 30435,
+  "out": 6456,
+  "cached": 27
+ },
+ "costUSD": 0.00627,
+ "results": [
+  {
+   "sample": 0,
+   "meeting": "A4",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리하기",
+     "why": "due 비어 있음",
+     "evidenceSeqs": [
+      33,
+      34,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "공개 범위 설정 「API」 만들기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      38
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "출석 데이터 저장 구조 설계",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": false
+     }
+    ],
+    "found": 1,
+    "total": 2,
+    "listSize": 4,
+    "correctStrict": 1,
+    "correctLoose": 1,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "공개 범위 설정 「API」 만들기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       38
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "출석 데이터 저장 구조 설계",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A4",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A4",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A5",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "베타 계획 논의하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      43
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「B안」 시안을 마무리해 전달하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      13,
+      31
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "첫 화면 시안",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4,
+      12,
+      13,
+      31
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 계획 논의하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       43
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「B안」 시안을 마무리해 전달하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       13,
+       31
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "첫 화면 시안",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4,
+       12,
+       13,
+       31
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A5",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A5",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A6",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리 이어서 하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 크루 「5곳」 섭외하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      49
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "설문 문항 작성하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      50
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "오류 로그 수집 설정하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      51
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      52
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성 기한 알려주기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      52,
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "푸시 발송 반응 공유 방식 정리 (태화, 2026-11-06)",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      5
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 8,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리 이어서 하기",
+      "why": "owner·due 비어 있음",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 크루 「5곳」 섭외하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       49
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "설문 문항 작성하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       50
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "오류 로그 수집 설정하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       51
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A6",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 10,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "A6",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 10,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A4",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리하기",
+     "why": "due 비어 있음",
+     "evidenceSeqs": [
+      33,
+      34,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "공개 범위 설정 「API」 만들기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      38
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "출석 데이터 저장 구조 설계",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": false
+     }
+    ],
+    "found": 1,
+    "total": 2,
+    "listSize": 4,
+    "correctStrict": 1,
+    "correctLoose": 1,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "공개 범위 설정 「API」 만들기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       38
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "출석 데이터 저장 구조 설계",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A4",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A4",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A5",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "베타 계획 논의하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      43
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「B안」 시안을 마무리해 전달하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      13,
+      31
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "첫 화면 시안",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      12,
+      13,
+      31
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 계획 논의하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       43
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「B안」 시안을 마무리해 전달하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       13,
+       31
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "첫 화면 시안",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       12,
+       13,
+       31
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A5",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A5",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A6",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리 이어서 하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 크루 「5곳」 섭외하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      49
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "설문 문항 작성하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      50
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "오류 로그 수집 설정하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      51
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      52
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성 기한 알려주기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      52,
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "푸시 발송 반응 공유 방식 정리 (태화, 2026-11-06)",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      5
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 8,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리 이어서 하기",
+      "why": "owner·due 비어 있음",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 크루 「5곳」 섭외하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       49
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "설문 문항 작성하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       50
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "오류 로그 수집 설정하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       51
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A6",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 10,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 1,
+   "meeting": "A6",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+     "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+     "evidenceSeqs": [
+      2
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 10,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의에서는 푸시 알림을 모임 하루 전과 1시간 전에 보낸다고 했는데, 이번에는 주 2회로 보내기로 해 달라 보여요.",
+      "why": "지난 회의록: 푸시 알림은 모임 하루 전과 1시간 전 두 번 보낸다",
+      "evidenceSeqs": [
+       2
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A4",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리하기",
+     "why": "due 비어 있음",
+     "evidenceSeqs": [
+      33,
+      34,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "공개 범위 설정 「API」 만들기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      38
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "출석 데이터 저장 구조 설계 (서연, 2026-10-30)",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": false
+     }
+    ],
+    "found": 1,
+    "total": 2,
+    "listSize": 4,
+    "correctStrict": 1,
+    "correctLoose": 1,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안을 두 가지로 만들고 다음에 비교하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "공개 범위 설정 「API」 만들기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       38
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "출석 데이터 저장 구조 설계 (서연, 2026-10-30)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A4",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A4",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+     "evidenceSeqs": [
+      21,
+      22
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "컬러 토큰 정리의 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      33,
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+     "evidenceSeqs": [
+      46
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+     "why": "①이 회의 중 알림: 베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+     "evidenceSeqs": [
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "T14",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "T17",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 5,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+      "why": "①이 회의 중 알림: 시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+      "evidenceSeqs": [
+       46
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A5",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "베타 계획 논의하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      43
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「B안」 시안을 마무리해 전달하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      13,
+      31
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "첫 화면 시안 (민지, 2026-10-30)",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4,
+      12,
+      13,
+      31
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 계획 논의하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       43
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「B안」 시안을 마무리해 전달하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       13,
+       31
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "alsoKinds": [],
+      "target": "첫 화면 시안 (민지, 2026-10-30)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       4,
+       12,
+       13,
+       31
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A5",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A5",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+     "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+     "evidenceSeqs": [
+      36
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [],
+    "found": 0,
+    "total": 0,
+    "listSize": 3,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림: 로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+      "evidenceSeqs": [
+       36
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A6",
+   "mode": "S0",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리 이어서 하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 크루 「5곳」 섭외하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      49
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "설문 문항 작성하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      50
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "오류 로그 수집 설정하기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      51
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성하기",
+     "why": "owner·due 비어 있음",
+     "evidenceSeqs": [
+      52
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성 기한 알려주기",
+     "why": "owner 비어 있음",
+     "evidenceSeqs": [
+      52,
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "푸시 발송 반응 공유 방식 정리 (태화, 2026-11-06)",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      5
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 7,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리 이어서 하기",
+      "why": "owner·due 비어 있음",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "베타 크루 「5곳」 섭외하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       49
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "설문 문항 작성하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       50
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "오류 로그 수집 설정하기",
+      "why": "owner 비어 있음",
+      "evidenceSeqs": [
+       51
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A6",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 9,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 2,
+   "meeting": "A6",
+   "mode": "S1-nomerge",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      17
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+     "why": "①이 회의 중 알림: 첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+     "evidenceSeqs": [
+      35,
+      36
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+     "evidenceSeqs": [
+      39,
+      40,
+      41,
+      42
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+     "why": "①이 회의 중 알림: 기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+     "evidenceSeqs": [
+      53,
+      54
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "스토어 이름 정하기는 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+     "evidenceSeqs": [
+      59,
+      60
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+     "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+     "evidenceSeqs": [
+      61
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "kind": "held",
+     "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+     "why": "①이 보류한 채 회의가 끝남",
+     "evidenceSeqs": [
+      53
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "C02",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "T26",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "T27",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "W01",
+      "kind": "weak",
+      "found": false
+     },
+     {
+      "item": "T20",
+      "kind": "carry_over",
+      "found": false
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 9,
+    "correctStrict": 2,
+    "correctLoose": 3,
+    "duplicates": 1,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       17
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "스토어 이름 정하기는 담당자가 없어요.",
+      "why": "①이 회의 중 알림: 다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+      "evidenceSeqs": [
+       59,
+       60
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+      "why": "①이 회의 중 알림: 후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+      "evidenceSeqs": [
+       61
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "kind": "held",
+      "alsoKinds": [],
+      "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+      "why": "①이 보류한 채 회의가 끝남",
+      "evidenceSeqs": [
+       53
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

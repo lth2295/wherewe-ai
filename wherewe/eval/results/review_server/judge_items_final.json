@@ -1,0 +1,124 @@
+[
+ {
+  "no": 1,
+  "meeting": "A4",
+  "kind": "open_todo",
+  "target": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+  "evidenceSeqs": [
+   21,
+   22
+  ]
+ },
+ {
+  "no": 2,
+  "meeting": "A4",
+  "kind": "open_todo",
+  "target": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+  "evidenceSeqs": [
+   46
+  ]
+ },
+ {
+  "no": 3,
+  "meeting": "A4",
+  "kind": "carry_over",
+  "target": "저장 구조와 위치 인증 방식을 함께 검토하도록 돕기",
+  "evidenceSeqs": [
+   4
+  ]
+ },
+ {
+  "no": 4,
+  "meeting": "A5",
+  "kind": "open_todo",
+  "target": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+  "evidenceSeqs": [
+   19
+  ]
+ },
+ {
+  "no": 5,
+  "meeting": "A5",
+  "kind": "conflict",
+  "target": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+  "evidenceSeqs": [
+   32,
+   33,
+   34,
+   35
+  ]
+ },
+ {
+  "no": 6,
+  "meeting": "A5",
+  "kind": "open_todo",
+  "target": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+  "evidenceSeqs": [
+   36
+  ]
+ },
+ {
+  "no": 7,
+  "meeting": "A6",
+  "kind": "open_todo",
+  "target": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+  "evidenceSeqs": [
+   5
+  ]
+ },
+ {
+  "no": 8,
+  "meeting": "A6",
+  "kind": "open_todo",
+  "target": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+  "evidenceSeqs": [
+   17
+  ]
+ },
+ {
+  "no": 9,
+  "meeting": "A6",
+  "kind": "open_todo",
+  "target": "스토어 이름 정하기는 담당자가 없어요.",
+  "evidenceSeqs": [
+   59,
+   60
+  ]
+ },
+ {
+  "no": 10,
+  "meeting": "A6",
+  "kind": "open_todo",
+  "target": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+  "evidenceSeqs": [
+   61
+  ]
+ },
+ {
+  "no": 11,
+  "meeting": "A6",
+  "kind": "held",
+  "target": "발언 1번에서 나온 할 일: 자, 시작할게요. 오늘은 베타를 어떻게 할지 정해요.",
+  "evidenceSeqs": [
+   1
+  ]
+ },
+ {
+  "no": 12,
+  "meeting": "A6",
+  "kind": "held",
+  "target": "발언 53번에서 나온 할 일: 기한은 언제쯤 될까요?",
+  "evidenceSeqs": [
+   53
+  ]
+ },
+ {
+  "no": 13,
+  "meeting": "A6",
+  "kind": "conflict",
+  "target": "지난 회의에서는 모임 하루 전과 1시간 전에 두 번 보냈는데 이번에는 주 2회로 나와 달라 보여요",
+  "evidenceSeqs": [
+   2
+  ]
+ }
+]

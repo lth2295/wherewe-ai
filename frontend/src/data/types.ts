@@ -91,6 +91,7 @@ export interface Meeting {
   live: Live
   doc: MinutesSection[] | null
   templateName: string
+  series?: string // 이어지는 모임 이름. 서버는 같은 모임의 앞 회의에서 할 일·회의록을 이어서 본다
   server?: ServerLink // 서버로 진행하는 회의만 있다
   review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
 }

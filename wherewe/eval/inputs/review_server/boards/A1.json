@@ -1,0 +1,877 @@
+{
+ "version": 1794206291864,
+ "basedOnSeq": 65,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw8vp7b9b5-45",
+     "text": "앱이 필요한 대상으로 러닝 크루 운영자가 언급됐고, 공지와 출석을 단톡방에서 처리해 불편하다는 말이 나옴. 운영자가 모임을 만들고 참여자가 참석을 체크하는 흐름이라 운영자와 참여자가 함께 쓰는 앱이라는 설명이 나옴.",
+     "evidenceSeqs": [
+      4,
+      6,
+      7,
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b5-46",
+     "text": "러닝 인구가 넓다는 질문과 함께, 본 크루에는 「20대 후반에서 30대」 직장인이 많고 퇴근 후 저녁에 뛴다는 말이 나옴. 대학생 동아리는 학기 단위라 성격이 다르고 요구사항이 갈려 초반에 힘들 수 있다는 의견, 퇴근 후 러닝하는 직장인으로 좁히자는 제안과 저녁에 몰려 알림 설계가 쉽다는 의견 및 동의 반응이 나옴.",
+     "evidenceSeqs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b5-47",
+     "text": "러닝 크루 인터뷰 질문지 정리가 필요하고 인터뷰는 빨리 할수록 좋다는 의견이 나옴. 인터뷰 경험이 없다는 말 뒤에 할 일 목록에 올리고 담당은 나중에 정하자는 말이 나왔으며, 담당이 없는 상태로 둘지 질문하고 다음 회의에 다시 얘기하자는 응답이 나옴.",
+     "evidenceSeqs": [
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw8vp7b9b7-o64",
+     "text": "러닝 크루 운영자가 가장 불편을 겪을 것이라는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o65",
+     "text": "공지와 출석을 단톡방에서 관리해 공지가 묻히고 출석을 손으로 센다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o66",
+     "text": "운영자는 모임을 만들고 참여자는 참석을 체크하는 앱으로 하자는 방향이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o67",
+     "text": "대학생까지 타깃에 넣으면 초기에 어려울 것이라는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o68",
+     "text": "대학생 러닝 동아리는 학기 단위라 모임 성격이 다르다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o69",
+     "text": "타깃을 퇴근 후 러닝하는 직장인으로 좁히자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o70",
+     "text": "관찰한 크루에는 퇴근 후 저녁에 모이는 직장인이 많고, 저녁에 시간이 몰려 알림 설계가 쉽다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      11,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw8vp7b9f4-t11",
+     "task": "러닝 크루 인터뷰 질문지 정리하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      57,
+      60
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw8vp7b9f4-t12",
+     "task": "인터뷰 질문지 담당자를 다시 논의하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 회의 때",
+     "evidenceSeqs": [
+      62,
+      63
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "타깃은 「퇴근 후 러닝하는 직장인」으로 정했습니다.",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw8vp7b9b5-42",
+     "text": "러닝 특화가 아닌 모임 앱에서 출석이 불편했던 경험을 바탕으로 출석 편의가 차별점이자 핵심이라는 말이 나왔고, 크루 만들기·모임 일정 올리기·출석 체크를 MVP에 두고 랭킹·기록 연동·채팅은 뒤로 미루자는 말이 나옴. 랭킹은 초기 기록 데이터가 없어 빈 화면이 될 수 있고, 기록 연동은 시계마다 방식이 달라 「한 달 안엔」(1개월 안으로 읽힘) 무리이며 채팅은 서버 부담과 카톡을 쓰는 사람에게 또 쓰라고 하기 애매하다는 이유가 나옴; 「세 개요」(3개로 읽힘)면 「한 달 안에」(1개월 안으로 읽힘) 베타까지 가능하고 화면이 적어지며 욕심내면 끝내기 어렵다는 의견이 나옴.",
+     "evidenceSeqs": [
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b5-43",
+     "text": "앱과 웹을 모두 하기에는 인원이 부족하고 현장에서 폰으로 출석 체크를 하므로 모바일 앱을 먼저 만들자는 말이 나옴. 웹은 나중에 운영자 관리 화면으로 쓰거나 운영자가 PC에서 볼 수 있다는 말, 크로스플랫폼이면 안드로이드와 iOS를 함께 갈 수 있다는 말과 웹을 이후로 미루자는 말이 나옴.",
+     "evidenceSeqs": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b5-44",
+     "text": "화면 흐름도 초안을 「다음 주 금요일」까지 그리겠다는 말과 다음 회의에서 함께 보자는 말이 나옴. PRD는 제품 요구사항 문서이며 오늘 정한 MVP 범위를 보고 필요하면 다음에 함께 쓰자는 답이 나옴.",
+     "evidenceSeqs": [
+      53,
+      54,
+      64,
+      65
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw8vp7b9b7-o71",
+     "text": "크루 만들기, 모임 일정 올리기, 출석 체크를 MVP에 넣고 랭킹·기록 연동·채팅은 뒤로 미루자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      32,
+      40
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o72",
+     "text": "이 세 기능이면 한 달 안에 베타까지 만들 수 있고 화면 수도 적어져 범위를 좁히는 데 도움이 된다는 근거가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      37,
+      38
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o73",
+     "text": "랭킹은 초반에 기록이 쌓이지 않아 빈 화면일 수 있고, 기록 연동은 시계마다 방식이 달라 한 달 안에 어렵고, 채팅은 서버 부담과 기존 카카오톡 사용 문제가 있다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      27,
+      28,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o74",
+     "text": "출석 체크는 꼭 있어야 하는 핵심 기능이라는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      33
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o75",
+     "text": "모바일 앱을 먼저 만들자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      44,
+      49
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o76",
+     "text": "앱과 웹을 둘 다 하기에는 인원이 부족하고, 출석 체크는 현장에서 폰으로 한다는 근거가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      43,
+      44
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o77",
+     "text": "웹은 운영자 관리 화면으로 나중에 쓰고, 당장은 미루자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      45,
+      46,
+      49
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw8vp7b9b7-o78",
+     "text": "크로스플랫폼으로 안드로이드와 iOS를 함께 가자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      47,
+      48
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw8vp7b9f4-t13",
+     "task": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      40
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw8vp7b9f4-t14",
+     "task": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      49
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw8vp7b9f4-t15",
+     "task": "화면 흐름도 초안 그리기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      53
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw8vp7b9f4-t16",
+     "task": "화면 흐름도를 다음 회의에서 함께 검토하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 회의에서",
+     "evidenceSeqs": [
+      54
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 2개가 모두 결정됨",
+    "evidenceSeqs": [
+     40,
+     41,
+     49,
+     50,
+     51
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "MVP에는 크루 만들기, 모임 일정, 출석 체크를 넣고 랭킹, 기록 연동, 채팅은 뒤로 미루기로 했습니다.",
+     "evidenceSeqs": [
+      40,
+      41
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "decisionPointId": 22,
+     "status": "DECIDED",
+     "decisionText": "모바일 앱을 먼저 만들고 웹은 이후로 미루기로 했습니다.",
+     "evidenceSeqs": [
+      49,
+      50,
+      51
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "타깃은 「퇴근 후 러닝하는 직장인」으로 정했습니다.",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw8vp7b9b5-45",
+      "text": "앱이 필요한 대상으로 러닝 크루 운영자가 언급됐고, 공지와 출석을 단톡방에서 처리해 불편하다는 말이 나옴. 운영자가 모임을 만들고 참여자가 참석을 체크하는 흐름이라 운영자와 참여자가 함께 쓰는 앱이라는 설명이 나옴.",
+      "evidenceSeqs": [
+       4,
+       6,
+       7,
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b5-46",
+      "text": "러닝 인구가 넓다는 질문과 함께, 본 크루에는 「20대 후반에서 30대」 직장인이 많고 퇴근 후 저녁에 뛴다는 말이 나옴. 대학생 동아리는 학기 단위라 성격이 다르고 요구사항이 갈려 초반에 힘들 수 있다는 의견, 퇴근 후 러닝하는 직장인으로 좁히자는 제안과 저녁에 몰려 알림 설계가 쉽다는 의견 및 동의 반응이 나옴.",
+      "evidenceSeqs": [
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b5-47",
+      "text": "러닝 크루 인터뷰 질문지 정리가 필요하고 인터뷰는 빨리 할수록 좋다는 의견이 나옴. 인터뷰 경험이 없다는 말 뒤에 할 일 목록에 올리고 담당은 나중에 정하자는 말이 나왔으며, 담당이 없는 상태로 둘지 질문하고 다음 회의에 다시 얘기하자는 응답이 나옴.",
+      "evidenceSeqs": [
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw8vp7b9b7-o64",
+      "text": "러닝 크루 운영자가 가장 불편을 겪을 것이라는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o65",
+      "text": "공지와 출석을 단톡방에서 관리해 공지가 묻히고 출석을 손으로 센다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o66",
+      "text": "운영자는 모임을 만들고 참여자는 참석을 체크하는 앱으로 하자는 방향이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o67",
+      "text": "대학생까지 타깃에 넣으면 초기에 어려울 것이라는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o68",
+      "text": "대학생 러닝 동아리는 학기 단위라 모임 성격이 다르다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o69",
+      "text": "타깃을 퇴근 후 러닝하는 직장인으로 좁히자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o70",
+      "text": "관찰한 크루에는 퇴근 후 저녁에 모이는 직장인이 많고, 저녁에 시간이 몰려 알림 설계가 쉽다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       11,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw8vp7b9f4-t11",
+      "task": "러닝 크루 인터뷰 질문지 정리하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       57,
+       60
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw8vp7b9f4-t12",
+      "task": "인터뷰 질문지 담당자를 다시 논의하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 회의 때",
+      "evidenceSeqs": [
+       62,
+       63
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 2개가 모두 결정됨",
+     "evidenceSeqs": [
+      40,
+      41,
+      49,
+      50,
+      51
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "MVP에는 크루 만들기, 모임 일정, 출석 체크를 넣고 랭킹, 기록 연동, 채팅은 뒤로 미루기로 했습니다.",
+      "evidenceSeqs": [
+       40,
+       41
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "decisionPointId": 22,
+      "status": "DECIDED",
+      "decisionText": "모바일 앱을 먼저 만들고 웹은 이후로 미루기로 했습니다.",
+      "evidenceSeqs": [
+       49,
+       50,
+       51
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw8vp7b9b5-42",
+      "text": "러닝 특화가 아닌 모임 앱에서 출석이 불편했던 경험을 바탕으로 출석 편의가 차별점이자 핵심이라는 말이 나왔고, 크루 만들기·모임 일정 올리기·출석 체크를 MVP에 두고 랭킹·기록 연동·채팅은 뒤로 미루자는 말이 나옴. 랭킹은 초기 기록 데이터가 없어 빈 화면이 될 수 있고, 기록 연동은 시계마다 방식이 달라 「한 달 안엔」(1개월 안으로 읽힘) 무리이며 채팅은 서버 부담과 카톡을 쓰는 사람에게 또 쓰라고 하기 애매하다는 이유가 나옴; 「세 개요」(3개로 읽힘)면 「한 달 안에」(1개월 안으로 읽힘) 베타까지 가능하고 화면이 적어지며 욕심내면 끝내기 어렵다는 의견이 나옴.",
+      "evidenceSeqs": [
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b5-43",
+      "text": "앱과 웹을 모두 하기에는 인원이 부족하고 현장에서 폰으로 출석 체크를 하므로 모바일 앱을 먼저 만들자는 말이 나옴. 웹은 나중에 운영자 관리 화면으로 쓰거나 운영자가 PC에서 볼 수 있다는 말, 크로스플랫폼이면 안드로이드와 iOS를 함께 갈 수 있다는 말과 웹을 이후로 미루자는 말이 나옴.",
+      "evidenceSeqs": [
+       43,
+       44,
+       45,
+       46,
+       47,
+       48,
+       49
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b5-44",
+      "text": "화면 흐름도 초안을 「다음 주 금요일」까지 그리겠다는 말과 다음 회의에서 함께 보자는 말이 나옴. PRD는 제품 요구사항 문서이며 오늘 정한 MVP 범위를 보고 필요하면 다음에 함께 쓰자는 답이 나옴.",
+      "evidenceSeqs": [
+       53,
+       54,
+       64,
+       65
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw8vp7b9b7-o71",
+      "text": "크루 만들기, 모임 일정 올리기, 출석 체크를 MVP에 넣고 랭킹·기록 연동·채팅은 뒤로 미루자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       32,
+       40
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o72",
+      "text": "이 세 기능이면 한 달 안에 베타까지 만들 수 있고 화면 수도 적어져 범위를 좁히는 데 도움이 된다는 근거가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       37,
+       38
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o73",
+      "text": "랭킹은 초반에 기록이 쌓이지 않아 빈 화면일 수 있고, 기록 연동은 시계마다 방식이 달라 한 달 안에 어렵고, 채팅은 서버 부담과 기존 카카오톡 사용 문제가 있다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       27,
+       28,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o74",
+      "text": "출석 체크는 꼭 있어야 하는 핵심 기능이라는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       33
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o75",
+      "text": "모바일 앱을 먼저 만들자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       44,
+       49
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o76",
+      "text": "앱과 웹을 둘 다 하기에는 인원이 부족하고, 출석 체크는 현장에서 폰으로 한다는 근거가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       43,
+       44
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o77",
+      "text": "웹은 운영자 관리 화면으로 나중에 쓰고, 당장은 미루자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       45,
+       46,
+       49
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw8vp7b9b7-o78",
+      "text": "크로스플랫폼으로 안드로이드와 iOS를 함께 가자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       47,
+       48
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw8vp7b9f4-t13",
+      "task": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       40
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw8vp7b9f4-t14",
+      "task": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       49
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw8vp7b9f4-t15",
+      "task": "화면 흐름도 초안 그리기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       53
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw8vp7b9f4-t16",
+      "task": "화면 흐름도를 다음 회의에서 함께 검토하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 회의에서",
+      "evidenceSeqs": [
+       54
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

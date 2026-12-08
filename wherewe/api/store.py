@@ -3,6 +3,8 @@ SQL 은 전부 여기에 둔다 (라우트는 SQL 을 모른다)."""
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from ..agents.tools import decision_echo
+
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
 MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, minutes_doc_id, started_at, ended_at, created_at"
 
@@ -63,17 +65,25 @@ def set_minutes_doc(conn, meeting_id, doc_id):
     return bool(cur.rowcount)
 
 
+# 같은 모임 안에서 "앞선 회의" 규칙. 날짜가 둘 다 있으면 날짜로, 같은 날이거나 한쪽이라도 날짜가 없으면 만든 순서(id)로 가른다.
+_EARLIER = ("w.id <> %s AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL AND w.meeting_date <> %s::date "
+            "THEN w.meeting_date < %s::date ELSE w.id < %s END)")
+
+
+def _earlier_args(m):
+    return (m["id"], m["meeting_date"], m["meeting_date"], m["meeting_date"], m["id"])
+
+
 def earlier_minutes(conn, meeting_id):
     """지난 회의록 검색 범위: 같은 작업공간·같은 모임(series)에서 이 회의보다 앞서고 회의록 문서가 이어진 회의.
-    날짜가 둘 다 있으면 날짜로, 아니면 만든 순서(id)로 앞뒤를 가른다. series 가 없으면 빈 목록 (범위를 모르니 보지 않는다)."""
+    앞뒤는 _EARLIER 규칙. series 가 없으면 빈 목록 (범위를 모르니 보지 않는다)."""
     m = get_meeting(conn, meeting_id)
     if m is None or not m["series"]:
         return []
-    return _all(conn, "SELECT id, title, meeting_date AS \"meetingDate\", minutes_doc_id AS \"docId\" FROM wherewe_meetings "
-                      "WHERE workspace_id = %s AND series = %s AND id <> %s AND minutes_doc_id IS NOT NULL "
-                      "AND (CASE WHEN %s::date IS NOT NULL AND meeting_date IS NOT NULL THEN meeting_date < %s::date "
-                      "ELSE id < %s END) ORDER BY meeting_date NULLS LAST, id",
-                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+    return _all(conn, "SELECT w.id, w.title, w.meeting_date AS \"meetingDate\", w.minutes_doc_id AS \"docId\" FROM wherewe_meetings w "
+                      "WHERE w.workspace_id = %s AND w.series = %s AND w.minutes_doc_id IS NOT NULL AND " + _EARLIER +
+                      " ORDER BY w.meeting_date NULLS LAST, w.id",
+                (m["workspace_id"], m["series"], *_earlier_args(m)))
 
 
 def previous_todos(conn, meeting_id):
@@ -85,17 +95,22 @@ def previous_todos(conn, meeting_id):
         return None
     prev = _one(conn, "SELECT w.id, w.title, b.payload FROM wherewe_meetings w "
                       "JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
-                      "WHERE w.workspace_id = %s AND w.series = %s AND w.id <> %s "
-                      "AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL THEN w.meeting_date < %s::date "
-                      "ELSE w.id < %s END) ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
-                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+                      "WHERE w.workspace_id = %s AND w.series = %s AND " + _EARLIER +
+                      " ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
+                (m["workspace_id"], m["series"], *_earlier_args(m)))
     if prev is None:
         return None
+    return {"meetingId": prev["id"], "title": prev["title"], "todos": board_todos(prev["payload"])}
+
+
+def board_todos(payload):
+    """안건 보드의 할 일 글 목록. 담당·기한이 있으면 붙인다. 결정을 다시 적은 것(decision_echo)은 뺀다.
+    (평가 wherewe/eval/review_server.py 도 같은 함수를 쓴다)"""
     todos = []
-    for a in (prev["payload"] or {}).get("agendas") or []:
+    for a in (payload or {}).get("agendas") or []:
         for t in a.get("todos") or []:
             task = (t.get("task") or "").strip()
-            if not task:
+            if not task or decision_echo(t, a):
                 continue
             extra = []
             if t.get("assigneeName"):
@@ -103,7 +118,7 @@ def previous_todos(conn, meeting_id):
             if t.get("dueText"):
                 extra.append(f"기한 {t['dueText']}")
             todos.append(task + (f" ({', '.join(extra)})" if extra else ""))
-    return {"meetingId": prev["id"], "title": prev["title"], "todos": todos}
+    return todos
 
 
 # ---- 팀 AI 서버가 PUT 한 결과 ----

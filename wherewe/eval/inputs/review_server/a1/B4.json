@@ -1,0 +1,28 @@
+{
+ "meeting": "B4",
+ "source": "out/agent1/B4/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "모집 공지를 단톡방과 인스타에 올리는 할 일에 담당과 기한이 없어요.",
+   "evidenceSeqs": [
+    15,
+    16,
+    17,
+    18
+   ],
+   "reason": "게시하기로 정한 구체적인 할 일인데 보드에 담당·기한이 있는 할 일로 등록되어 있지 않아요.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  }
+ ],
+ "held": []
+}

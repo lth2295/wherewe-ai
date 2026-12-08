@@ -255,14 +255,27 @@ pt = [t for t in rn7["toolCalls"] if t["tool"] == "get_previous_todos"][0]["resu
 assert pt == {"meetingId": c1, "count": 2}, pt
 assert len(llm7.prompts) == 1 and "포스터 제작 (담당 민지, 기한 금요일)" in llm7.prompts[0] and "- 예산안 정리" in llm7.prompts[0]
 assert "미래 할 일" not in llm7.prompts[0] and "다른 모임 할 일" not in llm7.prompts[0], "앞선 같은 모임 회의만"
-co = [i for i in items7 if i["kind"] == "carry_over"]
-assert len(co) == 1 and co[0]["target"].startswith("포스터 제작") and co[0]["evidenceSeqs"] == [3], co
+# 오늘 '포스터 제작'(줄 3)은 담당이 비어 open_todo 로도 올라온다 → 같은 할 일이라 한 항목으로 묶이고 이유가 둘 다 남는다
+co = [i for i in items7 if "지난 회의 할 일을 이어서 진행 중" in i["why"]]
+assert len(co) == 1 and co[0]["kind"] == "open_todo" and co[0]["target"] == "포스터 제작" and co[0]["evidenceSeqs"] == [3], co
+assert co[0]["why"].endswith("비어 있음 · 지난 회의 할 일을 이어서 진행 중"), co
+assert len([i for i in items7 if i["kind"] in ("open_todo", "carry_over")]) == 1, items7
 assert out7["status"] == "done" and rn7["llm_calls"] == 1
 
 c0 = meeting(cl_f, "C-0", "C", "2026-10-25", lines=LINES, board=BOARD)    # 앞선 회의가 없으면 모델을 부르지 않는다
 _, items8, rn8 = run(cl_f, c0)
 assert [t for t in rn8["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": None, "count": 0}
 assert rn8["llm_calls"] == 0 and not any(i["kind"] == "carry_over" for i in items8)
+
+# 같은 날 회의는 만든 순서로 앞뒤를 가른다 (화면에서 만든 회의는 모두 오늘 날짜)
+cl_g, pool_g, _ = make(RecLLM({"items": []}), SpySearch())
+e1 = meeting(cl_g, "E-1", "E", "2026-11-20", lines=["첫 줄"], board=todo_board(("현수막 주문", "", "")))
+e2 = meeting(cl_g, "E-2", "E", "2026-11-20", lines=LINES, board=BOARD)
+with pool_g.connection() as conn:
+    assert store.previous_todos(conn, e2)["meetingId"] == e1
+    assert store.previous_todos(conn, e1) is None, "나중에 만든 같은 날 회의는 앞선 회의가 아님"
+_, _, rn9 = run(cl_g, e2)
+assert [t for t in rn9["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "count": 1}
 
 # ---- 7) 종료 훅 ----
 class Reg:
