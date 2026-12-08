@@ -50,7 +50,7 @@ flowchart LR
     PM --> E2
 ```
 
-회의 RAG 는 서버의 세 칸 답변에 붙였다 (`WHEREWE_PAST_SEARCH=meeting`, 기본은 아직 팀 RAG). 답변 품질로 팀 RAG 와 비교하는 것은 다음 단계다.
+회의 RAG 는 서버의 세 칸 답변에 붙였다 (`WHEREWE_PAST_SEARCH=meeting`). 답변 품질로 팀 RAG 와 비교했고(아래 평가 결과 3), 미리 정한 기준을 채우지 못해 기본은 팀 RAG 로 둔다.
 
 규칙은 프롬프트가 아니라 코드가 강제한다.
 - 확정, 공유, 초안 쓰기, 담당·기한 채우기 도구는 아예 없다
@@ -153,6 +153,27 @@ v4 최종에서 이유 질문을 놓친 까닭은 연결이 아니라 자리였�
 - **검색 튜닝은 v5 에서 멈춘다.** 남은 실패를 고쳐도 +1~2 문항이라 이 평가로는 좋아졌는지 보일 수 없고, 팀 RAG 보다 낮은 분류도 없다. 다음은 회의 RAG 를 답변에 붙여 답변 품질로 잰다. 답변이나 실제 사용에서 검색 때문에 틀린 사례가 나오면 그때 다시 연다 ([MEETING_RAG](wherewe/docs/MEETING_RAG.md#검색-튜닝은-v5-에서-멈춘다)).
 - 색인 LLM 은 결정이 바뀐 4건과 "할 일을 없앤 결정"까지 이었고 틀린 연결은 없었다. 최종 7번 실행 합계 $0.015.
 
+## 평가 결과 3: 답변 (팀 RAG 대 회의 RAG, 서버 경로 그대로)
+
+검색이 나아진 것이 답변으로 이어지는지 쟀다. 기준·가설·끝내는 기준을 먼저 고정하고([기준](wherewe/docs/ANSWER_EVAL_RAG.md)), 정답 요약 126문항은 LLM 초안 → 사람 검토·확정 뒤
+서버의 `RealAI.ask` 를 그대로 돌렸다. 질문은 검색 평가 v3~v5 의 126개, 답변 모델 표본 0·1·2, 판정은 LLM (`answer-judge-v1`).
+
+| 답 정확도, 표본 0 (세 표본 최소~최대) | 팀 RAG | 회의 RAG |
+|---|---|---|
+| 전체 (114) | 49 (48~51) | **95** (90~98) |
+| 정한 것 P (24) | **23** | 21 (20~22) |
+| 담당·기한 O (18) | 6 (5~6) | **15** (14~15) |
+| 묶기 M (12) | 7 | **10** (8~10) |
+| 최신 V (30) | 13 (13~15) | **27** (26~27) |
+| 이유 W (30) | 0 | **22** (21~25) |
+| 없음 N (12) | 12 | 12 |
+
+- 가설 7개 중 6개 맞음. "P·O 는 차이 2문항 이하"는 틀림 (O 9문항 차이)
+- **기본값은 팀 RAG 그대로다.** 전체로는 크게 앞서지만, 미리 정한 기준이 "팀보다 1문항 이상 낮은 분류가 없을 것"이었고 P 가 세 표본 평균 2문항 낮다. 결과를 보고 기준을 바꾸지 않았다
+- **O 의 차이 대부분은 검색이 아니라 서버의 근거 검사였다.** 팀 조각의 기한 `2026-11-11` 과 모델 답의 "11월 11일"이 다른 말로 읽혀, 맞게 찾은 답을 버렸다 (팀 표본 0 에서 19문항). 기본 경로의 결함이라 따로 고칠 거리다
+- 회의 RAG 가 검색 때문에 틀린 답이 나와, 검색 버전을 다시 여는 조건에 해당한다. 세 표본 모두 틀린 7문항 중 4문항은 이미 적어 둔 한계(다른 이름, 이유 올릴 결정), 3문항은 새 것이다 ([MEETING_RAG](wherewe/docs/MEETING_RAG.md#답변-평가-결과-2026-12-08))
+- 새 호출 913번, 실제 비용 $0.1121. 같은 시험 DB 를 다른 작업이 비워 실행이 깨져서, 평가용 표를 별도 스키마로 옮기고 다시 돌렸다 (이미 받은 답은 캐시에서 다시 씀)
+
 ## 만들면서 알게 된 것
 
 - **에이전트가 늘 낫지는 않았다.** ①을 "도구를 골라 쓰는 방식"과 "순서를 고정한 방식"으로 둘 다 만들어 같은 데이터로 비교했다. 개발용 회의에서는 고정 방식이 더 나았고, 최종 테스트에서는 틀린 알림이 적은 대신 모델 호출이 두 배였다. 한쪽이 낫다고 단정하지 않고 숫자를 그대로 적었다.
@@ -174,7 +195,7 @@ v4 최종에서 이유 질문을 놓친 까닭은 연결이 아니라 자리였�
 - 팀 코드가 화자를 구분하지 않아 "제가 할게요"의 담당을 채울 수 없다.
 - ② 정밀도는 정답표 기준에 크게 좌우된다. 사람 검수는 질문의 20% 표본만 했다.
 - 검색 평가의 질문과 정답은 LLM으로 초안을 만들고 사람이 검토해 확정했다. 최종 53문항도 분류별로는 4~16문항이라 한두 문항 차이에는 의미를 두지 않는다.
-- 회의 RAG 를 서버에 붙였지만 기본은 팀 RAG 다. 검색 성능만 쟀고, 그것이 답변 품질로 이어지는지는 아직 재지 않았다.
+- 회의 RAG 를 서버에 붙였지만 기본은 팀 RAG 다. 답변 평가에서 전체로는 크게 앞섰지만 정한 것(P) 질문에서 2문항 낮아 미리 정한 기준을 채우지 못했다. 답변 평가 질문은 검색 평가 질문을 그대로 써서, 한 줄로 답이 나오는 질문이 많다.
 
 ## 실행
 
@@ -205,6 +226,10 @@ python wherewe/eval/retrieval_eval.py --retriever own-v3 --split all          # 
 python wherewe/eval/retrieval_eval.py --retriever own-v4 --set v3 --split all # v4 개발용 = v2 + v3 질문 전체
 python wherewe/eval/retrieval_eval.py --retriever own-v5 --set v4 --split all # v5 개발용 = v2 + v3 + v4 질문 전체
 
+# 답변 평가 팀 대 회의 RAG (DB 필요, 저장소 캐시로 새 호출 거의 없음. 이미 결과가 있으면 --force 필요. 평가용 표는 answer_eval 스키마에 만든다)
+python -m wherewe.eval.answer_rag_eval --method meeting --sample 0
+python -m wherewe.eval.answer_rag_eval --report
+
 # 화면 (가짜 데이터, http://localhost:5173)
 cd frontend && npm install && npm run dev
 ```
@@ -221,7 +246,7 @@ cd frontend && npm install && npm run dev
 | `wherewe/team_api.py` | 팀 코드(LLM·검색·저장)를 부르는 곳을 한 곳에 모음 |
 | `wherewe/replay/` | 가상 회의를 팀 서버 형식으로 시간 순서대로 흘려보내는 재생기 |
 | `wherewe/data/synthetic/` | 가상 회의 대본 22개(검색 v3·v4·v5 최종용 각 4개 포함), 정답 라벨, 답변 질문 50개, 검색 질문 86+42+42+42개 |
-| `wherewe/docs/` | 고정한 평가 기준(답변 `EVAL_CRITERIA.md`, 검색 `RETRIEVAL_EVAL.md`·`RETRIEVAL_EVAL_V3.md`·`RETRIEVAL_EVAL_V4.md`·`RETRIEVAL_EVAL_V5.md`), 회의 RAG 설계, 검색 실험 기록 |
+| `wherewe/docs/` | 고정한 평가 기준(답변 `EVAL_CRITERIA.md`, 검색 `RETRIEVAL_EVAL.md`·`RETRIEVAL_EVAL_V3.md`·`RETRIEVAL_EVAL_V4.md`·`RETRIEVAL_EVAL_V5.md`, 답변 팀 대 회의 RAG `ANSWER_EVAL_RAG.md`), 회의 RAG 설계, 검색 실험 기록 |
 | `frontend/` | 화면 (React + TypeScript + Vite, 가짜 데이터) |
 | `wherewe/tests/` | 시험 코드 |
 | `docs/TEAM_SERVICE_README.md` | 바탕이 된 팀 AI 서비스의 README |
