@@ -264,6 +264,16 @@ _, items8, rn8 = run(cl_f, c0)
 assert [t for t in rn8["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": None, "count": 0}
 assert rn8["llm_calls"] == 0 and not any(i["kind"] == "carry_over" for i in items8)
 
+# 같은 날 회의는 만든 순서로 앞뒤를 가른다 (화면에서 만든 회의는 모두 오늘 날짜)
+cl_g, pool_g, _ = make(RecLLM({"items": []}), SpySearch())
+e1 = meeting(cl_g, "E-1", "E", "2026-11-20", lines=["첫 줄"], board=todo_board(("현수막 주문", "", "")))
+e2 = meeting(cl_g, "E-2", "E", "2026-11-20", lines=LINES, board=BOARD)
+with pool_g.connection() as conn:
+    assert store.previous_todos(conn, e2)["meetingId"] == e1
+    assert store.previous_todos(conn, e1) is None, "나중에 만든 같은 날 회의는 앞선 회의가 아님"
+_, _, rn9 = run(cl_g, e2)
+assert [t for t in rn9["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "count": 1}
+
 # ---- 7) 종료 훅 ----
 class Reg:
     def __init__(self, result):
