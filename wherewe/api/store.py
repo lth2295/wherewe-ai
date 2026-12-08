@@ -6,7 +6,9 @@ from psycopg.types.json import Jsonb
 from ..agents.tools import decision_echo
 
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
-MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, minutes_doc_id, started_at, ended_at, created_at"
+MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at"
+MINUTES_COLS = ("status, template_name AS \"templateName\", doc, version, updated_at AS \"updatedAt\", "
+                "confirmed_at AS \"confirmedAt\"")
 
 
 def _all(conn, sql, params=()):
@@ -21,9 +23,10 @@ def _one(conn, sql, params=()):
 
 
 # ---- 회의·발언 ----
-def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1):
-    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date) "
-                      f"VALUES (%s, %s, %s, %s) RETURNING {MEETING_COLS}", (workspace_id, series, title, meeting_date))
+def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None):
+    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas) "
+                      f"VALUES (%s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
+                (workspace_id, series, title, meeting_date, host, Jsonb(agendas or [])))
 
 
 def get_meeting(conn, meeting_id):
@@ -31,8 +34,11 @@ def get_meeting(conn, meeting_id):
 
 
 def list_meetings(conn, workspace_id=1, limit=50):
-    return _all(conn, f"SELECT {MEETING_COLS} FROM wherewe_meetings WHERE workspace_id = %s "
-                      f"ORDER BY id DESC LIMIT %s", (workspace_id, limit))
+    """회의 목록. 회의록이 있으면 그 상태와 version 도 붙인다 (없으면 null)."""
+    return _all(conn, f"SELECT {MEETING_COLS}, "
+                      f"(SELECT n.status FROM wherewe_minutes n WHERE n.meeting_id = wherewe_meetings.id) AS minutes_status, "
+                      f"(SELECT n.version FROM wherewe_minutes n WHERE n.meeting_id = wherewe_meetings.id) AS minutes_version "
+                      f"FROM wherewe_meetings WHERE workspace_id = %s ORDER BY id DESC LIMIT %s", (workspace_id, limit))
 
 
 def add_utterances(conn, meeting_id, lines):
@@ -63,6 +69,35 @@ def set_minutes_doc(conn, meeting_id, doc_id):
     """회의와 팀 RAG 문서(rag_documents.doc_id)를 이어 준다. doc_id 를 None 으로 주면 연결을 푼다."""
     cur = conn.execute("UPDATE wherewe_meetings SET minutes_doc_id = %s WHERE id = %s", (doc_id, meeting_id))
     return bool(cur.rowcount)
+
+
+# ---- 회의록 본문 ----
+def get_minutes(conn, meeting_id):
+    return _one(conn, f"SELECT {MINUTES_COLS} FROM wherewe_minutes WHERE meeting_id = %s", (meeting_id,))
+
+
+def save_minutes(conn, meeting_id, doc, status, template_name, base_version):
+    """회의록을 저장한다. 돌려주는 값: (결과, 저장 뒤 또는 지금 서버에 있는 회의록).
+    결과는 saved | conflict (base_version 이 지금 version 과 다름) | confirmed (이미 확정이라 못 고침).
+    처음 저장은 base_version 을 None(또는 0)으로 준다. 확정으로 바꾸는 저장도 같은 규칙을 따른다."""
+    confirmed_at = "now()" if status == "confirmed" else "NULL"
+    with conn.transaction():
+        now = _one(conn, "SELECT status, version FROM wherewe_minutes WHERE meeting_id = %s FOR UPDATE", (meeting_id,))
+        if now is None:
+            if base_version:
+                return "conflict", None
+            row = _one(conn, f"INSERT INTO wherewe_minutes (meeting_id, status, template_name, doc, version, confirmed_at) "
+                             f"VALUES (%s, %s, %s, %s, 1, {confirmed_at}) ON CONFLICT DO NOTHING RETURNING {MINUTES_COLS}",
+                       (meeting_id, status, template_name, Jsonb(doc)))
+            return ("saved", row) if row else ("conflict", get_minutes(conn, meeting_id))
+        if now["status"] == "confirmed":
+            return "confirmed", get_minutes(conn, meeting_id)
+        if base_version != now["version"]:
+            return "conflict", get_minutes(conn, meeting_id)
+        row = _one(conn, f"UPDATE wherewe_minutes SET status = %s, template_name = %s, doc = %s, version = version + 1, "
+                         f"updated_at = now(), confirmed_at = {confirmed_at} WHERE meeting_id = %s RETURNING {MINUTES_COLS}",
+                   (status, template_name, Jsonb(doc), meeting_id))
+        return "saved", row
 
 
 # 같은 모임 안에서 "앞선 회의" 규칙. 날짜가 둘 다 있으면 날짜로, 같은 날이거나 한쪽이라도 날짜가 없으면 만든 순서(id)로 가른다.

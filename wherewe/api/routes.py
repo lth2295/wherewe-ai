@@ -3,10 +3,11 @@
 1) 팀 AI 서버가 결과를 PUT 하는 곳 (백엔드 역할). 경로는 팀 publisher.py 의 기본값과 같다.
      PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board
    .env 의 BACKEND_BASE_URL 을 이 서버 주소로 두면 팀 서버가 만든 결과가 DB 에 쌓인다.
-2) WhereWe 화면이 쓰는 곳: 회의·발언·보드 읽기, ① 돌리기·알림 읽기, ② 돌리기·확인 목록 읽기, 질문하기, 실행 기록.
+2) WhereWe 화면이 쓰는 곳: 회의·발언·보드 읽기, 회의록 읽기·저장, ① 돌리기·알림 읽기, ② 돌리기·확인 목록 읽기, 질문하기, 실행 기록.
    ①②·질문은 slots.FakeAI(시험용 가짜)가 답한다. 진짜는 make_router(ai=...) 로 바꿔 끼운다.
 
 오류 형식은 팀 서버와 같다: {"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}
+회의록 저장만 409 를 두 가지 더 쓴다: VERSION_CONFLICT(그사이 다른 곳에서 고침), MINUTES_CONFIRMED(이미 확정). 이때 "current" 에 서버 쪽 회의록을 같이 준다.
 로그에는 회의 번호·종류·결과만 남기고 발언 내용은 남기지 않는다.
 """
 import datetime
@@ -15,6 +16,7 @@ import logging
 from typing import Any
 
 from fastapi import APIRouter, Body
+from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
 from . import store
@@ -25,6 +27,10 @@ log = logging.getLogger("wherewe.api")
 MAX_TITLE = 300
 MAX_QUESTION = 2000
 MAX_LINES = 2000
+MAX_AGENDAS = 50
+MAX_SECTIONS = 50
+MAX_ITEMS = 300          # 한 절의 줄 수
+MAX_ITEM_TEXT = 5000
 PUT_KINDS = {"live-summary": "live_summary", "agenda-classification": "agenda_classification", "agenda-board": "agenda_board"}
 
 
@@ -96,6 +102,71 @@ def parse_lines(body):
     return out
 
 
+def parse_agendas(body):
+    """화면이 회의를 만들 때 정한 안건 [{"id", "title"}]. 없으면 빈 목록."""
+    v = body.get("agendas")
+    if v is None:
+        return []
+    if not isinstance(v, list) or len(v) > MAX_AGENDAS:
+        raise InvalidInput(f"agendas 는 {MAX_AGENDAS}개 이하의 목록이어야 함")
+    out = []
+    for i, a in enumerate(v):
+        if not isinstance(a, dict):
+            raise InvalidInput(f"agendas[{i}] 가 객체가 아님")
+        try:
+            out.append({"id": text_field(a, "id", 50), "title": text_field(a, "title", MAX_TITLE)})
+        except InvalidInput as e:
+            raise InvalidInput(f"agendas[{i}].{e}")
+    return out
+
+
+def _opt_text(d, key, limit):
+    v = d.get(key)
+    if v is None:
+        return None
+    if not isinstance(v, str) or len(v) > limit:
+        raise InvalidInput(f"{key} 는 {limit}자 이하의 글이어야 함")
+    return v
+
+
+def parse_doc(v):
+    """화면의 회의록 MinutesSection[] 모양만 받는다. 모르는 칸은 버린다.
+    줄의 text 는 비어 있어도 된다 (사람이 채울 빈칸)."""
+    if not isinstance(v, list) or len(v) > MAX_SECTIONS:
+        raise InvalidInput(f"doc 은 {MAX_SECTIONS}개 이하의 절 목록이어야 함")
+    out = []
+    for i, sec in enumerate(v):
+        if not isinstance(sec, dict) or not isinstance(sec.get("items"), list) or len(sec["items"]) > MAX_ITEMS:
+            raise InvalidInput(f"doc[{i}] 은 title 과 {MAX_ITEMS}개 이하의 items 가 있는 객체여야 함")
+        try:
+            title = text_field(sec, "title", MAX_TITLE)
+        except InvalidInput as e:
+            raise InvalidInput(f"doc[{i}].{e}")
+        items = []
+        for j, it in enumerate(sec["items"]):
+            where = f"doc[{i}].items[{j}]"
+            if not isinstance(it, dict):
+                raise InvalidInput(f"{where} 가 객체가 아님")
+            cites = it.get("cites", [])
+            if not isinstance(cites, list) or len(cites) > 200 or any(isinstance(c, bool) or not isinstance(c, int) or c < 1 for c in cites):
+                raise InvalidInput(f"{where}.cites 는 1 이상 정수 목록이어야 함")
+            try:
+                row = {"id": text_field(it, "id", 100), "text": _opt_text(it, "text", MAX_ITEM_TEXT) or "", "cites": cites}
+                for key, limit in (("label", 200), ("owner", 100), ("due", 100)):
+                    if key in it:
+                        row[key] = _opt_text(it, key, limit)
+            except InvalidInput as e:
+                raise InvalidInput(f"{where}.{e}")
+            for key in ("manual", "isTodo"):
+                if key in it:
+                    if not isinstance(it[key], bool):
+                        raise InvalidInput(f"{where}.{key} 는 true/false 여야 함")
+                    row[key] = it[key]
+            items.append(row)
+        out.append({"title": title, "items": items})
+    return out
+
+
 def make_router(pool, ai=None, on_board=None):
     """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체.
     on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다."""
@@ -157,6 +228,8 @@ def make_router(pool, ai=None, on_board=None):
         body = need_dict(body)
         title = text_field(body, "title", MAX_TITLE)
         series = text_field(body, "series", 100, required=False)
+        host = text_field(body, "host", 100, required=False)
+        agendas = parse_agendas(body)
         date = None
         if body.get("meetingDate") is not None:
             try:
@@ -164,7 +237,7 @@ def make_router(pool, ai=None, on_board=None):
             except ValueError:
                 raise InvalidInput("meetingDate 는 YYYY-MM-DD 형식이어야 함")
         with pool.connection() as conn:
-            m = store.create_meeting(conn, title, series, date)
+            m = store.create_meeting(conn, title, series, date, host=host, agendas=agendas)
         log.info("회의 만들기 meeting=%s", m["id"])
         return m
 
@@ -195,6 +268,58 @@ def make_router(pool, ai=None, on_board=None):
             added = store.add_utterances(conn, mid, lines)
         log.info("발언 저장 meeting=%s 받음=%d 새로=%d", mid, len(lines), added)
         return {"received": len(lines), "added": added}
+
+    @router.get("/wherewe/meetings/{meeting_id}/utterances", tags=["회의"])
+    @guarded
+    def get_utterances(meeting_id: str, after: int = 0):
+        """발언 줄을 줄 번호 순으로 최대 MAX_LINES 개. 더 있으면 마지막 seq 를 after 로 다시 부른다."""
+        mid = path_id(meeting_id, "meetingId")
+        if after < 0:
+            raise InvalidInput("after 는 0 이상이어야 함")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            rows = store.utterances(conn, mid, after_seq=after, limit=MAX_LINES + 1)
+        return {"utterances": rows[:MAX_LINES], "more": len(rows) > MAX_LINES}
+
+    @router.get("/wherewe/meetings/{meeting_id}/minutes", tags=["회의록"])
+    @guarded
+    def get_minutes(meeting_id: str):
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            row = store.get_minutes(conn, mid)
+        if row is None:
+            return not_found("아직 저장한 회의록이 없음")
+        return row
+
+    @router.put("/wherewe/meetings/{meeting_id}/minutes", tags=["회의록"])
+    @guarded
+    def put_minutes(meeting_id: str, body: Any = Body(...)):
+        """회의록 저장. 본문 {doc, status: draft|confirmed, templateName?, baseVersion}.
+        baseVersion 은 화면이 마지막으로 읽은(또는 저장한) version, 처음이면 null.
+        그사이 다른 곳에서 고쳤으면 409 VERSION_CONFLICT, 이미 확정이면 409 MINUTES_CONFIRMED."""
+        mid = path_id(meeting_id, "meetingId")
+        body = need_dict(body)
+        status = body.get("status")
+        if status not in ("draft", "confirmed"):
+            raise InvalidInput("status 는 draft 나 confirmed 여야 함")
+        if "baseVersion" not in body:
+            raise InvalidInput("baseVersion 이 필요함 (처음 저장이면 null)")
+        base = int_field(body, "baseVersion", required=False, minimum=0)
+        doc = parse_doc(body.get("doc"))
+        template = text_field(body, "templateName", 100, required=False)
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            result, row = store.save_minutes(conn, mid, doc, status, template, base)
+        log.info("회의록 저장 meeting=%s 결과=%s", mid, result)
+        if result == "saved":
+            return row
+        code, detail = (("MINUTES_CONFIRMED", "이미 확정한 회의록은 고칠 수 없음") if result == "confirmed"
+                        else ("VERSION_CONFLICT", "그사이 다른 곳에서 회의록을 고쳤음. 다시 읽고 고쳐야 함"))
+        return JSONResponse(status_code=409, content={"error": code, "detail": detail, "current": jsonable_encoder(row)})
 
     @router.get("/wherewe/meetings/{meeting_id}/board", tags=["회의"])
     @guarded
