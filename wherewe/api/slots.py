@@ -19,7 +19,7 @@ class FakeAI:
     model = "fake"
 
     def assistant(self, conn, meeting_id, mode="fixed"):
-        """① 가짜. 마지막 줄을 근거로 알림 하나와 보류 하나를 남긴다."""
+        """① 가짜. 마지막 줄을 근거로 알림 하나와 보류 하나, 판단 기록 셋(알림·보류·안 함)을 남긴다."""
         lines = store.utterances(conn, meeting_id, limit=100000)
         if not lines:
             raise NoUtterances()
@@ -35,6 +35,10 @@ class FakeAI:
             store.log_tool_call(conn, run_id, i, tool, inp, res)
         alert_id = store.add_alert(conn, meeting_id, run_id, alert)
         store.add_recheck(conn, meeting_id, run_id, recheck)
+        for d in ({"key": "fake-1", "decision": "알림", "reason": "시험용 가짜 판단이에요 (알림)"},
+                  {"key": "fake-2", "decision": "보류", "reason": "시험용 가짜 판단이에요 (보류)"},
+                  {"key": "fake-3", "decision": "안 함", "reason": "시험용 가짜 판단이에요 (안 함)"}):
+            store.add_decision(conn, meeting_id, run_id, {**d, "atSeq": last, "itemText": "[시험용] 후보", "toolCalls": 1})
         store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=len(steps))
         return {"runId": run_id, "alertIds": [alert_id]}
 

@@ -207,10 +207,25 @@ class RealAI(FakeAI):
                 return hits
 
             tb = Toolbox(b["payload"], lines, search_fn=search_fn if docs else None)
+            verify_log = {"calls": 0, "supported": 0, "weak": []}       # 근거 확인은 ② 안에서 바로 불려서 여기서 센다 (기록용, 판단은 그대로)
+            _verify = tb.verify_citation
+
+            def counted_verify(claim, evidence_seqs, _f=_verify):
+                r = _f(claim=claim, evidence_seqs=evidence_seqs)
+                verify_log["calls"] += 1
+                if r.get("ok") and r.get("supported"):
+                    verify_log["supported"] += 1
+                elif r.get("ok"):
+                    verify_log["weak"].append({"evidenceSeqs": list(evidence_seqs or []), "missingCount": len(r.get("missing") or [])})   # 글은 남기지 않는다
+                return r
+            tb.verify_citation = counted_verify
             llm, timeout = self._model()
             counter = _Counting(llm)
             res = agent2_review(tb, counter, a1=a1, prev_minutes=None, timeout_s=timeout,
                                 past_todos=prev["todos"] if prev else [])
+            if verify_log["calls"]:
+                log_tool("verify_citation", {"sentences": verify_log["calls"]},
+                         {"supported": verify_log["supported"], "weak": verify_log["weak"]})
             if search_log["calls"]:
                 log_tool("search_past_minutes", {"calls": search_log["calls"]},
                          {"hitCounts": search_log["hits"], "errors": search_log["errors"]},
