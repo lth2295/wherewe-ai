@@ -81,9 +81,10 @@ def merge_same_todo(items, board):
     return out
 
 
-def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None):
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True):
     """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None.
-    지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다."""
+    지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다.
+    merge=False 는 평가에서 묶기 전 목록을 볼 때만 쓴다."""
     tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
     tb.calls["agent2"] = 0
     board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
@@ -155,6 +156,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None)
             if it.get("state") == "ongoing" and ev:
                 items.append({"kind": "carry_over", "target": it.get("todo", ""), "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": ev})
 
-    items = merge_same_todo(items, board)
+    if merge:
+        items = merge_same_todo(items, board)
     res = tb.save_review_list(items=items) if items else {"ok": True, "count": 0}
     return {"items": tb.review_list, "llmCalls": calls["llm"], "modelErrors": calls["errors"], "saved": res}

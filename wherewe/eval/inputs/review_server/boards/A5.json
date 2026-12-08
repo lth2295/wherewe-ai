@@ -1,0 +1,709 @@
+{
+ "version": 1794270495335,
+ "basedOnSeq": 44,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y5lwi83-23",
+     "text": "서버에 출석 인증 쪽 뼈대를 붙였고 「100미터」 반경 확인까지 들어갔다는 말이 나옴 (100미터로 읽힘).",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi83-24",
+     "text": "위치가 안 잡혀 인증이 안 되거나 지하철역 근처·건물 사이에서 신호가 튀면 운영자가 돕지 못해 출석이 안 된다는 말이 나옴. 참여자가 요청하면 운영자 화면에 표시되고 운영자가 승인하는 수동 확인 버튼이 제안됐고 어렵지 않다는 의견이 나왔으며, 다음 주 금요일까지 구현하는 일정도 언급됨.",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      28,
+      29
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi83-25",
+     "text": "수동 확인 버튼까지 들어가면 다음 주에는 내부 테스트가 가능하다는 답이 나왔고, 다음 주에 베타 계획도 얘기해보자는 제안이 나옴.",
+     "evidenceSeqs": [
+      41,
+      42,
+      43
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y5lwi01-o21",
+     "text": "위치가 잡히지 않거나 지하철역 근처·건물 사이에서 신호가 튀면 운영자가 돕지 못할 때 출석이 안 될 수 있다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      14,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o22",
+     "text": "오류 시 참여자가 요청하면 운영자 화면에 표시되고 운영자가 승인하는 수동 확인 버튼을 두자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      16,
+      17,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o23",
+     "text": "운영자가 승인하는 방식은 어렵지 않다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y5lwi3b-t7",
+     "task": "수동 확인 버튼 구현하기",
+     "assigneeName": "준호",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      28
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y5lwi3b-t8",
+     "task": "베타 계획 논의하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주에",
+     "evidenceSeqs": [
+      43
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     19,
+     20
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "출석 체크가 오류일 때 수동 확인 버튼을 두기로 결정했다.",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y5lwi83-13",
+     "text": "푸시 후보 「세 안」(3안으로 읽힘)을 공유 문서에 올렸다는 말이 나옴.",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi83-14",
+     "text": "모임 알림은 「하루 전」(1일 전으로 읽힘), 「1시간 전」(1시간 전으로 읽힘) 기준을 그대로 두고, 공지성 푸시는 아무 때나 보내지 않고 「오전 8시」(08:00으로 읽힘)와 「오후 6시」(18:00으로 읽힘)에 보내자는 의견이 나옴. 출근길과 퇴근길이라는 말과 긍정 반응이 나옴.",
+     "evidenceSeqs": [
+      21,
+      22,
+      23,
+      24,
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y5lwi01-o10",
+     "text": "아무 때나 보내는 것은 안 된다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o11",
+     "text": "공지성 푸시는 「오전 8시랑 오후 6시 두 시간대에만」 보내자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o12",
+     "text": "제안된 시간대가 「출근길이랑 퇴근길」이라는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y5lwi3b-t4",
+     "task": "모임 알림 외 공지 푸시 시간대를 「오전 8시」와 「오후 6시」로 정하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      23,
+      27
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     23,
+     24,
+     25,
+     27
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 정했어요.",
+     "evidenceSeqs": [
+      23,
+      24,
+      25,
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y5lwi83-18",
+     "text": "두 안으로 만들었고, A안은 지도가 크게 나오고 B안은 모임 카드가 먼저 나옴. 오늘 모임이 바로 보이는 점에서 B안이 좋고, A안은 지도 로딩 때문에 첫 화면이 느려질 수 있으며 B안은 가볍고 더 정리돼 보인다는 의견이 나옴.",
+     "evidenceSeqs": [
+      3,
+      4,
+      8,
+      9,
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi83-19",
+     "text": "B안으로 가는 걸로 하겠다는 말과 B안으로 마무리하겠다는 말이 나옴. B안 시안 마무리는 「제가」 해서 「다음 주 금요일」까지 주겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      12,
+      13,
+      31
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y5lwi01-o17",
+     "text": "B안이 더 적절하다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o18",
+     "text": "들어오자마자 오늘 모임이 보이는 점이 B안을 선호하는 이유로 제시됨.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o19",
+     "text": "B안이 가볍다는 설명이 제시됨.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y5lwi01-o20",
+     "text": "A안은 지도 로딩 때문에 첫 화면이 느려질 수 있다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y5lwi3b-t6",
+     "task": "「B안」 시안을 마무리해 전달하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      13,
+      31
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "첫 화면 시안은 B안으로 결정했어요.",
+     "evidenceSeqs": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      19,
+      20
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "출석 체크가 오류일 때 수동 확인 버튼을 두기로 결정했다.",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y5lwi83-23",
+      "text": "서버에 출석 인증 쪽 뼈대를 붙였고 「100미터」 반경 확인까지 들어갔다는 말이 나옴 (100미터로 읽힘).",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi83-24",
+      "text": "위치가 안 잡혀 인증이 안 되거나 지하철역 근처·건물 사이에서 신호가 튀면 운영자가 돕지 못해 출석이 안 된다는 말이 나옴. 참여자가 요청하면 운영자 화면에 표시되고 운영자가 승인하는 수동 확인 버튼이 제안됐고 어렵지 않다는 의견이 나왔으며, 다음 주 금요일까지 구현하는 일정도 언급됨.",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       28,
+       29
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi83-25",
+      "text": "수동 확인 버튼까지 들어가면 다음 주에는 내부 테스트가 가능하다는 답이 나왔고, 다음 주에 베타 계획도 얘기해보자는 제안이 나옴.",
+      "evidenceSeqs": [
+       41,
+       42,
+       43
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y5lwi01-o21",
+      "text": "위치가 잡히지 않거나 지하철역 근처·건물 사이에서 신호가 튀면 운영자가 돕지 못할 때 출석이 안 될 수 있다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       14,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o22",
+      "text": "오류 시 참여자가 요청하면 운영자 화면에 표시되고 운영자가 승인하는 수동 확인 버튼을 두자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       16,
+       17,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o23",
+      "text": "운영자가 승인하는 방식은 어렵지 않다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y5lwi3b-t7",
+      "task": "수동 확인 버튼 구현하기",
+      "assigneeName": "준호",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       28
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y5lwi3b-t8",
+      "task": "베타 계획 논의하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주에",
+      "evidenceSeqs": [
+       43
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      23,
+      24,
+      25,
+      27
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 정했어요.",
+      "evidenceSeqs": [
+       23,
+       24,
+       25,
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y5lwi83-13",
+      "text": "푸시 후보 「세 안」(3안으로 읽힘)을 공유 문서에 올렸다는 말이 나옴.",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi83-14",
+      "text": "모임 알림은 「하루 전」(1일 전으로 읽힘), 「1시간 전」(1시간 전으로 읽힘) 기준을 그대로 두고, 공지성 푸시는 아무 때나 보내지 않고 「오전 8시」(08:00으로 읽힘)와 「오후 6시」(18:00으로 읽힘)에 보내자는 의견이 나옴. 출근길과 퇴근길이라는 말과 긍정 반응이 나옴.",
+      "evidenceSeqs": [
+       21,
+       22,
+       23,
+       24,
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y5lwi01-o10",
+      "text": "아무 때나 보내는 것은 안 된다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o11",
+      "text": "공지성 푸시는 「오전 8시랑 오후 6시 두 시간대에만」 보내자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o12",
+      "text": "제안된 시간대가 「출근길이랑 퇴근길」이라는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y5lwi3b-t4",
+      "task": "모임 알림 외 공지 푸시 시간대를 「오전 8시」와 「오후 6시」로 정하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       23,
+       27
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "첫 화면 시안은 B안으로 결정했어요.",
+      "evidenceSeqs": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y5lwi83-18",
+      "text": "두 안으로 만들었고, A안은 지도가 크게 나오고 B안은 모임 카드가 먼저 나옴. 오늘 모임이 바로 보이는 점에서 B안이 좋고, A안은 지도 로딩 때문에 첫 화면이 느려질 수 있으며 B안은 가볍고 더 정리돼 보인다는 의견이 나옴.",
+      "evidenceSeqs": [
+       3,
+       4,
+       8,
+       9,
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi83-19",
+      "text": "B안으로 가는 걸로 하겠다는 말과 B안으로 마무리하겠다는 말이 나옴. B안 시안 마무리는 「제가」 해서 「다음 주 금요일」까지 주겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       12,
+       13,
+       31
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y5lwi01-o17",
+      "text": "B안이 더 적절하다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o18",
+      "text": "들어오자마자 오늘 모임이 보이는 점이 B안을 선호하는 이유로 제시됨.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o19",
+      "text": "B안이 가볍다는 설명이 제시됨.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y5lwi01-o20",
+      "text": "A안은 지도 로딩 때문에 첫 화면이 느려질 수 있다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y5lwi3b-t6",
+      "task": "「B안」 시안을 마무리해 전달하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       13,
+       31
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

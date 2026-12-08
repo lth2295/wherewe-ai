@@ -1,0 +1,665 @@
+{
+ "version": 1794270760478,
+ "basedOnSeq": 58,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y7r2sa4-27",
+     "text": "크루가 너무 많으면 문제 대응이 어려워 「다섯 곳」(5곳으로 읽힘)이 현실적이고, 「2주쯤」(2주로 읽힘)이면 모임이 「두세 번」(2~3번으로 읽힘) 돌며 매주 모임이 있는 크루는 「두 번」(2번으로 읽힘) 나온다는 설명과 함께 「크루 다섯 곳을 초대해서 2주간」(5곳을 초대해 2주간으로 읽힘) 하자는 제안이 나옴. 베타 크루 「5곳」(5곳으로 읽힘) 섭외와 설문 문항 작성, 오류 로그 수집을 「다음 주 금요일」까지 하겠다는 말이 나왔고, 베타 규모면 서버 비용은 거의 안 나온다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10,
+      14,
+      49,
+      50,
+      51,
+      57
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa4-28",
+     "text": "매번 설문하면 귀찮아하므로 「주 1회」(주 1회로 읽힘) 설문이 적당하고, 구글 폼 링크를 보내면 되며 앱 안에서 바로 받는 것은 MVP에서는 무리라는 말이 나옴. 베타 후 사용자 인터뷰는 좋지만 상황을 보자는 의견이 나왔고, 베타 안내 문구 기한은 설문 후 알리겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      22,
+      23,
+      24,
+      25,
+      52,
+      53,
+      54
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa4-29",
+     "text": "지난번에 「후보 세 안」(3안으로 읽힘)을 공유했다는 언급과 함께, 푸시를 너무 자주 보내면 꺼버리고 너무 안 보내면 존재감이 없으므로 「주 2회」(주 2회로 읽힘)로 보내 반응을 보자는 의견이 나옴. 반응 정리 담당은 아직 정해지지 않았고, 할 일에 올려두고 나중에 정하자는 말이 나옴.",
+     "evidenceSeqs": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      32,
+      33,
+      34
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y7r2sa6-o34",
+     "text": "크루 다섯 곳을 초대해 2주간 베타를 하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o35",
+     "text": "크루가 많으면 문제 대응이 어렵고, 2주면 모임이 두세 번 열리며 매주 모이는 크루는 두 번은 확실히 모인다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7,
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o36",
+     "text": "피드백은 주 1회 설문으로 받고 구글 폼 링크를 보내자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o37",
+     "text": "설문은 간단하고 매번 받으면 귀찮아할 수 있다는 이유가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o38",
+     "text": "앱 안에서 바로 피드백을 받는 방식은 MVP에서는 무리라는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o39",
+     "text": "베타가 끝난 뒤 사용자 인터뷰도 해보자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o40",
+     "text": "푸시를 너무 자주 보내면 꺼버리고, 너무 안 보내면 존재감이 없을 수 있다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y7r2sa6-o41",
+     "text": "푸시를 주 2회 보내고 반응을 보자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      28,
+      29
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y7r2sc9-t23",
+     "task": "푸시 반응 공유 방식 정리 이어서 하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      5
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t24",
+     "task": "주 1회 설문으로 베타 피드백 받기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t25",
+     "task": "푸시를 「주 2회」 보내고 반응 확인하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      29
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t26",
+     "task": "베타 크루 「5곳」 섭외하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      49
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t27",
+     "task": "설문 문항 작성하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      50
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t28",
+     "task": "오류 로그 수집 설정하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      51
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t29",
+     "task": "베타 안내 문구 작성하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      52
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y7r2sc9-t30",
+     "task": "베타 안내 문구 작성 기한 알려주기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "설문 먼저 하고 나서요",
+     "evidenceSeqs": [
+      52,
+      53,
+      54
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 3개가 모두 결정됨",
+    "evidenceSeqs": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     16,
+     17,
+     18,
+     19,
+     20,
+     28,
+     29,
+     30,
+     31
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "베타는 크루 「다섯 곳」을 초대해 「2주간」 하는 것으로 정했다.",
+     "evidenceSeqs": [
+      10,
+      11,
+      12,
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "decisionPointId": 12,
+     "status": "DECIDED",
+     "decisionText": "베타 피드백은 「주 1회 설문」으로 받는 것으로 정했다.",
+     "evidenceSeqs": [
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "decisionPointId": 13,
+     "status": "DECIDED",
+     "decisionText": "푸시는 「주 2회」로 보내 반응을 보기로 정했다.",
+     "evidenceSeqs": [
+      28,
+      29,
+      30,
+      31
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 3개가 모두 결정됨",
+     "evidenceSeqs": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "베타는 크루 「다섯 곳」을 초대해 「2주간」 하는 것으로 정했다.",
+      "evidenceSeqs": [
+       10,
+       11,
+       12,
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "decisionPointId": 12,
+      "status": "DECIDED",
+      "decisionText": "베타 피드백은 「주 1회 설문」으로 받는 것으로 정했다.",
+      "evidenceSeqs": [
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "decisionPointId": 13,
+      "status": "DECIDED",
+      "decisionText": "푸시는 「주 2회」로 보내 반응을 보기로 정했다.",
+      "evidenceSeqs": [
+       28,
+       29,
+       30,
+       31
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y7r2sa4-27",
+      "text": "크루가 너무 많으면 문제 대응이 어려워 「다섯 곳」(5곳으로 읽힘)이 현실적이고, 「2주쯤」(2주로 읽힘)이면 모임이 「두세 번」(2~3번으로 읽힘) 돌며 매주 모임이 있는 크루는 「두 번」(2번으로 읽힘) 나온다는 설명과 함께 「크루 다섯 곳을 초대해서 2주간」(5곳을 초대해 2주간으로 읽힘) 하자는 제안이 나옴. 베타 크루 「5곳」(5곳으로 읽힘) 섭외와 설문 문항 작성, 오류 로그 수집을 「다음 주 금요일」까지 하겠다는 말이 나왔고, 베타 규모면 서버 비용은 거의 안 나온다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10,
+       14,
+       49,
+       50,
+       51,
+       57
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa4-28",
+      "text": "매번 설문하면 귀찮아하므로 「주 1회」(주 1회로 읽힘) 설문이 적당하고, 구글 폼 링크를 보내면 되며 앱 안에서 바로 받는 것은 MVP에서는 무리라는 말이 나옴. 베타 후 사용자 인터뷰는 좋지만 상황을 보자는 의견이 나왔고, 베타 안내 문구 기한은 설문 후 알리겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17,
+       18,
+       19,
+       22,
+       23,
+       24,
+       25,
+       52,
+       53,
+       54
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa4-29",
+      "text": "지난번에 「후보 세 안」(3안으로 읽힘)을 공유했다는 언급과 함께, 푸시를 너무 자주 보내면 꺼버리고 너무 안 보내면 존재감이 없으므로 「주 2회」(주 2회로 읽힘)로 보내 반응을 보자는 의견이 나옴. 반응 정리 담당은 아직 정해지지 않았고, 할 일에 올려두고 나중에 정하자는 말이 나옴.",
+      "evidenceSeqs": [
+       26,
+       27,
+       28,
+       29,
+       30,
+       32,
+       33,
+       34
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y7r2sa6-o34",
+      "text": "크루 다섯 곳을 초대해 2주간 베타를 하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o35",
+      "text": "크루가 많으면 문제 대응이 어렵고, 2주면 모임이 두세 번 열리며 매주 모이는 크루는 두 번은 확실히 모인다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7,
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o36",
+      "text": "피드백은 주 1회 설문으로 받고 구글 폼 링크를 보내자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o37",
+      "text": "설문은 간단하고 매번 받으면 귀찮아할 수 있다는 이유가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o38",
+      "text": "앱 안에서 바로 피드백을 받는 방식은 MVP에서는 무리라는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o39",
+      "text": "베타가 끝난 뒤 사용자 인터뷰도 해보자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o40",
+      "text": "푸시를 너무 자주 보내면 꺼버리고, 너무 안 보내면 존재감이 없을 수 있다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y7r2sa6-o41",
+      "text": "푸시를 주 2회 보내고 반응을 보자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       28,
+       29
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y7r2sc9-t23",
+      "task": "푸시 반응 공유 방식 정리 이어서 하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       5
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t24",
+      "task": "주 1회 설문으로 베타 피드백 받기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t25",
+      "task": "푸시를 「주 2회」 보내고 반응 확인하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       29
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t26",
+      "task": "베타 크루 「5곳」 섭외하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       49
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t27",
+      "task": "설문 문항 작성하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       50
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t28",
+      "task": "오류 로그 수집 설정하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       51
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t29",
+      "task": "베타 안내 문구 작성하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       52
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y7r2sc9-t30",
+      "task": "베타 안내 문구 작성 기한 알려주기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "설문 먼저 하고 나서요",
+      "evidenceSeqs": [
+       52,
+       53,
+       54
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

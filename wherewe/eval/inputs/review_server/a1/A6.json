@@ -1,0 +1,130 @@
+{
+ "meeting": "A6",
+ "source": "out/agent1/A6/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸시 반응 공유 방식 정리는 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    5
+   ],
+   "reason": "이어서 하겠다는 말은 있지만 뒤에서 기한이 나오지 않고 화제가 바뀌었어요.",
+   "itemId": "todo@5",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "「구글 폼」 링크 보내기: 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "링크를 보내는 할 일로 보이며, 뒤의 대화에서도 담당과 기한이 나오지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 22
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸시 주 2회 운영 후 반응 확인 작업의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    29,
+    32
+   ],
+   "reason": "반응을 확인하기로 했고 정리·공유할 사람을 묻지만 담당과 기한은 나오지 않았어요.",
+   "itemId": "todo@29",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 51
+  },
+  {
+   "kind": "conflict",
+   "text": "첫 화면에서 가입을 생략하고 둘러보기를 허용하자는 제안은 지난 회의 내용과 달라 보여요.",
+   "evidenceSeqs": [
+    35,
+    36
+   ],
+   "reason": "첫 화면에서 회원가입을 우선 노출하기로 한 내용과 다른 제안입니다.",
+   "itemId": "scan@35",
+   "pastRef": "회원가입은 첫 화면에 둔다",
+   "missing": null,
+   "atSeq": 36
+  },
+  {
+   "kind": "conflict",
+   "text": "베타에서 첫 화면 회원가입을 생략하고 둘러보기를 허용하는 것으로 정해져, 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    39,
+    40,
+    41,
+    42
+   ],
+   "reason": "이번 발언에서 첫 화면 회원가입을 생략하기로 합의했어요.",
+   "itemId": "scan@37",
+   "pastRef": "회원가입은 첫 화면에 둔다",
+   "missing": null,
+   "atSeq": 42
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "베타 안내 문구 작성의 기한이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    53,
+    54
+   ],
+   "reason": "기한을 물었지만 설문 후에 알려주겠다고 해 아직 기한이 없습니다.",
+   "itemId": "todo@52",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 58
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "스토어 이름 정하기는 담당자가 없어요.",
+   "evidenceSeqs": [
+    59,
+    60
+   ],
+   "reason": "다음 주에 논의하기로 했지만 담당자가 발언에 없고 보드에도 없습니다.",
+   "itemId": "scan@59",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 60
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "후보 몇 개를 정리해 올리는 일의 기한이 발언과 보드에 없습니다.",
+   "evidenceSeqs": [
+    61
+   ],
+   "reason": "후보를 정리해 올리겠다는 새 할 일이며 기한이 없습니다.",
+   "itemId": "scan@61",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 66
+  }
+ ],
+ "held": [
+  "todo@1",
+  "todo@53"
+ ]
+}

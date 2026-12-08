@@ -98,8 +98,13 @@ def previous_todos(conn, meeting_id):
                 (m["workspace_id"], m["series"], *_earlier_args(m)))
     if prev is None:
         return None
+    return {"meetingId": prev["id"], "title": prev["title"], "todos": board_todos(prev["payload"])}
+
+
+def board_todos(payload):
+    """안건 보드의 할 일 글 목록. 담당·기한이 있으면 붙인다 (평가 wherewe/eval/review_server.py 도 같은 함수를 쓴다)."""
     todos = []
-    for a in (prev["payload"] or {}).get("agendas") or []:
+    for a in (payload or {}).get("agendas") or []:
         for t in a.get("todos") or []:
             task = (t.get("task") or "").strip()
             if not task:
@@ -110,7 +115,7 @@ def previous_todos(conn, meeting_id):
             if t.get("dueText"):
                 extra.append(f"기한 {t['dueText']}")
             todos.append(task + (f" ({', '.join(extra)})" if extra else ""))
-    return {"meetingId": prev["id"], "title": prev["title"], "todos": todos}
+    return todos
 
 
 # ---- 팀 AI 서버가 PUT 한 결과 ----

@@ -1,0 +1,139 @@
+{
+ "meeting": "A2",
+ "source": "out/agent1/A2/fixed_past_scan_dev.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "인터뷰 질문지의 담당자와 기한이 정해지지 않았습니다.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "할 일로 언급됐지만 담당자와 기한이 발언과 보드에 없습니다.",
+   "itemId": "scan@6",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "애플 로그인을 등록 전에 확인하는 작업의 담당이 언급되지 않았어요.",
+   "evidenceSeqs": [
+    16,
+    17
+   ],
+   "reason": "등록 전 확인 작업은 언급됐지만 담당이 없고, 뒤에서는 담당을 정하는 말이 나오지 않았어요.",
+   "itemId": "todo@16",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 26
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "출석 인증 반경 기준 조사 기한이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    46,
+    47,
+    48
+   ],
+   "reason": "조사 담당은 언급됐지만 기한이 발언과 보드에 없어요.",
+   "itemId": "scan@46",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 48
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "출석 인증 반경 기준 조사하기는 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "reason": "담당자는 정해졌지만 조사 기한은 아직 제시되지 않았어요.",
+   "itemId": "todo@46",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 50
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크루 인터뷰 일정을 다음 주 금요일까지 잡아야 하지만 담당자가 없습니다.",
+   "evidenceSeqs": [
+    51
+   ],
+   "reason": "발언에 담당자가 없고 보드에도 해당 할 일이 없습니다.",
+   "itemId": "scan@51",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 54
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "지인 크루 운영자를 연결해 달라는 요청에 기한이 없습니다.",
+   "evidenceSeqs": [
+    53,
+    54
+   ],
+   "reason": "명확한 연결 요청이 있지만 담당자와 기한이 보드에 없습니다.",
+   "itemId": "scan@53",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 54
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "‘일정 잡기’는 할 일로 올리겠다고 했지만 담당과 기한이 언급되지 않았어요.",
+   "evidenceSeqs": [
+    55,
+    56,
+    57
+   ],
+   "reason": "보드에 없는 새 할 일이며 발언에 담당과 기한이 없습니다.",
+   "itemId": "scan@55",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 60
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "시안에 출석 표시 내용을 넣는 작업은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    61,
+    62
+   ],
+   "reason": "시안에 넣겠다는 작업 의사는 있으나 담당과 기한이 언급되지 않았어요.",
+   "itemId": "todo@61",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 62
+  }
+ ],
+ "held": [
+  "todo@14"
+ ]
+}

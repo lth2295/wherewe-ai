@@ -1,0 +1,823 @@
+{
+ "version": 1794270821438,
+ "basedOnSeq": 38,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9ye2woee-7",
+     "text": "현재 「열 명」(10명으로 읽힘)인데 더 받을지 질문이 나왔고, 문의가 「몇 번」 왔으며 수시로 받으면 분위기가 흐트러지므로 한꺼번에 받아 적응하게 하는 편이 낫다는 의견이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woee-8",
+     "text": "「분기마다 한 번씩」(분기마다 1회로 읽힘)이 적당하고 「한 달」(1개월로 읽힘)은 너무 잦다는 의견과, 신입 회원을 「분기마다」 모집하자는 말이 나옴.",
+     "evidenceSeqs": [
+      10,
+      11,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woee-9",
+     "text": "신입 모집 공지를 써서 「다음 주 금요일까지」 올라가야 한다는 말이 나왔고, 그 전에 내용을 정리하며 우선 올려두고 담당은 나중에 정한다는 말이 나옴.",
+     "evidenceSeqs": [
+      31,
+      32,
+      33
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9ye2woa9-o17",
+     "text": "신입을 더 받을지에 대한 질문이 나옴.",
+     "kind": "QUESTION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o18",
+     "text": "신입 문의가 몇 번 왔다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o19",
+     "text": "수시로 받으면 분위기가 흐트러진다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o20",
+     "text": "신입을 한꺼번에 받아 적응하게 하는 편이 낫다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o21",
+     "text": "분기마다 모집하는 것이 적당하고 한 달마다 모집하는 것은 너무 잦다는 의견과 우려가 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9ye2woe9-t4",
+     "task": "신입 모집 공지 작성하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      31
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9ye2woe9-t5",
+     "task": "신입 모집 공지 올리기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      31,
+      33
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9ye2woe9-t3",
+     "task": "신입 모집 공지 내용 정리하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      32
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     10,
+     11,
+     12,
+     15
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "신입 회원은 분기마다 모집하는 것으로 정하기로 했다.",
+     "evidenceSeqs": [
+      10,
+      11,
+      12,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9ye2woee-10",
+     "text": "「책 한 권」 증정이 가장 어울린다는 의견이 나왔고, 비용은 「한 달에 한 권」이면 「이만 원 안쪽」(20,000원 안쪽으로 읽힘)이며 회비로 충분하다는 말과 후기 우수자에게 책을 증정하자는 말이 나옴.",
+     "evidenceSeqs": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woee-11",
+     "text": "증정 도서 예산을 「이번 주 토요일까지」 확인해보겠다는 말이 나왔고, 서점과 단체 할인이 되는지도 알아볼 수 있다는 말이 나옴.",
+     "evidenceSeqs": [
+      34,
+      38
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woee-12",
+     "text": "후기 모음 정리를 맡겠다는 말과 기한에 대한 질문이 나왔으며, 후기가 얼마나 쌓일지 보겠다는 답이 나옴.",
+     "evidenceSeqs": [
+      35,
+      36,
+      37
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9ye2woa9-o22",
+     "text": "후기 우수자에게 책 한 권을 증정하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o23",
+     "text": "후기를 잘 쓰는 분께 보상을 주면 참여가 늘 것 같다는 이유가 제시됨.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o24",
+     "text": "한 달에 한 권이면 이만 원 안쪽이고 회비로 충분하다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9ye2woe9-t6",
+     "task": "증정 도서 예산 확인하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "이번 주 토요일까지",
+     "evidenceSeqs": [
+      34
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9ye2woe9-t7",
+     "task": "후기 모음 정리하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      35
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9ye2woe9-t8",
+     "task": "서점의 단체 할인 여부 알아보기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      38
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": true
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     17,
+     18,
+     19,
+     20,
+     21,
+     22
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "후기 우수자에게 책을 증정하기로 결정했다.",
+     "evidenceSeqs": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9ye2woee-6",
+     "text": "「격주」(2주로 읽힘)는 너무 길고 책이 얇으면 「일주일」(7일로 읽힘)이면 읽을 수 있지만 흐름이 끊긴다는 의견과, 「매주」(1주로 읽힘) 더 자주 만나면 좋겠다는 의견이 나옴. 「매주 토요일」(1주 간격으로 읽힘)로 늘리자는 제안에 동의하고 「다음 달」부터 매주로 가자는 말이 나옴.",
+     "evidenceSeqs": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9ye2woa9-o25",
+     "text": "격주 모임은 너무 길다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o26",
+     "text": "얇은 책은 일주일이면 읽지만 격주로 만나면 흐름이 끊긴다는 근거가 제시됨.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      25
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9ye2woa9-o27",
+     "text": "매주 만나자는 의견이 나왔고, 매주 토요일로 늘려 다음 달부터 진행하자는 제안도 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      26,
+      27,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9ye2woe9-t9",
+     "task": "「다음 달」부터 모임을 매주 토요일에 진행하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 달부터",
+     "evidenceSeqs": [
+      27,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     27,
+     28,
+     29,
+     30
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "모임 빈도는 매주로 정하고 다음 달부터 시행하기로 했습니다.",
+     "evidenceSeqs": [
+      27,
+      28,
+      29,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      10,
+      11,
+      12,
+      15
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "신입 회원은 분기마다 모집하는 것으로 정하기로 했다.",
+      "evidenceSeqs": [
+       10,
+       11,
+       12,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9ye2woee-7",
+      "text": "현재 「열 명」(10명으로 읽힘)인데 더 받을지 질문이 나왔고, 문의가 「몇 번」 왔으며 수시로 받으면 분위기가 흐트러지므로 한꺼번에 받아 적응하게 하는 편이 낫다는 의견이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woee-8",
+      "text": "「분기마다 한 번씩」(분기마다 1회로 읽힘)이 적당하고 「한 달」(1개월로 읽힘)은 너무 잦다는 의견과, 신입 회원을 「분기마다」 모집하자는 말이 나옴.",
+      "evidenceSeqs": [
+       10,
+       11,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woee-9",
+      "text": "신입 모집 공지를 써서 「다음 주 금요일까지」 올라가야 한다는 말이 나왔고, 그 전에 내용을 정리하며 우선 올려두고 담당은 나중에 정한다는 말이 나옴.",
+      "evidenceSeqs": [
+       31,
+       32,
+       33
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9ye2woa9-o17",
+      "text": "신입을 더 받을지에 대한 질문이 나옴.",
+      "kind": "QUESTION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o18",
+      "text": "신입 문의가 몇 번 왔다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o19",
+      "text": "수시로 받으면 분위기가 흐트러진다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o20",
+      "text": "신입을 한꺼번에 받아 적응하게 하는 편이 낫다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o21",
+      "text": "분기마다 모집하는 것이 적당하고 한 달마다 모집하는 것은 너무 잦다는 의견과 우려가 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9ye2woe9-t4",
+      "task": "신입 모집 공지 작성하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       31
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9ye2woe9-t5",
+      "task": "신입 모집 공지 올리기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       31,
+       33
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9ye2woe9-t3",
+      "task": "신입 모집 공지 내용 정리하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       32
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "후기 우수자에게 책을 증정하기로 결정했다.",
+      "evidenceSeqs": [
+       17,
+       18,
+       19,
+       20,
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9ye2woee-10",
+      "text": "「책 한 권」 증정이 가장 어울린다는 의견이 나왔고, 비용은 「한 달에 한 권」이면 「이만 원 안쪽」(20,000원 안쪽으로 읽힘)이며 회비로 충분하다는 말과 후기 우수자에게 책을 증정하자는 말이 나옴.",
+      "evidenceSeqs": [
+       16,
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woee-11",
+      "text": "증정 도서 예산을 「이번 주 토요일까지」 확인해보겠다는 말이 나왔고, 서점과 단체 할인이 되는지도 알아볼 수 있다는 말이 나옴.",
+      "evidenceSeqs": [
+       34,
+       38
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woee-12",
+      "text": "후기 모음 정리를 맡겠다는 말과 기한에 대한 질문이 나왔으며, 후기가 얼마나 쌓일지 보겠다는 답이 나옴.",
+      "evidenceSeqs": [
+       35,
+       36,
+       37
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9ye2woa9-o22",
+      "text": "후기 우수자에게 책 한 권을 증정하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o23",
+      "text": "후기를 잘 쓰는 분께 보상을 주면 참여가 늘 것 같다는 이유가 제시됨.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o24",
+      "text": "한 달에 한 권이면 이만 원 안쪽이고 회비로 충분하다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9ye2woe9-t6",
+      "task": "증정 도서 예산 확인하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "이번 주 토요일까지",
+      "evidenceSeqs": [
+       34
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9ye2woe9-t7",
+      "task": "후기 모음 정리하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       35
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9ye2woe9-t8",
+      "task": "서점의 단체 할인 여부 알아보기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       38
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": true
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      27,
+      28,
+      29,
+      30
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "모임 빈도는 매주로 정하고 다음 달부터 시행하기로 했습니다.",
+      "evidenceSeqs": [
+       27,
+       28,
+       29,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9ye2woee-6",
+      "text": "「격주」(2주로 읽힘)는 너무 길고 책이 얇으면 「일주일」(7일로 읽힘)이면 읽을 수 있지만 흐름이 끊긴다는 의견과, 「매주」(1주로 읽힘) 더 자주 만나면 좋겠다는 의견이 나옴. 「매주 토요일」(1주 간격으로 읽힘)로 늘리자는 제안에 동의하고 「다음 달」부터 매주로 가자는 말이 나옴.",
+      "evidenceSeqs": [
+       24,
+       25,
+       26,
+       27,
+       28,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9ye2woa9-o25",
+      "text": "격주 모임은 너무 길다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o26",
+      "text": "얇은 책은 일주일이면 읽지만 격주로 만나면 흐름이 끊긴다는 근거가 제시됨.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       25
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9ye2woa9-o27",
+      "text": "매주 만나자는 의견이 나왔고, 매주 토요일로 늘려 다음 달부터 진행하자는 제안도 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       26,
+       27,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9ye2woe9-t9",
+      "task": "「다음 달」부터 모임을 매주 토요일에 진행하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 달부터",
+      "evidenceSeqs": [
+       27,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

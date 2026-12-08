@@ -14,7 +14,7 @@
 | 최종용 | A4 A5 A6 | 확정 | 빈 담당 4, 충돌 1, 약한 합의 1, 이어서 1 |
 | 최종용 (사용자가 정답을 확정하면 추가) | B2 B3 B4 | 초안 | 빈 담당 2, 충돌 1 |
 
-- 안건 보드: 예전 평가 때 팀 서버로 재생해 둔 마지막 보드(`out/replay/<회의>/final_board.json`)를 `wherewe/eval/data/review_server/boards/`에 복사해 써요. 팀 서버를 다시 부르지 않아요.
+- 안건 보드: 예전 평가 때 팀 서버로 재생해 둔 마지막 보드(`out/replay/<회의>/final_board.json`)를 `wherewe/eval/inputs/review_server/boards/`에 복사해 써요. 팀 서버를 다시 부르지 않아요.
 - ①의 기록: 예전 평가에서 진짜 모델로 돌린 ① 고정 방식 결과(개발용 `fixed_past_scan_dev.json`, 최종용 `fixed_past_scan_final.json`)의 `alerts`·`held`만 같은 폴더에 복사해 써요. ①을 다시 부르지 않아요.
 - 지난 할 일: 같은 시리즈 바로 앞 회의의 보드 할 일. 서버와 같은 함수(`store.board_todos`)로 글을 만들어요 (담당·기한 붙임).
 - 지난 회의록 검색(충돌 확인): 예전 평가와 같은 `past_minutes.make_search_fn` (팀 pgvector, 시험 DB).
@@ -56,4 +56,4 @@
 4. 최종용은 방식마다 한 번만 돌린다. 결과를 보고 규칙을 바꾸지 않는다.
 
 ## 변경 이력
-- (없음)
+- 12-08: 입력 폴더 이름만 `eval/data/` → `eval/inputs/` (저장소가 `data/` 이름을 무시해서). 기준·데이터 내용은 그대로.

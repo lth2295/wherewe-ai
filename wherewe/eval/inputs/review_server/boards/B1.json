@@ -1,0 +1,881 @@
+{
+ "version": 1794270604248,
+ "basedOnSeq": 38,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y8dz96c-11",
+     "text": "운영진 첫 회의를 시작하며 모임 방식과 회비를 다룬다고 안내함.",
+     "evidenceSeqs": [
+      1
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz96c-12",
+     "text": "매주는 부담이고 한 달에 한 번은 열기가 식을 것 같으며, 책 한 권을 읽는 데 「2주」(2주로 읽힘)가 걸려 격주가 맞다는 의견이 나옴. 직장인이 많아 토요일이 낫고 아침보다 토요일 오후가 좋으며 「2시」(2시로 읽힘)로 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz96c-13",
+     "text": "다음 회의는 「2주」(2주로 읽힘) 뒤 모임 전에 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      37
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y8dz95c-o38",
+     "text": "매주는 부담이고 한 달에 한 번은 열기가 식을 것 같다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o39",
+     "text": "모임은 격주로 하는 게 맞다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o40",
+     "text": "책 한 권을 읽는 데 보통 2주가 걸린다는 근거가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o41",
+     "text": "모임 요일은 토요일이 낫다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o42",
+     "text": "직장인이 많다는 이유가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o43",
+     "text": "모임은 토요일 오후가 좋다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o44",
+     "text": "아침은 힘들다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o45",
+     "text": "모임을 격주 토요일 오후 2시로 하자는 제안이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y8dz903-t7",
+     "task": "모임을 격주 토요일 오후 「2시」로 정하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y8dz903-t8",
+     "task": "다음 회의를 모임 전에 하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "2주 뒤 모임 전에",
+     "evidenceSeqs": [
+      37
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     13
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "모임은 격주 토요일 오후 2시로 정했다.",
+     "evidenceSeqs": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y8dz96c-9",
+     "text": "장소 대관이나 간식이 필요하고, 카페에서는 음료값 정도지만 대관하면 더 든다는 설명이 나옴. 대관은 「오만 원쯤」(약 50,000원으로 읽힘)이고 「열 명」(10명으로 읽힘)이면 인당 「오천 원」(약 5,000원으로 읽힘)이라는 설명에 이어, 회비는 「월 오천 원」(월 5,000원으로 읽힘) 정도로 하자는 질문과 월 단위로 걷는 게 매번 걷는 것보다 편하다는 의견, 마지막에 그 금액으로 한다는 말이 나옴.",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz96c-10",
+     "text": "회비 받을 계좌를 개설하겠다는 말과 「같은 날까지」 하겠다는 말이 나옴. 「모임 전용」 계좌를 만드는 게 좋겠다는 질문에 동의하는 말이 나옴.",
+     "evidenceSeqs": [
+      29,
+      33,
+      34
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y8dz95c-o30",
+     "text": "월 「오천 원」 정도로 회비를 걷자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o31",
+     "text": "대관료가 「오만 원쯤」이고 「열 명」이면 인당 「오천 원」이며, 매번 걷기보다 월 단위로 걷는 게 편하다는 설명이 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y8dz903-t4",
+     "task": "회비를 월 「5천 원」으로 정하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9y8dz903-t5",
+     "task": "회비를 받을 모임 전용 계좌를 개설하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "같은 날까지",
+     "evidenceSeqs": [
+      29,
+      33,
+      34
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     17,
+     18,
+     19,
+     20,
+     21
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "회비는 월 5천 원으로 하기로 했습니다.",
+     "evidenceSeqs": [
+      17,
+      18,
+      19,
+      20,
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9y8dz96c-14",
+     "text": "회장이 정하면 편하다는 말이 있었지만 취향이 달라 투표가 공평하다는 의견이 나왔고, 후보를 「세 권쯤」 올려 투표하자는 말이 나옴(3권쯤으로 읽힘). 책을 투표로 정한다는 말이 나옴.",
+     "evidenceSeqs": [
+      22,
+      23,
+      24,
+      25,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz96c-15",
+     "text": "투표 양식은 구글 폼으로 만들면 될 것 같다는 말이 나왔고, 누가 할지는 일단 올려두고 나중에 정하자는 말이 나옴.",
+     "evidenceSeqs": [
+      30,
+      31,
+      32
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9y8dz95c-o32",
+     "text": "회장이 책을 정하면 편하다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o33",
+     "text": "후보를 세 권쯤 올리고 투표로 책을 정하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      23,
+      24,
+      25,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o34",
+     "text": "취향이 다르다는 점이 투표가 공평하다는 이유로 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o35",
+     "text": "투표 양식이 필요하고 구글 폼으로 만들면 좋겠다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o36",
+     "text": "투표 양식을 누가 만들지 묻는 질문이 나옴.",
+     "kind": "QUESTION",
+     "evidenceSeqs": [
+      31
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9y8dz95c-o37",
+     "text": "투표 양식을 일단 올려두고 담당자는 나중에 정하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      32
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9y8dz903-t6",
+     "task": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      24,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됨",
+    "evidenceSeqs": [
+     23,
+     24,
+     25,
+     26
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "읽을 책은 후보 세 권쯤을 올리고 투표로 정하기로 했다.",
+     "evidenceSeqs": [
+      23,
+      24,
+      25,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "모임은 격주 토요일 오후 2시로 정했다.",
+      "evidenceSeqs": [
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y8dz96c-11",
+      "text": "운영진 첫 회의를 시작하며 모임 방식과 회비를 다룬다고 안내함.",
+      "evidenceSeqs": [
+       1
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz96c-12",
+      "text": "매주는 부담이고 한 달에 한 번은 열기가 식을 것 같으며, 책 한 권을 읽는 데 「2주」(2주로 읽힘)가 걸려 격주가 맞다는 의견이 나옴. 직장인이 많아 토요일이 낫고 아침보다 토요일 오후가 좋으며 「2시」(2시로 읽힘)로 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz96c-13",
+      "text": "다음 회의는 「2주」(2주로 읽힘) 뒤 모임 전에 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       37
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y8dz95c-o38",
+      "text": "매주는 부담이고 한 달에 한 번은 열기가 식을 것 같다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o39",
+      "text": "모임은 격주로 하는 게 맞다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o40",
+      "text": "책 한 권을 읽는 데 보통 2주가 걸린다는 근거가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o41",
+      "text": "모임 요일은 토요일이 낫다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o42",
+      "text": "직장인이 많다는 이유가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o43",
+      "text": "모임은 토요일 오후가 좋다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o44",
+      "text": "아침은 힘들다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o45",
+      "text": "모임을 격주 토요일 오후 2시로 하자는 제안이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y8dz903-t7",
+      "task": "모임을 격주 토요일 오후 「2시」로 정하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y8dz903-t8",
+      "task": "다음 회의를 모임 전에 하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "2주 뒤 모임 전에",
+      "evidenceSeqs": [
+       37
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      17,
+      18,
+      19,
+      20,
+      21
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "회비는 월 5천 원으로 하기로 했습니다.",
+      "evidenceSeqs": [
+       17,
+       18,
+       19,
+       20,
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y8dz96c-9",
+      "text": "장소 대관이나 간식이 필요하고, 카페에서는 음료값 정도지만 대관하면 더 든다는 설명이 나옴. 대관은 「오만 원쯤」(약 50,000원으로 읽힘)이고 「열 명」(10명으로 읽힘)이면 인당 「오천 원」(약 5,000원으로 읽힘)이라는 설명에 이어, 회비는 「월 오천 원」(월 5,000원으로 읽힘) 정도로 하자는 질문과 월 단위로 걷는 게 매번 걷는 것보다 편하다는 의견, 마지막에 그 금액으로 한다는 말이 나옴.",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz96c-10",
+      "text": "회비 받을 계좌를 개설하겠다는 말과 「같은 날까지」 하겠다는 말이 나옴. 「모임 전용」 계좌를 만드는 게 좋겠다는 질문에 동의하는 말이 나옴.",
+      "evidenceSeqs": [
+       29,
+       33,
+       34
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y8dz95c-o30",
+      "text": "월 「오천 원」 정도로 회비를 걷자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o31",
+      "text": "대관료가 「오만 원쯤」이고 「열 명」이면 인당 「오천 원」이며, 매번 걷기보다 월 단위로 걷는 게 편하다는 설명이 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y8dz903-t4",
+      "task": "회비를 월 「5천 원」으로 정하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9y8dz903-t5",
+      "task": "회비를 받을 모임 전용 계좌를 개설하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "같은 날까지",
+      "evidenceSeqs": [
+       29,
+       33,
+       34
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됨",
+     "evidenceSeqs": [
+      23,
+      24,
+      25,
+      26
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "읽을 책은 후보 세 권쯤을 올리고 투표로 정하기로 했다.",
+      "evidenceSeqs": [
+       23,
+       24,
+       25,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9y8dz96c-14",
+      "text": "회장이 정하면 편하다는 말이 있었지만 취향이 달라 투표가 공평하다는 의견이 나왔고, 후보를 「세 권쯤」 올려 투표하자는 말이 나옴(3권쯤으로 읽힘). 책을 투표로 정한다는 말이 나옴.",
+      "evidenceSeqs": [
+       22,
+       23,
+       24,
+       25,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz96c-15",
+      "text": "투표 양식은 구글 폼으로 만들면 될 것 같다는 말이 나왔고, 누가 할지는 일단 올려두고 나중에 정하자는 말이 나옴.",
+      "evidenceSeqs": [
+       30,
+       31,
+       32
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9y8dz95c-o32",
+      "text": "회장이 책을 정하면 편하다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o33",
+      "text": "후보를 세 권쯤 올리고 투표로 책을 정하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       23,
+       24,
+       25,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o34",
+      "text": "취향이 다르다는 점이 투표가 공평하다는 이유로 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o35",
+      "text": "투표 양식이 필요하고 구글 폼으로 만들면 좋겠다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o36",
+      "text": "투표 양식을 누가 만들지 묻는 질문이 나옴.",
+      "kind": "QUESTION",
+      "evidenceSeqs": [
+       31
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9y8dz95c-o37",
+      "text": "투표 양식을 일단 올려두고 담당자는 나중에 정하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       32
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9y8dz903-t6",
+      "task": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       24,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

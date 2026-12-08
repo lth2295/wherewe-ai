@@ -1,0 +1,131 @@
+{
+ "meeting": "B3",
+ "source": "out/agent1/B3/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "후기 보상 비용과 회비로 감당 가능한지 확인할 담당자와 기한이 없어요.",
+   "evidenceSeqs": [
+    16,
+    17,
+    18
+   ],
+   "reason": "비용과 회비 부담 가능 여부를 확인해야 하지만 발언과 보드에 담당자·기한이 없어요.",
+   "itemId": "scan@16",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "conflict",
+   "text": "모임 빈도에 대한 의견이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "지난 회의록은 격주 진행으로 기록됐지만, 격주는 너무 길다는 의견이 나왔어요.",
+   "itemId": "scan@24",
+   "pastRef": "모임은 격주 토요일 오후 2시에 한다",
+   "missing": null,
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신입 모집 공지 작성은 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    31,
+    33
+   ],
+   "reason": "담당을 나중에 정한다고 명시해 담당 공백이 확인됐어요.",
+   "itemId": "todo@31",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 38
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신입 모집 공지 내용 정리의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    32,
+    33
+   ],
+   "reason": "내용 정리가 필요하다는 말이 있고 담당은 나중에 정한다고 했으며 기한도 나오지 않았어요.",
+   "itemId": "todo@32",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 38
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "후기 모음 정리는 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    35,
+    36,
+    37
+   ],
+   "reason": "담당은 언급됐지만 기한은 정해지지 않은 채 대화가 넘어갔어요.",
+   "itemId": "todo@35",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 38
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신입 모집 공지 올리기는 담당이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    31,
+    33
+   ],
+   "reason": "올릴 기한은 있지만 담당은 나중에 정한다고 했습니다.",
+   "itemId": "scan@31",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 36
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신입 모집 공지 내용 정리는 담당과 기한이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    32
+   ],
+   "reason": "할 일로 언급됐지만 발언과 보드에 담당·기한이 없습니다.",
+   "itemId": "scan@32",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 36
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "후기 모음 정리는 기한이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    35,
+    36
+   ],
+   "reason": "담당은 언급됐지만 발언과 보드에 기한이 없습니다.",
+   "itemId": "scan@35",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "held": []
+}
