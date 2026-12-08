@@ -31,6 +31,8 @@ class Config:
     merge_gap: int = 0           # 같은 회의에서 순번 차이가 이 안쪽인 발언 결과는 한 덩어리로 합친다. 기본은 안 합침
                                  # (합치면 이유·최신 질문이 좋아지지만 결과 글이 팀의 3배를 넘는다. docs/RETRIEVAL_EXPERIMENTS.md)
     merge_max: int = 3           # 한 덩어리에 담는 발언 수 상한. 넘치면 따로 둔다 (대화 전체가 한 덩어리가 되는 것을 막는다)
+    rewrite_all: bool = False    # 다시 쓴 질문을 모든 질문에 쓴다. 기본은 이유·상태 질문에는 쓰지 않는다
+                                 # (그런 질문은 "왜", "결국 어떻게 됐어" 같은 원래 말투가 단서라 다시 쓰면 흐려진다)
 
 
 @dataclass
@@ -68,12 +70,13 @@ def _vec(v) -> str:
     return "[" + ",".join(f"{x:.6f}" for x in v) + "]"
 
 
-_COLS = "id, meeting_id, meeting_date, kind, text, owner, due, speaker, source, 1 - (embedding <=> %(q)s::vector) AS sim"
-
-
 def _rows(conn, where: str, params: dict, limit: int):
-    sql = (f"SELECT {_COLS} FROM wherewe_rag_units WHERE workspace_id = %(ws)s AND meeting_id = ANY(%(ids)s) "
-           f"AND embed_model = %(model)s {where} ORDER BY embedding <=> %(q)s::vector LIMIT {int(limit)}")
+    """유사도는 질문 벡터들(q0, q1, ...) 중 가장 가까운 쪽. 다시 쓴 질문이 없으면 q0 하나."""
+    nq = sum(1 for key in params if key.startswith("q") and key[1:].isdigit())
+    sim = "GREATEST(" + ", ".join(f"1 - (embedding <=> %(q{i})s::vector)" for i in range(nq)) + ")"
+    sql = (f"SELECT id, meeting_id, meeting_date, kind, text, owner, due, speaker, source, {sim} AS sim "
+           f"FROM wherewe_rag_units WHERE workspace_id = %(ws)s AND meeting_id = ANY(%(ids)s) "
+           f"AND embed_model = %(model)s {where} ORDER BY sim DESC LIMIT {int(limit)}")
     return [Found(*r) for r in conn.execute(sql, params).fetchall()]
 
 
@@ -86,11 +89,16 @@ def people_in(conn, workspace_id, meeting_ids) -> list[str]:
 
 
 def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, k: int = 10,
-           cfg: Config = Config()) -> list[Found]:
+           cfg: Config = Config(), rewrites=()) -> list[Found]:
+    """rewrites: 같은 질문을 다른 말로 쓴 문장들 (rewrite.QueryRewriter). 조건·종류는 원래 질문에서만 읽는다."""
     if not meeting_ids:
         return []
     q = parse(question, people_in(conn, workspace_id, meeting_ids) if cfg.filters else ())
-    params = {"ws": workspace_id, "ids": list(meeting_ids), "model": emb.model_id, "q": _vec(emb.embed_query(question))}
+    params = {"ws": workspace_id, "ids": list(meeting_ids), "model": emb.model_id}
+    if not cfg.rewrite_all and (q.want_reason or q.want_status):
+        rewrites = ()
+    for i, text in enumerate([question, *rewrites]):
+        params[f"q{i}"] = _vec(emb.embed_query(text))
     kind_where = "" if cfg.talk else f"AND kind <> '{TALK}'"
     found = {f.id: f for f in _rows(conn, kind_where, params, POOL)}
 

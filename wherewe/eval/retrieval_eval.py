@@ -153,9 +153,14 @@ class TeamRetriever:
 OWN_WS = {"A": 101, "B": 102}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
 
 
+REWRITE_CACHE = ROOT / "wherewe/eval/cache/query_rewrite.json"     # 저장소에 올린다 (다시 돌려도 돈이 안 들고 결과가 같게)
+REWRITE_SAMPLE = 0      # --rw-sample N: 다시 쓰기를 새로 받아 따로 저장 (LLM 답이 매번 달라 결과가 흔들리는 폭을 잴 때)
+
+
 class OwnRetriever:
     """결정·할 일·발언 단위 색인. 검색기는 라벨을 보지 않는다. 결과 → 정답 번호 매핑만 여기서 map.json 으로 한다."""
     cfg_kwargs: dict = {}
+    rewrite: bool = False
 
     def __init__(self):
         from datetime import datetime
@@ -167,6 +172,13 @@ class OwnRetriever:
         self.cfg = Config(**self.cfg_kwargs)
         self.conn, self.emb = wconnect(), embedder(threads=2)
         migrate(self.conn)
+        self.rewriter = None
+        if self.rewrite:
+            from wherewe.meeting_rag.rewrite import QueryRewriter
+            from wherewe.team_api import make_llm
+            llm, tmo = make_llm()
+            cache = REWRITE_CACHE if not REWRITE_SAMPLE else REWRITE_CACHE.with_suffix(f".s{REWRITE_SAMPLE}.json")
+            self.rewriter = QueryRewriter(llm, tmo, cache)
         self.meetings, self.maps = {}, {}
         for s, ms in SERIES.items():
             for m in ms:
@@ -192,12 +204,13 @@ class OwnRetriever:
 
     def __call__(self, question, series, k):
         from wherewe.meeting_rag.index import search
-        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg)
+        rw = self.rewriter(question) if self.rewriter else ()
+        found = search(self.conn, self.emb, OWN_WS[series], self.meetings[series], question, k, self.cfg, rw)
         return [Hit(self._refs(f), f.text, f.score, {"kind": f.kind, "why": f.why}) for f in found]
 
 
-def _own(name, **kw):
-    return type(f"Own_{name}", (OwnRetriever,), {"name": name, "cfg_kwargs": kw})
+def _own(name, rewrite=False, **kw):
+    return type(f"Own_{name}".replace("-", "_"), (OwnRetriever,), {"name": name, "cfg_kwargs": kw, "rewrite": rewrite})
 
 
 RETRIEVERS = {
@@ -210,6 +223,9 @@ RETRIEVERS = {
     "own": _own("own"),                                                                   # + 상태 질문 최근 가산 (기본)
     "own-merge2": _own("own-merge2", merge_gap=2, merge_max=2),                          # 비교용: 붙은 발언 2줄까지 합침
     "own-merge3": _own("own-merge3", merge_gap=2, merge_max=3),                          # 비교용: 3줄까지 합침
+    "own-rw-all": _own("own-rw-all", rewrite=True, rewrite_all=True),                    # + 질문 다시 쓰기, 모든 질문에
+    "own-rw": _own("own-rw", rewrite=True),                                              # + 질문 다시 쓰기, 이유·상태 질문 빼고
+    "own-minutes-rw": _own("own-minutes-rw", rewrite=True, talk=False, filters=False, kinds=False, recency=False),
 }
 
 
@@ -218,11 +234,14 @@ def main():
     ap.add_argument("--retriever", required=True, choices=sorted(RETRIEVERS))
     ap.add_argument("--split", required=True, choices=["dev", "final"])
     ap.add_argument("--force", action="store_true", help="final 을 다시 돌린다 (기준상 쓰지 않는다)")
+    ap.add_argument("--rw-sample", type=int, default=0, help="질문 다시 쓰기 표본 번호 (0 이 기본 캐시)")
     a = ap.parse_args()
+    global REWRITE_SAMPLE
+    REWRITE_SAMPLE = a.rw_sample
 
     doc = json.load(open(SYN / "questions_retrieval.json", encoding="utf-8"))
     qs = [q for q in doc["questions"] if q["split"] == a.split]
-    out = ROOT / "out/retrieval" / a.retriever / f"{a.split}.json"
+    out = ROOT / "out/retrieval" / a.retriever / (f"{a.split}.json" if not a.rw_sample else f"{a.split}.s{a.rw_sample}.json")
     if a.split == "final" and out.exists() and not a.force:
         sys.exit(f"final 결과가 이미 있음: {out} (기준상 방식마다 한 번만 돌린다)")
 
@@ -233,11 +252,18 @@ def main():
         rows.append(score_question(q, retr(q["question"], q["series"], KMAX), keys))
     took = time.time() - t0
     summ = summarize(rows)
+    rw = getattr(retr, "rewriter", None)
+    cost = None
+    if rw is not None:
+        PRICE_IN, PRICE_OUT = 0.10, 0.50          # gpt-6-luna, 100만 토큰당 달러 (eval/ask_compare.py 와 같음)
+        cost = {"calls": rw.calls, "input_tokens": rw.input_tokens, "output_tokens": rw.output_tokens,
+                "usd": round((rw.input_tokens * PRICE_IN + rw.output_tokens * PRICE_OUT) / 1e6, 6),
+                "note": "이번 실행에서 새로 부른 것만. 캐시에서 꺼낸 질문은 0"}
 
     out.parent.mkdir(parents=True, exist_ok=True)
     json.dump({"retriever": a.retriever, "split": a.split, "questions_version": doc["version"],
                "questions_status": doc["status"], "ran_at": time.strftime("%Y-%m-%d %H:%M:%S"),
-               "seconds_per_question": round(took / len(qs), 3), "summary": summ, "rows": rows},
+               "seconds_per_question": round(took / len(qs), 3), "rewrite_cost": cost, "summary": summ, "rows": rows},
               open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     names = doc["categories"]
@@ -256,6 +282,8 @@ def main():
         else:
             body = f"1등 점수 평균 {s['top1_mean']} (답 있는 질문 {summ['_answerable_top1_mean']})"
         print(f"  {cat} {names[cat]:<8} {body}   상위5 글자 {s['chars5']}")
+    if cost:
+        print(f"  질문 다시 쓰기: 새 호출 {cost['calls']}번, 토큰 {cost['input_tokens']}/{cost['output_tokens']}, 약 ${cost['usd']:.4f}")
     print(f"→ {out.relative_to(ROOT)}")
 
 
