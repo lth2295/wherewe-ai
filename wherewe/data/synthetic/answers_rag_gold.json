@@ -1,8 +1,8 @@
 {
  "version": "answer-rag-v1",
- "status": "draft",
- "confirmed_by": null,
- "confirmed_at": null,
+ "status": "confirmed",
+ "confirmed_by": "lth2295 (LLM 초안 검토·승인)",
+ "confirmed_at": "2026-12-08",
  "note": "전부 가상 데이터. 기준은 wherewe/docs/ANSWER_EVAL_RAG.md. 질문·정답 근거는 검색 평가 v3·v4·v5 그대로, 정답 요약만 새로 붙임",
  "questions": [
   {
