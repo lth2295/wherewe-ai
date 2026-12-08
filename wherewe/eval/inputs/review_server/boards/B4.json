@@ -1,0 +1,497 @@
+{
+ "version": 1794270848424,
+ "basedOnSeq": 30,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mw9yegt5bd-16",
+     "text": "장소가 「열두 명」(12명으로 읽힘)을 넘으면 좁고 현재 「열 명」(10명으로 읽힘)이라 「두세 명」(2~3명으로 읽힘)만 더 받으면 된다는 말과, 12명이 대화하기 좋고 적당하다는 의견이 나옴. 정원을 「12명」으로 하자는 말이 나왔으며, 신청이 많으면 선착순이나 추첨 중 그때 정하자는 말이 나옴.",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8,
+      12,
+      27,
+      28
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt5bd-17",
+     "text": "단톡방에는 이미 아는 사람들만 있어 새로운 사람이 보려면 인스타에도 올려야 한다는 말과, 단톡방과 인스타 둘 다 올리자는 말이 나옴. 인스타는 본인 계정으로 일단 올릴 수 있고, 계정을 만드는 건 다음에 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17,
+      18,
+      29,
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt5bd-18",
+     "text": "지난번에 담당이 없었던 신입 모집 공지를 쓰고 공지 이미지를 만들겠다는 말이 나왔으며, 각각 「이번 주 금요일」과 「같은 날」까지 하겠다고 함. 신청 폼과 정원 안내 문구도 「금요일」까지 만들거나 쓰겠다는 말이 나왔고, 이번에는 특별히 맡은 일이 없다는 말도 나옴.",
+     "evidenceSeqs": [
+      21,
+      22,
+      23,
+      24,
+      25
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mw9yegt522-o16",
+     "text": "「열두 명」이 적당하다는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o17",
+     "text": "「열두 명」을 넘으면 장소가 좁아지고, 「열두 명」이면 대화하기 좋다는 이유가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o18",
+     "text": "모집 공지를 단톡방과 인스타 둘 다 올리자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o19",
+     "text": "단톡방에는 이미 아는 사람들만 있고 인스타에 올려야 새로운 사람이 본다는 이유가 나옴.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o20",
+     "text": "첫 모집이라 신청이 많을 수 있다는 우려가 나옴.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o21",
+     "text": "신청이 많으면 선착순이나 추첨 중에서 그때 정하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      28
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o22",
+     "text": "인스타 계정은 「제 걸로」 일단 올리자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      29
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mw9yegt522-o23",
+     "text": "계정을 만드는 일은 다음에 하자는 의견이 나옴.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      30
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mw9yegt52c-t10",
+     "task": "신입 모집 공지 작성하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "이번 주 금요일까지",
+     "evidenceSeqs": [
+      21
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9yegt52c-t11",
+     "task": "공지에 들어갈 이미지 만들기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "같은 날까지",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9yegt52c-t12",
+     "task": "신청 폼 만들기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mw9yegt52c-t13",
+     "task": "정원 안내 문구 작성하기",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 2개가 모두 결정됨",
+    "evidenceSeqs": [
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     12,
+     16,
+     17,
+     18,
+     19,
+     20
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "모집 정원은 12명으로 정했다.",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "decisionPointId": 12,
+     "status": "DECIDED",
+     "decisionText": "모집 공지는 단톡방과 인스타에 올리기로 정했다.",
+     "evidenceSeqs": [
+      16,
+      17,
+      18,
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 2개가 모두 결정됨",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      12,
+      16,
+      17,
+      18,
+      19,
+      20
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "모집 정원은 12명으로 정했다.",
+      "evidenceSeqs": [
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "decisionPointId": 12,
+      "status": "DECIDED",
+      "decisionText": "모집 공지는 단톡방과 인스타에 올리기로 정했다.",
+      "evidenceSeqs": [
+       16,
+       17,
+       18,
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mw9yegt5bd-16",
+      "text": "장소가 「열두 명」(12명으로 읽힘)을 넘으면 좁고 현재 「열 명」(10명으로 읽힘)이라 「두세 명」(2~3명으로 읽힘)만 더 받으면 된다는 말과, 12명이 대화하기 좋고 적당하다는 의견이 나옴. 정원을 「12명」으로 하자는 말이 나왔으며, 신청이 많으면 선착순이나 추첨 중 그때 정하자는 말이 나옴.",
+      "evidenceSeqs": [
+       5,
+       6,
+       7,
+       8,
+       12,
+       27,
+       28
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt5bd-17",
+      "text": "단톡방에는 이미 아는 사람들만 있어 새로운 사람이 보려면 인스타에도 올려야 한다는 말과, 단톡방과 인스타 둘 다 올리자는 말이 나옴. 인스타는 본인 계정으로 일단 올릴 수 있고, 계정을 만드는 건 다음에 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17,
+       18,
+       29,
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt5bd-18",
+      "text": "지난번에 담당이 없었던 신입 모집 공지를 쓰고 공지 이미지를 만들겠다는 말이 나왔으며, 각각 「이번 주 금요일」과 「같은 날」까지 하겠다고 함. 신청 폼과 정원 안내 문구도 「금요일」까지 만들거나 쓰겠다는 말이 나왔고, 이번에는 특별히 맡은 일이 없다는 말도 나옴.",
+      "evidenceSeqs": [
+       21,
+       22,
+       23,
+       24,
+       25
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mw9yegt522-o16",
+      "text": "「열두 명」이 적당하다는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o17",
+      "text": "「열두 명」을 넘으면 장소가 좁아지고, 「열두 명」이면 대화하기 좋다는 이유가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o18",
+      "text": "모집 공지를 단톡방과 인스타 둘 다 올리자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o19",
+      "text": "단톡방에는 이미 아는 사람들만 있고 인스타에 올려야 새로운 사람이 본다는 이유가 나옴.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o20",
+      "text": "첫 모집이라 신청이 많을 수 있다는 우려가 나옴.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o21",
+      "text": "신청이 많으면 선착순이나 추첨 중에서 그때 정하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       28
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o22",
+      "text": "인스타 계정은 「제 걸로」 일단 올리자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       29
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mw9yegt522-o23",
+      "text": "계정을 만드는 일은 다음에 하자는 의견이 나옴.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       30
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mw9yegt52c-t10",
+      "task": "신입 모집 공지 작성하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "이번 주 금요일까지",
+      "evidenceSeqs": [
+       21
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9yegt52c-t11",
+      "task": "공지에 들어갈 이미지 만들기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "같은 날까지",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9yegt52c-t12",
+      "task": "신청 폼 만들기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mw9yegt52c-t13",
+      "task": "정원 안내 문구 작성하기",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

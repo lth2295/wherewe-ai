@@ -1,0 +1,73 @@
+{
+ "meeting": "A4",
+ "source": "out/agent1/A4/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크루 공개 범위 기본값을 공개로 설정하고 운영자가 변경할 수 있게 하는 작업의 담당·기한이 비어 있어요.",
+   "evidenceSeqs": [
+    21,
+    22
+   ],
+   "reason": "제안에 동의했지만 담당과 기한은 언급되지 않았어요.",
+   "itemId": "todo@21",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 22
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "컬러 토큰 정리의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    33,
+    35,
+    36
+   ],
+   "reason": "기한을 물었지만 구체적인 기한이 나오지 않았어요.",
+   "itemId": "todo@33",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 36
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "첫 화면 시안 두 안 만들기 담당이 비어 있어요.",
+   "evidenceSeqs": [
+    46
+   ],
+   "reason": "시안을 만들겠다는 할 일은 있지만 담당자가 명시되지 않았어요.",
+   "itemId": "todo@46",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 47
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "가입 이탈 지표 정의의 담당자와 기한이 없어요.",
+   "evidenceSeqs": [
+    40,
+    41,
+    42
+   ],
+   "reason": "베타에서 볼 지표를 미리 정의할 필요가 있지만 보드에 할 일이 없어요.",
+   "itemId": "scan@40",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 42
+  }
+ ],
+ "held": []
+}

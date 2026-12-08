@@ -3,8 +3,12 @@ SQL 은 전부 여기에 둔다 (라우트는 SQL 을 모른다)."""
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from ..agents.tools import decision_echo
+
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
-MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, minutes_doc_id, started_at, ended_at, created_at"
+MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at"
+MINUTES_COLS = ("status, template_name AS \"templateName\", doc, version, updated_at AS \"updatedAt\", "
+                "confirmed_at AS \"confirmedAt\", rag_status AS \"ragStatus\", rag_error AS \"ragError\"")
 
 
 def _all(conn, sql, params=()):
@@ -19,9 +23,10 @@ def _one(conn, sql, params=()):
 
 
 # ---- 회의·발언 ----
-def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1):
-    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date) "
-                      f"VALUES (%s, %s, %s, %s) RETURNING {MEETING_COLS}", (workspace_id, series, title, meeting_date))
+def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None):
+    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas) "
+                      f"VALUES (%s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
+                (workspace_id, series, title, meeting_date, host, Jsonb(agendas or [])))
 
 
 def get_meeting(conn, meeting_id):
@@ -29,8 +34,11 @@ def get_meeting(conn, meeting_id):
 
 
 def list_meetings(conn, workspace_id=1, limit=50):
-    return _all(conn, f"SELECT {MEETING_COLS} FROM wherewe_meetings WHERE workspace_id = %s "
-                      f"ORDER BY id DESC LIMIT %s", (workspace_id, limit))
+    """회의 목록. 회의록이 있으면 그 상태와 version 도 붙인다 (없으면 null)."""
+    return _all(conn, f"SELECT {MEETING_COLS}, "
+                      f"(SELECT n.status FROM wherewe_minutes n WHERE n.meeting_id = wherewe_meetings.id) AS minutes_status, "
+                      f"(SELECT n.version FROM wherewe_minutes n WHERE n.meeting_id = wherewe_meetings.id) AS minutes_version "
+                      f"FROM wherewe_meetings WHERE workspace_id = %s ORDER BY id DESC LIMIT %s", (workspace_id, limit))
 
 
 def add_utterances(conn, meeting_id, lines):
@@ -63,47 +71,128 @@ def set_minutes_doc(conn, meeting_id, doc_id):
     return bool(cur.rowcount)
 
 
+# ---- 회의록 본문 ----
+def get_minutes(conn, meeting_id):
+    return _one(conn, f"SELECT {MINUTES_COLS} FROM wherewe_minutes WHERE meeting_id = %s", (meeting_id,))
+
+
+def save_minutes(conn, meeting_id, doc, status, template_name, base_version):
+    """회의록을 저장한다. 돌려주는 값: (결과, 저장 뒤 또는 지금 서버에 있는 회의록).
+    결과는 saved | conflict (base_version 이 지금 version 과 다름) | confirmed (이미 확정이라 못 고침).
+    처음 저장은 base_version 을 None(또는 0)으로 준다. 확정으로 바꾸는 저장도 같은 규칙을 따른다."""
+    confirmed_at = "now()" if status == "confirmed" else "NULL"
+    with conn.transaction():
+        now = _one(conn, "SELECT status, version FROM wherewe_minutes WHERE meeting_id = %s FOR UPDATE", (meeting_id,))
+        if now is None:
+            if base_version:
+                return "conflict", None
+            row = _one(conn, f"INSERT INTO wherewe_minutes (meeting_id, status, template_name, doc, version, confirmed_at) "
+                             f"VALUES (%s, %s, %s, %s, 1, {confirmed_at}) ON CONFLICT DO NOTHING RETURNING {MINUTES_COLS}",
+                       (meeting_id, status, template_name, Jsonb(doc)))
+            return ("saved", row) if row else ("conflict", get_minutes(conn, meeting_id))
+        if now["status"] == "confirmed":
+            return "confirmed", get_minutes(conn, meeting_id)
+        if base_version != now["version"]:
+            return "conflict", get_minutes(conn, meeting_id)
+        row = _one(conn, f"UPDATE wherewe_minutes SET status = %s, template_name = %s, doc = %s, version = version + 1, "
+                         f"updated_at = now(), confirmed_at = {confirmed_at} WHERE meeting_id = %s RETURNING {MINUTES_COLS}",
+                   (status, template_name, Jsonb(doc), meeting_id))
+        return "saved", row
+
+
+def set_minutes_rag(conn, meeting_id, status, error=None):
+    """확정 회의록을 팀 RAG 에 보낸 상태를 적는다 (sent | not_sent). 0007 마이그레이션 참고."""
+    conn.execute("UPDATE wherewe_minutes SET rag_status = %s, rag_error = %s, rag_at = now() WHERE meeting_id = %s",
+                 (status, error, meeting_id))
+
+
+def minutes_rag_result(conn, meeting_id, version, ready, doc_id, error=None):
+    """팀 RAG 처리 결과(콜백)를 적는다. 지금 확정본의 version 과 같을 때만 적고, ready 면 회의와 RAG 문서를 잇는다.
+    적었으면 True, 모르는 회의이거나 옛 version 이면 False."""
+    with conn.transaction():
+        cur = conn.execute("UPDATE wherewe_minutes SET rag_status = %s, rag_error = %s, rag_at = now() "
+                           "WHERE meeting_id = %s AND version = %s AND status = 'confirmed'",
+                           ("ready" if ready else "failed", error, meeting_id, version))
+        if not cur.rowcount:
+            return False
+        if ready:
+            set_minutes_doc(conn, meeting_id, doc_id)
+    return True
+
+
+# 같은 모임 안에서 "앞선 회의" 규칙. 날짜가 둘 다 있으면 날짜로, 같은 날이거나 한쪽이라도 날짜가 없으면 만든 순서(id)로 가른다.
+_EARLIER = ("w.id <> %s AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL AND w.meeting_date <> %s::date "
+            "THEN w.meeting_date < %s::date ELSE w.id < %s END)")
+
+
+def _earlier_args(m):
+    return (m["id"], m["meeting_date"], m["meeting_date"], m["meeting_date"], m["id"])
+
+
 def earlier_minutes(conn, meeting_id):
     """지난 회의록 검색 범위: 같은 작업공간·같은 모임(series)에서 이 회의보다 앞서고 회의록 문서가 이어진 회의.
-    날짜가 둘 다 있으면 날짜로, 아니면 만든 순서(id)로 앞뒤를 가른다. series 가 없으면 빈 목록 (범위를 모르니 보지 않는다)."""
+    앞뒤는 _EARLIER 규칙. series 가 없으면 빈 목록 (범위를 모르니 보지 않는다)."""
     m = get_meeting(conn, meeting_id)
     if m is None or not m["series"]:
         return []
-    return _all(conn, "SELECT id, title, meeting_date AS \"meetingDate\", minutes_doc_id AS \"docId\" FROM wherewe_meetings "
-                      "WHERE workspace_id = %s AND series = %s AND id <> %s AND minutes_doc_id IS NOT NULL "
-                      "AND (CASE WHEN %s::date IS NOT NULL AND meeting_date IS NOT NULL THEN meeting_date < %s::date "
-                      "ELSE id < %s END) ORDER BY meeting_date NULLS LAST, id",
-                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+    return _all(conn, "SELECT w.id, w.title, w.meeting_date AS \"meetingDate\", w.minutes_doc_id AS \"docId\" FROM wherewe_meetings w "
+                      "WHERE w.workspace_id = %s AND w.series = %s AND w.minutes_doc_id IS NOT NULL AND " + _EARLIER +
+                      " ORDER BY w.meeting_date NULLS LAST, w.id",
+                (m["workspace_id"], m["series"], *_earlier_args(m)))
 
 
 def previous_todos(conn, meeting_id):
-    """바로 앞 회의(같은 작업공간·같은 모임, earlier_minutes 와 같은 앞뒤 규칙)의 마지막 안건 보드에 있던 할 일.
-    확정 회의록 글은 팀 RAG 에 조각으로만 있어서, 회의 중 받아 둔 보드를 지난 할 일 목록으로 쓴다.
-    없으면 None. 할 일 글에는 담당·기한을 붙인다 (② 가 오늘 어떻게 됐는지 판단할 때 읽는다)."""
+    """바로 앞 회의(같은 작업공간·같은 모임, earlier_minutes 와 같은 앞뒤 규칙)의 할 일. 확정 회의록이나 안건 보드가 있는 회의만 본다.
+    그 회의에 확정 회의록이 있으면 회의록의 할 일(사람이 고친 담당·기한 포함)을, 없으면 마지막 안건 보드의 할 일을 쓴다.
+    초안(draft) 회의록은 아직 사람이 확인하지 않았으므로 쓰지 않는다.
+    없으면 None. 할 일 글에는 담당·기한을 붙인다 (② 가 오늘 어떻게 됐는지 판단할 때 읽는다). source 는 minutes | board."""
     m = get_meeting(conn, meeting_id)
     if m is None or not m["series"]:
         return None
-    prev = _one(conn, "SELECT w.id, w.title, b.payload FROM wherewe_meetings w "
-                      "JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
-                      "WHERE w.workspace_id = %s AND w.series = %s AND w.id <> %s "
-                      "AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL THEN w.meeting_date < %s::date "
-                      "ELSE w.id < %s END) ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
-                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+    prev = _one(conn, "SELECT w.id, w.title, b.payload, n.doc FROM wherewe_meetings w "
+                      "LEFT JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
+                      "LEFT JOIN wherewe_minutes n ON n.meeting_id = w.id AND n.status = 'confirmed' "
+                      "WHERE w.workspace_id = %s AND w.series = %s AND (b.meeting_id IS NOT NULL OR n.meeting_id IS NOT NULL) AND "
+                      + _EARLIER + " ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
+                (m["workspace_id"], m["series"], *_earlier_args(m)))
     if prev is None:
         return None
+    if prev["doc"] is not None:
+        return {"meetingId": prev["id"], "title": prev["title"], "source": "minutes", "todos": minutes_todos(prev["doc"])}
+    return {"meetingId": prev["id"], "title": prev["title"], "source": "board", "todos": board_todos(prev["payload"])}
+
+
+def _with_owner_due(task, owner, due):
+    extra = [f"담당 {owner}"] if owner else []
+    if due:
+        extra.append(f"기한 {due}")
+    return task + (f" ({', '.join(extra)})" if extra else "")
+
+
+def minutes_todos(doc):
+    """확정 회의록(화면의 MinutesSection[])의 할 일 글 목록. 제목에 "할 일"이 들어간 절의 줄은 모두(사람이 직접 쓴 줄 포함),
+    다른 절은 할 일 표시(isTodo)가 있는 줄만. 빈 줄은 뺀다. 모양은 board_todos 와 같다."""
     todos = []
-    for a in (prev["payload"] or {}).get("agendas") or []:
+    for sec in doc or []:
+        todo_sec = "할 일" in (sec.get("title") or "")
+        for it in sec.get("items") or []:
+            task = (it.get("text") or "").strip()
+            if task and (todo_sec or it.get("isTodo")):
+                todos.append(_with_owner_due(task, (it.get("owner") or "").strip(), (it.get("due") or "").strip()))
+    return todos
+
+
+def board_todos(payload):
+    """안건 보드의 할 일 글 목록. 담당·기한이 있으면 붙인다. 결정을 다시 적은 것(decision_echo)은 뺀다.
+    (평가 wherewe/eval/review_server.py 도 같은 함수를 쓴다)"""
+    todos = []
+    for a in (payload or {}).get("agendas") or []:
         for t in a.get("todos") or []:
             task = (t.get("task") or "").strip()
-            if not task:
+            if not task or decision_echo(t, a):
                 continue
-            extra = []
-            if t.get("assigneeName"):
-                extra.append(f"담당 {t['assigneeName']}")
-            if t.get("dueText"):
-                extra.append(f"기한 {t['dueText']}")
-            todos.append(task + (f" ({', '.join(extra)})" if extra else ""))
-    return {"meetingId": prev["id"], "title": prev["title"], "todos": todos}
+            todos.append(_with_owner_due(task, t.get("assigneeName"), t.get("dueText")))
+    return todos
 
 
 # ---- 팀 AI 서버가 PUT 한 결과 ----

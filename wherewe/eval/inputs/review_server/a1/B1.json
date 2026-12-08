@@ -1,0 +1,25 @@
+{
+ "meeting": "B1",
+ "source": "out/agent1/B1/fixed_past_scan_dev.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "투표 양식을 구글 폼으로 만드는 일에 담당자와 기한이 없습니다.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "투표 양식 제작이 필요하다고 했지만 발언과 보드에 담당자 및 기한이 없습니다.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "held": []
+}

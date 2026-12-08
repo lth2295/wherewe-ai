@@ -16,7 +16,11 @@ export interface Utterance {
   at: string // 발언 시각 "14:31"
   agendaId: string
   text: string
+  ms?: number // 회의 시작부터 잰 시각(밀리초). 실제 회의만 있다 (대본은 줄 번호로 정한다)
 }
+
+// 회의 진행 방식. script: 데모 대본을 틀어 준다, live: 진행자가 발언을 직접 넣는다 (입력 또는 브라우저 음성 인식)
+export type InputMode = 'script' | 'live'
 
 export interface Decision {
   id: string
@@ -91,6 +95,8 @@ export interface Meeting {
   live: Live
   doc: MinutesSection[] | null
   templateName: string
+  series?: string // 이어지는 모임 이름. 서버는 같은 모임의 앞 회의에서 할 일·회의록을 이어서 본다
+  input?: InputMode // 없으면 script (예전에 만든 회의)
   server?: ServerLink // 서버로 진행하는 회의만 있다
   review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
 }
@@ -104,7 +110,17 @@ export interface ServerLink {
   settled: boolean // 종료 뒤 팀 처리가 끝나 마지막 보드까지 받았는지
   boardVersion: number | null
   error: string | null // 마지막 오류 (화면에 짧게 보인다)
+  // 회의록 서버 저장 (예전에 만든 회의에는 없을 수 있다)
+  minutesVersion?: number | null // 서버 회의록 version (마지막으로 저장하거나 받아 온 것)
+  minutesDirty?: boolean // 아직 서버에 올리지 못한 고침이 있음
+  minutesError?: string | null
+  imported?: boolean // 다른 브라우저에서 만든 회의를 서버에서 받아 옴 (회의 중 상태는 없다)
+  ragStatus?: RagStatus | null // 확정 회의록을 다음 회의 검색(팀 RAG)에 넣은 상태
+  ragError?: string | null
 }
+
+// sent: 넣는 중, ready: 다음 회의에서 찾을 수 있음, failed: 팀 처리 실패, not_sent: 보내지 못함
+export type RagStatus = 'sent' | 'ready' | 'failed' | 'not_sent'
 
 export interface ReviewNote {
   id: number

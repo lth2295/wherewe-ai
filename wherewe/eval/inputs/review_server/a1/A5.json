@@ -1,0 +1,54 @@
+{
+ "meeting": "A5",
+ "source": "out/agent1/A5/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "수동 확인 버튼을 두는 일의 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    19
+   ],
+   "reason": "버튼을 두는 작업이 언급됐지만 담당자와 기한이 없습니다.",
+   "itemId": "todo@19",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 19
+  },
+  {
+   "kind": "conflict",
+   "text": "가입 이탈 지표 정의의 담당과 기한이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    32,
+    33,
+    34,
+    35
+   ],
+   "reason": "지난 회의록은 담당·기한 미정이었지만 이번 발언에서 담당과 기한을 정했어요.",
+   "itemId": "scan@32",
+   "pastRef": "가입 이탈 지표 정의: 담당, 기한 미정",
+   "missing": null,
+   "atSeq": 36
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "이탈 지표 정의 후 로그 이벤트 이름을 맞추는 일의 기한이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    36
+   ],
+   "reason": "로그 이벤트 이름을 맞추겠다는 새 할 일에 기한이 없어요.",
+   "itemId": "scan@36",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "held": []
+}

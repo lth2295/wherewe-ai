@@ -41,7 +41,12 @@ if assistant_real:
     from .real_ai import RagSearch, default_llm
     from .live_assistant import LiveAssistant
     live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode)
-app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None))
+# 확정 회의록을 팀 RAG 에 넣기: 팀 RAG 가 켜져 있을 때만 (server/main.py 와 같은 조건). 처리 결과 콜백은 BACKEND_BASE_URL 로 받는다
+indexer = None
+if os.environ.get("RAG_DATABASE_URL"):
+    from .minutes_rag import MinutesIndexer
+    indexer = MinutesIndexer()
+app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None, on_confirm=indexer))
 
 if review_real or assistant_real:
     from server.main import registry, publisher

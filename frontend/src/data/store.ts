@@ -3,13 +3,17 @@
 // WhereWe 서버가 켜져 있으면 새로 만든 회의는 서버로 진행한다 (아래 "서버와 주고받기").
 //   대본 줄 → 발언 저장 + 팀 서버 줄 묶음, 안건 보드·① 알림·② 확인 목록 ← 서버, 질문 → POST /wherewe/ask
 // 서버가 꺼져 있거나 서버 없이 만든 회의는 예전처럼 대본에 붙은 가짜 결과로 돈다.
-// 로그인·회의록 편집·양식은 서버에 아직 API 가 없어 계속 이 저장소에만 둔다.
+// 서버 회의의 회의록은 서버가 원본이다. 고칠 때마다 PUT /wherewe/meetings/{id}/minutes 로 올리고,
+// 다른 브라우저에서 만든 회의도 서버 목록에서 받아 온다 (아래 "회의록 서버 저장"). 이 저장소는 그 사본이다.
+// 로그인·양식·질문 기록·회의 중 상태(안건 완료 표시 등)는 서버에 API 가 없어 계속 이 저장소에만 둔다.
 
 import { useSyncExternalStore } from 'react'
 import { SCRIPT, PAST_SOURCE } from './script'
 import { api, ApiError } from './api'
 import { alertsToNotices, answerToQA, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
-import type { Agenda, DB, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
+import { clock } from './format'
+import type { ServerMeeting, ServerMinutes } from './api'
+import type { Agenda, DB, InputMode, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
 import { MISC } from './types'
 
 const KEY = 'wherewe-demo-v1'
@@ -134,11 +138,12 @@ export function resetDemo(empty = false) {
 // ---------- 회의 ----------
 const newLink = (): ServerLink => ({ id: null, started: false, sent: 0, ended: false, settled: false, boardVersion: null, error: null })
 
-export function createMeeting(title: string, agendas: string[], host: string): string {
+export function createMeeting(title: string, agendas: string[], host: string, series = '', input: InputMode = 'script'): string {
   const id = `m-${uid()}`
   update((db) => {
     db.meetings.unshift({
-      id, title, date: new Date().toISOString().slice(0, 10), host,
+      id, title, date: new Date().toISOString().slice(0, 10), host, input,
+      ...(series ? { series } : {}),
       agendas: agendas.map((t) => ({ id: `a-${uid()}`, title: t })),
       status: 'new', minutes: 'none', startedAt: null, endedAt: null, utterances: [], live: emptyLive(), doc: null,
       templateName: db.template?.name ?? '기본 양식',
@@ -148,8 +153,27 @@ export function createMeeting(title: string, agendas: string[], host: string): s
   return id
 }
 
-export function saveAgendas(id: string, title: string, agendas: Agenda[]) {
-  withMeeting(id, (m) => { m.title = title; m.agendas = agendas })
+export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '', input: InputMode = 'script') {
+  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined; m.input = input })
+}
+
+// 실제 회의: 진행자가 넣은 발언 한 줄. 지금 안건과 회의 시작부터 잰 시각을 붙인다.
+// 서버 회의면 다음 tick 에 다른 줄과 같이 서버·팀 서버로 보낸다 (syncOne).
+export function addUtterance(id: string, text: string) {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (!t) return
+  withMeeting(id, (m) => {
+    if (m.status !== 'running' || m.input !== 'live') return
+    const now = new Date()
+    const at = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`
+    const seq = (m.utterances.at(-1)?.seq ?? 0) + 1
+    m.utterances.push({ seq, at, agendaId: m.live.currentAgendaId ?? MISC, text: t, ms: Math.max(0, now.getTime() - (m.startedAt ?? now.getTime())) })
+  })
+}
+
+// 지금까지 쓴 모임 이름 (최근 회의 순, 중복 없이). 회의 준비에서 고를 수 있게 보여 준다.
+export function seriesNames(meetings: Meeting[]): string[] {
+  return [...new Set(meetings.map((m) => m.series).filter((s): s is string => !!s))]
 }
 
 export function startMeeting(id: string) {
@@ -207,7 +231,7 @@ function takeDriver(): boolean {
 }
 
 export function tick() {
-  const running = cache.meetings.filter((m) => m.status === 'running' && m.live.step < SCRIPT.length)
+  const running = cache.meetings.filter((m) => m.status === 'running' && m.input !== 'live' && m.live.step < SCRIPT.length)
   const toSync = serverOn && cache.meetings.some(needsSync)
   if ((!running.length && !toSync) || !takeDriver()) return
   if (running.length) {
@@ -305,7 +329,9 @@ export function buildDraft(id: string) {
     if (order) sections.sort((a, b) => rank(order, a.title) - rank(order, b.title))
     m.doc = sections.map((s, i) => ({ ...s, title: `${i + 1}. ${s.title}` }))
     m.minutes = 'draft'
+    markDirty(m)
   })
+  saveSoon(id)
 }
 
 const rank = (order: string[], title: string) => {
@@ -313,8 +339,18 @@ const rank = (order: string[], title: string) => {
   return i < 0 ? 99 : i
 }
 
-export function editItem(id: string, itemId: string, patch: Partial<{ text: string; owner: string; due: string }>) {
+// 회의록을 고치는 함수는 모두 editDoc 을 거친다. 확정한 회의록은 고치지 않는다 (서버도 거절한다).
+function editDoc(id: string, fn: (m: Meeting) => void) {
   withMeeting(id, (m) => {
+    if (m.minutes === 'confirmed') return
+    fn(m)
+    markDirty(m)
+  })
+  saveSoon(id)
+}
+
+export function editItem(id: string, itemId: string, patch: Partial<{ text: string; owner: string; due: string }>) {
+  editDoc(id, (m) => {
     for (const s of m.doc ?? []) {
       const it = s.items.find((x) => x.id === itemId)
       if (it) Object.assign(it, patch)
@@ -323,18 +359,21 @@ export function editItem(id: string, itemId: string, patch: Partial<{ text: stri
 }
 
 export function addManualItem(id: string, sectionIndex: number) {
-  withMeeting(id, (m) => {
+  editDoc(id, (m) => {
     m.doc?.[sectionIndex]?.items.push({ id: uid(), text: '', cites: [], manual: true })
   })
 }
 
 export function removeItem(id: string, itemId: string) {
-  withMeeting(id, (m) => {
+  editDoc(id, (m) => {
     for (const s of m.doc ?? []) s.items = s.items.filter((x) => x.id !== itemId)
   })
 }
 
-export const confirmMinutes = (id: string) => withMeeting(id, (m) => { m.minutes = 'confirmed' })
+export function confirmMinutes(id: string) {
+  editDoc(id, (m) => { m.minutes = 'confirmed' })
+  void saveMinutes(id) // 확정은 바로 올린다
+}
 
 export function blankCount(doc: MinutesSection[] | null): number {
   let n = 0
@@ -423,19 +462,30 @@ let syncing = false
 const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수
 const SETTLE_LIMIT_MS = 90_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다
 const REVIEW_POLL_MS = 180_000 // 종료 뒤 ② 확인 목록을 기다리는 시간
+const PULL_MS = 30_000 // 서버 회의 목록·회의록을 다시 받아 오는 간격
 
 export const useServerOn = () => useSyncExternalStore(subscribe, () => serverOn)
 
 async function checkServer() {
   try {
-    await api.listMeetings()
+    const { meetings } = await api.listMeetings()
     if (!serverOn) { serverOn = true; emit() }
+    void pullMeetings(meetings)
   } catch {
     if (serverOn) { serverOn = false; emit() }
   }
 }
 void checkServer()
-setInterval(() => { if (!serverOn) void checkServer() }, 5000)
+let lastPull = Date.now()
+setInterval(() => {
+  if (!serverOn) void checkServer()
+  else {
+    void saveAllMinutes()
+    void refreshRag()
+    if (Date.now() - lastPull > PULL_MS && document.visibilityState === 'visible') { lastPull = Date.now(); void checkServer() }
+  }
+}, 5000)
+window.addEventListener('focus', () => { if (serverOn) { lastPull = Date.now(); void checkServer() } })
 
 function needsSync(m: Meeting): boolean {
   const s = m.server
@@ -478,7 +528,7 @@ async function syncOne(id: string) {
   if (!m?.server) return
   // 1) 서버 회의 만들기
   if (m.server.id === null) {
-    const created = await api.createMeeting(m.title, m.date)
+    const created = await api.createMeeting(m.title, m.date, m.series, m.host, m.agendas)
     patchLink(id, { id: created.id })
     m = current(id)!
   }
@@ -502,7 +552,8 @@ async function syncOne(id: string) {
   // 4) 종료 알림
   m = current(id)!
   if (m.status === 'ended' && !m.server!.ended) {
-    await api.event(sid, 'end', m.server!.sent * LINE_MS + 1000)
+    const last = m.utterances.at(-1)
+    await api.event(sid, 'end', (last?.ms ?? m.server!.sent * LINE_MS) + 1000)
     patchLink(id, { ended: true })
   }
   // 5) 결과 받기: 안건 보드, ① 알림, (종료 뒤) ② 확인 목록
@@ -536,4 +587,159 @@ async function pullResults(id: string, sid: number) {
     m.live.notices = alertsToNotices(m, alerts)
     if (review) m.review = review.map((r) => ({ id: r.id, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs }))
   })
+}
+
+// ---------- 회의록 서버 저장 ----------
+// 고치면 minutesDirty 를 세우고 잠깐 뒤 올린다. 올리기 전에 탭을 닫아도 표시가 저장소에 남아 다음에 다시 올린다.
+// 서버는 마지막으로 읽은 version 을 보고, 그사이 다른 곳에서 고쳤으면 거절한다 (409). 그때는 서버 쪽 회의록으로 바꾸고 알린다.
+const SAVE_DELAY_MS = 800
+const saveTimers = new Map<string, ReturnType<typeof setTimeout>>()
+const saving = new Set<string>()
+const stuck = new Set<string>() // 서버가 형식 오류(4xx)로 거절한 회의. 다시 고치기 전까지 자동으로 다시 보내지 않는다
+
+function markDirty(m: Meeting) {
+  if (!m.server) return
+  m.server.minutesDirty = true
+  stuck.delete(m.id)
+}
+
+function saveSoon(id: string) {
+  clearTimeout(saveTimers.get(id))
+  saveTimers.set(id, setTimeout(() => { saveTimers.delete(id); void saveMinutes(id) }, SAVE_DELAY_MS))
+}
+
+async function saveAllMinutes() {
+  for (const m of cache.meetings) if (m.server?.minutesDirty && !saveTimers.has(m.id)) await saveMinutes(m.id)
+}
+
+// 서버 회의록을 이 브라우저의 회의에 그대로 넣는다
+function applyServerMinutes(m: Meeting, mn: ServerMinutes) {
+  m.doc = mn.doc
+  m.minutes = mn.status
+  if (mn.templateName) m.templateName = mn.templateName
+  if (m.server) Object.assign(m.server, { minutesVersion: mn.version, minutesDirty: false, ragStatus: mn.ragStatus, ragError: mn.ragError })
+}
+
+export async function saveMinutes(id: string) {
+  const m = current(id)
+  const s = m?.server
+  if (!m || !s?.minutesDirty || s.id === null || !m.doc || !serverOn || saving.has(id) || stuck.has(id)) return
+  if (m.minutes !== 'draft' && m.minutes !== 'confirmed') return
+  saving.add(id)
+  const sent = JSON.stringify([m.doc, m.minutes])
+  try {
+    const saved = await api.putMinutes(s.id, {
+      doc: m.doc, status: m.minutes, templateName: m.templateName, baseVersion: s.minutesVersion ?? null,
+    })
+    withMeeting(id, (x) => {
+      if (!x.server) return
+      x.server.minutesVersion = saved.version
+      x.server.minutesError = null
+      x.server.ragStatus = saved.ragStatus
+      x.server.ragError = saved.ragError
+      if (JSON.stringify([x.doc, x.minutes]) === sent) x.server.minutesDirty = false // 올리는 사이 또 고쳤으면 다음에 또 올린다
+    })
+  } catch (e) {
+    const cur = e instanceof ApiError ? (e.body as { current?: ServerMinutes | null } | null)?.current : undefined
+    if (e instanceof ApiError && e.status === 409 && cur) {
+      const why = e.code === 'MINUTES_CONFIRMED'
+        ? '다른 곳에서 이미 확정한 회의록이라 그 내용으로 바꿨어요. 이 화면에서 고친 내용은 저장되지 않았어요'
+        : '다른 곳에서 먼저 고친 회의록으로 바꿨어요. 이 화면에서 방금 고친 내용은 저장되지 않았으니 다시 넣어 주세요'
+      withMeeting(id, (x) => { applyServerMinutes(x, cur); if (x.server) x.server.minutesError = why })
+    } else if (e instanceof ApiError && e.status === 409) {
+      withMeeting(id, (x) => { if (x.server) x.server.minutesVersion = null }) // 서버에 회의록이 없음: 처음 저장으로 다시
+    } else if (e instanceof ApiError && e.status < 500) {
+      stuck.add(id)
+      withMeeting(id, (x) => { if (x.server) x.server.minutesError = `서버가 회의록 저장을 거절했어요 (${errText(e)})` })
+    } else {
+      withMeeting(id, (x) => { if (x.server) x.server.minutesError = '서버에 저장하지 못했어요. 연결되면 다시 올려요' })
+      if (!(e instanceof ApiError)) { serverOn = false; emit() }
+    }
+  } finally {
+    saving.delete(id)
+  }
+  if (current(id)?.server?.minutesDirty && !stuck.has(id) && serverOn) saveSoon(id)
+}
+
+// 서버 목록을 이 브라우저에 맞춘다.
+//  - 이 브라우저에 없는 서버 회의 중 회의록이 있는 것은 받아 온다 (다른 브라우저·기기에서 만든 회의)
+//  - 이미 있는 회의는 서버 회의록 version 이 더 새로우면 받아 온다 (이 브라우저에 안 올린 고침이 없을 때만)
+let pulling = false
+async function pullMeetings(list: ServerMeeting[]) {
+  if (pulling) return
+  pulling = true
+  try {
+    for (const sm of list) {
+      if (!sm.minutes_status) continue
+      const local = cache.meetings.find((m) => m.server?.id === sm.id)
+      if (!local) {
+        const meeting = await importMeeting(sm)
+        update((db) => { if (!db.meetings.some((m) => m.server?.id === sm.id)) db.meetings.push(meeting) })
+      } else if ((local.server!.minutesVersion ?? 0) < (sm.minutes_version ?? 0) && !local.server!.minutesDirty) {
+        const mn = await api.minutes(sm.id)
+        withMeeting(local.id, (m) => { if (!m.server?.minutesDirty) applyServerMinutes(m, mn) })
+      }
+    }
+  } catch {
+    /* 다음에 다시 받는다 */
+  } finally {
+    pulling = false
+  }
+}
+
+async function importMeeting(sm: ServerMeeting): Promise<Meeting> {
+  const lines = []
+  for (let after = 0; ;) {
+    const r = await api.utterances(sm.id, after)
+    lines.push(...r.utterances)
+    if (!r.more || !r.utterances.length) break
+    after = r.utterances.at(-1)!.seq
+  }
+  const mn = await api.minutes(sm.id)
+  const review = (await api.reviewItems(sm.id)).items
+  const m: Meeting = {
+    id: `s-${sm.id}`, title: sm.title, date: sm.meeting_date ?? sm.created_at.slice(0, 10), host: sm.host ?? '',
+    ...(sm.series ? { series: sm.series } : {}),
+    agendas: sm.agendas, status: 'ended', minutes: mn.status, startedAt: null, endedAt: null,
+    // 서버에는 회의 시작부터 잰 시각만 있다 (대본의 벽시계 시각은 없다). 안건 나눔도 받아 오지 않는다
+    utterances: lines.map((u) => ({ seq: u.seq, at: clock((u.startMs ?? 0) / 1000), agendaId: MISC, text: u.text })),
+    live: emptyLive(), doc: null, templateName: '기본 양식',
+    server: {
+      ...newLink(), id: sm.id, started: true, sent: lines.at(-1)?.seq ?? 0, ended: true, settled: true, imported: true,
+    },
+    review: review.map((r) => ({ id: r.id, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs })),
+  }
+  applyServerMinutes(m, mn)
+  return m
+}
+
+// ---------- 확정 회의록을 다음 회의 검색에 넣은 상태 ----------
+// 확정하면 서버가 팀 RAG 에 넣는다. 넣는 중(sent)인 회의만 5초마다 상태를 다시 읽는다.
+let refreshing = false
+async function refreshRag() {
+  if (refreshing) return
+  refreshing = true
+  try {
+    for (const m of cache.meetings) {
+      const s = m.server
+      if (m.minutes !== 'confirmed' || !s?.id || s.ragStatus !== 'sent' || s.minutesDirty) continue
+      const mn = await api.minutes(s.id)
+      withMeeting(m.id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: mn.ragStatus, ragError: mn.ragError }) })
+    }
+  } catch {
+    /* 다음에 다시 읽는다 */
+  } finally {
+    refreshing = false
+  }
+}
+
+export async function resendRag(id: string) {
+  const sid = current(id)?.server?.id
+  if (!sid) return
+  try {
+    const mn = await api.resendRag(sid)
+    withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: mn.ragStatus, ragError: mn.ragError }) })
+  } catch (e) {
+    withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: 'not_sent', ragError: errText(e) }) })
+  }
 }

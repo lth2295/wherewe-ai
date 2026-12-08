@@ -1,13 +1,16 @@
 // WhereWe 서버(wherewe/api) 호출. 개발 서버는 /wherewe, /internal 을 서버로 넘긴다 (vite.config.ts).
 // 서버 모양은 wherewe/api/routes.py, 팀 서버 입력 모양은 summary/input_adapter.py 를 따른다.
+import type { MinutesSection, RagStatus } from './types'
 
 export class ApiError extends Error {
   status: number
   code: string
-  constructor(status: number, code: string, detail: string) {
+  body: unknown // 오류 응답 본문 전체 (회의록 409 는 current 에 서버 쪽 회의록이 있다)
+  constructor(status: number, code: string, detail: string, body: unknown = null) {
     super(`${status} ${code}: ${detail}`)
     this.status = status
     this.code = code
+    this.body = body
   }
 }
 
@@ -23,7 +26,7 @@ async function call<T>(method: string, path: string, body?: unknown, timeoutMs =
     })
     const text = await res.text()
     const data = text ? JSON.parse(text) : null
-    if (!res.ok) throw new ApiError(res.status, data?.error ?? 'HTTP', data?.detail ?? res.statusText)
+    if (!res.ok) throw new ApiError(res.status, data?.error ?? 'HTTP', data?.detail ?? res.statusText, data)
     return data as T
   } finally {
     clearTimeout(t)
@@ -31,7 +34,29 @@ async function call<T>(method: string, path: string, body?: unknown, timeoutMs =
 }
 
 // ---------- 서버가 돌려주는 모양 ----------
-export interface ServerMeeting { id: number; title: string; status: string; meeting_date: string | null }
+export interface ServerMeeting {
+  id: number
+  title: string
+  status: string
+  meeting_date: string | null
+  series: string | null
+  host: string | null
+  agendas: { id: string; title: string }[]
+  created_at: string
+  minutes_status?: 'draft' | 'confirmed' | null // 목록에서만 온다
+  minutes_version?: number | null
+}
+export interface ServerUtterance { seq: number; startMs: number | null; endMs: number | null; speaker: string | null; text: string }
+export interface ServerMinutes {
+  status: 'draft' | 'confirmed'
+  templateName: string | null
+  doc: MinutesSection[]
+  version: number
+  updatedAt: string
+  confirmedAt: string | null
+  ragStatus: RagStatus | null // 확정 회의록을 팀 RAG 에 넣은 상태 (null: 아직 안 보냄·RAG 꺼짐)
+  ragError: string | null
+}
 
 export interface EvidenceItem { id?: string; text: string; evidenceSeqs: number[] }
 export interface BoardDecisionPoint { decisionPointId: number; status: string; decisionText: string | null; evidenceSeqs: number[] }
@@ -70,8 +95,17 @@ export interface TeamAgenda {
 // ---------- 호출 ----------
 export const api = {
   listMeetings: () => call<{ meetings: ServerMeeting[] }>('GET', '/wherewe/meetings', undefined, 4000),
-  createMeeting: (title: string, meetingDate: string) =>
-    call<ServerMeeting>('POST', '/wherewe/meetings', { title, meetingDate }),
+  createMeeting: (title: string, meetingDate: string, series: string | undefined, host: string, agendas: { id: string; title: string }[]) =>
+    call<ServerMeeting>('POST', '/wherewe/meetings', {
+      title, meetingDate, agendas, ...(series ? { series } : {}), ...(host.trim() ? { host } : {}),
+    }),
+  utterances: (id: number, after = 0) =>
+    call<{ utterances: ServerUtterance[]; more: boolean }>('GET', `/wherewe/meetings/${id}/utterances?after=${after}`),
+  minutes: (id: number) => call<ServerMinutes>('GET', `/wherewe/meetings/${id}/minutes`),
+  // baseVersion: 마지막으로 읽거나 저장한 version (처음이면 null). 그사이 다른 곳에서 고쳤으면 409
+  putMinutes: (id: number, body: { doc: MinutesSection[]; status: 'draft' | 'confirmed'; templateName: string; baseVersion: number | null }) =>
+    call<ServerMinutes>('PUT', `/wherewe/meetings/${id}/minutes`, body),
+  resendRag: (id: number) => call<ServerMinutes>('POST', `/wherewe/meetings/${id}/minutes/rag`),
   saveUtterances: (id: number, lines: TeamLine[]) =>
     call<{ added: number }>('POST', `/wherewe/meetings/${id}/utterances`, { lines }),
   board: (id: number) => call<BoardResponse>('GET', `/wherewe/meetings/${id}/board`),

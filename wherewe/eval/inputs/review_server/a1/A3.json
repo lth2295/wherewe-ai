@@ -1,0 +1,77 @@
+{
+ "meeting": "A3",
+ "source": "out/agent1/A3/fixed_past_scan_dev.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
+   "evidenceSeqs": [
+    29
+   ],
+   "reason": "발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
+   "itemId": "scan@29",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "carry_over",
+   "text": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
+   "evidenceSeqs": [
+    29
+   ],
+   "reason": "알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+   "itemId": "dp@21",
+   "pastRef": null,
+   "missing": [],
+   "atSeq": 40
+  },
+  {
+   "kind": "conflict",
+   "text": "기본값 30명 제안은 지난 회의의 20명과 달라 보여요.",
+   "evidenceSeqs": [
+    35
+   ],
+   "reason": "새 발언에서 기본값 30명을 제안했어요.",
+   "itemId": "scan@34",
+   "pastRef": "크루 정원 기본값은 20명으로 한다",
+   "missing": null,
+   "atSeq": 36
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "정원 설정 화면 시안 제작의 기한이 발언과 보드에 없습니다.",
+   "evidenceSeqs": [
+    42
+   ],
+   "reason": "할 일로 언급됐지만 기한이 발언과 보드에 없습니다.",
+   "itemId": "scan@42",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 42
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "저장 구조와 위치 인증 방식 검토의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    47
+   ],
+   "reason": "검토를 돕겠다는 의사는 있지만 기한은 언급되지 않았고, 이후에도 나오지 않았어요.",
+   "itemId": "todo@47",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 48
+  }
+ ],
+ "held": []
+}

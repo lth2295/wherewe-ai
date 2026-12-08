@@ -164,7 +164,7 @@ class RealAI(FakeAI):
         """② 진짜. 회의가 끝난 뒤 최신 안건 보드와 전체 발언으로 확인 목록을 만든다 (agents/agent2.py 를 그대로 쓴다).
         ① 이 이 회의를 끝까지 마쳤으면 ① 의 알림과 끝까지 보류한 후보만 넘겨받는다 (① 이 '안 함'으로 거른 것은 다시 올리지 않는다).
         ① 이 돌지 않았거나 중간에 멈췄거나 모델 오류가 있었으면 넘기지 않는다 (→ 빈 담당·기한을 전부 올리는 쪽으로 돈다).
-        지난 회의의 할 일(carry_over)은 같은 모임의 바로 앞 회의가 남긴 마지막 안건 보드에서 가져온다 (store.previous_todos).
+        지난 회의의 할 일(carry_over)은 같은 모임의 바로 앞 회의에서 가져온다. 확정 회의록이 있으면 회의록, 없으면 마지막 안건 보드 (store.previous_todos).
         실패하면 이전 확인 목록은 그대로 두고 실행 기록만 failed 로 남긴다."""
         if not self.real_review:
             return super().review(conn, meeting_id)
@@ -190,6 +190,7 @@ class RealAI(FakeAI):
                                                   "alerts": len(a1["alerts"]) if a1 else 0, "held": len(a1["held"]) if a1 else 0})
             prev = store.previous_todos(conn, meeting_id)
             log_tool("get_previous_todos", {}, {"meetingId": prev["meetingId"] if prev else None,
+                                                "source": prev["source"] if prev else None,
                                                 "count": len(prev["todos"]) if prev else 0})
             docs = store.earlier_minutes(conn, meeting_id)
             ws = meeting["workspace_id"] if meeting else 1
