@@ -105,6 +105,11 @@ export interface ServerLink {
   settled: boolean // 종료 뒤 팀 처리가 끝나 마지막 보드까지 받았는지
   boardVersion: number | null
   error: string | null // 마지막 오류 (화면에 짧게 보인다)
+  // 회의록 서버 저장 (예전에 만든 회의에는 없을 수 있다)
+  minutesVersion?: number | null // 서버 회의록 version (마지막으로 저장하거나 받아 온 것)
+  minutesDirty?: boolean // 아직 서버에 올리지 못한 고침이 있음
+  minutesError?: string | null
+  imported?: boolean // 다른 브라우저에서 만든 회의를 서버에서 받아 옴 (회의 중 상태는 없다)
 }
 
 export interface ReviewNote {

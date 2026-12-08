@@ -171,7 +171,7 @@ def make_router(pool, ai=None, on_board=None):
     """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체.
     on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다."""
     from psycopg import OperationalError
-    from psycopg.errors import UndefinedTable
+    from psycopg.errors import UndefinedColumn, UndefinedTable
     from psycopg_pool import PoolTimeout
 
     ai = ai or FakeAI()
@@ -189,7 +189,7 @@ def make_router(pool, ai=None, on_board=None):
             except db_down as e:
                 log.error("DB 오류 error=%s", type(e).__name__)
                 return err(503, "NOT_READY", "DB 를 쓸 수 없음")
-            except UndefinedTable:
+            except (UndefinedTable, UndefinedColumn):          # 새 마이그레이션(예: 0006)을 안 했을 때
                 log.error("표 없음: python -m wherewe.db.migrate 필요")
                 return err(503, "NOT_READY", "표 없음 (마이그레이션 필요)")
         return run
