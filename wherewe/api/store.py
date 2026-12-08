@@ -169,6 +169,27 @@ def list_rechecks(conn, meeting_id):
                       "created_at_seq AS \"createdAtSeq\" FROM wherewe_rechecks WHERE meeting_id = %s ORDER BY id", (meeting_id,))
 
 
+def assistant_record(conn, meeting_id):
+    """② 에 넘길 ① 의 기록 (agents/agent2.review 의 a1 모양: alerts, held). 믿을 수 없으면 a1 은 None.
+    ① 이 회의를 끝까지 깨끗이 마쳤을 때만 넘긴다: 마무리 표시(end_of_meeting)가 있고, 모델 오류도 실패한 실행도 없어야 한다.
+    ① 은 '안 함'으로 거른 후보를 DB 에 남기지 않으므로, ① 이 중간에 멈췄다면 ② 는 빈 담당·기한을 전부 다시 본다.
+    시험용 가짜 ① (stop_reason 'fake') 의 실행과 알림은 보지 않는다."""
+    runs = _all(conn, "SELECT id, status FROM wherewe_agent_runs WHERE meeting_id = %s AND kind IN ('assistant_fixed', 'assistant_agent') "
+                      "AND stop_reason IS DISTINCT FROM 'fake'", (meeting_id,))
+    if not runs:
+        return {"a1": None, "why": "no_assistant"}
+    end = _one(conn, "SELECT c.result, c.error FROM wherewe_tool_calls c JOIN wherewe_agent_runs r ON r.id = c.run_id "
+                     "WHERE r.meeting_id = %s AND c.tool = 'end_of_meeting' ORDER BY c.id DESC LIMIT 1", (meeting_id,))
+    if not end:
+        return {"a1": None, "why": "not_finished"}
+    if end["error"] or (end["result"] or {}).get("modelErrors") or any(r["status"] == "failed" for r in runs):
+        return {"a1": None, "why": "assistant_errors"}
+    real = {r["id"] for r in runs}
+    alerts = [{"kind": a["kind"], "text": a["text"], "reason": a["reason"], "evidenceSeqs": list(a["evidenceSeqs"])}
+              for a in list_alerts(conn, meeting_id) if a["runId"] in real]
+    return {"a1": {"alerts": alerts, "held": list(end["result"].get("held") or [])}, "why": "used"}
+
+
 def replace_review(conn, meeting_id, run_id, items):
     """확인 목록은 덮어쓴다 (save_review_list 와 같음). 이번 실행의 목록만 남긴다."""
     with conn.transaction():
