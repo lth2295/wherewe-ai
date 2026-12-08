@@ -145,7 +145,11 @@ assert by["weak"]["target"] == "장소는 광장으로 한다" and by["citation"
 assert "달라 보여요" in by["conflict"]["target"] and by["conflict"]["evidenceSeqs"] == [2]
 assert all(i["runId"] == out["runId"] for i in items)
 assert {c["docIds"][0] for c in spy.calls} == {102} and len(spy.calls) == 2, f"결정 2개를 검색, 범위는 앞선 회의 문서만: {spy.calls}"
-assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "get_assistant_record", "get_previous_todos", "search_past_minutes", "save_review_list"]
+assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "get_assistant_record", "get_previous_todos", "verify_citation",
+                                               "search_past_minutes", "save_review_list"]
+vc = rn["toolCalls"][4]
+assert vc["input"]["sentences"] >= 1 and 0 <= vc["result"]["supported"] <= vc["input"]["sentences"], vc
+assert all(set(w) == {"evidenceSeqs", "missingCount"} for w in vc["result"]["weak"]), "근거 확인 기록에도 글은 안 남긴다"
 assert rn["toolCalls"][2]["result"] == {"used": False, "why": "no_assistant", "alerts": 0, "held": 0}, "① 이 안 돌았으면 넘기지 않는다"
 assert rn["status"] == "done" and rn["llm_calls"] == 1 and rn["input_tokens"] == 100 and rn["output_tokens"] == 20
 assert "정원은 50명" not in json.dumps(rn["toolCalls"], ensure_ascii=False), "검색 기록에 본문은 안 남긴다"
