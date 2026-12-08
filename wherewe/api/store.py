@@ -3,6 +3,8 @@ SQL 은 전부 여기에 둔다 (라우트는 SQL 을 모른다)."""
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 
+from ..agents.tools import decision_echo
+
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
 MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, minutes_doc_id, started_at, ended_at, created_at"
 
@@ -99,15 +101,6 @@ def previous_todos(conn, meeting_id):
     if prev is None:
         return None
     return {"meetingId": prev["id"], "title": prev["title"], "todos": board_todos(prev["payload"])}
-
-
-def decision_echo(todo, agenda):
-    """팀 보드가 정해진 결정을 할 일로 한 번 더 적은 것: 담당이 없고, 근거 줄이 같은 안건의 정해진(DECIDED) 결정 근거 안에 모두 들어감.
-    예) 결정 "MVP에는 … 넣기로" [40,41] → 할 일 "「MVP」에는 … 포함하기" [40]. 지난 할 일로 넘기지 않는다."""
-    ev = set(todo.get("evidenceSeqs") or [])
-    if not ev or todo.get("assigneeName"):
-        return False
-    return any(d.get("status") == "DECIDED" and ev <= set(d.get("evidenceSeqs") or []) for d in agenda.get("decisionPoints") or [])
 
 
 def board_todos(payload):

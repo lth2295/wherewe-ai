@@ -202,3 +202,12 @@ AGENT1_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_
                 "emit_alert", "schedule_recheck"]
 AGENT2_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
                 "verify_citation", "save_review_list"]
+
+
+def decision_echo(todo, agenda):
+    """팀 보드가 정해진 결정을 할 일로 한 번 더 적은 것: 담당이 없고, 근거 줄이 같은 안건의 정해진(DECIDED) 결정 근거 안에 모두 들어감.
+    예) 결정 "MVP에는 … 넣기로" [40,41] → 할 일 "「MVP」에는 … 포함하기" [40]. 지난 할 일로 넘기지 않고(store.board_todos), ②가 이 할 일에 대한 빈 담당 알림도 거른다(agent2)."""
+    ev = set(todo.get("evidenceSeqs") or [])
+    if not ev or todo.get("assigneeName"):
+        return False
+    return any(d.get("status") == "DECIDED" and ev <= set(d.get("evidenceSeqs") or []) for d in agenda.get("decisionPoints") or [])

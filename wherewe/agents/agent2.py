@@ -10,7 +10,7 @@ import json
 import re
 
 from .agent1 import _parse
-from .tools import CONFLICT_PHRASE
+from .tools import CONFLICT_PHRASE, decision_echo
 
 MAX_DECISION_SEARCHES = 6
 
@@ -115,12 +115,23 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
         return None
 
     # 1) 코드로 모으는 것
-    if a1 is None:                                           # ①의 기록이 없으면 빈 담당·기한을 전부 올린다
+    todo_list = [(t, decision_echo(t, a)) for a in board.get("agendas", []) for t in a.get("todos", [])]
+    echo_ids = {t["id"] for t, e in todo_list if e and t.get("id")}
+
+    def on_echo(ev):                                         # 근거 줄이 가리키는 오늘 할 일이 결정을 다시 적은 것인가
+        k = _todo_of(ev, [set(t.get("evidenceSeqs") or []) for t, _ in todo_list])
+        return k is not None and todo_list[k][1]
+
+    if a1 is None:                                           # ①의 기록이 없으면 빈 담당·기한을 전부 올린다 (결정을 다시 적은 할 일은 뺌)
         for it in tb.get_open_items().get("items", []):
+            if it["id"] in echo_ids:
+                continue
             items.append({"kind": "open_todo", "target": it["task"], "why": f"{'·'.join(it['missing'])} 비어 있음", "evidenceSeqs": it["evidenceSeqs"]})
     else:                                                    # ①이 알렸거나 보류한 것만 올린다. ①이 '안 함'으로 거른 것은 다시 올리지 않는다
         for al in a1.get("alerts", []):
             kind = "conflict" if al["kind"] == "conflict" else "open_todo"
+            if kind == "open_todo" and on_echo(al.get("evidenceSeqs") or []):   # 결정을 다시 적은 할 일의 빈 담당 알림은 거른다
+                continue
             items.append({"kind": kind, "target": al["text"], "why": "①이 회의 중 알림: " + al["reason"], "evidenceSeqs": al["evidenceSeqs"]})
         by_key = {}
         for a in board.get("agendas", []):

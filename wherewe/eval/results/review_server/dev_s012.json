@@ -6,12 +6,12 @@
   2
  ],
  "newCalls": {
-  "calls": 18,
-  "in": 21900,
-  "out": 6945,
-  "cached": 18
+  "calls": 0,
+  "in": 0,
+  "out": 0,
+  "cached": 36
  },
- "costUSD": 0.00566,
+ "costUSD": 0.0,
  "results": [
   {
    "sample": 0,
@@ -34,22 +34,6 @@
      "evidenceSeqs": [
       62,
       63
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      49
      ]
     },
     {
@@ -80,30 +64,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 6,
+    "listSize": 4,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -132,22 +98,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -185,30 +135,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -228,22 +160,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -281,30 +197,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -466,9 +364,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -477,15 +377,6 @@
      "evidenceSeqs": [
       7,
       8
-     ]
-    },
-    {
-     "kind": "carry_over",
-     "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-     "why": "지난 회의 할 일을 이어서 진행 중",
-     "evidenceSeqs": [
-      23,
-      32
      ]
     },
     {
@@ -513,7 +404,7 @@
     ],
     "found": 2,
     "total": 2,
-    "listSize": 11,
+    "listSize": 10,
     "correctStrict": 2,
     "correctLoose": 3,
     "duplicates": 1,
@@ -567,9 +458,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -579,16 +472,6 @@
       "evidenceSeqs": [
        7,
        8
-      ]
-     },
-     {
-      "kind": "carry_over",
-      "alsoKinds": [],
-      "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-      "why": "지난 회의 할 일을 이어서 진행 중",
-      "evidenceSeqs": [
-       23,
-       32
       ]
      },
      {
@@ -685,9 +568,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -696,15 +581,6 @@
      "evidenceSeqs": [
       7,
       8
-     ]
-    },
-    {
-     "kind": "carry_over",
-     "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-     "why": "지난 회의 할 일을 이어서 진행 중",
-     "evidenceSeqs": [
-      23,
-      32
      ]
     },
     {
@@ -732,7 +608,7 @@
     ],
     "found": 2,
     "total": 2,
-    "listSize": 12,
+    "listSize": 11,
     "correctStrict": 2,
     "correctLoose": 4,
     "duplicates": 2,
@@ -786,9 +662,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -798,16 +676,6 @@
       "evidenceSeqs": [
        7,
        8
-      ]
-     },
-     {
-      "kind": "carry_over",
-      "alsoKinds": [],
-      "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-      "why": "지난 회의 할 일을 이어서 진행 중",
-      "evidenceSeqs": [
-       23,
-       32
       ]
      },
      {
@@ -837,27 +705,11 @@
     },
     {
      "kind": "open_todo",
-     "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      30
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "안내성 푸시 발송 주기 후보 정리하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       33,
       39
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "출석 인증 반경을 「100미터」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      15
      ]
     },
     {
@@ -885,7 +737,7 @@
     ],
     "found": 0,
     "total": 2,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
@@ -903,29 +755,11 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       30
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "안내성 푸시 발송 주기 후보 정리하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        33,
        39
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "출석 인증 반경을 「100미터」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       15
       ]
      },
      {
@@ -948,15 +782,7 @@
     {
      "kind": "open_todo",
      "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-     "evidenceSeqs": [
-      29
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-     "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
      "evidenceSeqs": [
       29
      ]
@@ -1002,7 +828,7 @@
     ],
     "found": 2,
     "total": 2,
-    "listSize": 5,
+    "listSize": 4,
     "correctStrict": 2,
     "correctLoose": 2,
     "duplicates": 0,
@@ -1012,16 +838,7 @@
       "kind": "open_todo",
       "alsoKinds": [],
       "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-      "evidenceSeqs": [
-       29
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-      "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미",
       "evidenceSeqs": [
        29
       ]
@@ -1143,26 +960,10 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      13
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "다음 회의를 모임 전에 하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       37
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "회비를 월 「5천 원」으로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      19
      ]
     },
     {
@@ -1173,15 +974,6 @@
       29,
       33,
       34
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      24,
-      26
      ]
     }
    ],
@@ -1196,21 +988,12 @@
     ],
     "found": 0,
     "total": 1,
-    "listSize": 5,
+    "listSize": 2,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       13
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -1223,31 +1006,12 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "회비를 월 「5천 원」으로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       19
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "회비를 받을 모임 전용 계좌를 개설하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        29,
        33,
        34
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       24,
-       26
       ]
      }
     ]
@@ -1344,22 +1108,6 @@
     },
     {
      "kind": "open_todo",
-     "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "화면 흐름도 초안 그리기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
@@ -1386,30 +1134,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 6,
+    "listSize": 4,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -1438,22 +1168,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -1491,30 +1205,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -1534,22 +1230,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -1587,30 +1267,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -1797,9 +1459,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -1889,9 +1553,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -1997,9 +1663,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -2089,9 +1757,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -2130,27 +1800,11 @@
     },
     {
      "kind": "open_todo",
-     "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      30
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "안내성 푸시 발송 주기 후보 정리하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       33,
       39
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "출석 인증 반경을 「100미터」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      15
      ]
     },
     {
@@ -2178,7 +1832,7 @@
     ],
     "found": 0,
     "total": 2,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
@@ -2196,29 +1850,11 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       30
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "안내성 푸시 발송 주기 후보 정리하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        33,
        39
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "출석 인증 반경을 「100미터」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       15
       ]
      },
      {
@@ -2241,15 +1877,7 @@
     {
      "kind": "open_todo",
      "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-     "evidenceSeqs": [
-      29
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-     "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
      "evidenceSeqs": [
       29
      ]
@@ -2295,7 +1923,7 @@
     ],
     "found": 2,
     "total": 2,
-    "listSize": 5,
+    "listSize": 4,
     "correctStrict": 2,
     "correctLoose": 2,
     "duplicates": 0,
@@ -2305,16 +1933,7 @@
       "kind": "open_todo",
       "alsoKinds": [],
       "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-      "evidenceSeqs": [
-       29
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-      "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미",
       "evidenceSeqs": [
        29
       ]
@@ -2436,26 +2055,10 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      13
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "다음 회의를 모임 전에 하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       37
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "회비를 월 「5천 원」으로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      19
      ]
     },
     {
@@ -2466,15 +2069,6 @@
       29,
       33,
       34
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      24,
-      26
      ]
     }
    ],
@@ -2489,21 +2083,12 @@
     ],
     "found": 0,
     "total": 1,
-    "listSize": 5,
+    "listSize": 2,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       13
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -2516,31 +2101,12 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "회비를 월 「5천 원」으로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       19
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "회비를 받을 모임 전용 계좌를 개설하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        29,
        33,
        34
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       24,
-       26
       ]
      }
     ]
@@ -2637,22 +2203,6 @@
     },
     {
      "kind": "open_todo",
-     "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "화면 흐름도 초안 그리기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
@@ -2679,30 +2229,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 6,
+    "listSize": 4,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "「MVP」에는 크루 만들기, 모임 일정, 출석 체크만 포함하고 랭킹, 기록 연동, 채팅은 뒤로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만들고 웹은 이후로 미루기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -2731,22 +2263,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -2784,30 +2300,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -2827,22 +2325,6 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-     "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-     "evidenceSeqs": [
-      40
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-     "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-     "evidenceSeqs": [
-      49
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "흐름도 초안을 다음 회의에서 같이 보기로 했지만 담당자가 정해지지 않았어요.",
      "why": "①이 회의 중 알림: 보드에 없는 할 일이며 발언에 담당자가 없습니다.",
      "evidenceSeqs": [
@@ -2880,30 +2362,12 @@
     ],
     "found": 1,
     "total": 1,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 1,
     "correctLoose": 2,
     "duplicates": 1,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
-      "why": "①이 회의 중 알림: 할 일의 담당과 기한이 발언과 보드에 없습니다.",
-      "evidenceSeqs": [
-       40
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
-      "why": "①이 회의 중 알림: 실행할 일이 언급됐지만 뒤의 줄에서도 담당자와 기한이 나오지 않았어요.",
-      "evidenceSeqs": [
-       49
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -3090,9 +2554,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -3182,9 +2648,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -3290,9 +2758,11 @@
     },
     {
      "kind": "held",
-     "target": "todo@14",
+     "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
      "why": "①이 보류한 채 회의가 끝남",
-     "evidenceSeqs": []
+     "evidenceSeqs": [
+      14
+     ]
     },
     {
      "kind": "carry_over",
@@ -3382,9 +2852,11 @@
      {
       "kind": "held",
       "alsoKinds": [],
-      "target": "todo@14",
+      "target": "발언 14번에서 나온 할 일: 소셜 로그인을 제공하는 앱은 애플 로그인도 넣으라는 심사 규정이 있긴 해요.",
       "why": "①이 보류한 채 회의가 끝남",
-      "evidenceSeqs": []
+      "evidenceSeqs": [
+       14
+      ]
      },
      {
       "kind": "carry_over",
@@ -3423,27 +2895,11 @@
     },
     {
      "kind": "open_todo",
-     "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      30
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "안내성 푸시 발송 주기 후보 정리하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       33,
       39
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "출석 인증 반경을 「100미터」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      15
      ]
     },
     {
@@ -3471,7 +2927,7 @@
     ],
     "found": 0,
     "total": 2,
-    "listSize": 5,
+    "listSize": 3,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
@@ -3489,29 +2945,11 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "모임 알림을 「하루 전」과 「1시간 전」에 보내기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       30
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "안내성 푸시 발송 주기 후보 정리하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        33,
        39
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "출석 인증 반경을 「100미터」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       15
       ]
      },
      {
@@ -3534,15 +2972,7 @@
     {
      "kind": "open_todo",
      "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-     "evidenceSeqs": [
-      29
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-     "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+     "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
      "evidenceSeqs": [
       29
      ]
@@ -3588,7 +3018,7 @@
     ],
     "found": 2,
     "total": 2,
-    "listSize": 5,
+    "listSize": 4,
     "correctStrict": 2,
     "correctLoose": 2,
     "duplicates": 0,
@@ -3598,16 +3028,7 @@
       "kind": "open_todo",
       "alsoKinds": [],
       "target": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
-      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다.",
-      "evidenceSeqs": [
-       29
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "하루 전 알림을 오전에 보낼지는 나중에 정하기로 했어요. 후속 논의가 필요해 보여요.",
-      "why": "①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미루기로 한 미결 항목이에요.",
+      "why": "①이 회의 중 알림: 발언에서 나중에 정하기로 했지만 보드에 해당 할 일은 없습니다. · ①이 회의 중 알림: 알림 시각에 대한 결정을 뒤로 미",
       "evidenceSeqs": [
        29
       ]
@@ -3729,26 +3150,10 @@
    "items": [
     {
      "kind": "open_todo",
-     "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      13
-     ]
-    },
-    {
-     "kind": "open_todo",
      "target": "다음 회의를 모임 전에 하기",
      "why": "owner 비어 있음",
      "evidenceSeqs": [
       37
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "회비를 월 「5천 원」으로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      19
      ]
     },
     {
@@ -3759,15 +3164,6 @@
       29,
       33,
       34
-     ]
-    },
-    {
-     "kind": "open_todo",
-     "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-     "why": "owner·due 비어 있음",
-     "evidenceSeqs": [
-      24,
-      26
      ]
     }
    ],
@@ -3782,21 +3178,12 @@
     ],
     "found": 0,
     "total": 1,
-    "listSize": 5,
+    "listSize": 2,
     "correctStrict": 0,
     "correctLoose": 0,
     "duplicates": 0,
     "wrongCarry": [],
     "outside": [
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "모임을 격주 토요일 오후 「2시」로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       13
-      ]
-     },
      {
       "kind": "open_todo",
       "alsoKinds": [],
@@ -3809,31 +3196,12 @@
      {
       "kind": "open_todo",
       "alsoKinds": [],
-      "target": "회비를 월 「5천 원」으로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       19
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
       "target": "회비를 받을 모임 전용 계좌를 개설하기",
       "why": "owner 비어 있음",
       "evidenceSeqs": [
        29,
        33,
        34
-      ]
-     },
-     {
-      "kind": "open_todo",
-      "alsoKinds": [],
-      "target": "후보 책을 「세 권쯤」 올리고 투표로 정하기",
-      "why": "owner·due 비어 있음",
-      "evidenceSeqs": [
-       24,
-       26
       ]
      }
     ]

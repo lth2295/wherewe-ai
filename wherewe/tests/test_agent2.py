@@ -80,4 +80,15 @@ bb = {"agendas": [{"decisionPoints": [{"status": "DECIDED", "evidenceSeqs": [40,
                              {"task": "흐름도 초안", "dueText": "금요일", "evidenceSeqs": [41, 53]},
                              {"task": "확인 중인 결정", "evidenceSeqs": [70]}]}]}
 assert board_todos(bb) == ["MVP 문서 정리 (담당 민지)", "흐름도 초안 (기한 금요일)", "확인 중인 결정"], board_todos(bb)
-print("② 시험 통과 (근거 없는 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기)")
+# ② 는 결정을 다시 적은 할 일에 대한 빈 담당 항목을 거른다 (① 기록이 있을 때도, 없을 때도). 진짜 할 일은 그대로
+be = {"agendas": [{"agendaId": 1, "status": "DECIDED", "summary": [],
+                   "decisionPoints": [{"decisionPointId": 1, "status": "DECIDED", "decisionText": "정원 기본값은 30명", "evidenceSeqs": [1, 2]}],
+                   "todos": [{"id": "e1", "task": "정원을 30명으로 정하기", "assigneeName": None, "dueText": None, "evidenceSeqs": [1]},
+                             {"id": "t1", "task": "인터뷰 질문지 정리", "assigneeName": None, "dueText": None, "evidenceSeqs": [3, 4]}]}]}
+r = review(Toolbox(be, utt, search_fn=None), Seq([]))
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["인터뷰 질문지 정리"], r["items"]
+r = review(Toolbox(be, utt, search_fn=None), Seq([]), a1={"held": [], "alerts": [
+    {"kind": "missing_owner_or_due", "text": "정원 30명 담당 없음", "reason": "x", "evidenceSeqs": [1]},
+    {"kind": "missing_owner_or_due", "text": "질문지 담당 없음", "reason": "y", "evidenceSeqs": [3]}]})
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["질문지 담당 없음"], r["items"]
+print("② 시험 통과 (근거 없는 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
