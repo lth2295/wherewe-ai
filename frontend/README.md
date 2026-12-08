@@ -70,7 +70,7 @@ cd frontend && npm run dev
 
 ## 아직 가짜인 것
 
-최신 화면 기획서는 v4 다. v4 와 비교해 남은 화면·기능과 만들 순서는 `wherewe/docs/ROADMAP.md` 에 있다.
+최신 화면 기획서는 v4 다. v4 와 비교해 남은 화면, 이번에 만들 것과 범위 밖으로 둔 것은 `wherewe/docs/ROADMAP.md` 에 있다.
 
 - 로그인, 양식, 질문 기록은 서버에 API 가 없어 `src/data/store.ts` 가 브라우저 localStorage 에 둔다.
 - 다른 브라우저에서 받아 오는 회의는 **회의록이 있는 것만**이다. 회의록 전인 서버 회의(예: `replay_to_server.py` 로 흘린 회의)는 목록에 안 나온다.
