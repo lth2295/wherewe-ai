@@ -47,6 +47,16 @@ assert "10월 23일 첫 화면과 디자인 기준 회의" in talks[0].embed_tex
 
 assert meeting_units(None, UTTS, D, topic="") and all(u.kind == "talk" for u in meeting_units(None, UTTS, D, topic=""))
 
+# v5: 임베딩 머리말의 회의 주제를 어디에 붙일지, 할 일의 담당·기한 틀
+T = "첫 화면과 디자인 기준"
+nt = meeting_units(MINUTES, UTTS, D, embed_topic="notodo")
+assert all(T not in u.embed_text for u in nt if u.kind == "todo") and all(T in u.embed_text for u in nt if u.kind != "todo")
+assert all(T not in u.embed_text for u in meeting_units(MINUTES, UTTS, D, embed_topic="none"))
+assert all((T in u.embed_text) == (u.kind == "talk") for u in meeting_units(MINUTES, UTTS, D, embed_topic="talk"))
+assert [u.text for u in nt] == [u.text for u in us], "돌려주는 글은 그대로"
+assert all(", 기한" not in u.embed_text for u in meeting_units(MINUTES, UTTS, D, todo_meta=False)), "담당·기한 틀을 뺌"
+assert sum(", 기한" in u.embed_text for u in us) == 3
+
 p = parse("첫 회의에서 나눠 맡은 일 전부 알려줘")
 assert p.meeting_ordinal == 1 and p.want_todo and p.want_all and not p.month_day
 assert parse("처음 버전 범위에 뭐가 들어가?").meeting_ordinal is None, "'처음' 만으로는 회의 순서가 아님"
@@ -161,4 +171,4 @@ assert [f.id for f in r] == [1, 3, 2], "같은 할 일은 한 자리만, 나머�
 
 print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
       " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
-      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리)")
+      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정)")

@@ -50,6 +50,12 @@ class Config:
     dedupe: bool = False         # 같은 할 일(지난 회의 할 일 줄과 다음 회의 미완료 줄)은 가장 높은 하나만 남긴다
     supersede: bool = False      # 바뀐 결정·할 일이 후보에 있으면, 바꾼 나중 결정을 그 바로 앞에 둔다 (예전 값을 묻는 질문 빼고)
     record_todo: bool = True     # 기록 우선 가산을 할 일 단위에도 준다. False 면 결정에만 (할 일 질문이면 할 일 가산은 그대로)
+    # ── v5 ──
+    todo_meta: bool = True       # (색인) 할 일 임베딩 글에 담당·기한을 붙인다. 색인 설정이다 (eval 이 읽는다)
+    todo_record_only: bool = False  # 할 일 질문이면 기록 우선 가산을 할 일에만 준다 (같은 낱말의 결정이 할 일을 앞서지 않게)
+    embed_topic: str = "all"     # (색인) 임베딩 머리말의 회의 주제: "all" 모든 단위, "notodo" 할 일만 빼고, "talk" 발언만, "none" 안 붙임
+    reason_top: bool = False     # 이유 질문이면 이유 발언을 결정 바로 앞이 아니라 결과 맨 위에 둔다
+                                 # (이유 질문에서는 결정에 가산이 없어 결정 자체가 6~9위라, 그 앞에 둬도 5위 안에 못 든다. v4 final)
 
 
 @dataclass
@@ -264,7 +270,8 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
             if q.want_reason and f.kind == TALK:
                 f.score += cfg.kind_bonus
                 f.why.append("이유")
-            record = f.kind == DECISION or (f.kind == TODO and (cfg.record_todo or q.want_todo)) or (cfg.topic_record and f.kind == TOPIC)
+            record = ((f.kind == DECISION and not (cfg.todo_record_only and q.want_todo))
+                      or (f.kind == TODO and (cfg.record_todo or q.want_todo)) or (cfg.topic_record and f.kind == TOPIC))
             if not (q.want_reason or q.want_status) and record:
                 f.score += cfg.record_bonus
                 f.why.append("기록")
@@ -279,9 +286,16 @@ def search(conn, emb, workspace_id: int, meeting_ids: list[int], question: str, 
             _put_before(found, found[tid], rep, 0, f"보고:{status}")
     if cfg.reasons and q.want_reason:
         decs = sorted((f for f in found.values() if f.kind == DECISION), key=lambda f: -f.score)[:cfg.reasons]
+        top = max((f.score for f in found.values()), default=0.0)
+        rank = {f.id: i for i, f in enumerate(decs)}
         for did, reps in _linked(conn, workspace_id, "reason", [f.id for f in decs]).items():
             for i, (_, rep) in enumerate(reps[:3]):
-                _put_before(found, found[did], rep, i, "이유")
+                if cfg.reason_top:                     # 점수가 높은 결정의 이유일수록, 한 결정 안에서는 앞 이유일수록 위
+                    rep = found.setdefault(rep.id, rep)
+                    rep.score = max(rep.score, top + 1e-3 * (len(decs) - rank[did]) - 1e-4 * i)
+                    rep.why.append("이유↑")
+                else:
+                    _put_before(found, found[did], rep, i, "이유")
     if cfg.supersede and not past:
         olds = sorted((f for f in found.values() if f.kind in (DECISION, TODO)), key=lambda f: -f.score)[:k]
         newer = _linked(conn, workspace_id, "supersede", [f.id for f in olds])

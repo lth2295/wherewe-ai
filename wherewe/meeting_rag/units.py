@@ -71,8 +71,17 @@ def topic_of(minutes: dict) -> str:
     return ""
 
 
-def minutes_units(minutes: dict, day: date, topic: str) -> list[Unit]:
-    head = f"{kdate(day)} {topic} 회의".replace("  ", " ")
+def _head(day: date, topic: str, with_topic: bool) -> str:
+    return (f"{kdate(day)} {topic} 회의" if with_topic else f"{kdate(day)} 회의").replace("  ", " ")
+
+
+def minutes_units(minutes: dict, day: date, topic: str, todo_meta: bool = True, with_topic: bool = True,
+                  todo_topic: bool = True) -> list[Unit]:
+    """todo_meta: 할 일 임베딩 글에 "담당 …, 기한 …"을 붙인다.
+    with_topic: 임베딩 글 머리말에 회의 주제를 붙인다. 붙이면 주제 낱말이 그 회의의 모든 단위에 들어가서, 질문이 주제 낱말을 쓰면
+    그 회의 단위가 통째로 올라온다 (v4 final, "설문 결과 정리는 누가 언제까지"가 주제 "설문 결과와 버디 운영" 회의의 할 일들에 밀려 9위)."""
+    head = _head(day, topic, with_topic)
+    thead = _head(day, topic, with_topic and todo_topic)   # 할 일 머리말 (todo_topic=False 면 주제를 뺀다)
     units, todos = [], {}
     for sec in minutes.get("sections", []):
         title = sec.get("title", "")
@@ -88,7 +97,7 @@ def minutes_units(minutes: dict, day: date, topic: str) -> list[Unit]:
                 due = _date(_value(due_raw) if due_raw else None)
                 u = Unit(TODO, "", "", owner=owner, due=due, source={"lines": [[title, i]]})
                 u.text = f"[{kdate(day)} 회의] 할 일: {what} (담당 {owner or '미정'}, 기한 {kdate(due) if due else '미정'})"
-                u.embed_text = f"{head} 할 일: {what}. 담당 {owner or '미정'}, 기한 {kdate(due) if due else '미정'}"
+                u.embed_text = f"{thead} 할 일: {what}" + (f". 담당 {owner or '미정'}, 기한 {kdate(due) if due else '미정'}" if todo_meta else "")
                 todos[what.strip()] = u
                 units.append(u)
             elif title == "미완료 안건":
@@ -100,7 +109,7 @@ def minutes_units(minutes: dict, day: date, topic: str) -> list[Unit]:
                     u.text += " · 미완료"
                     u.embed_text += " · 미완료"
                 else:                                   # 할 일에 없는 미완료 줄은 그대로 할 일 단위로 둔다
-                    units.append(Unit(TODO, f"[{kdate(day)} 회의] 미완료: {line}", f"{head} 미완료: {line}",
+                    units.append(Unit(TODO, f"[{kdate(day)} 회의] 미완료: {line}", f"{thead} 미완료: {line}",
                                       is_open=True, source={"lines": [[title, i]]}))
     return units
 
@@ -112,11 +121,11 @@ def _core_len(text: str) -> int:
 CTX_BEFORE, CTX_AFTER = 2, 1   # 발언을 임베딩할 때 붙이는 앞뒤 발언 수 (맞장구는 세지 않는다)
 
 
-def talk_units(utterances: list[dict], day: date, topic: str) -> list[Unit]:
+def talk_units(utterances: list[dict], day: date, topic: str, with_topic: bool = True) -> list[Unit]:
     """utterances: [{"id", "speaker", "text"}] 회의 순서대로.
     "그럼 그건 민지님이 한 걸로 해요" 같은 발언은 혼자서는 무엇에 대한 말인지 모른다. 그래서 앞 2줄·뒤 1줄을
     임베딩 글에만 붙인다. source.pos 는 회의 안 순번이라, 검색에서 붙어 있는 발언을 합칠 때 쓴다."""
-    head = f"{kdate(day)} {topic} 회의".replace("  ", " ")
+    head = _head(day, topic, with_topic)
     real = [(i, u) for i, u in enumerate(utterances) if _core_len(u["text"]) >= MIN_TALK_CHARS]
     units = []
     for j, (pos, u) in enumerate(real):
@@ -137,6 +146,9 @@ def topic_units(topics, day: date, topic: str) -> list[Unit]:
             for t in topics]
 
 
-def meeting_units(minutes: dict | None, utterances: list[dict], day: date, topic: str | None = None) -> list[Unit]:
+def meeting_units(minutes: dict | None, utterances: list[dict], day: date, topic: str | None = None,
+                  todo_meta: bool = True, embed_topic: str = "all") -> list[Unit]:
+    """embed_topic: 임베딩 글 머리말의 회의 주제를 "all" 모든 단위에, "notodo" 할 일만 빼고, "talk" 발언 단위에만, "none" 어디에도 붙이지 않음"""
     topic = topic if topic is not None else (topic_of(minutes) if minutes else "")
-    return (minutes_units(minutes, day, topic) if minutes else []) + talk_units(utterances, day, topic)
+    return ((minutes_units(minutes, day, topic, todo_meta, embed_topic in ("all", "notodo"), embed_topic != "notodo") if minutes else [])
+            + talk_units(utterances, day, topic, embed_topic != "none"))

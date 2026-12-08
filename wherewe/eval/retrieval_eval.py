@@ -22,7 +22,8 @@ SERIES = {"A": ["A1", "A2", "A3", "A4", "A5", "A6"], "B": ["B1", "B2", "B3", "B4
 for _s in ("C", "D"):                                 # C: v3 최종용, D: v4 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
     if (SYN / f"{_s}1.labels.json").exists():
         SERIES[_s] = sorted(p.name.split(".")[0] for p in SYN.glob(f"{_s}*.labels.json"))
-QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json"}
+QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json",
+                 "v5": "questions_retrieval_v5.json"}
 WS = 1
 KMAX = 10
 
@@ -205,7 +206,7 @@ class OwnRetriever:
                 mid, day = mins["meetingId"], datetime.fromisoformat(mins["meetingStartAt"]).date()
                 self.meetings.setdefault(s, []).append(mid)
                 self.maps[mid] = mp["lines"]
-                units = meeting_units(mins, utts, day)
+                units = meeting_units(mins, utts, day, todo_meta=self.cfg.todo_meta, embed_topic=self.cfg.embed_topic)
                 reasons = []
                 if self.cfg.topics or self.cfg.reasons:
                     from wherewe.meeting_rag.units import topic_of
@@ -277,6 +278,9 @@ class OwnRetriever:
         return [Hit(self._refs(f), f.text, f.score, {"kind": f.kind, "why": f.why}) for f in found]
 
 
+V4 = dict(rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True)
+
+
 def _own(name, rewrite=False, **kw):
     return type(f"Own_{name}".replace("-", "_"), (OwnRetriever,), {"name": name, "cfg_kwargs": kw, "rewrite": rewrite})
 
@@ -316,6 +320,17 @@ RETRIEVERS = {
                        supersede=True),                                                                         # + 바뀐 결정 잇기
     "own-v4": _own("own-v4", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
                    record_todo=False, supersede=True),                                                          # v4 본 설정
+    # ── v5 (개발용 = v2 + v3 + v4 질문 전체). own-v4 에 하나씩 더한다 ──
+    "own-v5-meta": _own("own-v5-meta", **V4, todo_meta=False),                                   # + 할 일 임베딩 글에서 담당·기한 빼기
+    "own-v5-tr": _own("own-v5-tr", **V4, todo_record_only=True),                                  # + 할 일 질문이면 기록 가산은 할 일에만
+    "own-v5-r3": _own("own-v5-r3", **{**V4, "reasons": 3}),                                       # + 이유를 붙일 결정 3개
+    "own-v5-r5": _own("own-v5-r5", **{**V4, "reasons": 5}),                                       # + 이유를 붙일 결정 5개
+    "own-v5-tp-talk": _own("own-v5-tp-talk", **V4, embed_topic="talk"),                          # + 회의 주제 머리말은 발언에만
+    "own-v5-tp-none": _own("own-v5-tp-none", **V4, embed_topic="none"),                          # + 회의 주제 머리말 안 붙임
+    "own-v5-rtop": _own("own-v5-rtop", **V4, reason_top=True),                                    # + 이유 발언을 맨 위에 (결정 2개)
+    "own-v5-tp-notodo": _own("own-v5-tp-notodo", **V4, embed_topic="notodo"),                    # + 회의 주제 머리말을 할 일에서만 뺌
+    "own-v5-rt-nt": _own("own-v5-rt-nt", **V4, reason_top=True, embed_topic="notodo"),           # 이유 맨 위 + 할 일 머리말 주제 뺌
+    "own-v5-rtop1": _own("own-v5-rtop1", **{**V4, "reasons": 1}, reason_top=True),               # + 이유 발언을 맨 위에 (결정 1개)
 }
 
 
