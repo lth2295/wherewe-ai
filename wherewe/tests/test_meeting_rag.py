@@ -3,10 +3,12 @@ import pathlib, sys
 from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from wherewe.meeting_rag.index import Found, _merge_talk         # noqa: E402
+from wherewe.meeting_rag.index import Found, _dedupe, _merge_talk, _mix, _put_before, _todo_key   # noqa: E402
+from wherewe.meeting_rag.links import Topic                                # noqa: E402
+from wherewe.meeting_rag.links import DecisionLinker, ReportLinker, MeetingReader      # noqa: E402
 from wherewe.meeting_rag.query import parse                     # noqa: E402
-from wherewe.meeting_rag.rewrite import clean                   # noqa: E402
-from wherewe.meeting_rag.units import meeting_units, topic_of   # noqa: E402
+from wherewe.meeting_rag.rewrite import QueryReader, clean, parse_read, read3_input   # noqa: E402
+from wherewe.meeting_rag.units import meeting_units, topic_of, topic_units   # noqa: E402
 
 MINUTES = {"sections": [
     {"title": "회의 개요", "content": "- 주제: 첫 화면과 디자인 기준\n- 일시: 2026-10-23"},
@@ -45,6 +47,16 @@ assert "10월 23일 첫 화면과 디자인 기준 회의" in talks[0].embed_tex
 
 assert meeting_units(None, UTTS, D, topic="") and all(u.kind == "talk" for u in meeting_units(None, UTTS, D, topic=""))
 
+# v5: 임베딩 머리말의 회의 주제를 어디에 붙일지, 할 일의 담당·기한 틀
+T = "첫 화면과 디자인 기준"
+nt = meeting_units(MINUTES, UTTS, D, embed_topic="notodo")
+assert all(T not in u.embed_text for u in nt if u.kind == "todo") and all(T in u.embed_text for u in nt if u.kind != "todo")
+assert all(T not in u.embed_text for u in meeting_units(MINUTES, UTTS, D, embed_topic="none"))
+assert all((T in u.embed_text) == (u.kind == "talk") for u in meeting_units(MINUTES, UTTS, D, embed_topic="talk"))
+assert [u.text for u in nt] == [u.text for u in us], "돌려주는 글은 그대로"
+assert all(", 기한" not in u.embed_text for u in meeting_units(MINUTES, UTTS, D, todo_meta=False)), "담당·기한 틀을 뺌"
+assert sum(", 기한" in u.embed_text for u in us) == 3
+
 p = parse("첫 회의에서 나눠 맡은 일 전부 알려줘")
 assert p.meeting_ordinal == 1 and p.want_todo and p.want_all and not p.month_day
 assert parse("처음 버전 범위에 뭐가 들어가?").meeting_ordinal is None, "'처음' 만으로는 회의 순서가 아님"
@@ -73,4 +85,99 @@ assert [len(f.source["utterances"]) for f in r] == [2, 1], "상한을 넘으면 
 assert clean("1. 10월 16일까지 할 일은?\n2) 기한이 10월 16일인 일\n- 셋째") == ["10월 16일까지 할 일은?", "기한이 10월 16일인 일"]
 assert clean("10월 16일까지 할 일") == ["10월 16일까지 할 일"], "줄 앞 번호만 지우고 '10월'은 남김"
 
-print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리)")
+# ── v3 ──
+EMPTY = {"sections": [{"title": "결정 사항", "content": "- 회원가입은 첫 화면에 둔다"},
+                      {"title": "할 일", "content": "해당 내용 없음"},
+                      {"title": "미완료 안건", "content": "- 해당 내용 없음"}]}
+us = meeting_units(EMPTY, [], D, "주제")
+assert [u.kind for u in us] == ["decision"], "빈 섹션 표시 줄은 단위가 아님 (v2 final 버그)"
+
+p = parse("아직 담당자 없이 남아 있는 일이 있어?")
+assert p.want_no_owner and p.want_todo and p.has_filter
+assert parse("기한이 안 정해진 일 있어?").want_no_due
+assert not parse("누가 담당이야?").want_no_owner
+
+tu = topic_units([Topic("앱 이름", "후보만 나오고 나중에 정하기로 했다.", ["A1-u066", "A1-u067"])], D, "첫 회의")
+assert tu[0].kind == "topic" and tu[0].text.startswith("[10월 23일 회의] 논의(미결): 앱 이름")
+assert tu[0].source == {"utterances": ["A1-u066", "A1-u067"]}
+
+
+class FakeLLM:
+    name = "fake"
+
+    def __init__(self, text):
+        self.text, self.n = text, 0
+
+    def generate(self, system, user, timeout):
+        self.n += 1
+        return type("R", (), {"text": self.text, "input_tokens": 10, "output_tokens": 5})()
+
+
+import tempfile, os                                                           # noqa: E402
+U = [{"id": "A2-u001", "speaker": "민지", "text": "질문지 초안 써 왔어요."}, {"id": "A2-u002", "speaker": "태화", "text": "좋아요."}]
+with tempfile.TemporaryDirectory() as tmp:
+    llm = FakeLLM('설명 {"links": [{"todo": "t1", "utterances": ["u1", "u9"], "status": "done"},'
+                  ' {"todo": "t7", "utterances": ["u1"], "status": "done"}, {"todo": "t1", "utterances": ["u2"], "status": "끝"}]}')
+    lk = ReportLinker(llm, 5, os.path.join(tmp, "c.json"))
+    out = lk([("101", "인터뷰 질문지 정리 (담당 미정, 기한 미정) (10월 2일 회의)")], U)
+    assert [(x.src, x.utterances, x.status) for x in out] == [("101", ["A2-u001"], "done")], "없는 번호·모르는 상태는 버림"
+    lk([("101", "인터뷰 질문지 정리 (담당 미정, 기한 미정) (10월 2일 회의)")], U)
+    assert llm.n == 1, "같은 입력은 캐시"
+    assert ReportLinker(FakeLLM("{깨진"), 5, os.path.join(tmp, "d.json"))([("1", "x")], U) == []
+    rd = MeetingReader(FakeLLM('{"reasons": [{"decision": "d1", "utterances": ["u1"]}, {"decision": "d5", "utterances": ["u1"]}],'
+                               ' "topics": [{"title": "앱 이름", "summary": "나중에", "utterances": ["u2"]}, {"title": "", "utterances": ["u1"]}]}'),
+                       5, os.path.join(tmp, "e.json"))
+    reasons, topics = rd([("0", "회원가입은 첫 화면에 둔다")], U)
+    assert [(x.src, x.utterances) for x in reasons] == [("0", ["A2-u001"])] and [t.title for t in topics] == ["앱 이름"]
+
+
+def unit(i, kind, score):
+    return Found(i, 1, D, kind, f"{kind}{i}", None, None, None, {}, score, score, [])
+
+
+r = _mix([unit(1, "decision", .9), unit(2, "decision", .88), unit(3, "todo", .87), unit(4, "decision", .86),
+          unit(5, "decision", .85), unit(6, "talk", .84), unit(7, "talk", .5)], 1, .1)
+assert [f.id for f in r[:5]] == [1, 2, 3, 4, 6] and "섞기" in r[4].why, "모자란 종류를 band 안에서 끌어올림"
+found = {1: unit(1, "todo", .7)}
+_put_before(found, found[1], unit(9, "talk", .2), 0, "보고")
+assert found[9].score > found[1].score and found[9].why == ["보고"], "보고 발언은 할 일 바로 앞"
+
+# ── v4 ──
+r = parse_read('{"type": "progress", "past": false, "rewrites": ["1. 서류 제출 여부", "서류 냈는지"]}')
+assert r.flags == {"todo": False, "status": True, "reason": False, "past": False} and r.rewrites == ["서류 제출 여부", "서류 냈는지"]
+assert parse_read("{깨진").flags is None, "깨진 답이면 규칙으로 읽게 None"
+assert parse_read('{"type": "뭔가", "rewrites": ["a"]}').flags is None and parse_read('{"type": "뭔가", "rewrites": ["a"]}').rewrites == ["a"]
+assert parse_read('{"type": "fact", "past": true}').flags == {"todo": False, "status": False, "reason": False, "past": True}
+with tempfile.TemporaryDirectory() as tmp:
+    llm = FakeLLM('{"type": "todo", "past": false, "rewrites": ["담당자"]}')
+    qr = QueryReader(llm, 5, os.path.join(tmp, "q.json"))
+    assert qr("누가 해?").flags["todo"] and qr("누가 해?").rewrites == ["담당자"] and llm.n == 1, "같은 질문은 캐시"
+    ms = [("11월 3일", "첫 모임"), ("11월 10일", "설문")]
+    llm3 = FakeLLM('{"type": "fact", "past": false, "meeting": 2, "rewrites": ["설문"]}')
+    qr3 = QueryReader(llm3, 5, os.path.join(tmp, "q3.json"))
+    assert qr3("설문 회의에서 뭐 정했어?", ms).meeting == 2 and qr3("설문 회의에서 뭐 정했어?", ms).rewrites == ["설문"] and llm3.n == 1
+    assert qr3("설문 회의에서 뭐 정했어?").meeting is None and llm3.n == 2, "회의 목록이 없으면 qr2 로 따로 캐시"
+    assert read3_input("질문?", [("11월 3일", "첫 모임"), ("11월 10일", "")]) == "회의 목록:\n1. 11월 3일 회의: 첫 모임\n2. 11월 10일 회의: 주제 없음\n\n질문: 질문?"
+    assert parse_read('{"type": "fact", "meeting": 3}', 2).meeting is None, "없는 회의 번호는 버림"
+    assert parse_read('{"type": "fact", "meeting": "1"}', 2).meeting is None and parse_read('{"type": "fact", "meeting": true}', 2).meeting is None
+    assert parse_read('{"type": "fact", "meeting": 1}').meeting is None, "회의 목록 없이 읽으면 번호를 쓰지 않음"
+    sl = DecisionLinker(FakeLLM('{"replaces": [{"new": "d1", "old": "p2"}, {"new": "d1", "old": "p9"}, {"new": "d3", "old": "p1"},'
+                                ' {"new": "d1", "old": "p2"}]}'), 5, os.path.join(tmp, "s.json"))
+    out = sl([("11", "결정: 장소는 공원 (11월 5일 회의)"), ("12", "결정: 셀러 12팀 (11월 5일 회의)")], [("21", "셀러를 24팀까지 받는다")])
+    assert [(x.src, x.utterances) for x in out] == [("21", ["12"])], "없는 번호는 버리고 같은 연결은 한 번"
+    assert sl([], [("21", "x")]) == []
+
+
+def todo(i, text, score):
+    return Found(i, 1, D, "todo", text, None, None, None, {}, score, score, [])
+
+
+a = todo(1, "[11월 12일 회의] 미완료: 예산 자료 구하기: 이어서 진행 중", .9)
+b = todo(2, "[11월 5일 회의] 할 일: 예산 자료 구하기 (담당 재민, 기한 미정) · 미완료", .8)
+assert _todo_key(a) == _todo_key(b) == "예산 자료 구하기"
+r = _dedupe([a, b, unit(3, "decision", .7)])
+assert [f.id for f in r] == [1, 3, 2], "같은 할 일은 한 자리만, 나머지는 뒤로"
+
+print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
+      " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
+      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정, 회의 목록 질문 읽기 검증·캐시)")

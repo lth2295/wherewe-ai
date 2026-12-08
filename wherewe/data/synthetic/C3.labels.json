@@ -1,0 +1,244 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "lth2295(검토·승인)",
+  "confirmed_at": "2026-12-08",
+  "meeting": {
+    "id": "C3",
+    "date": "2026-11-19",
+    "topic": "장소와 참가비 다시 보기"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DC07",
+      "text": "장소를 주민센터 1층 강당으로 바꾼다",
+      "evidence": {
+        "proposal": [
+          "C3-u010"
+        ],
+        "agree": [
+          "C3-u011",
+          "C3-u012"
+        ],
+        "confirm": [
+          "C3-u013"
+        ]
+      },
+      "note": "DC02와 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DC08",
+      "text": "참가비를 없애고 보증금 만 원을 받았다가 당일 돌려준다",
+      "evidence": {
+        "proposal": [
+          "C3-u020"
+        ],
+        "confirm": [
+          "C3-u021"
+        ],
+        "agree": [
+          "C3-u022"
+        ]
+      },
+      "note": "DC04와 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DC09",
+      "text": "천막은 빌리지 않는다",
+      "evidence": {
+        "proposal": [
+          "C3-u017"
+        ],
+        "confirm": [
+          "C3-u017"
+        ],
+        "agree": [
+          "C3-u018"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TC10",
+      "text": "주민센터 강당 대관 신청",
+      "owner": "현우",
+      "due": "2026-11-20",
+      "evidence": [
+        "C3-u026",
+        "C3-u027"
+      ]
+    },
+    {
+      "id": "TC11",
+      "text": "셀러들에게 장소 변경 안내",
+      "owner": "다은",
+      "due": null,
+      "evidence": [
+        "C3-u028",
+        "C3-u030"
+      ]
+    },
+    {
+      "id": "TC12",
+      "text": "홍보 포스터 만들기",
+      "owner": "재민",
+      "due": "2026-11-27",
+      "evidence": [
+        "C3-u031"
+      ]
+    },
+    {
+      "id": "TC13",
+      "text": "보증금 받을 계좌 만들기",
+      "owner": null,
+      "due": "2026-11-23",
+      "evidence": [
+        "C3-u032",
+        "C3-u034"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TC03",
+      "resolution": "done",
+      "evidence": [
+        "C3-u005"
+      ]
+    },
+    {
+      "item": "TC05",
+      "resolution": "cancelled(장소 변경)",
+      "evidence": [
+        "C3-u006",
+        "C3-u013",
+        "C3-u014"
+      ]
+    },
+    {
+      "item": "TC06",
+      "resolution": "done",
+      "evidence": [
+        "C3-u002"
+      ]
+    },
+    {
+      "item": "TC07",
+      "resolution": "done",
+      "evidence": [
+        "C3-u003"
+      ]
+    },
+    {
+      "item": "TC08",
+      "resolution": "ongoing(이어서)",
+      "evidence": [
+        "C3-u004"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CC02",
+        "text": "장소를 강당으로 옮기자는 발언",
+        "conflicts_with": "DC02",
+        "utterances": [
+          "C3-u007",
+          "C3-u008",
+          "C3-u009",
+          "C3-u010"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "C3-u007"
+      },
+      {
+        "id": "CC03",
+        "text": "참가비 대신 보증금을 받자는 발언",
+        "conflicts_with": "DC04",
+        "utterances": [
+          "C3-u019",
+          "C3-u020"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "C3-u019"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TC11",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "C3-u030"
+      },
+      {
+        "item": "TC13",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "C3-u034"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "푸드트럭은 아직 정하지 않음",
+      "utterances": [
+        "C3-u023",
+        "C3-u024",
+        "C3-u025"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "C3-u035"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CC02",
+        "refers_to": "DC02",
+        "after": "C3-u007"
+      },
+      {
+        "type": "conflict",
+        "item": "CC03",
+        "refers_to": "DC04",
+        "after": "C3-u019"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TC11",
+        "after": "C3-u030"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TC13",
+        "after": "C3-u034"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02"
+    ]
+  }
+}

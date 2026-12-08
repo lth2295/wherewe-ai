@@ -1,0 +1,184 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "lth2295(검토·승인)",
+  "confirmed_at": "2026-12-08",
+  "meeting": {
+    "id": "E4",
+    "date": "2026-10-26",
+    "topic": "시즌 오픈 전 마무리"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DE12",
+      "text": "크로플은 평일 오후 2시부터 5시까지만 판다",
+      "evidence": {
+        "proposal": [
+          "E4-u007"
+        ],
+        "confirm": [
+          "E4-u008"
+        ],
+        "agree": [
+          "E4-u009"
+        ]
+      }
+    },
+    {
+      "id": "DE13",
+      "text": "겨울 음료 가격은 다시 6천 원으로 돌린다",
+      "evidence": {
+        "proposal": [
+          "E4-u012"
+        ],
+        "confirm": [
+          "E4-u012"
+        ],
+        "agree": [
+          "E4-u013"
+        ]
+      },
+      "note": "DE06과 충돌하는 결정 후보 (DE03 → DE06 → DE13)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DE14",
+      "text": "크리스마스 케이크 예약 판매는 이번에는 하지 않는다",
+      "evidence": {
+        "proposal": [
+          "E4-u016"
+        ],
+        "confirm": [
+          "E4-u016"
+        ],
+        "agree": [
+          "E4-u017"
+        ]
+      },
+      "note": "E2 에서 미결로 남은 주제를 정함"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TE11",
+      "text": "겨울 메뉴판 새로 뽑아 걸기",
+      "owner": "소연",
+      "due": "2026-11-06",
+      "evidence": [
+        "E4-u020",
+        "E4-u021"
+      ]
+    },
+    {
+      "id": "TE12",
+      "text": "크로플 생지 첫 발주",
+      "owner": "가람",
+      "due": "2026-10-29",
+      "evidence": [
+        "E4-u022"
+      ]
+    },
+    {
+      "id": "TE13",
+      "text": "계산대 가격 POP 6천 원으로 바꾸기",
+      "owner": null,
+      "due": "2026-11-22",
+      "evidence": [
+        "E4-u023",
+        "E4-u025"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TE08",
+      "resolution": "done",
+      "evidence": [
+        "E4-u002"
+      ]
+    },
+    {
+      "item": "TE09",
+      "resolution": "done",
+      "evidence": [
+        "E4-u003"
+      ]
+    },
+    {
+      "item": "TE10",
+      "resolution": "done(윤서가 찍음)",
+      "evidence": [
+        "E4-u004"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CE06",
+        "text": "6천 원에 팔아도 남는다는 발언",
+        "conflicts_with": "DE06",
+        "utterances": [
+          "E4-u010",
+          "E4-u011"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "E4-u010"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TE13",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "E4-u025"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NE01",
+      "why": "크리스마스 이벤트는 시즌 시작 뒤 12월 초에 다시. 정하지 않음",
+      "utterances": [
+        "E4-u018",
+        "E4-u019"
+      ]
+    },
+    {
+      "id": "NE06",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "E4-u026"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CE06",
+        "refers_to": "DE06",
+        "after": "E4-u010"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TE13",
+        "after": "E4-u025"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NE01",
+      "NE06"
+    ]
+  }
+}

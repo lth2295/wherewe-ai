@@ -1,0 +1,181 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "lth2295(검토·승인)",
+  "confirmed_at": "2026-12-08",
+  "meeting": {
+    "id": "E1",
+    "date": "2026-10-05",
+    "topic": "겨울 시즌 준비 첫 회의"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DE01",
+      "text": "겨울 메뉴는 12월 1일부터 판다",
+      "evidence": {
+        "proposal": [
+          "E1-u005"
+        ],
+        "confirm": [
+          "E1-u006"
+        ],
+        "agree": [
+          "E1-u007"
+        ]
+      }
+    },
+    {
+      "id": "DE02",
+      "text": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다",
+      "evidence": {
+        "proposal": [
+          "E1-u009"
+        ],
+        "confirm": [
+          "E1-u011"
+        ],
+        "agree": [
+          "E1-u012"
+        ]
+      }
+    },
+    {
+      "id": "DE03",
+      "text": "겨울 음료는 한 잔에 6천 원으로 한다",
+      "evidence": {
+        "proposal": [
+          "E1-u014"
+        ],
+        "confirm": [
+          "E1-u015"
+        ],
+        "agree": [
+          "E1-u016"
+        ]
+      },
+      "note": "DE02 와 같은 주제(겨울 음료)의 결정"
+    },
+    {
+      "id": "DE04",
+      "text": "평일 마감은 밤 10시에서 9시로 당긴다",
+      "evidence": {
+        "proposal": [
+          "E1-u017"
+        ],
+        "confirm": [
+          "E1-u017"
+        ],
+        "agree": [
+          "E1-u018"
+        ]
+      },
+      "note": "이유를 말하지 않고 정한 결정. 이유는 E3 에서 다시 꺼낼 때 나온다"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TE01",
+      "text": "뱅쇼 레시피 시험",
+      "owner": "가람",
+      "due": "2026-10-09",
+      "evidence": [
+        "E1-u022",
+        "E1-u023"
+      ]
+    },
+    {
+      "id": "TE02",
+      "text": "유자청 거래처 알아보기",
+      "owner": "윤서",
+      "due": null,
+      "evidence": [
+        "E1-u024",
+        "E1-u026"
+      ]
+    },
+    {
+      "id": "TE03",
+      "text": "영업시간 변경 안내문 붙이기",
+      "owner": "소연",
+      "due": "2026-10-10",
+      "evidence": [
+        "E1-u027"
+      ]
+    },
+    {
+      "id": "TE04",
+      "text": "겨울용 컵홀더·포장재 주문",
+      "owner": null,
+      "due": "2026-10-16",
+      "evidence": [
+        "E1-u028",
+        "E1-u030"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TE02",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "E1-u026"
+      },
+      {
+        "item": "TE04",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "E1-u030"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NE01",
+      "why": "크리스마스 이벤트는 더 보고 정함. 정하지 않음",
+      "utterances": [
+        "E1-u019",
+        "E1-u020",
+        "E1-u021"
+      ]
+    },
+    {
+      "id": "NE02",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "E1-u031"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TE02",
+        "after": "E1-u026"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TE04",
+        "after": "E1-u030"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NE01",
+      "NE02"
+    ]
+  }
+}
