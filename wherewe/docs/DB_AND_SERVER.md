@@ -59,7 +59,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 ## API
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
-- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`
+- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`, 회의 준비의 앞 회의 할 일 `GET /wherewe/previous-todos?series=`(회의 만들 때 `carryOver: {meetingId, done}` 로 [끝남] 고른 것을 보냄 → ② 는 그 할 일을 빼고 받음, 0009), 확인 목록 한 줄 확인 표시 `PUT .../review-items/{itemId}` (`checked`, `resolution`)
 - 발언 읽기: `GET /wherewe/meetings/{id}/utterances?after=0` (줄 번호 순 최대 2000줄, 더 있으면 `more: true`)
 - 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
   - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.

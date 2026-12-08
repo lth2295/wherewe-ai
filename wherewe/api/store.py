@@ -6,7 +6,8 @@ from psycopg.types.json import Jsonb
 from ..agents.tools import decision_echo
 
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
-MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at"
+MEETING_COLS = ("id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at, "
+                "carry_over AS \"carryOver\"")
 MINUTES_COLS = ("status, template_name AS \"templateName\", doc, version, updated_at AS \"updatedAt\", "
                 "confirmed_at AS \"confirmedAt\", rag_status AS \"ragStatus\", rag_error AS \"ragError\"")
 
@@ -23,10 +24,12 @@ def _one(conn, sql, params=()):
 
 
 # ---- 회의·발언 ----
-def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None):
-    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas) "
-                      f"VALUES (%s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
-                (workspace_id, series, title, meeting_date, host, Jsonb(agendas or [])))
+def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None, carry_over=None):
+    """carry_over: 회의 준비에서 고른 앞 회의 할 일 {"meetingId", "done": [할 일 글]} (없으면 None = 전부 이어서)."""
+    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas, carry_over) "
+                      f"VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
+                (workspace_id, series, title, meeting_date, host, Jsonb(agendas or []),
+                 Jsonb(carry_over) if carry_over is not None else None))
 
 
 def get_meeting(conn, meeting_id):
@@ -141,6 +144,20 @@ def earlier_minutes(conn, meeting_id):
                 (m["workspace_id"], m["series"], *_earlier_args(m)))
 
 
+_PREV_SQL = ("SELECT w.id, w.title, b.payload, n.doc FROM wherewe_meetings w "
+             "LEFT JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
+             "LEFT JOIN wherewe_minutes n ON n.meeting_id = w.id AND n.status = 'confirmed' "
+             "WHERE w.workspace_id = %s AND w.series = %s AND (b.meeting_id IS NOT NULL OR n.meeting_id IS NOT NULL)")
+
+
+def _todos_of(prev):
+    if prev is None:
+        return None
+    if prev["doc"] is not None:
+        return {"meetingId": prev["id"], "title": prev["title"], "source": "minutes", "todos": minutes_todos(prev["doc"])}
+    return {"meetingId": prev["id"], "title": prev["title"], "source": "board", "todos": board_todos(prev["payload"])}
+
+
 def previous_todos(conn, meeting_id):
     """바로 앞 회의(같은 작업공간·같은 모임, earlier_minutes 와 같은 앞뒤 규칙)의 할 일. 확정 회의록이나 안건 보드가 있는 회의만 본다.
     그 회의에 확정 회의록이 있으면 회의록의 할 일(사람이 고친 담당·기한 포함)을, 없으면 마지막 안건 보드의 할 일을 쓴다.
@@ -149,17 +166,28 @@ def previous_todos(conn, meeting_id):
     m = get_meeting(conn, meeting_id)
     if m is None or not m["series"]:
         return None
-    prev = _one(conn, "SELECT w.id, w.title, b.payload, n.doc FROM wherewe_meetings w "
-                      "LEFT JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
-                      "LEFT JOIN wherewe_minutes n ON n.meeting_id = w.id AND n.status = 'confirmed' "
-                      "WHERE w.workspace_id = %s AND w.series = %s AND (b.meeting_id IS NOT NULL OR n.meeting_id IS NOT NULL) AND "
-                      + _EARLIER + " ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
-                (m["workspace_id"], m["series"], *_earlier_args(m)))
+    return _todos_of(_one(conn, _PREV_SQL + " AND " + _EARLIER + " ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
+                          (m["workspace_id"], m["series"], *_earlier_args(m))))
+
+
+def latest_series_todos(conn, series, workspace_id=1):
+    """회의를 만들기 전(회의 준비 A4)에 보여 줄 앞 회의 할 일: 그 모임에서 가장 나중 회의 (previous_todos 와 같은 고르기·같은 모양).
+    새 회의는 오늘 날짜에 가장 나중에 만들어지므로, 만든 뒤 previous_todos 가 고르는 회의와 같다."""
+    if not series:
+        return None
+    return _todos_of(_one(conn, _PREV_SQL + " ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1", (workspace_id, series)))
+
+
+def carry_todos(conn, meeting_id):
+    """② 에 넘길 앞 회의 할 일. 회의 준비에서 [끝남]으로 고른 할 일은 뺀다 (skipped 에 개수).
+    고른 뒤 앞 회의가 바뀌었으면(그사이 다른 회의가 끼었으면) 고른 것을 쓰지 않고 전부 넘긴다."""
+    prev = previous_todos(conn, meeting_id)
     if prev is None:
         return None
-    if prev["doc"] is not None:
-        return {"meetingId": prev["id"], "title": prev["title"], "source": "minutes", "todos": minutes_todos(prev["doc"])}
-    return {"meetingId": prev["id"], "title": prev["title"], "source": "board", "todos": board_todos(prev["payload"])}
+    carry = (get_meeting(conn, meeting_id) or {}).get("carryOver") or {}
+    done = set(carry.get("done") or []) if carry.get("meetingId") == prev["meetingId"] else set()
+    todos = [t for t in prev["todos"] if t not in done]
+    return {**prev, "todos": todos, "skipped": len(prev["todos"]) - len(todos)}
 
 
 def _with_owner_due(task, owner, due):
@@ -351,8 +379,15 @@ def replace_review(conn, meeting_id, run_id, items):
 
 
 def list_review(conn, meeting_id):
-    return _all(conn, "SELECT id, run_id AS \"runId\", kind, target, why, evidence_seqs AS \"evidenceSeqs\" "
+    return _all(conn, "SELECT id, run_id AS \"runId\", kind, target, why, evidence_seqs AS \"evidenceSeqs\", checked, resolution "
                       "FROM wherewe_review_items WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+def check_review(conn, meeting_id, item_id, checked, resolution=None):
+    """확인 목록 한 줄에 사람이 확인했다는 표시를 한다 (끄면 resolution 도 지운다). 없는 항목이면 None."""
+    return _one(conn, "UPDATE wherewe_review_items SET checked = %s, resolution = %s, checked_at = CASE WHEN %s THEN now() END "
+                      "WHERE meeting_id = %s AND id = %s RETURNING id, kind, target, why, evidence_seqs AS \"evidenceSeqs\", checked, resolution",
+                (checked, resolution if checked else None, checked, meeting_id, item_id))
 
 
 # ---- 세 칸 답변 ----

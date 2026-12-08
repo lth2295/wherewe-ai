@@ -191,12 +191,28 @@ export function HostRoom({ m }: { m: Meeting }) {
             <p>안건은 지금 표시한 대로 저장돼요 · 완료 {doneCount}개, 미완료 {m.agendas.length - doneCount}개</p>
             <p>끝나면 바로 회의록 작성으로 넘어가요. AI가 정리한 결정은 거기서 최종 확인해요</p>
           </div>
+          <WrapupChecks m={m} />
           <div className="row" style={{ gap: 8, justifyContent: 'flex-end' }}>
             <button className="btn" onClick={() => setEnding(false)}>취소</button>
             <button className="btn primary" style={{ padding: '0 18px' }} onClick={() => { speech.stop(); endMeeting(m.id) }}>마무리하고 종료</button>
           </div>
         </Modal>
       )}
+    </div>
+  )
+}
+
+// A6 마무리 전에 챙길 것. 마무리를 막지 않는다. 담당·기한은 지금 보드 기준, 이어서 볼 일은 회의 준비에서 [이어서]로 둔 것
+function WrapupChecks({ m }: { m: Meeting }) {
+  const blank = m.live.todos.filter((t) => !t.owner || !t.due).length
+  const carry = m.carry ? m.carry.todos.length - m.carry.done.length : 0
+  if (!blank && !carry) return null
+  return (
+    <div className="panel col" style={{ gap: 6, borderColor: 'var(--accent)' }} aria-label="회의록에서 확인할 것">
+      <p style={{ fontWeight: 700 }}>회의록에서 확인할 것 · {blank + carry}개</p>
+      {blank > 0 && <p className="small">· 담당이나 기한이 없는 할 일 {blank}개</p>}
+      {carry > 0 && <p className="small">· 지난 회의에서 이어서 볼 일 {carry}개 (오늘 어떻게 됐는지는 마무리 뒤 AI가 확인해요)</p>}
+      <p className="small muted">마무리한 뒤 회의록 작성에서 하나씩 확인해요. 지금 마무리해도 돼요</p>
     </div>
   )
 }

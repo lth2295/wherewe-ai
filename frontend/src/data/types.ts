@@ -99,6 +99,7 @@ export interface Meeting {
   input?: InputMode // 없으면 script (예전에 만든 회의)
   server?: ServerLink // 서버로 진행하는 회의만 있다
   review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
+  carry?: CarryOver // 앞 회의 할 일 고르기 (서버 회의, 같은 모임에 앞 회의가 있을 때만)
 }
 
 // 서버와 어디까지 주고받았는지. 탭끼리 나눠 쓰도록 회의 안에 둔다.
@@ -124,9 +125,20 @@ export type RagStatus = 'sent' | 'ready' | 'failed' | 'not_sent'
 
 export interface ReviewNote {
   id: number
+  kind: string // conflict | open_todo | carry_over | held | citation | weak (② 가 정한 종류)
   target: string
   why: string
   evidenceSeqs: number[]
+  checked?: boolean // 사람이 확인함 (서버에 남는다)
+  resolution?: string | null // 고른 버튼 이름 (예: 바뀐 결정이에요)
+}
+
+// 회의 준비(A4)에서 본 앞 회의 할 일과 [끝남]으로 고른 것. 나머지는 [이어서] (② 가 오늘 어떻게 됐는지 본다)
+export interface CarryOver {
+  meetingId: number // 서버의 앞 회의 번호
+  title: string
+  todos: string[]
+  done: string[]
 }
 
 export interface Template {

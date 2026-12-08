@@ -35,12 +35,13 @@ cd frontend && npm run dev
 
 | 화면에서 | 서버로 |
 |---|---|
-| 회의 시작 | `POST /wherewe/meetings` (회의 만들기, 진행자·안건 포함) → 팀 서버에 시작 알림·안건 목록 |
+| 회의 준비 "지난 회의에서 안 끝난 일" | 모임 이름을 쓰면 `GET /wherewe/previous-todos?series=` (0.4초 기다렸다 읽음). [끝남]/[이어서] 고른 것은 회의 만들 때 `carryOver` 로 같이 보낸다 |
+| 회의 시작 | `POST /wherewe/meetings` (회의 만들기, 진행자·안건·`carryOver` 포함) → 팀 서버에 시작 알림·안건 목록 |
 | 발언 한 줄 (입력·음성·대본) | `POST .../utterances` (발언 저장) + 팀 서버 줄 묶음 (한 줄 = 묶음 하나, 실제 회의는 시작부터 잰 시각을 같이 보냄) |
 | 결정·할 일·요약·지금 안건 | 안건 보드 `GET .../board` 를 2.5초마다 읽어 바꾼다 |
 | 먼저 알려드려요 | ① 알림 `GET .../alerts` |
 | 회의 마무리 | 팀 서버에 종료 알림 → 팀 대기열이 빌 때까지 기다린 뒤 초안을 만든다 (최대 90초) |
-| 회의록 작성 위 "확인해 볼 곳" | ② 확인 목록 `GET .../review-items` (종료 뒤 3분 동안 읽는다) |
+| 회의록 작성 위 "확인이 필요해요" | ② 확인 목록 `GET .../review-items`. 정리 중에 읽고, 회의록 작성을 열 때와 ② 가 도는 동안(`GET .../runs`) 4초마다 다시 읽는다 (최대 3분). 종류별 버튼으로 확인하면 `PUT .../review-items/{itemId}` (`checked`, `resolution`) |
 | AI가 한 일 보기 (회의록 작성·열람의 버튼, `/meetings/:id/ai-log`) | 회의별 실행 목록 `GET .../runs` → 마지막 ② 실행의 도구 호출 `GET /wherewe/runs/{id}`, ① 판단 기록 `GET .../assistant-decisions`. 열 때와 "다시 읽기"를 누를 때만 읽는다 |
 | 더 물어보기 | `POST /wherewe/ask` → `GET /wherewe/answers/{id}` |
 | 회의록 초안·고치기·확정 | `PUT .../minutes` (고친 뒤 0.8초 기다렸다 올림, 확정은 바로). 화면 위에 "서버에 저장됨 / 저장하는 중 / 오류"가 보인다 |
@@ -64,7 +65,7 @@ cd frontend && npm run dev
 | A5·A6 진행자 회의·마무리 확인 | `pages/HostRoom.tsx` |
 | B3~B6 참석자 대기·회의·더 물어보기·종료 | `pages/GuestRoom.tsx` |
 | A7 초안 만드는 중 | `pages/Drafting.tsx` |
-| A8~A10 회의록 작성·전체 발언·확정 | `pages/MinutesEdit.tsx`, `components/MinutesDoc.tsx`, `components/Transcript.tsx` |
+| A8~A10 회의록 작성·전체 발언·확정 | `pages/MinutesEdit.tsx`, `components/MinutesDoc.tsx`, `components/Transcript.tsx`, `components/ReviewList.tsx` (확인 목록) |
 | A12·B8 회의록 열람 | `pages/MinutesView.tsx` |
 | C2~C5 공용 보드 | `pages/Board.tsx` |
 | D3~D7 회의록 양식 | `pages/Templates.tsx` |
