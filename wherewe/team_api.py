@@ -7,6 +7,7 @@ LLM·검색·저장은 반드시 여기를 거친다 (2026-12 팀 변경에서 �
   LLM    shared.llm.make_llm(env, "RAG_LLM")  → (LLM, timeout_s). 모델은 RAG_LLM_PROVIDER / RAG_LLM_MODEL
   검색   rag.search.search                    → 문서는 (sourceType, docId) 짝. 회의록은 "minutes"
   저장   rag.store.register / store
+  접수   rag.jobs.submit                      → 팀 작업자가 조각·임베딩 뒤 callbackUrl 로 결과를 알린다 (확정 회의록 넣기)
 """
 import os
 
@@ -42,3 +43,27 @@ def store_minutes(conn, doc_id, version, workspace_id, title, chunks, vectors, e
     from rag.store import DocumentMeta, register, store
     register(conn, DocumentMeta(doc_id, version, workspace_id, MINUTES, title))
     return store(conn, MINUTES, doc_id, version, chunks, vectors, embed_model)
+
+
+def check_minutes(minutes):
+    """팀 확정 회의록 형식(formatVersion 1.0) 검사. 틀리면 팀 IngestError."""
+    from rag.loaders.minutes import check_format
+    return check_format(minutes)
+
+
+def submit_minutes(doc_id, version, workspace_id, title, minutes, callback_url, conn=None):
+    """확정 회의록 하나를 팀 RAG 접수 대기열에 넣는다 (팀 POST /internal/rag/documents 와 같은 일).
+    팀 작업자가 처리한 뒤 callback_url 로 {docId, docVersion, status: ready|failed, errorCode, chunkCount} 를 보낸다.
+    돌려주는 값: "accepted" | "ignored" (이미 더 높은 버전이 있음). 콜백 주소 허용 목록은 팀 설정 RAG_CALLBACK_ALLOWED_HOSTS."""
+    from rag.jobs import IngestRequest, submit
+    from rag.loaders.minutes import check_format, meeting_time
+    from rag.store import DocumentMeta
+    from shared.callback import allowed_hosts_from_env
+    check_format(minutes)
+    doc = DocumentMeta(doc_id, str(version), workspace_id, MINUTES, title, meeting_started_at=meeting_time(minutes))
+    req = IngestRequest(doc, callback_url, minutes=minutes)
+    allowed = allowed_hosts_from_env(os.environ, "RAG_CALLBACK_ALLOWED_HOSTS")
+    if conn is not None:
+        return "ignored" if submit(conn, req, allowed).ignored else "accepted"
+    with connect() as c:
+        return "ignored" if submit(c, req, allowed).ignored else "accepted"

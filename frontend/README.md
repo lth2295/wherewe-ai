@@ -18,7 +18,7 @@ npm run dev   # http://localhost:5173
 ## 서버에 붙여 쓰기
 
 개발 서버는 `/wherewe`, `/internal` 요청을 WhereWe 서버로 넘긴다 (`vite.config.ts`, 기본 `http://127.0.0.1:8000`, 바꾸려면 `WHEREWE_API`).
-서버 띄우는 법은 `wherewe/docs/DB_AND_SERVER.md`. 팀 서버가 만든 보드가 이 서버로 오도록 `BACKEND_BASE_URL` 을 서버 자신의 주소로 둔다.
+서버 띄우는 법은 `wherewe/docs/DB_AND_SERVER.md`. 팀 서버가 만든 보드가 이 서버로 오도록 `BACKEND_BASE_URL` 을 서버 자신의 주소로 둔다. 확정한 회의록을 팀 RAG 에 넣은 결과도 이 주소로 받는다.
 
 ```bash
 # 저장소 맨 위에서 (모델을 안 부르는 echo, 비용 0)

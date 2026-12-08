@@ -8,7 +8,7 @@ from ..agents.tools import decision_echo
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
 MEETING_COLS = "id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at"
 MINUTES_COLS = ("status, template_name AS \"templateName\", doc, version, updated_at AS \"updatedAt\", "
-                "confirmed_at AS \"confirmedAt\"")
+                "confirmed_at AS \"confirmedAt\", rag_status AS \"ragStatus\", rag_error AS \"ragError\"")
 
 
 def _all(conn, sql, params=()):
@@ -98,6 +98,26 @@ def save_minutes(conn, meeting_id, doc, status, template_name, base_version):
                          f"updated_at = now(), confirmed_at = {confirmed_at} WHERE meeting_id = %s RETURNING {MINUTES_COLS}",
                    (status, template_name, Jsonb(doc), meeting_id))
         return "saved", row
+
+
+def set_minutes_rag(conn, meeting_id, status, error=None):
+    """확정 회의록을 팀 RAG 에 보낸 상태를 적는다 (sent | not_sent). 0007 마이그레이션 참고."""
+    conn.execute("UPDATE wherewe_minutes SET rag_status = %s, rag_error = %s, rag_at = now() WHERE meeting_id = %s",
+                 (status, error, meeting_id))
+
+
+def minutes_rag_result(conn, meeting_id, version, ready, doc_id, error=None):
+    """팀 RAG 처리 결과(콜백)를 적는다. 지금 확정본의 version 과 같을 때만 적고, ready 면 회의와 RAG 문서를 잇는다.
+    적었으면 True, 모르는 회의이거나 옛 version 이면 False."""
+    with conn.transaction():
+        cur = conn.execute("UPDATE wherewe_minutes SET rag_status = %s, rag_error = %s, rag_at = now() "
+                           "WHERE meeting_id = %s AND version = %s AND status = 'confirmed'",
+                           ("ready" if ready else "failed", error, meeting_id, version))
+        if not cur.rowcount:
+            return False
+        if ready:
+            set_minutes_doc(conn, meeting_id, doc_id)
+    return True
 
 
 # 같은 모임 안에서 "앞선 회의" 규칙. 날짜가 둘 다 있으면 날짜로, 같은 날이거나 한쪽이라도 날짜가 없으면 만든 순서(id)로 가른다.
