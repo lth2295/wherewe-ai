@@ -183,7 +183,7 @@ def covered(refs_list, golds, keys, need_all=False):
 
 # ── 실행 ──
 
-def run(method, sample, provider, force):
+def run(method, sample, provider, force, recheck=False):
     from wherewe.api import store
     from wherewe.api.real_ai import RagSearch, RealAI
     from wherewe.db.db import connect, database_url
@@ -197,8 +197,10 @@ def run(method, sample, provider, force):
     if provider != "echo" and gold["status"] != "confirmed":
         sys.exit("정답 요약이 아직 확정되지 않았다 (answers_rag_gold.json status). 점검은 --provider echo")
     tag = f"{method}/s{sample}" + ("-echo" if provider == "echo" else "")
+    if recheck:                                  # 점검: 받아 둔 답을 지금 코드의 근거 검사로 다시 본다. 새 호출 없음, 본 결과는 그대로
+        tag = f"recheck/{method}/s{sample}"
     out = OUT / f"{tag}.json"
-    if out.exists() and provider != "echo" and not force:
+    if out.exists() and provider != "echo" and not force and not recheck:
         sys.exit(f"{out} 가 있다. 방식·표본마다 한 번만 돈다 (--force 는 기준상 쓰지 않는다)")
     if provider == "echo":
         raw, tmo, model = EchoLLM(), 40.0, "echo"
@@ -206,6 +208,8 @@ def run(method, sample, provider, force):
         from wherewe.team_api import make_llm
         raw, tmo = make_llm(RAG_LLM_PROVIDER="openai")
         model = raw.model
+        if recheck:
+            raw = NoCallLLM(model)
     echo = provider == "echo"
     answer_llm = CachedLLM(raw, None if echo else ANSWER_CACHE, sample, f"{model}|answer-3box-v1")
     judge_llm = CachedLLM(raw, None if echo else JUDGE_CACHE, sample, f"{model}|{JUDGE_VERSION}")
@@ -271,7 +275,10 @@ def run(method, sample, provider, force):
             same = None
             if ans["status"] == "answered":
                 txt = " ".join(x for x in (row["meeting"], row["past"]) if x)
-                j = judge_llm.generate(JUDGE, f"질문: {q['question']}\n정답 요약: {q['gold_answer']}\n모델의 답: {txt}", 40.0).text
+                try:
+                    j = judge_llm.generate(JUDGE, f"질문: {q['question']}\n정답 요약: {q['gold_answer']}\n모델의 답: {txt}", 40.0).text
+                except RuntimeError:                 # 점검(--recheck)에서 판정 캐시에 없는 답: 판정하지 않고 표시만 한다
+                    j, row["judge_pending"] = "", True
                 try:
                     same = bool(json.loads(j[j.index("{"):j.rindex("}") + 1]).get("same"))
                 except ValueError:
@@ -356,12 +363,13 @@ def main():
     ap.add_argument("--provider", default="openai", choices=["openai", "echo"])
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--recheck", action="store_true", help="받아 둔 답을 지금 근거 검사로 다시 보기 (새 호출 0, out/answer_rag/recheck/)")
     a = ap.parse_args()
     if a.report:
         return report()
     if not a.method:
         ap.error("--method 가 필요함")
-    run(a.method, a.sample, a.provider, a.force)
+    run(a.method, a.sample, a.provider, a.force, a.recheck)
 
 
 if __name__ == "__main__":

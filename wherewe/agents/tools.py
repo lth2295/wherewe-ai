@@ -18,11 +18,31 @@ DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
 
 
+_PARTICLE = set("까로으입이은는을를에와과부도의가라야예께쯤엔")     # 숫자 뒤에 붙는 조사·어미의 첫 글자 (단위 글자 월·일·개·명·원·만·천 등은 넣지 않는다)
+_ISO_DATE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
+
+
+def _with_date_forms(blob):
+    """근거 글의 2026-11-27 을 '2026년 11월 27일'로도 읽게 덧붙인다 (팀 회의록 조각과 회의 날짜가 이 꼴이다)."""
+    extra = [f"{y}년 {int(m)}월 {int(d)}일" for y, m, d in _ISO_DATE.findall(blob)]
+    return blob + (" " + " ".join(extra) if extra else "")
+
+
 def unsupported_tokens(claim, blob):
-    """문장 속 숫자·「」 말 중 근거 글(blob)에 글자 그대로 없는 것. 팀 요약의 해석 메모 "(1개월 안으로 읽힘)"은 뺀다."""
+    """문장 속 숫자·「」 말 중 근거 글(blob)에 없는 것. 팀 요약의 해석 메모 "(1개월 안으로 읽힘)"은 뺀다.
+    숫자 뒤가 단위(11월, 30명)면 단위까지 글자 그대로 있어야 하고, 조사(11까지, 02로)면 숫자만 다른 숫자에 붙지 않은 채 있으면 된다.
+    근거의 2026-11-27 은 '11월 27일'로도 읽는다."""
     claim = re.sub(r"\([^)]*읽힘\)", "", claim)
+    blob = _with_date_forms(blob)
     tokens = [t.strip("「」") for t in re.findall(r"[0-9]+[가-힣%]?|「[^」]+」", claim)]
-    return tokens, [t for t in tokens if t not in blob]
+
+    def ok(t):
+        if t in blob:
+            return True
+        if t[-1] in _PARTICLE and t[:-1].isdigit():
+            return re.search(rf"(?<!\d){t[:-1]}(?!\d)", blob) is not None
+        return False
+    return tokens, [t for t in tokens if not ok(t)]
 
 
 @dataclass
