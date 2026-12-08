@@ -179,6 +179,14 @@ run_f = cl.post(f"/wherewe/meetings/{mid}/assistant/run").json()["runId"]
 assert cl.get(f"/wherewe/runs/{run_f}").json()["kind"] == "assistant_fixed", "mode 를 안 주면 고정 순서"
 assert len(cl.get(f"/wherewe/meetings/{mid}/alerts").json()["rechecks"]) == 1, "같은 항목의 보류는 한 번만"
 assert cl.get("/wherewe/runs/999").status_code == 404
+dec = cl.get(f"/wherewe/meetings/{mid}/assistant-decisions").json()["decisions"]
+assert [d["decision"] for d in dec] == ["알림", "보류", "안 함"] * 2 and all(d["reason"] and d["runId"] for d in dec), dec
+assert dec[2]["itemType"] == "other" and dec[2]["atSeq"] == 3, "가짜 판단도 진짜와 같은 모양 ('안 함'도 이유와 함께)"
+assert cl.get(f"/wherewe/meetings/{empty}/assistant-decisions").json() == {"decisions": []}
+assert cl.get("/wherewe/meetings/999/assistant-decisions").status_code == 404
+rl = cl.get(f"/wherewe/meetings/{mid}/runs").json()["runs"]
+assert [r["id"] for r in rl] == [run_a, run_f] and rl[0]["kind"] == "assistant_agent" and rl[0]["toolCalls"] == 4, rl
+assert cl.get("/wherewe/meetings/999/runs").status_code == 404
 
 # ---- ② (가짜) ----
 assert cl.get(f"/wherewe/meetings/{mid}/review-items").json() == {"items": []}

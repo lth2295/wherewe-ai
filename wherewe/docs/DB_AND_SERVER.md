@@ -38,6 +38,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 | `wherewe_boards` | 팀 서버가 보낸 가장 최신 결과 (요약, 분류, 안건 보드). 회의·종류마다 1줄 |
 | `wherewe_agent_runs` / `wherewe_tool_calls` | ①② 질문 답변의 실행 기록과 도구 호출 (입력, 결과, 호출 수, 멈춘 이유) |
 | `wherewe_alerts` / `wherewe_rechecks` | ①이 낸 알림, 보류한 건 |
+| `wherewe_assistant_decisions` | ①이 후보마다 내린 판단(알림·보류·안 함)과 이유. '안 함'은 여기에만 남아요. 화면 "AI가 한 일 보기"용이고 ②는 읽지 않아요 (0008) |
 | `wherewe_review_items` | ②의 확인 목록 (실행할 때마다 덮어씀) |
 | `wherewe_answers` | 세 칸 답변 (회의 / 지난 회의록 / 일반 설명) |
 
@@ -58,7 +59,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 ## API
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
-- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, `runs/{id}`
+- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`
 - 발언 읽기: `GET /wherewe/meetings/{id}/utterances?after=0` (줄 번호 순 최대 2000줄, 더 있으면 `more: true`)
 - 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
   - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.
@@ -98,7 +99,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 
 ### ① 회의 중 도우미 (자동 동작)
 - 켜기: `WHEREWE_ASSISTANT=real`. 방식은 `WHEREWE_ASSISTANT_MODE=fixed`(기본) 또는 `agent`. 다른 것과 따로 켜요. 모델·검색은 팀 설정 그대로예요.
-- 흐름 (`wherewe/api/live_assistant.py`): 팀 서버가 안건 보드를 PUT해서 새로 저장되면(`stored`) → 라우터가 `on_board`로 깨우고(응답은 안 기다려요) → 일꾼 스레드 하나가 그 회의의 **가장 최신 보드 하나**만 처리해요(처리 중에 여러 장이 와도 한 번으로 합쳐요) → DB의 최신 보드·발언으로 `agent1.step(board)` → 새 알림은 `wherewe_alerts`, 새 보류는 `wherewe_rechecks`.
+- 흐름 (`wherewe/api/live_assistant.py`): 팀 서버가 안건 보드를 PUT해서 새로 저장되면(`stored`) → 라우터가 `on_board`로 깨우고(응답은 안 기다려요) → 일꾼 스레드 하나가 그 회의의 **가장 최신 보드 하나**만 처리해요(처리 중에 여러 장이 와도 한 번으로 합쳐요) → DB의 최신 보드·발언으로 `agent1.step(board)` → 새 알림은 `wherewe_alerts`, 새 보류는 `wherewe_rechecks`, 후보마다 내린 판단(안 함 포함)은 `wherewe_assistant_decisions`.
 - 이미 처리한 보드(version이 같거나 작음)는 건너뛰고, 낡은 보드(`stale`)는 깨우지도 않아요.
 - 기록: 모델을 부르거나 알림·보류가 생긴 때만 실행 기록(`assistant_fixed`/`assistant_agent`)과 도구 호출을 남겨요. 판단할 후보가 없으면 아무것도 안 남겨요. 모델 호출 수·토큰은 이번 처리분만 세요.
 - 회의가 끝나면 종료 훅이 ② 앞에서 `finish`를 불러 보류 중인 후보를 알림 또는 안 함으로 마무리해요. 마무리는 판단할 게 없어도 실행 기록을 하나 만들고, 도구 호출 끝에 `end_of_meeting`(끝까지 보류로 남은 후보, 모델 오류 수)을 적어요. ②는 이 표시가 있을 때만 ①의 기록을 믿어요. 마무리가 실패해도 ②는 돌아요.

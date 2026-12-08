@@ -411,6 +411,26 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
                 return not_found("알 수 없는 회의")
             return {"alerts": store.list_alerts(conn, mid), "rechecks": store.list_rechecks(conn, mid)}
 
+    @router.get("/wherewe/meetings/{meeting_id}/assistant-decisions", tags=["① 회의 중 도우미"])
+    @guarded
+    def get_assistant_decisions(meeting_id: str):
+        """① 이 후보마다 내린 판단(알림 / 보류 / 안 함)과 이유. '안 함'은 여기에만 남는다 (화면 E1)."""
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            return {"decisions": store.list_decisions(conn, mid)}
+
+    @router.get("/wherewe/meetings/{meeting_id}/runs", tags=["실행 기록"])
+    @guarded
+    def get_meeting_runs(meeting_id: str):
+        """이 회의의 ①·②·질문 실행 기록 요약. 도구 호출 순서는 GET /wherewe/runs/{runId}."""
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            return {"runs": store.list_runs(conn, mid)}
+
     @router.post("/wherewe/meetings/{meeting_id}/review/run", tags=["② 마무리 확인"])
     @guarded
     def run_review(meeting_id: str):

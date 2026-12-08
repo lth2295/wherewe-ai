@@ -288,6 +288,37 @@ def list_rechecks(conn, meeting_id):
                       "created_at_seq AS \"createdAtSeq\" FROM wherewe_rechecks WHERE meeting_id = %s ORDER BY id", (meeting_id,))
 
 
+def item_type_of(key):
+    """agents/agent1 의 후보 이름(todo@3, dp@12, scan@40)에서 종류를 읽는다."""
+    head = str(key).split("@", 1)[0].split(":", 1)[0]
+    return {"todo": "todo", "dp": "decision", "scan": "scan"}.get(head, "other")
+
+
+def add_decision(conn, meeting_id, run_id, d):
+    """d: agents/agent1 의 log 한 줄 (key, decision, reason, atSeq, final, toolCalls, modelError) + itemText."""
+    decision = d.get("decision") if d.get("decision") in ("알림", "보류", "안 함") else "안 함"
+    row = _one(conn, "INSERT INTO wherewe_assistant_decisions (meeting_id, run_id, item_key, item_type, item_text, decision, reason, "
+                     "at_seq, final, tool_calls, model_error) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+               (meeting_id, run_id, str(d.get("key") or ""), item_type_of(d.get("key")), d.get("itemText"), decision,
+                str(d.get("reason") or ""), d.get("atSeq"), bool(d.get("final")), int(d.get("toolCalls") or 0),
+                bool(d.get("modelError"))))
+    return row["id"]
+
+
+def list_decisions(conn, meeting_id):
+    return _all(conn, "SELECT id, run_id AS \"runId\", item_key AS \"itemKey\", item_type AS \"itemType\", item_text AS \"itemText\", "
+                      "decision, reason, at_seq AS \"atSeq\", final, tool_calls AS \"toolCalls\", model_error AS \"modelError\", "
+                      "created_at AS \"createdAt\" FROM wherewe_assistant_decisions WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+def list_runs(conn, meeting_id):
+    """회의의 실행 기록 요약 (도구 호출 내용은 get_run 으로 따로 읽는다)."""
+    return _all(conn, "SELECT id, kind, status, model, llm_calls AS \"llmCalls\", tool_calls AS \"toolCalls\", "
+                      "input_tokens AS \"inputTokens\", output_tokens AS \"outputTokens\", stop_reason AS \"stopReason\", error, "
+                      "started_at AS \"startedAt\", finished_at AS \"finishedAt\" FROM wherewe_agent_runs WHERE meeting_id = %s ORDER BY id",
+                (meeting_id,))
+
+
 def assistant_record(conn, meeting_id):
     """② 에 넘길 ① 의 기록 (agents/agent2.review 의 a1 모양: alerts, held). 믿을 수 없으면 a1 은 None.
     ① 이 회의를 끝까지 깨끗이 마쳤을 때만 넘긴다: 마무리 표시(end_of_meeting)가 있고, 모델 오류도 실패한 실행도 없어야 한다.

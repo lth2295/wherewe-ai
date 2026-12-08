@@ -142,6 +142,9 @@ assert r1[0]["llm_calls"] >= 1 and r1[0]["input_tokens"] is not None
 with pool.connection() as conn:
     tools = [t["tool"] for t in store._all(conn, "SELECT tool FROM wherewe_tool_calls WHERE run_id = %s ORDER BY step", (r1[0]["id"],))]
 assert "get_utterances" in tools and "emit_alert" in tools, tools
+d1 = cl.get(f"/wherewe/meetings/{m1}/assistant-decisions").json()["decisions"]
+assert len(d1) == 1 and d1[0]["decision"] == "알림" and d1[0]["itemKey"] == "todo@3" and d1[0]["itemType"] == "todo", d1
+assert d1[0]["itemText"] == "포스터 제작" and d1[0]["runId"] == r1[0]["id"] and d1[0]["atSeq"] == 4 and d1[0]["reason"], d1
 
 # ---- 2) 같은 보드를 다시 받거나 같은 항목이 다시 보여도 중복 알림·중복 실행이 없다 ----
 assert put(cl, m1, board(1, 4, [T1])) == "stored"           # 같은 version 은 다시 저장된다 → 깨우지만 이미 처리한 보드
@@ -179,6 +182,8 @@ assert live5.wait_idle(20)
 a5 = alerts(cl5, m5)["alerts"]
 assert len(a5) == 1 and a5[0]["evidenceSeqs"] == [3]
 assert len(runs(pool5, m5)) == 2 and not llm.replies
+d5 = cl5.get(f"/wherewe/meetings/{m5}/assistant-decisions").json()["decisions"]
+assert [d["decision"] for d in d5] == ["보류", "알림"] and d5[0]["reason"] == "다음 줄을 더 봐요", d5
 
 # ---- 6) 회의가 끝나면 finish 가 보류를 마무리한다 (보류로 끝낼 수 없다) ----
 llm = Scripted({"decision": "보류", "reason": "더 봐요", "recheck_after_seq": 99},
@@ -225,6 +230,19 @@ m8 = meeting(cl8, "빈 보드")
 put(cl8, m8, board(1, 4, []))
 assert live8.wait_idle(20)
 assert runs(pool8, m8) == [] and alerts(cl8, m8) == {"alerts": [], "rechecks": []}
+assert cl8.get(f"/wherewe/meetings/{m8}/assistant-decisions").json() == {"decisions": []}
+
+# ---- 8-1) '안 함'으로 거른 판단도 이유와 함께 남는다 (알림·보류 표에는 없음, 화면 E1 용) ----
+cl81, pool81, live81, _ = make(Scripted({"decision": "안 함", "reason": "결정이 아니라 일정 이야기예요"}))
+m81 = meeting(cl81, "안 함")
+put(cl81, m81, board(1, 4, [T1]))
+assert live81.wait_idle(20)
+assert alerts(cl81, m81) == {"alerts": [], "rechecks": []}
+d81 = cl81.get(f"/wherewe/meetings/{m81}/assistant-decisions").json()["decisions"]
+assert len(d81) == 1 and d81[0]["decision"] == "안 함" and d81[0]["reason"] == "결정이 아니라 일정 이야기예요", d81
+assert d81[0]["runId"] == runs(pool81, m81)[0]["id"] and d81[0]["itemText"] == "포스터 제작"
+with pool81.connection() as conn:                            # ② 가 받는 ① 기록은 그대로 (판단 기록은 넘기지 않는다)
+    assert store.assistant_record(conn, m81)["why"] == "not_finished"
 
 # ---- 9) 지난 회의록 검색: 앞선 회의록이 이어진 때만 연결되고, 실패해도 계속한다 ----
 class Spy:
