@@ -11,6 +11,7 @@
 | `replay/` | 가상 회의 재생기와 채점, 떠 있는 서버로 흘려보내는 스크립트 |
 | `data/synthetic/` | 가상 회의 10회(대본, 정답 라벨), 질문 50개, 팀 RAG 형식의 확정 회의록 10개 |
 | `data/tools/` | 위 데이터를 만드는 스크립트 (`make_minutes.py`는 라벨에서 회의록을 뽑는다) |
+| `docs/ROADMAP.md` | 마지막 1주 계획 (포트폴리오 목적, 화면 기획서 v4 대조, 범위 밖) |
 | `docs/EVAL_CRITERIA.md` | 평가 기준 (고정본) |
 | `docs/DB_AND_SERVER.md` | DB·서버 실행 방법, 표와 API 설명 |
 | `tests/` | 시험 코드 |
