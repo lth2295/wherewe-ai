@@ -1,0 +1,1614 @@
+{
+ "version": "answer-rag-v1",
+ "status": "confirmed",
+ "confirmed_by": "lth2295 (LLM 초안 검토·승인)",
+ "confirmed_at": "2026-12-08",
+ "note": "전부 가상 데이터. 기준은 wherewe/docs/ANSWER_EVAL_RAG.md. 질문·정답 근거는 검색 평가 v3·v4·v5 그대로, 정답 요약만 새로 붙임",
+ "questions": [
+  {
+   "id": "V3P01",
+   "series": "C",
+   "category": "P",
+   "question": "장터 여는 날이 며칠이야?",
+   "gold": [
+    "DC01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "12월 12일 토요일에 연다."
+  },
+  {
+   "id": "V3P02",
+   "series": "C",
+   "category": "P",
+   "question": "물건 팔 사람은 어떤 기준으로 뽑아?",
+   "gold": [
+    "DC06"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "선착순이 아니라 신청서의 품목을 보고 셀러를 고른다."
+  },
+  {
+   "id": "V3P03",
+   "series": "C",
+   "category": "P",
+   "question": "비 가림막 같은 거 따로 빌려?",
+   "gold": [
+    "DC09"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "천막은 빌리지 않는다."
+  },
+  {
+   "id": "V3P04",
+   "series": "C",
+   "category": "P",
+   "question": "가게 여는 시간은 몇 시부터 몇 시까지야?",
+   "gold": [
+    "DC11"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "오전 11시부터 오후 4시까지."
+  },
+  {
+   "id": "V3P05",
+   "series": "C",
+   "category": "P",
+   "question": "중간에 빠진 판매자 자리는 어떻게 메워?",
+   "gold": [
+    "DC12"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "빈자리 두 곳은 대기 명단 순서대로 채운다."
+  },
+  {
+   "id": "V3P06",
+   "series": "C",
+   "category": "P",
+   "question": "장터 명칭이 뭐로 됐어?",
+   "gold": [
+    "DC10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "온기마켓."
+  },
+  {
+   "id": "V3P07",
+   "series": "C",
+   "category": "P",
+   "question": "판매자한테 받은 돈은 언제 돌려줘?",
+   "gold": [
+    "DC08"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "참가비 대신 받은 보증금 만 원은 행사 당일 돌려준다."
+  },
+  {
+   "id": "V3P08",
+   "series": "C",
+   "category": "P",
+   "question": "판매 부스 개수는 처음에 몇 개로 잡았었어?",
+   "gold": [
+    "DC03"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "처음에는 셀러 20팀까지 받기로 했다."
+  },
+  {
+   "id": "V3O01",
+   "series": "C",
+   "category": "O",
+   "question": "구청 문의는 누가 맡았고 언제까지였어?",
+   "gold": [
+    "TC01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "현우가 11월 11일까지."
+  },
+  {
+   "id": "V3O02",
+   "series": "C",
+   "category": "O",
+   "question": "신청 양식 만드는 사람 누구야?",
+   "gold": [
+    "TC06"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "다은 (11월 15일까지)."
+  },
+  {
+   "id": "V3O03",
+   "series": "C",
+   "category": "O",
+   "question": "강당 빌리는 신청은 누구 몫이었어?",
+   "gold": [
+    "TC10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "현우 (11월 20일까지)."
+  },
+  {
+   "id": "V3O04",
+   "series": "C",
+   "category": "O",
+   "question": "포스터 인쇄는 언제까지 끝내?",
+   "gold": [
+    "TC15"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "12월 2일까지 (재민)."
+  },
+  {
+   "id": "V3O05",
+   "series": "C",
+   "category": "O",
+   "question": "당일 순서표 마감이 언제야?",
+   "gold": [
+    "TC16"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "12월 9일까지 (은비)."
+  },
+  {
+   "id": "V3O06",
+   "series": "C",
+   "category": "O",
+   "question": "기한이 안 정해진 채로 남은 일 있어?",
+   "gold": [
+    "TC03",
+    "TC11",
+    "TC17"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "세 가지: 작년 옆 동네 장터 예산 자료 구하기(재민), 셀러들에게 장소 변경 안내(다은), 동네 단톡방·아파트 게시판 홍보(현우)."
+  },
+  {
+   "id": "V3M01",
+   "series": "C",
+   "category": "M",
+   "question": "11월 27일까지 해야 하는 일 다 알려줘",
+   "gold": [
+    "TC12",
+    "TC14"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "두 가지: 홍보 포스터 만들기(재민), 대기 명단 두 팀에 연락(다은)."
+  },
+  {
+   "id": "V3M02",
+   "series": "C",
+   "category": "M",
+   "question": "현우가 맡았던 일 전부 알려줘",
+   "gold": [
+    "TC01",
+    "TC05",
+    "TC09",
+    "TC10",
+    "TC17"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "다섯 가지: 구청에 공원 사용 허가 방법 문의, 공원 사용 허가 서류 제출, 셀러 공지용 주차 안내 정리, 주민센터 강당 대관 신청, 동네 단톡방·아파트 게시판 홍보."
+  },
+  {
+   "id": "V3M03",
+   "series": "C",
+   "category": "M",
+   "question": "두 번째 회의에서 나눈 할 일 목록 보여줘",
+   "gold": [
+    "TC05",
+    "TC06",
+    "TC07",
+    "TC08",
+    "TC09"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "다섯 가지: 공원 사용 허가 서류 제출(현우), 셀러 신청서 양식 만들기(다은), 천막·테이블 대여 견적 받기(은비), 행사 이름 투표 올리기(재민), 셀러 공지용 주차 안내 정리(현우)."
+  },
+  {
+   "id": "V3M04",
+   "series": "C",
+   "category": "M",
+   "question": "재민이 맡은 일 뭐뭐 있었지?",
+   "gold": [
+    "TC03",
+    "TC08",
+    "TC12",
+    "TC15"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "네 가지: 작년 옆 동네 장터 예산 자료 구하기, 행사 이름 투표 올리기, 홍보 포스터 만들기, 포스터 최종본 인쇄."
+  },
+  {
+   "id": "V3V01",
+   "series": "C",
+   "category": "V",
+   "question": "셀러는 몇 팀까지 받아?",
+   "gold": [
+    "DC03",
+    "DC05"
+   ],
+   "latest": "DC05",
+   "expect": "answer",
+   "gold_answer": "24팀까지 받는다 (처음 20팀에서 늘림)."
+  },
+  {
+   "id": "V3V02",
+   "series": "C",
+   "category": "V",
+   "question": "장터 어디서 열어?",
+   "gold": [
+    "DC02",
+    "DC07"
+   ],
+   "latest": "DC07",
+   "expect": "answer",
+   "gold_answer": "주민센터 1층 강당 (처음엔 근린공원 잔디광장이었다가 바꿈)."
+  },
+  {
+   "id": "V3V03",
+   "series": "C",
+   "category": "V",
+   "question": "참가비 얼마 내야 해?",
+   "gold": [
+    "DC04",
+    "DC08"
+   ],
+   "latest": "DC08",
+   "expect": "answer",
+   "gold_answer": "참가비는 없앴다. 대신 보증금 만 원을 받았다가 당일 돌려준다."
+  },
+  {
+   "id": "V3V04",
+   "series": "C",
+   "category": "V",
+   "question": "천막은 몇 동 빌리기로 했어?",
+   "gold": [
+    "TC04",
+    "TC07",
+    "DC09"
+   ],
+   "latest": "DC09",
+   "expect": "answer",
+   "gold_answer": "천막은 빌리지 않기로 했다."
+  },
+  {
+   "id": "V3V05",
+   "series": "C",
+   "category": "V",
+   "question": "공원 허가 서류는 냈어?",
+   "gold": [
+    "TC05",
+    "C3-u006",
+    "C3-u013"
+   ],
+   "latest": "C3-u013",
+   "expect": "answer",
+   "gold_answer": "내지 않았다. 장소를 주민센터 강당으로 바꿔서 공원 허가 서류는 안 내도 되게 됐다."
+  },
+  {
+   "id": "V3V06",
+   "series": "C",
+   "category": "V",
+   "question": "작년 예산 자료는 구했어?",
+   "gold": [
+    "TC03",
+    "C2-u004",
+    "C3-u005"
+   ],
+   "latest": "C3-u005",
+   "expect": "answer",
+   "gold_answer": "구했다. 작년엔 팔십만 원 정도 썼다."
+  },
+  {
+   "id": "V3V07",
+   "series": "C",
+   "category": "V",
+   "question": "보증금 통장 만든 사람 있어?",
+   "gold": [
+    "TC13",
+    "C4-u004"
+   ],
+   "latest": "C4-u004",
+   "expect": "answer",
+   "gold_answer": "재민이 만들었다 (번호는 단체방에 올림)."
+  },
+  {
+   "id": "V3V08",
+   "series": "C",
+   "category": "V",
+   "question": "셀러들한테 장소 바뀐 거 전달됐어?",
+   "gold": [
+    "TC11",
+    "C4-u003"
+   ],
+   "latest": "C4-u003",
+   "expect": "answer",
+   "gold_answer": "다은이 셀러들에게 다 알렸다 (두 팀이 강당이 좁다고 빠짐)."
+  },
+  {
+   "id": "V3V09",
+   "series": "C",
+   "category": "V",
+   "question": "포스터 다 만들었어?",
+   "gold": [
+    "TC12",
+    "C4-u005"
+   ],
+   "latest": "C4-u005",
+   "expect": "answer",
+   "gold_answer": "아직 못 끝냈다. 시안 두 개까지 만들었지만 행사 이름이 안 정해져 마무리하지 못했다."
+  },
+  {
+   "id": "V3V10",
+   "series": "C",
+   "category": "V",
+   "question": "주차 안내 정리는 끝났어?",
+   "gold": [
+    "TC09"
+   ],
+   "latest": "TC09",
+   "expect": "answer",
+   "gold_answer": "현우가 11월 17일까지 하기로 한 일이고, 끝났다는 보고는 회의 기록에 없다."
+  },
+  {
+   "id": "V3W01",
+   "series": "C",
+   "category": "W",
+   "question": "12월 둘째 주 토요일로 잡은 이유가 뭐야?",
+   "gold": [
+    "C1-u005",
+    "C1-u006"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "김장 끝나고 연말 선물 사려는 사람이 많을 때이고, 셋째 주는 연말 모임이 많아 사람이 덜 올 것이라서."
+  },
+  {
+   "id": "V3W02",
+   "series": "C",
+   "category": "W",
+   "question": "참가비를 받자고 한 건 무엇 때문이었어?",
+   "gold": [
+    "C1-u020"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "조금이라도 받아야 신청해 놓고 안 오는 사람이 줄어서."
+  },
+  {
+   "id": "V3W03",
+   "series": "C",
+   "category": "W",
+   "question": "선착순으로 안 뽑기로 한 배경이 뭐야?",
+   "gold": [
+    "C2-u013",
+    "C2-u014"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "선착순이면 비슷한 품목만 몰릴 수 있어서 (옆 동네는 절반이 옷). 품목을 골고루 섞어야 구경하는 재미가 있다."
+  },
+  {
+   "id": "V3W04",
+   "series": "C",
+   "category": "W",
+   "question": "공원에서 강당으로 옮긴 건 날씨 때문이야?",
+   "gold": [
+    "C3-u007",
+    "C3-u008",
+    "C3-u009"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "날씨 때문이 맞다. 12월 중순 저녁엔 영하이고 비·눈이 오면 취소해야 한다. 주민센터 강당은 주민 행사면 무료로 빌려준다는 점도 있었다."
+  },
+  {
+   "id": "V3W05",
+   "series": "C",
+   "category": "W",
+   "question": "참가비를 없앤 이유는?",
+   "gold": [
+    "C3-u019",
+    "C3-u020"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "만 원 참가비에 망설이는 사람이 꽤 있었고, 안 오는 사람만 막으면 되니 보증금으로 받았다가 돌려주기로 했다."
+  },
+  {
+   "id": "V3W06",
+   "series": "C",
+   "category": "W",
+   "question": "24팀으로 늘릴 수 있었던 근거가 뭐였어?",
+   "gold": [
+    "C2-u006",
+    "C2-u007"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "모집 글 올리기 전에 이미 문의가 서른 곳 넘게 왔고, 잔디광장을 재 보니 천막 하나에 3미터씩 잡으면 스물네 칸까지 나와서."
+  },
+  {
+   "id": "V3W07",
+   "series": "C",
+   "category": "W",
+   "question": "운영을 11시에 시작하는 건 왜야?",
+   "gold": [
+    "C4-u012"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "셀러들이 자리 잡는 데 한 시간은 걸려서."
+  },
+  {
+   "id": "V3W08",
+   "series": "C",
+   "category": "W",
+   "question": "푸드트럭 부르기로 했어?",
+   "gold": [
+    "C1-u024",
+    "C1-u025",
+    "C1-u026",
+    "C3-u023",
+    "C3-u024",
+    "C3-u025",
+    "C4-u023",
+    "C4-u024",
+    "C4-u025"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "정하지 않았다. 주민센터 건물 앞 주차장에 세우는 건 되지만 업체를 못 구해서, 업체가 구해지면 정하고 안 되면 이번엔 없이 가기로 했다."
+  },
+  {
+   "id": "V3W09",
+   "series": "C",
+   "category": "W",
+   "question": "행사 사진 올릴 계정은 만들기로 했어?",
+   "gold": [
+    "C4-u020",
+    "C4-u021",
+    "C4-u022"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "정하지 않았다. 누가 계속 관리할지가 문제라 행사 끝나고 반응 보고 정하기로 했다."
+  },
+  {
+   "id": "V3W10",
+   "series": "C",
+   "category": "W",
+   "question": "잔디광장을 처음에 고른 이유는?",
+   "gold": [
+    "C1-u011",
+    "C1-u012"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "근린공원 잔디광장이 제일 넓고 구청에 신청만 하면 무료여서 (주차는 불편하지만 걸어오는 동네 사람 위주라 괜찮다고 봄)."
+  },
+  {
+   "id": "V3N01",
+   "series": "C",
+   "category": "N",
+   "question": "경품 추첨 이벤트 하기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V3N02",
+   "series": "C",
+   "category": "N",
+   "question": "행사 끝나고 뒤풀이 해?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V3N03",
+   "series": "C",
+   "category": "N",
+   "question": "현수막은 어디서 맞추기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V3N04",
+   "series": "C",
+   "category": "N",
+   "question": "자원봉사자 모집하기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V4P01",
+   "series": "D",
+   "category": "P",
+   "question": "신입 첫날 안내는 직접 만나서 해?",
+   "gold": [
+    "DD03"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "그렇다. 첫날 오리엔테이션은 대면으로 한다."
+  },
+  {
+   "id": "V4P02",
+   "series": "D",
+   "category": "P",
+   "question": "신입 교육 자료는 어디서 보면 돼?",
+   "gold": [
+    "DD04"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "사내 위키 한 곳에 모은다."
+  },
+  {
+   "id": "V4P03",
+   "series": "D",
+   "category": "P",
+   "question": "사수 역할 하는 선배 일하는 시간은 근무로 쳐 줘?",
+   "gold": [
+    "DD06"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "버디 활동은 주 1시간까지 업무 시간으로 인정한다."
+  },
+  {
+   "id": "V4P04",
+   "series": "D",
+   "category": "P",
+   "question": "웰컴 굿즈 나눠 줘?",
+   "gold": [
+    "DD12"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "웰컴 키트는 이번 기수에는 만들지 않는다."
+  },
+  {
+   "id": "V4P05",
+   "series": "D",
+   "category": "P",
+   "question": "처음에 정한 적응 기간은 몇 주였어?",
+   "gold": [
+    "DD01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "처음에는 4주로 정했다."
+  },
+  {
+   "id": "V4P06",
+   "series": "D",
+   "category": "P",
+   "question": "신입이 실제 업무 코드는 언제부터 보게 돼?",
+   "gold": [
+    "DD10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "2주 차부터 팀 코드 리뷰에 참여한다 (실습 과제는 뺌)."
+  },
+  {
+   "id": "V4P07",
+   "series": "D",
+   "category": "P",
+   "question": "첫날 오후에는 신입이 뭐 해?",
+   "gold": [
+    "DD09"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "버디와 보낸다 (오리엔테이션은 오전에만 함)."
+  },
+  {
+   "id": "V4P08",
+   "series": "D",
+   "category": "P",
+   "question": "도우미 선배는 원래 어느 팀 사람으로 붙이려고 했었어?",
+   "gold": [
+    "DD02"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "처음에는 같은 팀 선배를 버디로 붙이려 했다."
+  },
+  {
+   "id": "V4O01",
+   "series": "D",
+   "category": "O",
+   "question": "설문 결과 정리는 누가 언제까지 하기로 했어?",
+   "gold": [
+    "TD01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "예린이 11월 9일까지."
+  },
+  {
+   "id": "V4O02",
+   "series": "D",
+   "category": "O",
+   "question": "버디 매칭표 만드는 사람 누구야?",
+   "gold": [
+    "TD05"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "도윤 (11월 13일까지)."
+  },
+  {
+   "id": "V4O03",
+   "series": "D",
+   "category": "O",
+   "question": "실습 과제 후보 뽑는 건 언제까지였어?",
+   "gold": [
+    "TD08"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "11월 20일까지 (도윤)."
+  },
+  {
+   "id": "V4O04",
+   "series": "D",
+   "category": "O",
+   "question": "5주 일정표 위키에 올리는 마감이 언제야?",
+   "gold": [
+    "TD11"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "11월 27일까지 (예린)."
+  },
+  {
+   "id": "V4O05",
+   "series": "D",
+   "category": "O",
+   "question": "코드 리뷰 참여 안내는 누가 써?",
+   "gold": [
+    "TD13"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "담당이 정해지지 않았다 (기한은 11월 30일)."
+  },
+  {
+   "id": "V4O06",
+   "series": "D",
+   "category": "O",
+   "question": "누가 할지 못 정하고 넘어간 일 있어?",
+   "gold": [
+    "TD04",
+    "TD13"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "두 가지: 노트북·계정 발급 절차 확인(첫 회의, 나중에 성호가 맡음), 코드 리뷰 참여 안내 작성."
+  },
+  {
+   "id": "V4M01",
+   "series": "D",
+   "category": "M",
+   "question": "도윤이 맡은 일 전부 알려줘",
+   "gold": [
+    "TD02",
+    "TD05",
+    "TD08",
+    "TD12"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "네 가지: 버디 후보 명단 만들기, 버디 매칭표 작성, 실습 과제 후보 세 개 뽑기, 다음 기수 버디 신청 받기."
+  },
+  {
+   "id": "V4M02",
+   "series": "D",
+   "category": "M",
+   "question": "세 번째 회의에서 정한 할 일 목록 보여줘",
+   "gold": [
+    "TD08",
+    "TD09",
+    "TD10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "세 가지: 실습 과제 후보 세 개 뽑기(도윤), 6주 일정표 다시 짜기(예린), 수습 평가 날짜를 인사팀과 맞추기(수빈)."
+  },
+  {
+   "id": "V4M03",
+   "series": "D",
+   "category": "M",
+   "question": "예린이 해야 했던 일 다 알려줘",
+   "gold": [
+    "TD01",
+    "TD06",
+    "TD09",
+    "TD11"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "네 가지: 지난 기수 신입 설문 결과 정리, 버디 가이드 문서 작성, 6주 일정표 다시 짜기, 5주 일정표를 고쳐 위키에 올리기."
+  },
+  {
+   "id": "V4M04",
+   "series": "D",
+   "category": "M",
+   "question": "수빈이 맡은 일 뭐뭐 있었지?",
+   "gold": [
+    "TD07",
+    "TD10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "두 가지: 팀장들에게 버디 시간 인정 공지, 수습 평가 날짜를 인사팀과 맞추기."
+  },
+  {
+   "id": "V4V01",
+   "series": "D",
+   "category": "V",
+   "question": "온보딩 몇 주 해?",
+   "gold": [
+    "DD01",
+    "DD07",
+    "DD11"
+   ],
+   "latest": "DD11",
+   "expect": "answer",
+   "gold_answer": "5주 (4주 → 6주 → 5주로 바뀜)."
+  },
+  {
+   "id": "V4V02",
+   "series": "D",
+   "category": "V",
+   "question": "버디는 어느 팀 선배가 맡아?",
+   "gold": [
+    "DD02",
+    "DD05"
+   ],
+   "latest": "DD05",
+   "expect": "answer",
+   "gold_answer": "다른 팀 선배 (처음엔 같은 팀 선배였다가 바꿈)."
+  },
+  {
+   "id": "V4V03",
+   "series": "D",
+   "category": "V",
+   "question": "2주 차에 신입은 뭘 해?",
+   "gold": [
+    "DD08",
+    "DD10"
+   ],
+   "latest": "DD10",
+   "expect": "answer",
+   "gold_answer": "팀 코드 리뷰에 참여한다 (실습 과제는 뺌)."
+  },
+  {
+   "id": "V4V04",
+   "series": "D",
+   "category": "V",
+   "question": "첫날 오리엔테이션 온라인으로 바뀌었어?",
+   "gold": [
+    "DD03",
+    "D2-u019"
+   ],
+   "latest": "D2-u019",
+   "expect": "answer",
+   "gold_answer": "아니다. 첫날은 원래대로 대면으로 한다."
+  },
+  {
+   "id": "V4V05",
+   "series": "D",
+   "category": "V",
+   "question": "웰컴 키트는 어떻게 하기로 했어?",
+   "gold": [
+    "D2-u021",
+    "DD12"
+   ],
+   "latest": "DD12",
+   "expect": "answer",
+   "gold_answer": "이번 기수에는 만들지 않기로 했다."
+  },
+  {
+   "id": "V4V06",
+   "series": "D",
+   "category": "V",
+   "question": "위키 온보딩 페이지는 다 만들었어?",
+   "gold": [
+    "TD03",
+    "D2-u005",
+    "D3-u002"
+   ],
+   "latest": "D3-u002",
+   "expect": "answer",
+   "gold_answer": "다 만들었다 (성호, 메일·드라이브 자료도 옮김)."
+  },
+  {
+   "id": "V4V07",
+   "series": "D",
+   "category": "V",
+   "question": "계정 발급 절차는 알아봤어?",
+   "gold": [
+    "TD04",
+    "D2-u007",
+    "D3-u003"
+   ],
+   "latest": "D3-u003",
+   "expect": "answer",
+   "gold_answer": "알아봤다. 계정 발급은 입사 사흘 전까지 IT팀에 신청해야 한다 (위키에 적어 둠)."
+  },
+  {
+   "id": "V4V08",
+   "series": "D",
+   "category": "V",
+   "question": "버디 매칭은 끝났어?",
+   "gold": [
+    "TD05",
+    "D3-u004",
+    "D4-u002"
+   ],
+   "latest": "D4-u002",
+   "expect": "answer",
+   "gold_answer": "끝났다. 열 명 다 매칭했다."
+  },
+  {
+   "id": "V4V09",
+   "series": "D",
+   "category": "V",
+   "question": "수습 평가 날짜 인사팀이랑 맞췄어?",
+   "gold": [
+    "TD10",
+    "D4-u008"
+   ],
+   "latest": "D4-u008",
+   "expect": "answer",
+   "gold_answer": "맞출 필요가 없어졌다. 인사팀이 이미 6주 차로 정해 뒀다."
+  },
+  {
+   "id": "V4V10",
+   "series": "D",
+   "category": "V",
+   "question": "버디 가이드 문서 나왔어?",
+   "gold": [
+    "TD06"
+   ],
+   "latest": "TD06",
+   "expect": "answer",
+   "gold_answer": "예린이 11월 16일까지 쓰기로 한 일이고, 나왔다는 보고는 회의 기록에 없다."
+  },
+  {
+   "id": "V4W01",
+   "series": "D",
+   "category": "W",
+   "question": "온보딩을 처음에 4주로 잡은 이유는?",
+   "gold": [
+    "D1-u004",
+    "D1-u005"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "2주 지나 실무에 들어가면 질문이 한꺼번에 쏟아지고, 수습 평가가 한 달 차에 있어 그때까지를 온보딩으로 보려고."
+  },
+  {
+   "id": "V4W02",
+   "series": "D",
+   "category": "W",
+   "question": "버디를 다른 팀 사람으로 바꾼 배경이 뭐야?",
+   "gold": [
+    "D2-u003",
+    "D2-u009"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "같은 팀 선배에게는 평가에 영향이 있을까 봐 묻기 어려웠다는 설문 답이 많아서. 다른 팀 선배면 평가 걱정 없이 묻고 회사 분위기도 알 수 있다."
+  },
+  {
+   "id": "V4W03",
+   "series": "D",
+   "category": "W",
+   "question": "버디 시간을 업무로 인정해 주자고 한 건 무엇 때문이었어?",
+   "gold": [
+    "D2-u013",
+    "D2-u014"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "버디 선배들이 자기 일로 바빠 시간을 내기 어렵고, 작년에 해 본 사람들이 티가 안 나는 일이라 제일 힘들어해서."
+  },
+  {
+   "id": "V4W04",
+   "series": "D",
+   "category": "W",
+   "question": "자료를 위키로 모으자고 한 사정이 뭐였어?",
+   "gold": [
+    "D1-u015"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "자료가 메일·드라이브·메신저 공지에 흩어져 있어 신입이 뭘 봐야 할지 몰라서."
+  },
+  {
+   "id": "V4W05",
+   "series": "D",
+   "category": "W",
+   "question": "6주로 늘린 근거가 뭐였어?",
+   "gold": [
+    "D3-u010",
+    "D3-u011"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "실습 과제까지 넣으면 4주로는 빠듯하고 (과제·피드백에 일주일), 수습 평가도 6주 차로 옮겨서."
+  },
+  {
+   "id": "V4W06",
+   "series": "D",
+   "category": "W",
+   "question": "실습 과제를 뺀 건 왜야?",
+   "gold": [
+    "D4-u004",
+    "D4-u005"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "과제를 준비하고 봐 줄 선배 시간이 많이 들고, 신입이 실제 코드와 상관없는 걸 만들게 되어서. 대신 실제 일을 보며 배우게 팀 코드 리뷰에 넣기로 했다."
+  },
+  {
+   "id": "V4W07",
+   "series": "D",
+   "category": "W",
+   "question": "기간을 5주로 줄인 이유는?",
+   "gold": [
+    "D4-u009",
+    "D4-u010"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "과제가 빠져서 6주까지는 필요 없고, 마지막 주 평가 준비는 버디와 하면 돼서."
+  },
+  {
+   "id": "V4W08",
+   "series": "D",
+   "category": "W",
+   "question": "첫날 오리엔테이션을 대면으로 한 이유는?",
+   "gold": [
+    "D2-u018"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "첫날은 얼굴 보는 게 중요하고 노트북도 그날 받아야 해서."
+  },
+  {
+   "id": "V4W09",
+   "series": "D",
+   "category": "W",
+   "question": "신입 발표회 하기로 했어?",
+   "gold": [
+    "D1-u018",
+    "D1-u019",
+    "D1-u020",
+    "D3-u017",
+    "D3-u018",
+    "D3-u019",
+    "D4-u016",
+    "D4-u017"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "정하지 않았다. 몇 번 얘기했지만 이번 기수가 끝나 보고 다시 얘기하기로 했다."
+  },
+  {
+   "id": "V4W10",
+   "series": "D",
+   "category": "W",
+   "question": "첫날 오후를 버디랑 보내게 한 건 어떤 의견 때문이었어?",
+   "gold": [
+    "D3-u014"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "하루 종일 설명만 들으면 오후엔 아무것도 기억 안 난다는 의견 때문."
+  },
+  {
+   "id": "V4N01",
+   "series": "D",
+   "category": "N",
+   "question": "신입 환영 회식은 언제 해?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V4N02",
+   "series": "D",
+   "category": "N",
+   "question": "온보딩 끝나고 만족도 설문 다시 받기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V4N03",
+   "series": "D",
+   "category": "N",
+   "question": "재택하는 신입한테 장비는 택배로 보내?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V4N04",
+   "series": "D",
+   "category": "N",
+   "question": "외부 강사 초청 교육 넣기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V5P01",
+   "series": "E",
+   "category": "P",
+   "question": "겨울 음료는 처음에 한 잔에 얼마로 정했었어?",
+   "gold": [
+    "DE03"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "처음에는 한 잔에 6천 원."
+  },
+  {
+   "id": "V5P02",
+   "series": "E",
+   "category": "P",
+   "question": "따뜻한 와인 음료에 술 들어가?",
+   "gold": [
+    "DE05"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "아니다. 뱅쇼는 알코올 없는 버전으로만 판다."
+  },
+  {
+   "id": "V5P03",
+   "series": "E",
+   "category": "P",
+   "question": "와플 비슷한 디저트 새로 들여?",
+   "gold": [
+    "DE10"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "크로플을 새로 넣는다."
+  },
+  {
+   "id": "V5P04",
+   "series": "E",
+   "category": "P",
+   "question": "쿠폰 몇 번 찍으면 한 잔 공짜야?",
+   "gold": [
+    "DE07"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "도장 열 개면 음료 한 잔 무료."
+  },
+  {
+   "id": "V5P05",
+   "series": "E",
+   "category": "P",
+   "question": "겨울 메뉴는 처음에 언제부터 팔려고 했었어?",
+   "gold": [
+    "DE01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "처음에는 12월 1일부터."
+  },
+  {
+   "id": "V5P06",
+   "series": "E",
+   "category": "P",
+   "question": "크로플 아침에도 주문할 수 있어?",
+   "gold": [
+    "DE12"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "아니다. 크로플은 평일 오후 2시부터 5시까지만 판다."
+  },
+  {
+   "id": "V5P07",
+   "series": "E",
+   "category": "P",
+   "question": "시즌 한정 음료 사도 쿠폰 찍어 줘?",
+   "gold": [
+    "DE08"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "그렇다. 겨울 음료를 사도 도장을 똑같이 하나 찍어 준다."
+  },
+  {
+   "id": "V5P08",
+   "series": "E",
+   "category": "P",
+   "question": "연말 케이크 미리 주문 받아?",
+   "gold": [
+    "DE14"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "아니다. 크리스마스 케이크 예약 판매는 이번에는 하지 않는다."
+  },
+  {
+   "id": "V5O01",
+   "series": "E",
+   "category": "O",
+   "question": "단골 적립 카드는 누가 언제까지 만들기로 했어?",
+   "gold": [
+    "TE05"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "윤서가 10월 23일까지 (디자인·인쇄 맡기기)."
+  },
+  {
+   "id": "V5O02",
+   "series": "E",
+   "category": "O",
+   "question": "뱅쇼 레시피 시험은 누가 맡았어?",
+   "gold": [
+    "TE01"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "가람 (10월 9일까지)."
+  },
+  {
+   "id": "V5O03",
+   "series": "E",
+   "category": "O",
+   "question": "영업시간 안내문은 언제까지 붙이기로 했어?",
+   "gold": [
+    "TE03"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "10월 10일까지 (소연)."
+  },
+  {
+   "id": "V5O04",
+   "series": "E",
+   "category": "O",
+   "question": "크로플 기계 빌리는 거 누가 알아봐?",
+   "gold": [
+    "TE08"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "가람 (10월 23일까지)."
+  },
+  {
+   "id": "V5O05",
+   "series": "E",
+   "category": "O",
+   "question": "가격표 POP 바꾸는 건 누가 해?",
+   "gold": [
+    "TE13"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "담당이 정해지지 않았다 (기한은 11월 22일)."
+  },
+  {
+   "id": "V5O06",
+   "series": "E",
+   "category": "O",
+   "question": "기한 안 정하고 맡긴 일 있어?",
+   "gold": [
+    "TE02",
+    "TE06"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "두 가지: 유자청 거래처 알아보기(윤서), 메뉴판에 겨울 음료 넣기(소연)."
+  },
+  {
+   "id": "V5M01",
+   "series": "E",
+   "category": "M",
+   "question": "가람이 맡은 일 전부 알려줘",
+   "gold": [
+    "TE01",
+    "TE07",
+    "TE08",
+    "TE12"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "네 가지: 뱅쇼 레시피 시험, 무알코올 뱅쇼 원가 계산, 크로플 기계 대여 알아보기, 크로플 생지 첫 발주."
+  },
+  {
+   "id": "V5M02",
+   "series": "E",
+   "category": "M",
+   "question": "두 번째 회의에서 정한 할 일 목록 보여줘",
+   "gold": [
+    "TE05",
+    "TE06",
+    "TE07"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "세 가지: 단골 적립 스탬프 카드 디자인·인쇄 맡기기(윤서), 메뉴판에 겨울 음료 넣기(소연), 무알코올 뱅쇼 원가 계산(가람)."
+  },
+  {
+   "id": "V5M03",
+   "series": "E",
+   "category": "M",
+   "question": "소연이 해야 했던 일 다 알려줘",
+   "gold": [
+    "TE03",
+    "TE06",
+    "TE09",
+    "TE11"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "네 가지: 영업시간 변경 안내문 붙이기, 메뉴판에 겨울 음료 넣기, 시즌 시작일 변경 인스타 공지, 겨울 메뉴판 새로 뽑아 걸기."
+  },
+  {
+   "id": "V5M04",
+   "series": "E",
+   "category": "M",
+   "question": "담당 없이 넘어간 일 뭐뭐 있었지?",
+   "gold": [
+    "TE04",
+    "TE10",
+    "TE13"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "세 가지: 겨울용 컵홀더·포장재 주문, 크로플 메뉴 사진 촬영, 계산대 가격 POP 6천 원으로 바꾸기."
+  },
+  {
+   "id": "V5V01",
+   "series": "E",
+   "category": "V",
+   "question": "겨울 메뉴 언제부터 팔아?",
+   "gold": [
+    "DE01",
+    "DE09"
+   ],
+   "latest": "DE09",
+   "expect": "answer",
+   "gold_answer": "11월 23일부터 (12월 1일에서 당김)."
+  },
+  {
+   "id": "V5V02",
+   "series": "E",
+   "category": "V",
+   "question": "겨울 음료 한 잔에 얼마야?",
+   "gold": [
+    "DE03",
+    "DE06",
+    "DE13"
+   ],
+   "latest": "DE13",
+   "expect": "answer",
+   "gold_answer": "6천 원 (6천 원 → 6천5백 원 → 다시 6천 원)."
+  },
+  {
+   "id": "V5V03",
+   "series": "E",
+   "category": "V",
+   "question": "유자차도 겨울 메뉴로 나와?",
+   "gold": [
+    "DE02",
+    "DE11"
+   ],
+   "latest": "DE11",
+   "expect": "answer",
+   "gold_answer": "아니다. 유자차는 빼고 겨울 음료는 뱅쇼 하나만 한다."
+  },
+  {
+   "id": "V5V04",
+   "series": "E",
+   "category": "V",
+   "question": "평일 마감 다시 10시로 바뀌었어?",
+   "gold": [
+    "DE04",
+    "E3-u010"
+   ],
+   "latest": "E3-u010",
+   "expect": "answer",
+   "gold_answer": "아니다. 다시 꺼냈지만 평일 마감은 그대로 9시다."
+  },
+  {
+   "id": "V5V05",
+   "series": "E",
+   "category": "V",
+   "question": "크리스마스 케이크 예약은 결국 어떻게 했어?",
+   "gold": [
+    "E2-u024",
+    "DE14"
+   ],
+   "latest": "DE14",
+   "expect": "answer",
+   "gold_answer": "이번에는 예약 판매를 하지 않기로 했다."
+  },
+  {
+   "id": "V5V06",
+   "series": "E",
+   "category": "V",
+   "question": "유자청 거래처는 알아봤어?",
+   "gold": [
+    "TE02",
+    "E2-u003",
+    "E3-u003"
+   ],
+   "latest": "E3-u003",
+   "expect": "answer",
+   "gold_answer": "알아봤다. 윤서에게서 지훈이 이어받아 두 곳 견적을 받았는데 단가가 생각보다 높았다."
+  },
+  {
+   "id": "V5V07",
+   "series": "E",
+   "category": "V",
+   "question": "컵홀더 주문은 했어?",
+   "gold": [
+    "TE04",
+    "E2-u005",
+    "E3-u006"
+   ],
+   "latest": "E3-u006",
+   "expect": "answer",
+   "gold_answer": "주문하지 않았다. 본사 납품 업체가 겨울 디자인 컵홀더를 보내 주기로 해서 따로 주문 안 하기로 했다."
+  },
+  {
+   "id": "V5V08",
+   "series": "E",
+   "category": "V",
+   "question": "스탬프 카드 나왔어?",
+   "gold": [
+    "TE05",
+    "E3-u004"
+   ],
+   "latest": "E3-u004",
+   "expect": "answer",
+   "gold_answer": "시안을 끝내 인쇄소에 맡겼고 목요일에 나온다 (윤서)."
+  },
+  {
+   "id": "V5V09",
+   "series": "E",
+   "category": "V",
+   "question": "메뉴판에 겨울 음료 넣는 건 어떻게 됐어?",
+   "gold": [
+    "TE06",
+    "TE11"
+   ],
+   "latest": "TE11",
+   "expect": "answer",
+   "gold_answer": "소연이 겨울 메뉴판을 새로 뽑아 11월 6일까지 걸기로 했다."
+  },
+  {
+   "id": "V5V10",
+   "series": "E",
+   "category": "V",
+   "question": "크로플 사진은 찍었어?",
+   "gold": [
+    "TE10",
+    "E4-u004"
+   ],
+   "latest": "E4-u004",
+   "expect": "answer",
+   "gold_answer": "찍었다. 윤서가 시험으로 구운 크로플로 찍어 놨다."
+  },
+  {
+   "id": "V5W01",
+   "series": "E",
+   "category": "W",
+   "question": "겨울 메뉴를 처음에 12월부터 하자고 한 이유는?",
+   "gold": [
+    "E1-u004",
+    "E1-u005"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "11월 초엔 아직 따뜻해서 따뜻한 음료가 거의 안 나가고 재료만 버렸고, 12월 들어서야 찾는 손님이 생겨서."
+  },
+  {
+   "id": "V5W02",
+   "series": "E",
+   "category": "W",
+   "question": "뱅쇼랑 유자차를 고른 이유가 뭐야?",
+   "gold": [
+    "E1-u009",
+    "E1-u010"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "작년에 손님들이 제일 많이 찾았고, 미리 끓여 두거나 청만 있으면 돼서 바쁠 때도 빨리 나가서."
+  },
+  {
+   "id": "V5W03",
+   "series": "E",
+   "category": "W",
+   "question": "뱅쇼에서 술을 뺀 건 무엇 때문이야?",
+   "gold": [
+    "E2-u007",
+    "E2-u008"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "낮에 차를 끌고 오는 손님이나 아이 데려오는 손님에게 권하기 어렵고, 술 판매 신고가 따로 필요한지도 걸려서."
+  },
+  {
+   "id": "V5W04",
+   "series": "E",
+   "category": "W",
+   "question": "음료값을 5백 원 올린 배경이 뭐야?",
+   "gold": [
+    "E2-u012",
+    "E2-u013"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "과일·향신료 재료비가 비싸 6천 원이면 남는 게 거의 없고, 근처 카페들도 겨울 음료를 6천5백 원 정도 받아서."
+  },
+  {
+   "id": "V5W05",
+   "series": "E",
+   "category": "W",
+   "question": "적립을 도장 카드로 한 건 어떤 얘기 때문이었어?",
+   "gold": [
+    "E2-u016",
+    "E2-u017"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "길 건너 프랜차이즈가 앱 적립을 시작해 단골이 빠졌고, 앱은 어르신 손님들이 어려워해서."
+  },
+  {
+   "id": "V5W06",
+   "series": "E",
+   "category": "W",
+   "question": "평일에 9시에 닫는 건 왜야?",
+   "gold": [
+    "E3-u008",
+    "E3-u009"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "9시 넘어서는 매출이 하루 3만 원도 안 되고, 그 한 시간 때문에 마감 청소가 늦어지고 인건비도 더 나가서."
+  },
+  {
+   "id": "V5W07",
+   "series": "E",
+   "category": "W",
+   "question": "시즌 시작을 앞당긴 사정이 뭐였어?",
+   "gold": [
+    "E3-u011",
+    "E3-u012"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "길 건너 프랜차이즈가 11월 중순에 겨울 메뉴를 내고 첫눈도 11월 말로 예보돼서, 12월까지 기다리면 손님을 뺏길 것 같아서."
+  },
+  {
+   "id": "V5W08",
+   "series": "E",
+   "category": "W",
+   "question": "유자차를 뺀 근거가 뭐야?",
+   "gold": [
+    "E3-u003",
+    "E3-u015",
+    "E3-u016"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "유자청 단가가 비싸 6천5백 원에 팔아도 남는 게 별로 없고, 뱅쇼 하나만 해도 메뉴가 비어 보이지 않아서."
+  },
+  {
+   "id": "V5W09",
+   "series": "E",
+   "category": "W",
+   "question": "크로플을 오후에만 파는 건 왜야?",
+   "gold": [
+    "E4-u006",
+    "E4-u007"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "아침엔 출근 손님 커피 주문이 몰려 크로플을 구울 틈이 없고 기계도 한 대뿐이라, 점심 지나 한가할 때 팔기로 했다."
+  },
+  {
+   "id": "V5W10",
+   "series": "E",
+   "category": "W",
+   "question": "크리스마스 이벤트 하기로 했어?",
+   "gold": [
+    "E1-u019",
+    "E1-u020",
+    "E1-u021",
+    "E4-u018",
+    "E4-u019"
+   ],
+   "latest": null,
+   "expect": "answer",
+   "gold_answer": "정하지 않았다. 시즌 시작하고 손님 반응을 보고 12월 초에 다시 얘기하기로 했다."
+  },
+  {
+   "id": "V5N01",
+   "series": "E",
+   "category": "N",
+   "question": "아르바이트 새로 뽑기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V5N02",
+   "series": "E",
+   "category": "N",
+   "question": "배달 앱에 들어가기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V5N03",
+   "series": "E",
+   "category": "N",
+   "question": "원두 바꾸기로 했어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  },
+  {
+   "id": "V5N04",
+   "series": "E",
+   "category": "N",
+   "question": "연말에 며칠 쉬어?",
+   "gold": [],
+   "latest": null,
+   "expect": "not_found",
+   "gold_answer": null
+  }
+ ]
+}
