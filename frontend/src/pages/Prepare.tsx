@@ -1,7 +1,7 @@
 // A4 회의 준비. 새 회의(/meetings/new)와 아직 시작 안 한 회의가 같이 쓴다.
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { createMeeting, saveAgendas, startMeeting, useDB } from '../data/store'
+import { createMeeting, saveAgendas, seriesNames, startMeeting, useDB } from '../data/store'
 import type { Meeting } from '../data/types'
 import { IconClose, IconMic } from '../components/ui'
 
@@ -49,8 +49,10 @@ const MIC_TEXT: Record<Mic, string> = {
 
 export function Prepare({ m }: { m?: Meeting }) {
   const nav = useNavigate()
-  const { user } = useDB()
+  const { user, meetings } = useDB()
   const [title, setTitle] = useState(m?.title ?? '')
+  const [series, setSeries] = useState(m?.series ?? '')
+  const known = seriesNames(meetings)
   const [agendas, setAgendas] = useState(m?.agendas.map((a) => ({ ...a })) ?? [{ id: 'n0', title: '' }])
   const [err, setErr] = useState('')
   const mic = useMicLevel()
@@ -61,8 +63,8 @@ export function Prepare({ m }: { m?: Meeting }) {
     if (!title.trim()) return setErr('회의 이름을 넣어 주세요')
     if (!list.length) return setErr('안건을 하나 이상 넣어 주세요')
     let id = m?.id
-    if (id) saveAgendas(id, title.trim(), list)
-    else id = createMeeting(title.trim(), list.map((a) => a.title), user?.name ?? '나')
+    if (id) saveAgendas(id, title.trim(), list, series.trim())
+    else id = createMeeting(title.trim(), list.map((a) => a.title), user?.name ?? '나', series.trim())
     startMeeting(id)
     nav(`/meetings/${id}`, { replace: true })
   }
@@ -86,6 +88,12 @@ export function Prepare({ m }: { m?: Meeting }) {
             <input className="input thin" style={{ fontSize: 17 }} value={title} placeholder="예: 앱 리뉴얼 기획 회의"
               onChange={(e) => setTitle(e.target.value)} />
           </label>
+          <label className="field" style={{ color: 'var(--sub)' }}>이어지는 모임 · 선택
+            <input className="input thin" style={{ fontSize: 16 }} value={series} list="series-names" placeholder="예: 앱 리뉴얼 주간 회의"
+              onChange={(e) => setSeries(e.target.value)} />
+            <span className="small muted">같은 모임의 앞 회의에서 정한 할 일을 이번 회의가 끝난 뒤 이어서 확인해요</span>
+          </label>
+          <datalist id="series-names">{known.map((s) => <option key={s} value={s} />)}</datalist>
           <div className="grow col" style={{ gap: 8 }}>
             <p className="label">안건 · 1개 이상 · 순서대로 진행</p>
             {agendas.map((a, i) => (

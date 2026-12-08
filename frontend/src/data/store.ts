@@ -134,11 +134,12 @@ export function resetDemo(empty = false) {
 // ---------- 회의 ----------
 const newLink = (): ServerLink => ({ id: null, started: false, sent: 0, ended: false, settled: false, boardVersion: null, error: null })
 
-export function createMeeting(title: string, agendas: string[], host: string): string {
+export function createMeeting(title: string, agendas: string[], host: string, series = ''): string {
   const id = `m-${uid()}`
   update((db) => {
     db.meetings.unshift({
       id, title, date: new Date().toISOString().slice(0, 10), host,
+      ...(series ? { series } : {}),
       agendas: agendas.map((t) => ({ id: `a-${uid()}`, title: t })),
       status: 'new', minutes: 'none', startedAt: null, endedAt: null, utterances: [], live: emptyLive(), doc: null,
       templateName: db.template?.name ?? '기본 양식',
@@ -148,8 +149,13 @@ export function createMeeting(title: string, agendas: string[], host: string): s
   return id
 }
 
-export function saveAgendas(id: string, title: string, agendas: Agenda[]) {
-  withMeeting(id, (m) => { m.title = title; m.agendas = agendas })
+export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '') {
+  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined })
+}
+
+// 지금까지 쓴 모임 이름 (최근 회의 순, 중복 없이). 회의 준비에서 고를 수 있게 보여 준다.
+export function seriesNames(meetings: Meeting[]): string[] {
+  return [...new Set(meetings.map((m) => m.series).filter((s): s is string => !!s))]
 }
 
 export function startMeeting(id: string) {
@@ -478,7 +484,7 @@ async function syncOne(id: string) {
   if (!m?.server) return
   // 1) 서버 회의 만들기
   if (m.server.id === null) {
-    const created = await api.createMeeting(m.title, m.date)
+    const created = await api.createMeeting(m.title, m.date, m.series)
     patchLink(id, { id: created.id })
     m = current(id)!
   }
