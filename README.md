@@ -20,7 +20,7 @@
 | ② 마무리 확인 | 회의가 끝난 뒤 확인이 필요한 항목 목록을 만든다. 초안 문장은 건드리지 않는다 |
 | 세 칸 답변 | 질문을 "회의에서는 / 일반 설명 / 지난 회의록에서는" 세 칸으로 나눠 답한다. 근거가 없으면 "나오지 않았어요" |
 | 회의 RAG | 결정·할 일·발언 단위로 색인하고, 질문의 회의 순서·날짜·사람·종류를 읽어 찾는다. 말바꿈 질문은 LLM 으로 다시 써서 같이 찾는다 |
-| 평가 하네스 | 답변 평가(가상 회의 10개, 질문 50개)와 검색 평가(질문 86개)를 결과를 보기 전에 정한 기준대로 잰다 |
+| 평가 하네스 | 답변 평가(가상 회의 10개, 질문 50개)와 검색 평가(v2 질문 86개, v3 새 회의 4개·질문 42개)를 결과를 보기 전에 정한 기준대로 잰다 |
 | 화면 | 화면 설계 v2 의 37개 화면 (React, 아직 가짜 데이터) |
 
 ## 팀 기능과 다른 점
@@ -102,6 +102,21 @@ LLM 은 질문 다시 쓰기에만 쓴다 (최종 53문항에 약 $0.004).
 
 결과는 고치지 않고 그대로 적었다. 단계별 효과, 버린 시도, 다음에 고칠 것은 [RETRIEVAL_EXPERIMENTS](wherewe/docs/RETRIEVAL_EXPERIMENTS.md)와 [MEETING_RAG](wherewe/docs/MEETING_RAG.md).
 
+### v3: 색인할 때 LLM 으로 회의 구조 뽑기, 처음 보는 회의로 재기
+
+v2 의 약점을 고치려고 색인할 때 LLM 이 **할 일 → 다음 회의의 보고 발언**, **결정 → 이유 발언**, **정하지 않고 넘어간 주제**를 뽑아 두게 했다 (회의마다 1~2번, 4회에 약 $0.003).
+v2 질문 86개 전체로 규칙을 만들고 고정한 **뒤에** 새 가상 회의 4개(시리즈 C)와 질문 42개를 만들어 한 번만 쟀다 ([기준](wherewe/docs/RETRIEVAL_EVAL_V3.md)).
+
+| | 개발용 (v2 질문 86) | 최종 (새 회의, 42) |
+|---|---|---|
+| 최신@5: v2 설정 → v3 | 7 → **11**/14 | 4 → 5/10 |
+| 이유 hit@5: v2 설정 → v3 | 18 → **21**/26 | 6 → 6/10 |
+
+- **LLM 보고 잇기는 처음 보는 회의에서도 맞았다** (진행 보고 14건 모두, 보고 없는 할 일에는 연결을 만들지 않음).
+- **하지만 거의 쓰이지 않았다.** 보고·이유를 붙이는 조건인 질문 읽기가 낱말 목록(`됐어, 끝났 …`, `왜, 이유`)이라 "냈어?", "무엇 때문이었어?" 같은 새 말투를 못 읽었다. 최신을 놓친 5문항 중 4문항, 이유를 놓친 4문항 모두 이것이다.
+- 말바꿈은 처음 보는 회의에서 팀 RAG 가 더 나았다 (hit@5 8 대 5).
+- 가설 5개 중 4개 맞음, "이유 +2" 는 틀림. 다음(v4)은 질문 종류를 LLM 으로 읽는다.
+
 ## 만들면서 알게 된 것
 
 - **에이전트가 늘 낫지는 않았다.** ①을 "도구를 골라 쓰는 방식"과 "순서를 고정한 방식"으로 둘 다 만들어 같은 데이터로 비교했다. 개발용 회의에서는 고정 방식이 더 나았고, 최종 테스트에서는 틀린 알림이 적은 대신 모델 호출이 두 배였다. 한쪽이 낫다고 단정하지 않고 숫자를 그대로 적었다.
@@ -113,6 +128,7 @@ LLM 은 질문 다시 쓰기에만 쓴다 (최종 53문항에 약 $0.004).
 - **발언을 넣으면 얻는 것과 잃는 것이 같이 온다.** 이유 질문은 0 → 9/10 (개발용)이 됐지만, 짧은 결정 줄이 비슷한 말이 많은 발언에 밀려 말바꿈 1등이 5 → 2 로 떨어졌다. "기록 우선" 가산과 질문 다시 쓰기로 되찾았다.
 - **LLM 을 쓰는 단계는 한 번 돌린 숫자를 믿으면 안 된다.** 질문 다시 쓰기는 매번 다른 문장을 만들어, 같은 설정에서도 말바꿈 1등이 ±2 흔들렸다. 표본을 여러 번 받아 폭을 같이 적었다.
 - **같은 사람이 질문도 쓰고 검색기도 만들면 질문에 맞춘 규칙이 생긴다.** 규칙 목록을 최종 실행 전에 문서로 고정했는데도, 이유 질문 규칙이 개발용 말투에 맞춰져 있었다는 것을 최종 결과에서야 알았다.
+- **색인 쪽 LLM 추출은 새 데이터로 일반화됐고, 질문 쪽 낱말 규칙은 일반화되지 않았다.** v2 에서 본 약점을 v3 에서 그대로 다시 졌다. 규칙을 먼저 고정하고 처음 보는 회의로 재서야 개발용 점수의 대부분이 질문 말투에 기대고 있었다는 것이 보였다.
 
 ## 한계
 
@@ -142,11 +158,12 @@ python -m wherewe.eval.run_eval --split dev --provider openai
 # 회의 RAG 시험 (비용 없음, DB 불필요)
 python wherewe/tests/test_meeting_rag.py
 
-# 검색 평가 v2 개발용 (DB 필요. own-rw 는 저장된 다시 쓰기를 써서 비용 없음)
+# 검색 평가 (DB 필요. LLM 결과는 저장소의 캐시를 써서 비용 없음)
 set -a; . ./.env; set +a
 python -m wherewe.db.migrate
-python wherewe/eval/retrieval_eval.py --retriever team --split dev
+python wherewe/eval/retrieval_eval.py --retriever team --split dev            # v2 개발용
 python wherewe/eval/retrieval_eval.py --retriever own-rw --split dev
+python wherewe/eval/retrieval_eval.py --retriever own-v3 --split all          # v3 개발용 = v2 질문 전체
 
 # 화면 (가짜 데이터, http://localhost:5173)
 cd frontend && npm install && npm run dev
@@ -159,12 +176,12 @@ cd frontend && npm install && npm run dev
 | 위치 | 내용 |
 |---|---|
 | `wherewe/agents/` | 도구, ①, ②, 세 칸 답변, 지난 회의록 검색 |
-| `wherewe/meeting_rag/` | 회의 RAG (색인 단위, 질문 읽기, 검색, 질문 다시 쓰기) |
+| `wherewe/meeting_rag/` | 회의 RAG (색인 단위, 질문 읽기, 검색, 질문 다시 쓰기, 색인 LLM 추출 `links.py`) |
 | `wherewe/eval/` | 답변 평가 하네스, 검색 평가 v2 (`retrieval_eval.py`) |
 | `wherewe/team_api.py` | 팀 코드(LLM·검색·저장)를 부르는 곳을 한 곳에 모음 |
 | `wherewe/replay/` | 가상 회의를 팀 서버 형식으로 시간 순서대로 흘려보내는 재생기 |
-| `wherewe/data/synthetic/` | 가상 회의 대본 10개, 정답 라벨, 답변 질문 50개, 검색 질문 86개 |
-| `wherewe/docs/` | 고정한 평가 기준(답변 `EVAL_CRITERIA.md`, 검색 `RETRIEVAL_EVAL.md`), 회의 RAG 설계, 검색 실험 기록 |
+| `wherewe/data/synthetic/` | 가상 회의 대본 14개(검색 v3 최종용 4개 포함), 정답 라벨, 답변 질문 50개, 검색 질문 86+42개 |
+| `wherewe/docs/` | 고정한 평가 기준(답변 `EVAL_CRITERIA.md`, 검색 `RETRIEVAL_EVAL.md`·`RETRIEVAL_EVAL_V3.md`), 회의 RAG 설계, 검색 실험 기록 |
 | `frontend/` | 화면 (React + TypeScript + Vite, 가짜 데이터) |
 | `wherewe/tests/` | 시험 코드 |
 | `docs/TEAM_SERVICE_README.md` | 바탕이 된 팀 AI 서비스의 README |
