@@ -4,20 +4,23 @@
   decision  회의록 "결정 사항" 한 줄
   todo      회의록 "할 일" 한 줄. 같은 일이 "미완료 안건"에도 있으면 is_open 으로 합친다
   talk      발언 한 줄. 맞장구("네", "좋아요")처럼 짧은 발언은 넣지 않는다
+  topic     (v3) 논의만 하고 정하지 않은 주제 한 건. 색인할 때 LLM 이 뽑는다 (links.MeetingReader, topic_units)
 
 돌려주는 글(text)은 짧게 두고, 임베딩할 글(embed_text)에만 회의 날짜·주제와 앞 발언을 붙인다.
 "회의 개요" 섹션은 단위로 만들지 않는다 (주제·날짜는 다른 단위에 붙는다).
+"해당 내용 없음"처럼 섹션이 비었다는 표시 줄도 단위로 만들지 않는다 (v2 final 에서 할 일 단위로 들어가 1등을 차지한 버그).
 """
 import re
 from dataclasses import dataclass, field
 from datetime import date
 
-DECISION, TODO, TALK = "decision", "todo", "talk"
+DECISION, TODO, TALK, TOPIC = "decision", "todo", "talk", "topic"
 MIN_TALK_CHARS = 7          # 글자·숫자만 셌을 때 이보다 짧은 발언은 맞장구로 보고 뺀다
 
 _TODO = re.compile(r"^(?P<what>.+?)\s*\((?P<owner>[^,()]+),\s*(?P<due>[^()]+)\)\s*$")
 _OPEN = re.compile(r"^(?P<what>.+?)\s*:\s*(?P<missing>.+)$")
 _TOPIC = re.compile(r"^주제\s*:\s*(.+)$")
+_EMPTY = re.compile(r"^(?:해당\s*(?:내용|사항|항목)?\s*없음|(?:내용|사항|항목)?\s*없음|없습니다|n/?a|-+)[.。]?$", re.I)
 
 
 @dataclass
@@ -74,6 +77,8 @@ def minutes_units(minutes: dict, day: date, topic: str) -> list[Unit]:
     for sec in minutes.get("sections", []):
         title = sec.get("title", "")
         for i, line in enumerate(_lines(sec.get("content", ""))):
+            if _EMPTY.match(line):                      # 줄 번호(i)는 그대로 세야 map.json 과 맞는다
+                continue
             if title == "결정 사항":
                 units.append(Unit(DECISION, f"[{kdate(day)} 회의] 결정: {line}", f"{head} 결정: {line}",
                                   source={"lines": [[title, i]]}))
@@ -122,6 +127,14 @@ def talk_units(utterances: list[dict], day: date, topic: str) -> list[Unit]:
         units.append(Unit(TALK, f"[{kdate(day)} 회의] {say(u)}", embed,
                           speaker=u["speaker"], source={"utterances": [u["id"]], "pos": pos}))
     return units
+
+
+def topic_units(topics, day: date, topic: str) -> list[Unit]:
+    """links.Topic 목록 → 단위. 돌려주는 글은 모델이 쓴 요약이라 "논의(미결)"로 표시하고 발언 번호를 같이 단다."""
+    head = f"{kdate(day)} {topic} 회의".replace("  ", " ")
+    return [Unit(TOPIC, f"[{kdate(day)} 회의] 논의(미결): {t.title} — {t.summary}",
+                 f"{head} 논의만 하고 정하지 않음: {t.title}. {t.summary}", source={"utterances": list(t.utterances)})
+            for t in topics]
 
 
 def meeting_units(minutes: dict | None, utterances: list[dict], day: date, topic: str | None = None) -> list[Unit]:

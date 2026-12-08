@@ -5,6 +5,7 @@
   날짜       "10월 16일" (뒤에 "까지"가 붙으면 할 일 기한, 아니면 회의 날짜)
   사람       질문에 나온 참석자 이름 (이름 목록은 색인에서 가져온다)
   종류       할 일을 묻는가 / 이유를 묻는가 / 지금 상태(바뀌었나, 됐나)를 묻는가 / 여러 개를 묻는가
+  빈칸       (v3) 담당이나 기한이 안 정해진 할 일을 묻는가 ("담당자 없이 남은 일", "기한 미정인 일")
 """
 import re
 from dataclasses import dataclass, field
@@ -20,6 +21,8 @@ _TODO = re.compile(r"할\s*일|하는\s*일|맡|담당|해야|야\s*하|기한|�
 _REASON = re.compile(r"왜|이유")
 _STATUS = re.compile(r"됐어|되었|정해졌|잡혔|끝났|결국|바꿨|바뀌|바뀐|아직|지금|어떻게\s*됐")
 _ALL = re.compile(r"전부|모두|다\s*알려|뭐뭐|목록")
+_NO_OWNER = re.compile(r"(담당|맡은\s*사람)\s*(자\s*)?(이\s*|가\s*)?(없|미정|안\s*정|못\s*정)")
+_NO_DUE = re.compile(r"(기한|마감|날짜)\s*(이\s*|가\s*)?(없|미정|안\s*정|못\s*정)")
 
 
 @dataclass
@@ -32,10 +35,13 @@ class Parsed:
     want_reason: bool = False
     want_status: bool = False
     want_all: bool = False
+    want_no_owner: bool = False
+    want_no_due: bool = False
 
     @property
     def has_filter(self):
-        return self.meeting_ordinal is not None or self.month_day is not None or bool(self.people)
+        return (self.meeting_ordinal is not None or self.month_day is not None or bool(self.people)
+                or self.want_no_owner or self.want_no_due)
 
 
 def parse(question: str, people=()) -> Parsed:
@@ -52,4 +58,8 @@ def parse(question: str, people=()) -> Parsed:
     p.want_reason = bool(_REASON.search(question))
     p.want_status = bool(_STATUS.search(question))
     p.want_all = bool(_ALL.search(question))
+    p.want_no_owner = bool(_NO_OWNER.search(question))
+    p.want_no_due = bool(_NO_DUE.search(question))
+    if p.want_no_owner or p.want_no_due:
+        p.want_todo = True
     return p

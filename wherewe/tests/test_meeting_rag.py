@@ -3,10 +3,12 @@ import pathlib, sys
 from datetime import date
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from wherewe.meeting_rag.index import Found, _merge_talk         # noqa: E402
+from wherewe.meeting_rag.index import Found, _merge_talk, _mix, _put_before   # noqa: E402
+from wherewe.meeting_rag.links import Topic                                # noqa: E402
+from wherewe.meeting_rag.links import ReportLinker, MeetingReader      # noqa: E402
 from wherewe.meeting_rag.query import parse                     # noqa: E402
 from wherewe.meeting_rag.rewrite import clean                   # noqa: E402
-from wherewe.meeting_rag.units import meeting_units, topic_of   # noqa: E402
+from wherewe.meeting_rag.units import meeting_units, topic_of, topic_units   # noqa: E402
 
 MINUTES = {"sections": [
     {"title": "회의 개요", "content": "- 주제: 첫 화면과 디자인 기준\n- 일시: 2026-10-23"},
@@ -73,4 +75,62 @@ assert [len(f.source["utterances"]) for f in r] == [2, 1], "상한을 넘으면 
 assert clean("1. 10월 16일까지 할 일은?\n2) 기한이 10월 16일인 일\n- 셋째") == ["10월 16일까지 할 일은?", "기한이 10월 16일인 일"]
 assert clean("10월 16일까지 할 일") == ["10월 16일까지 할 일"], "줄 앞 번호만 지우고 '10월'은 남김"
 
-print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리)")
+# ── v3 ──
+EMPTY = {"sections": [{"title": "결정 사항", "content": "- 회원가입은 첫 화면에 둔다"},
+                      {"title": "할 일", "content": "해당 내용 없음"},
+                      {"title": "미완료 안건", "content": "- 해당 내용 없음"}]}
+us = meeting_units(EMPTY, [], D, "주제")
+assert [u.kind for u in us] == ["decision"], "빈 섹션 표시 줄은 단위가 아님 (v2 final 버그)"
+
+p = parse("아직 담당자 없이 남아 있는 일이 있어?")
+assert p.want_no_owner and p.want_todo and p.has_filter
+assert parse("기한이 안 정해진 일 있어?").want_no_due
+assert not parse("누가 담당이야?").want_no_owner
+
+tu = topic_units([Topic("앱 이름", "후보만 나오고 나중에 정하기로 했다.", ["A1-u066", "A1-u067"])], D, "첫 회의")
+assert tu[0].kind == "topic" and tu[0].text.startswith("[10월 23일 회의] 논의(미결): 앱 이름")
+assert tu[0].source == {"utterances": ["A1-u066", "A1-u067"]}
+
+
+class FakeLLM:
+    name = "fake"
+
+    def __init__(self, text):
+        self.text, self.n = text, 0
+
+    def generate(self, system, user, timeout):
+        self.n += 1
+        return type("R", (), {"text": self.text, "input_tokens": 10, "output_tokens": 5})()
+
+
+import tempfile, os                                                           # noqa: E402
+U = [{"id": "A2-u001", "speaker": "민지", "text": "질문지 초안 써 왔어요."}, {"id": "A2-u002", "speaker": "태화", "text": "좋아요."}]
+with tempfile.TemporaryDirectory() as tmp:
+    llm = FakeLLM('설명 {"links": [{"todo": "t1", "utterances": ["u1", "u9"], "status": "done"},'
+                  ' {"todo": "t7", "utterances": ["u1"], "status": "done"}, {"todo": "t1", "utterances": ["u2"], "status": "끝"}]}')
+    lk = ReportLinker(llm, 5, os.path.join(tmp, "c.json"))
+    out = lk([("101", "인터뷰 질문지 정리 (담당 미정, 기한 미정) (10월 2일 회의)")], U)
+    assert [(x.src, x.utterances, x.status) for x in out] == [("101", ["A2-u001"], "done")], "없는 번호·모르는 상태는 버림"
+    lk([("101", "인터뷰 질문지 정리 (담당 미정, 기한 미정) (10월 2일 회의)")], U)
+    assert llm.n == 1, "같은 입력은 캐시"
+    assert ReportLinker(FakeLLM("{깨진"), 5, os.path.join(tmp, "d.json"))([("1", "x")], U) == []
+    rd = MeetingReader(FakeLLM('{"reasons": [{"decision": "d1", "utterances": ["u1"]}, {"decision": "d5", "utterances": ["u1"]}],'
+                               ' "topics": [{"title": "앱 이름", "summary": "나중에", "utterances": ["u2"]}, {"title": "", "utterances": ["u1"]}]}'),
+                       5, os.path.join(tmp, "e.json"))
+    reasons, topics = rd([("0", "회원가입은 첫 화면에 둔다")], U)
+    assert [(x.src, x.utterances) for x in reasons] == [("0", ["A2-u001"])] and [t.title for t in topics] == ["앱 이름"]
+
+
+def unit(i, kind, score):
+    return Found(i, 1, D, kind, f"{kind}{i}", None, None, None, {}, score, score, [])
+
+
+r = _mix([unit(1, "decision", .9), unit(2, "decision", .88), unit(3, "todo", .87), unit(4, "decision", .86),
+          unit(5, "decision", .85), unit(6, "talk", .84), unit(7, "talk", .5)], 1, .1)
+assert [f.id for f in r[:5]] == [1, 2, 3, 4, 6] and "섞기" in r[4].why, "모자란 종류를 band 안에서 끌어올림"
+found = {1: unit(1, "todo", .7)}
+_put_before(found, found[1], unit(9, "talk", .2), 0, "보고")
+assert found[9].score > found[1].score and found[9].why == ["보고"], "보고 발언은 할 일 바로 앞"
+
+print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
+      " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기)")
