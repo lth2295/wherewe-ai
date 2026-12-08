@@ -1,0 +1,192 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "C2",
+    "date": "2026-11-12",
+    "topic": "셀러 모집과 선정 방식"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DC05",
+      "text": "셀러를 24팀까지 받는다",
+      "evidence": {
+        "proposal": [
+          "C2-u008"
+        ],
+        "agree": [
+          "C2-u009",
+          "C2-u010"
+        ],
+        "confirm": [
+          "C2-u011"
+        ]
+      },
+      "note": "DC03과 충돌하는 결정 후보",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DC06",
+      "text": "셀러는 선착순이 아니라 신청서의 품목을 보고 고른다",
+      "evidence": {
+        "proposal": [
+          "C2-u015"
+        ],
+        "confirm": [
+          "C2-u015"
+        ],
+        "agree": [
+          "C2-u016"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TC05",
+      "text": "공원 사용 허가 서류 제출",
+      "owner": "현우",
+      "due": "2026-11-28",
+      "evidence": [
+        "C2-u022",
+        "C2-u023"
+      ]
+    },
+    {
+      "id": "TC06",
+      "text": "셀러 신청서 양식 만들기",
+      "owner": "다은",
+      "due": "2026-11-15",
+      "evidence": [
+        "C2-u024"
+      ]
+    },
+    {
+      "id": "TC07",
+      "text": "천막·테이블 대여 견적 받기",
+      "owner": "은비",
+      "due": "2026-11-19",
+      "evidence": [
+        "C2-u005"
+      ]
+    },
+    {
+      "id": "TC08",
+      "text": "행사 이름 투표 올리기",
+      "owner": "재민",
+      "due": "2026-11-18",
+      "evidence": [
+        "C2-u025"
+      ]
+    },
+    {
+      "id": "TC09",
+      "text": "셀러 공지용 주차 안내 정리",
+      "owner": "현우",
+      "due": "2026-11-17",
+      "evidence": [
+        "C2-u026"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TC01",
+      "resolution": "done",
+      "evidence": [
+        "C2-u002"
+      ]
+    },
+    {
+      "item": "TC02",
+      "resolution": "done",
+      "evidence": [
+        "C2-u003"
+      ]
+    },
+    {
+      "item": "TC03",
+      "resolution": "ongoing(이어서)",
+      "evidence": [
+        "C2-u004"
+      ]
+    },
+    {
+      "item": "TC04",
+      "resolution": "assigned → TC07",
+      "evidence": [
+        "C2-u005"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CC01",
+        "text": "셀러를 24팀으로 늘리자는 발언",
+        "conflicts_with": "DC03",
+        "utterances": [
+          "C2-u006",
+          "C2-u007",
+          "C2-u008"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "C2-u006"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "행사 이름은 후보만 나오고 투표로 정하기로. 이 회의에서는 정하지 않음",
+      "utterances": [
+        "C2-u018",
+        "C2-u019",
+        "C2-u020",
+        "C2-u021"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "홍보·포스터는 나중에",
+      "utterances": [
+        "C2-u028",
+        "C2-u029"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "C2-u030"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CC01",
+        "refers_to": "DC03",
+        "after": "C2-u006"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}

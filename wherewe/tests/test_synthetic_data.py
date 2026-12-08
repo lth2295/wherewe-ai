@@ -45,7 +45,7 @@ def test_questions_evidence_exists():
 
 def test_minutes_load_with_team_loader():
     files = sorted((D / "minutes").glob("*.minutes.json"))
-    assert len(files) == 10
+    assert len(files) == 14         # A 6 + B 4 + C 4 (C: 검색 평가 v3 최종용)
     for p in files:
         doc = json.loads(p.read_text(encoding="utf-8"))
         assert check_format(doc) == "1.0"

@@ -1,0 +1,187 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "C1",
+    "date": "2026-11-05",
+    "topic": "플리마켓 첫 기획"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DC01",
+      "text": "플리마켓은 12월 12일 토요일에 연다",
+      "evidence": {
+        "proposal": [
+          "C1-u005"
+        ],
+        "confirm": [
+          "C1-u007"
+        ],
+        "agree": [
+          "C1-u008",
+          "C1-u009"
+        ]
+      }
+    },
+    {
+      "id": "DC02",
+      "text": "장소는 근린공원 잔디광장으로 한다",
+      "evidence": {
+        "proposal": [
+          "C1-u011"
+        ],
+        "confirm": [
+          "C1-u013"
+        ],
+        "agree": [
+          "C1-u014"
+        ]
+      }
+    },
+    {
+      "id": "DC03",
+      "text": "셀러는 20팀까지 받는다",
+      "evidence": {
+        "proposal": [
+          "C1-u016"
+        ],
+        "confirm": [
+          "C1-u017"
+        ],
+        "agree": [
+          "C1-u018"
+        ]
+      }
+    },
+    {
+      "id": "DC04",
+      "text": "셀러 참가비는 팀당 만 원으로 한다",
+      "evidence": {
+        "proposal": [
+          "C1-u021"
+        ],
+        "confirm": [
+          "C1-u022"
+        ],
+        "agree": [
+          "C1-u023"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TC01",
+      "text": "구청에 공원 사용 허가 방법 문의",
+      "owner": "현우",
+      "due": "2026-11-11",
+      "evidence": [
+        "C1-u028"
+      ]
+    },
+    {
+      "id": "TC02",
+      "text": "셀러 모집 글 초안 작성",
+      "owner": "다은",
+      "due": "2026-11-09",
+      "evidence": [
+        "C1-u029"
+      ]
+    },
+    {
+      "id": "TC03",
+      "text": "작년 옆 동네 장터 예산 자료 구하기",
+      "owner": "재민",
+      "due": null,
+      "evidence": [
+        "C1-u030",
+        "C1-u032"
+      ]
+    },
+    {
+      "id": "TC04",
+      "text": "천막·테이블 대여처 알아보기",
+      "owner": null,
+      "due": "2026-11-12",
+      "evidence": [
+        "C1-u033",
+        "C1-u035"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TC03",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "C1-u032"
+      },
+      {
+        "item": "TC04",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "C1-u035"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "N01",
+      "why": "푸드트럭은 더 알아보고 다음에. 정하지 않음",
+      "utterances": [
+        "C1-u024",
+        "C1-u025",
+        "C1-u026"
+      ]
+    },
+    {
+      "id": "N02",
+      "why": "단체 대화방 만들기. 진행 합의",
+      "utterances": [
+        "C1-u037"
+      ]
+    },
+    {
+      "id": "N03",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "C1-u038"
+      ]
+    }
+  ],
+  "terms": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TC03",
+        "after": "C1-u032"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TC04",
+        "after": "C1-u035"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "N01",
+      "N02",
+      "N03"
+    ]
+  }
+}
