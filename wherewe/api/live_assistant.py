@@ -6,6 +6,8 @@
   3) 처리: 최신 보드·발언을 DB 에서 읽고 → agent1.step(board) → 새 알림은 wherewe_alerts, 새 보류는 wherewe_rechecks 에 저장
      모델을 부르거나 알림·보류가 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
   4) 회의가 끝나면 finish(회의) 가 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
+     마무리는 늘 실행 기록을 하나 만들고, 마지막 도구 호출 자리에 'end_of_meeting'(끝까지 보류로 남은 후보, 모델 오류 수)을 적는다.
+     ② 는 이 표시가 있어야 ① 의 기록(알림·보류)을 믿고 넘겨받는다 (store.assistant_record)
 
 회의마다 Agent1 상태(본 후보·보류·판단 횟수)는 메모리에만 있다. 서버를 다시 켜면 그 회의의 상태는 사라지고,
 이미 알린 알림은 DB 에 남아 있지만 '안 함'으로 끝낸 후보는 다시 판단될 수 있다.
@@ -139,11 +141,11 @@ class LiveAssistant:
                 return None
             s = self._session(conn, meeting_id, lines)
             with s.lock:
-                out = self._run(conn, meeting_id, s, lambda: s.agent.finish(b["payload"]), None)
+                out = self._run(conn, meeting_id, s, lambda: s.agent.finish(b["payload"]), None, end=True)
             self._sessions.pop(meeting_id, None)
             return out
 
-    def _run(self, conn, meeting_id, s, action, version):
+    def _run(self, conn, meeting_id, s, action, version, end=False):
         calls0, trace0 = s.counter.calls, len(s.tb.trace)
         in0, out0 = s.counter.input_tokens, s.counter.output_tokens
         error = None
@@ -157,7 +159,7 @@ class LiveAssistant:
         new_alerts = s.tb.alerts[s.saved_alerts:]
         new_rechecks = [r for r in s.tb.rechecks if r["itemId"] not in s.saved_rechecks]
         llm_calls = s.counter.calls - calls0
-        if not (new_alerts or new_rechecks or llm_calls or error):
+        if not (new_alerts or new_rechecks or llm_calls or error or end):
             return None
         kind = "assistant_agent" if self.mode == "agent" else "assistant_fixed"
         run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset")
@@ -170,6 +172,10 @@ class LiveAssistant:
             store.add_recheck(conn, meeting_id, run_id, r)
             s.saved_rechecks.add(r["itemId"])
         s.saved_alerts = len(s.tb.alerts)
+        if end:                                              # ② 가 읽는 마무리 표시 (실제 도구 호출은 아니다)
+            store.log_tool_call(conn, run_id, len(trace) + 1, "end_of_meeting", {},
+                                {"held": sorted(getattr(s.agent, "held", ())),
+                                 "modelErrors": getattr(s.agent, "model_errors", 0)}, error)
         store.finish_run(conn, run_id, "failed" if error else "done", "error" if error else "finished",
                          llm_calls=llm_calls, tool_calls=len(trace), error=error,
                          input_tokens=s.counter.input_tokens - in0, output_tokens=s.counter.output_tokens - out0)

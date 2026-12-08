@@ -193,6 +193,19 @@ out = live6.finish(m6)
 assert out and out["alerts"] == 1 and out["error"] is None, out
 assert len(alerts(cl6, m6)["alerts"]) == 1
 assert live6.finish(m6) is None, "마무리는 한 번만 (세션이 정리됨)"
+with pool6.connection() as conn:                             # ② 가 읽는 마무리 표시
+    rec = store.assistant_record(conn, m6)
+assert rec["why"] == "used" and rec["a1"]["held"] == [] and rec["a1"]["alerts"][0]["evidenceSeqs"] == [3], rec
+
+# ---- 6-1) 판단할 게 없어도 마무리 표시는 남는다 (② 가 "① 이 다 걸렀다"고 믿을 수 있게) ----
+cl61, pool61, live61, _ = make(Seen())
+m61 = meeting(cl61, "빈 마무리")
+put(cl61, m61, board(1, 4, []))
+assert live61.wait_idle(20) and runs(pool61, m61) == []
+out61 = live61.finish(m61)
+assert out61 and out61["alerts"] == 0 and out61["error"] is None, out61
+with pool61.connection() as conn:
+    assert store.assistant_record(conn, m61) == {"a1": {"alerts": [], "held": []}, "why": "used"}
 
 # ---- 7) 모델이 터져도 서버는 계속 돌고 실행이 failed 로 남는다 ----
 cl7, pool7, live7, _ = make(Scripted(RuntimeError("총 호출 상한")))

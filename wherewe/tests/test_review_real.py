@@ -145,7 +145,8 @@ assert by["weak"]["target"] == "장소는 광장으로 한다" and by["citation"
 assert "달라 보여요" in by["conflict"]["target"] and by["conflict"]["evidenceSeqs"] == [2]
 assert all(i["runId"] == out["runId"] for i in items)
 assert {c["docIds"][0] for c in spy.calls} == {102} and len(spy.calls) == 2, f"결정 2개를 검색, 범위는 앞선 회의 문서만: {spy.calls}"
-assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes", "save_review_list"]
+assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "get_assistant_record", "search_past_minutes", "save_review_list"]
+assert rn["toolCalls"][2]["result"] == {"used": False, "why": "no_assistant", "alerts": 0, "held": 0}, "① 이 안 돌았으면 넘기지 않는다"
 assert rn["status"] == "done" and rn["llm_calls"] == 1 and rn["input_tokens"] == 100 and rn["output_tokens"] == 20
 assert "정원은 50명" not in json.dumps(rn["toolCalls"], ensure_ascii=False), "검색 기록에 본문은 안 남긴다"
 assert not any(i["target"].startswith("[시험용]") for i in items)
@@ -175,6 +176,54 @@ solo = meeting(cl_e, "혼자", lines=LINES, board=BOARD)
 out5, items5, rn5 = run(cl_e, solo)
 assert spy6.calls == [] and "search_past_minutes" not in [t["tool"] for t in rn5["toolCalls"]]
 assert sorted(i["kind"] for i in items5) == ["citation", "open_todo", "weak"]
+
+# ---- 6-1) ① 의 기록을 넘겨받는다: 끝까지 마친 ① 이면 ① 의 알림·보류만 올리고, 아니면 빈 담당·기한을 전부 본다 ----
+ALERT = {"kind": "missing_owner_or_due", "text": "포스터 담당이 아직 안 나왔어요", "evidenceSeqs": [3], "reason": "담당 빈칸",
+         "itemId": "todo@3", "atSeq": 4}
+
+
+def with_assistant(title, alerts=(), held=(), end=True, model_errors=0, failed=False):
+    mid = meeting(cl_e, title, lines=LINES, board=BOARD)
+    with pool.connection() as conn:
+        rid = store.start_run(conn, "assistant_fixed", mid, "scripted")
+        for a in alerts:
+            store.add_alert(conn, mid, rid, a)
+        if end:
+            store.log_tool_call(conn, rid, 1, "end_of_meeting", {}, {"held": list(held), "modelErrors": model_errors})
+        store.finish_run(conn, rid, "failed" if failed else "done", "error" if failed else "finished")
+    return mid
+
+
+def record(rn):
+    return [t for t in rn["toolCalls"] if t["tool"] == "get_assistant_record"][0]["result"]
+
+
+m61 = with_assistant("① 끝까지", alerts=[ALERT], held=["dp@2"])
+out61, items61, rn61 = run(cl_e, m61)
+assert record(rn61) == {"used": True, "why": "used", "alerts": 1, "held": 1}, record(rn61)
+by61 = {i["kind"]: i for i in items61}
+assert sorted(i["kind"] for i in items61) == ["citation", "held", "open_todo", "weak"], items61
+assert by61["open_todo"]["target"] == ALERT["text"] and by61["open_todo"]["why"].startswith("①이 회의 중 알림"), "빈 담당은 ① 의 알림 글로 올라간다"
+assert by61["held"]["target"] == "장소는 광장으로 한다" and by61["held"]["evidenceSeqs"] == [1], "결정 후보 키도 글로 보인다"
+
+m62 = with_assistant("① 이 다 거름")                     # ① 이 알림도 보류도 없이 끝냄 → 빈 담당도 다시 올리지 않는다
+_, items62, rn62 = run(cl_e, m62)
+assert record(rn62)["used"] and sorted(i["kind"] for i in items62) == ["citation", "weak"], items62
+
+for title, kw, why in [("① 마무리 전", {"end": False}, "not_finished"),
+                       ("① 모델 오류", {"model_errors": 1}, "assistant_errors"),
+                       ("① 실행 실패", {"failed": True}, "assistant_errors")]:
+    mx = with_assistant(title, alerts=[ALERT], **kw)
+    _, itx, rnx = run(cl_e, mx)
+    assert record(rnx) == {"used": False, "why": why, "alerts": 0, "held": 0}, (title, record(rnx))
+    ot = [i for i in itx if i["kind"] == "open_todo"]
+    assert len(ot) == 1 and ot[0]["target"] == "포스터 제작", f"{title}: 빈 담당·기한을 전부 다시 본다"
+
+m66 = with_assistant("가짜 ① 섞임", alerts=[ALERT])           # 시험용 가짜 ① 의 알림은 넘기지 않는다
+assert cl_e.post(f"/wherewe/meetings/{m66}/assistant/run").status_code == 200
+_, items66, rn66 = run(cl_e, m66)
+assert record(rn66)["used"] and record(rn66)["alerts"] == 1, record(rn66)
+assert not any("[시험용]" in i["target"] for i in items66)
 
 # ---- 7) 종료 훅 ----
 class Reg:

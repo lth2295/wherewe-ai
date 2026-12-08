@@ -78,6 +78,9 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0):
             for t in a.get("todos", []):
                 if t["evidenceSeqs"]:
                     by_key[f"todo@{min(t['evidenceSeqs'])}"] = t
+            for d in a.get("decisionPoints", []):           # 결정 후보 키(dp@번호)도 글로 보이게 한다
+                by_key[f"dp@{d['decisionPointId']}"] = {"task": d.get("decisionText") or d.get("text") or f"dp@{d['decisionPointId']}",
+                                                        "evidenceSeqs": d.get("evidenceSeqs") or []}
         for key in a1.get("held", []):
             t = by_key.get(key)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
