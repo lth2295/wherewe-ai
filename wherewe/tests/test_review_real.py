@@ -255,8 +255,11 @@ pt = [t for t in rn7["toolCalls"] if t["tool"] == "get_previous_todos"][0]["resu
 assert pt == {"meetingId": c1, "count": 2}, pt
 assert len(llm7.prompts) == 1 and "포스터 제작 (담당 민지, 기한 금요일)" in llm7.prompts[0] and "- 예산안 정리" in llm7.prompts[0]
 assert "미래 할 일" not in llm7.prompts[0] and "다른 모임 할 일" not in llm7.prompts[0], "앞선 같은 모임 회의만"
-co = [i for i in items7 if i["kind"] == "carry_over"]
-assert len(co) == 1 and co[0]["target"].startswith("포스터 제작") and co[0]["evidenceSeqs"] == [3], co
+# 오늘 '포스터 제작'(줄 3)은 담당이 비어 open_todo 로도 올라온다 → 같은 할 일이라 한 항목으로 묶이고 이유가 둘 다 남는다
+co = [i for i in items7 if "지난 회의 할 일을 이어서 진행 중" in i["why"]]
+assert len(co) == 1 and co[0]["kind"] == "open_todo" and co[0]["target"] == "포스터 제작" and co[0]["evidenceSeqs"] == [3], co
+assert co[0]["why"].endswith("비어 있음 · 지난 회의 할 일을 이어서 진행 중"), co
+assert len([i for i in items7 if i["kind"] in ("open_todo", "carry_over")]) == 1, items7
 assert out7["status"] == "done" and rn7["llm_calls"] == 1
 
 c0 = meeting(cl_f, "C-0", "C", "2026-10-25", lines=LINES, board=BOARD)    # 앞선 회의가 없으면 모델을 부르지 않는다

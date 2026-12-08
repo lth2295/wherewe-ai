@@ -188,7 +188,10 @@ class Toolbox:
             bad = self._bad_seqs(it.get("evidenceSeqs") or [])
             if bad:
                 return {"ok": False, "error": f"없는 줄 번호: {bad}"}
-            rows.append({"kind": it.get("kind", ""), "target": it["target"], "why": it["why"], "evidenceSeqs": it.get("evidenceSeqs") or []})
+            row = {"kind": it.get("kind", ""), "target": it["target"], "why": it["why"], "evidenceSeqs": it.get("evidenceSeqs") or []}
+            if it.get("alsoKinds"):    # 같은 할 일로 묶인 다른 종류 (agent2.merge_same_todo). DB 에는 남기지 않고 평가 채점만 쓴다
+                row["alsoKinds"] = list(it["alsoKinds"])
+            rows.append(row)
         self.review_list = rows        # 검토 목록은 덮어쓴다. 문장은 쓰지 않는다.
         return {"ok": True, "count": len(rows)}
 

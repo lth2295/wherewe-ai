@@ -4,6 +4,7 @@
   1) 결정이 지난 회의록과 달라 보이는지 (검색 결과가 근거. 검색에 안 나온 줄은 근거가 못 된다)
   2) 지난 회의의 할 일이 오늘 어떻게 됐는지 (끝남 / 이어서 / 담당 정해짐 / 언급 없음)
 항목 종류: conflict, open_todo, held, citation, weak, carry_over
+같은 할 일을 가리키는 open_todo·carry_over 는 저장 전에 하나로 묶는다 (merge_same_todo).
 """
 import json
 import re
@@ -45,6 +46,39 @@ def prev_todos(minutes_path):
         if sec["title"] == "할 일":
             return [re.sub(r"^-\s*", "", l).strip() for l in sec["content"].splitlines() if l.strip() and "해당 내용 없음" not in l]
     return []
+
+
+TODO_KINDS = ("open_todo", "carry_over")      # 오늘 보드의 할 일 하나를 가리키는 항목 종류
+
+
+def _todo_of(ev, todos):
+    """근거 줄이 가장 많이 겹치는 오늘 할 일의 번호. 안 겹치거나 둘 이상이 똑같이 겹치면 None (묶지 않는다)."""
+    scores = sorted(((len(set(ev) & t), i) for i, t in enumerate(todos)), reverse=True)
+    if not scores or scores[0][0] == 0 or (len(scores) > 1 and scores[1][0] == scores[0][0]):
+        return None
+    return scores[0][1]
+
+
+def merge_same_todo(items, board):
+    """같은 할 일을 가리키는 항목(①의 빈 담당 알림 + 지난 할 일 이어서 진행 등)을 하나로 묶는다. 모델 호출 없음.
+    같은 할 일 = 근거 줄이 오늘 보드의 같은 할 일과 가장 많이 겹침. 먼저 나온 항목을 남기고(종류·글 그대로),
+    뒤 항목의 이유는 why 에 붙이고 근거 줄은 합친다. 뒤 항목의 종류는 alsoKinds 에 남긴다 (평가 채점용)."""
+    todos = [set(t.get("evidenceSeqs") or []) for a in board.get("agendas", []) for t in a.get("todos", [])]
+    out, first = [], {}
+    for it in items:
+        k = _todo_of(it.get("evidenceSeqs") or [], todos) if it["kind"] in TODO_KINDS else None
+        if k is None or k not in first:
+            if k is not None:
+                first[k] = len(out)
+            out.append(dict(it))
+            continue
+        m = out[first[k]]
+        if it["why"] not in m["why"]:
+            m["why"] += " · " + it["why"]
+        m["evidenceSeqs"] = sorted(set(m["evidenceSeqs"]) | set(it["evidenceSeqs"]))
+        if it["kind"] != m["kind"] and it["kind"] not in m.setdefault("alsoKinds", []):
+            m["alsoKinds"].append(it["kind"])
+    return out
 
 
 def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None):
@@ -121,5 +155,6 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None)
             if it.get("state") == "ongoing" and ev:
                 items.append({"kind": "carry_over", "target": it.get("todo", ""), "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": ev})
 
+    items = merge_same_todo(items, board)
     res = tb.save_review_list(items=items) if items else {"ok": True, "count": 0}
     return {"items": tb.review_list, "llmCalls": calls["llm"], "modelErrors": calls["errors"], "saved": res}
