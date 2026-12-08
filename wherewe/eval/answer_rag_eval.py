@@ -183,7 +183,7 @@ def covered(refs_list, golds, keys, need_all=False):
 
 # ── 실행 ──
 
-def run(method, sample, provider, force, recheck=False):
+def run(method, sample, provider, force, recheck=False, judge_new=False):
     from wherewe.api import store
     from wherewe.api.real_ai import RagSearch, RealAI
     from wherewe.db.db import connect, database_url
@@ -208,11 +208,13 @@ def run(method, sample, provider, force, recheck=False):
         from wherewe.team_api import make_llm
         raw, tmo = make_llm(RAG_LLM_PROVIDER="openai")
         model = raw.model
+        judge_raw = raw
         if recheck:
-            raw = NoCallLLM(model)
+            raw = NoCallLLM(model)                   # 답변은 받아 둔 것만
+            judge_raw = raw if not judge_new else judge_raw     # --judge-new: 판정 캐시에 없는 답만 새로 판정 (승인 뒤)
     echo = provider == "echo"
     answer_llm = CachedLLM(raw, None if echo else ANSWER_CACHE, sample, f"{model}|answer-3box-v1")
-    judge_llm = CachedLLM(raw, None if echo else JUDGE_CACHE, sample, f"{model}|{JUDGE_VERSION}")
+    judge_llm = CachedLLM(raw if echo else judge_raw, None if echo else JUDGE_CACHE, sample, f"{model}|{JUDGE_VERSION}")
 
     index_model = os.environ.get("RAG_LLM_MODEL")          # 검색 평가 캐시 열쇠의 모델 이름 (gpt-6-luna)
     if not index_model:
@@ -364,12 +366,13 @@ def main():
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--recheck", action="store_true", help="받아 둔 답을 지금 근거 검사로 다시 보기 (새 호출 0, out/answer_rag/recheck/)")
+    ap.add_argument("--judge-new", action="store_true", help="--recheck 에서 판정 캐시에 없는 답만 새로 판정 (요금 발생)")
     a = ap.parse_args()
     if a.report:
         return report()
     if not a.method:
         ap.error("--method 가 필요함")
-    run(a.method, a.sample, a.provider, a.force, a.recheck)
+    run(a.method, a.sample, a.provider, a.force, a.recheck, a.judge_new)
 
 
 if __name__ == "__main__":

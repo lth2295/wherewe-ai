@@ -2938,5 +2938,245 @@
   "text": "{\"same\": true}",
   "in": 187,
   "out": 23
+ },
+ "gpt-6-luna|answer-judge-v1|s0|de2a883018197cb854fc877804545efffdffc2ca": {
+  "text": "{\"same\": true}",
+  "in": 160,
+  "out": 49
+ },
+ "gpt-6-luna|answer-judge-v1|s0|68a6c4c8e7f6fa431dc001adca8ab6ab2c118dd4": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 25
+ },
+ "gpt-6-luna|answer-judge-v1|s0|a29cb584d66ec4bd27f159c00811b28905bb12ce": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 43
+ },
+ "gpt-6-luna|answer-judge-v1|s0|9f064cc5d12107a8569d1afeaa07dc7170bf7c02": {
+  "text": "{\"same\": true}",
+  "in": 184,
+  "out": 124
+ },
+ "gpt-6-luna|answer-judge-v1|s0|63ae2937bfe96741a010432f4b79b1e05732195f": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 43
+ },
+ "gpt-6-luna|answer-judge-v1|s0|65c3b65218bf4885b71cb98b455a5d1fe3057d2b": {
+  "text": "{\"same\": true}",
+  "in": 165,
+  "out": 53
+ },
+ "gpt-6-luna|answer-judge-v1|s0|ba8d35501e6a06c87dfc79d083cf42c4f5b38067": {
+  "text": "{\"same\": true}",
+  "in": 170,
+  "out": 32
+ },
+ "gpt-6-luna|answer-judge-v1|s0|3a8b57c5126f290bd700c14da9775859cd01932e": {
+  "text": "{\"same\": true}",
+  "in": 186,
+  "out": 26
+ },
+ "gpt-6-luna|answer-judge-v1|s0|4a1a684908e20c042a72be581c5723663d0e0472": {
+  "text": "{\"same\": false}",
+  "in": 211,
+  "out": 52
+ },
+ "gpt-6-luna|answer-judge-v1|s0|90c3051525d3fe7948e63eeaae549b98196addf0": {
+  "text": "{\"same\": false}",
+  "in": 160,
+  "out": 35
+ },
+ "gpt-6-luna|answer-judge-v1|s0|2b861c96694522e905f08e2a1f9188d81bb9cecd": {
+  "text": "{\"same\": true}",
+  "in": 187,
+  "out": 59
+ },
+ "gpt-6-luna|answer-judge-v1|s0|ecae6e5814b015189b4bfa12fbdbd31725a3db62": {
+  "text": "{\"same\": false}",
+  "in": 235,
+  "out": 32
+ },
+ "gpt-6-luna|answer-judge-v1|s0|7a76f649573270e6f9c8915e7cddf7c9f3451141": {
+  "text": "{\"same\": true}",
+  "in": 190,
+  "out": 40
+ },
+ "gpt-6-luna|answer-judge-v1|s0|1cbe5ff61c11e04eade854b0c5937cea4caefacf": {
+  "text": "{\"same\": true}",
+  "in": 165,
+  "out": 39
+ },
+ "gpt-6-luna|answer-judge-v1|s0|032f454ec42e4f483551007dade893a34c7c79ea": {
+  "text": "{\"same\": false}",
+  "in": 201,
+  "out": 54
+ },
+ "gpt-6-luna|answer-judge-v1|s0|b7914f06406f6b01dd1093b28771ece2ec5a2ce5": {
+  "text": "{\"same\": true}",
+  "in": 191,
+  "out": 77
+ },
+ "gpt-6-luna|answer-judge-v1|s0|42bb7773f3d022f8e9561b15b9f1e978b56bf4ac": {
+  "text": "{\"same\": false}",
+  "in": 188,
+  "out": 63
+ },
+ "gpt-6-luna|answer-judge-v1|s0|ea9111976de665a07cbe0cce64f5bc2a0af12e51": {
+  "text": "{\"same\": false}",
+  "in": 224,
+  "out": 40
+ },
+ "gpt-6-luna|answer-judge-v1|s1|6fe2a5a045188e8a83cf7a62a7a8af7bb39c51e8": {
+  "text": "{\"same\": true}",
+  "in": 171,
+  "out": 81
+ },
+ "gpt-6-luna|answer-judge-v1|s1|5a5e9c3a667bd11d78b7f83523ff8704973bf09d": {
+  "text": "{\"same\": true}",
+  "in": 157,
+  "out": 21
+ },
+ "gpt-6-luna|answer-judge-v1|s1|a29cb584d66ec4bd27f159c00811b28905bb12ce": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 37
+ },
+ "gpt-6-luna|answer-judge-v1|s1|9301fb6f35a1c6d5c7d49d68efe5722d21394598": {
+  "text": "{\"same\": false}",
+  "in": 185,
+  "out": 53
+ },
+ "gpt-6-luna|answer-judge-v1|s1|48aa7eddcf32e2a1c1ca93a5ee13b544b2f0c1b5": {
+  "text": "{\"same\": true}",
+  "in": 161,
+  "out": 29
+ },
+ "gpt-6-luna|answer-judge-v1|s1|cb4e90510ee6dec94fb12c376ffb95df86f03287": {
+  "text": "{\"same\": true}",
+  "in": 166,
+  "out": 46
+ },
+ "gpt-6-luna|answer-judge-v1|s1|da9ee48fa8749ed2b96e7a3f5a7b3a84c8fbd1e4": {
+  "text": "{\"same\": true}",
+  "in": 170,
+  "out": 46
+ },
+ "gpt-6-luna|answer-judge-v1|s1|b40e494afecf1321f45d75d35cda8f6dcdb9df19": {
+  "text": "{\"same\": false}",
+  "in": 231,
+  "out": 32
+ },
+ "gpt-6-luna|answer-judge-v1|s1|3985a94a0b43c0f3372573c1ad2d431efc5c4c7a": {
+  "text": "{\"same\": true}",
+  "in": 173,
+  "out": 41
+ },
+ "gpt-6-luna|answer-judge-v1|s1|71ffb5dcefb855f3bacde7d58b49b7ca580122dd": {
+  "text": "{\"same\": true}",
+  "in": 163,
+  "out": 28
+ },
+ "gpt-6-luna|answer-judge-v1|s1|a53a1e099a02f9d22694ff0ac95291a890c4aaa3": {
+  "text": "{\"same\": true}",
+  "in": 170,
+  "out": 56
+ },
+ "gpt-6-luna|answer-judge-v1|s1|2d7d8116ba1f9ed3d66325768d831ebc1b9839c0": {
+  "text": "{\"same\": false}",
+  "in": 210,
+  "out": 56
+ },
+ "gpt-6-luna|answer-judge-v1|s1|8ce3606e5fe904025453b20b22509777e3d51f48": {
+  "text": "{\"same\": false}",
+  "in": 180,
+  "out": 67
+ },
+ "gpt-6-luna|answer-judge-v1|s1|04fdeeee1a49276a5e3524c9ee36d005d7faa862": {
+  "text": "{\"same\": false}",
+  "in": 217,
+  "out": 115
+ },
+ "gpt-6-luna|answer-judge-v1|s1|3e55abe42e95afe442a0d195b9c86743fc675fec": {
+  "text": "{\"same\": false}",
+  "in": 186,
+  "out": 51
+ },
+ "gpt-6-luna|answer-judge-v1|s2|229795b1375e7480e984d8ee3898483a2d90e281": {
+  "text": "{\"same\": true}",
+  "in": 174,
+  "out": 41
+ },
+ "gpt-6-luna|answer-judge-v1|s2|68a6c4c8e7f6fa431dc001adca8ab6ab2c118dd4": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 22
+ },
+ "gpt-6-luna|answer-judge-v1|s2|a29cb584d66ec4bd27f159c00811b28905bb12ce": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 22
+ },
+ "gpt-6-luna|answer-judge-v1|s2|47a3ffa95681abcbce51d23ac011e912b6ad90e1": {
+  "text": "{\"same\": false}",
+  "in": 233,
+  "out": 69
+ },
+ "gpt-6-luna|answer-judge-v1|s2|63ae2937bfe96741a010432f4b79b1e05732195f": {
+  "text": "{\"same\": true}",
+  "in": 159,
+  "out": 41
+ },
+ "gpt-6-luna|answer-judge-v1|s2|1254bddd954fc1d851ca8f27407749b9f97bb966": {
+  "text": "{\"same\": true}",
+  "in": 201,
+  "out": 83
+ },
+ "gpt-6-luna|answer-judge-v1|s2|d716c99ae33a9bbcabf1506acd13f7daad7834fb": {
+  "text": "{\"same\": true}",
+  "in": 157,
+  "out": 28
+ },
+ "gpt-6-luna|answer-judge-v1|s2|a3451efc67760d84c98551b8ba1bd76d7c6c6cc8": {
+  "text": "{\"same\": false}",
+  "in": 215,
+  "out": 25
+ },
+ "gpt-6-luna|answer-judge-v1|s2|992bde6a679ec68ad53504d3b5b70a8b2f5d24d3": {
+  "text": "{\"same\": false}",
+  "in": 219,
+  "out": 64
+ },
+ "gpt-6-luna|answer-judge-v1|s2|ecdad3fe55c52d3e126b975895fa370d5e19feb1": {
+  "text": "{\"same\": false}",
+  "in": 212,
+  "out": 35
+ },
+ "gpt-6-luna|answer-judge-v1|s2|d0d2816deef00208f7ca8658fa4578640ddaa583": {
+  "text": "{\"same\": true}",
+  "in": 193,
+  "out": 45
+ },
+ "gpt-6-luna|answer-judge-v1|s2|d89a1889883c9fc1fc7bc51acef8fb660cfd8f76": {
+  "text": "{\"same\": true}",
+  "in": 164,
+  "out": 23
+ },
+ "gpt-6-luna|answer-judge-v1|s2|ada8dc9b08c02011f25736e661f9576eb9a82cc6": {
+  "text": "{\"same\": false}",
+  "in": 214,
+  "out": 50
+ },
+ "gpt-6-luna|answer-judge-v1|s2|cef3519c4dcd790b86792521c49f39d35b9af2b8": {
+  "text": "{\"same\": true}",
+  "in": 223,
+  "out": 57
+ },
+ "gpt-6-luna|answer-judge-v1|s2|c6f88c15c56046de67dddb0a94e007a1a5328ca3": {
+  "text": "{\"same\": false}",
+  "in": 189,
+  "out": 29
  }
 }
