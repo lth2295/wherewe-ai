@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe" / "data" / "synthetic"
-MIDS = {"A1": 101, "A2": 102, "A3": 103, "A4": 104, "A5": 105, "A6": 106, "B1": 201, "B2": 202, "B3": 203, "B4": 204}
+MIDS = {"A1": 101, "A2": 102, "A3": 103, "A4": 104, "A5": 105, "A6": 106, "B1": 201, "B2": 202, "B3": 203, "B4": 204,
+        "C1": 301, "C2": 302, "C3": 303, "C4": 304, "D1": 401, "D2": 402, "D3": 403, "D4": 404,
+        "E1": 501, "E2": 502, "E3": 503, "E4": 504}
 # 이번 회의에서 쓸 모델 호출 상한 (구성요소별). 합계가 이 회의에서 쓸 수 있는 최대 호출 수다
 CAPS = {"MAX_CALLS_PER_MEETING": 1,                 # 회의 중 요약: 보드에 안 쓰이므로 최소로
         "MAX_CLASSIFY_CALLS_PER_MEETING": 40, "MAX_AGENDA_SUMMARY_CALLS_PER_MEETING": 20,

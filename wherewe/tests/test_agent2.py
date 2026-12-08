@@ -27,6 +27,14 @@ assert kinds.count("conflict") == 1, "검색에 없는 근거로 만든 충돌�
 assert "weak" in kinds and "open_todo" in kinds and "citation" in kinds     # 약한 합의, 빈 담당·기한, 근거에 없는 '5일'
 assert any("5일" in i["why"] for i in r["items"] if i["kind"] == "citation"), "근거 줄에 없는 '5일까지'를 잡아야 한다"
 assert r["llmCalls"] == 1
+# 충돌의 오늘 근거 줄이 그 결정(근거 [1, 2])과 하나도 안 겹치면 버린다 (2차 고침 2, A6 판정 13번). 결정 번호가 글이어도 읽는다
+off = '{"decision":"0","text":"지난 회의에서는 20명이었는데 이번에는 30명으로 나와 달라 보여요","past_ref":"정원 기본값은 20명으로 한다","evidence_seqs":[4]}'
+r = review(Toolbox(board, utt, search_fn=lambda q, k: past), Seq(['{"conflicts":[' + off + ']}']))
+assert not [i for i in r["items"] if i["kind"] == "conflict"], r["items"]
+r = review(Toolbox(board, utt, search_fn=lambda q, k: past), Seq(['{"conflicts":[' + off.replace("[4]", "[2, 4]") + ']}']))
+assert [i["evidenceSeqs"] for i in r["items"] if i["kind"] == "conflict"] == [[2, 4]], r["items"]
+r = review(Toolbox(board, utt, search_fn=lambda q, k: past), Seq(['{"conflicts":[' + off + ']}']), fixes=False)
+assert [i["kind"] for i in r["items"]].count("conflict") == 1, "고치기 전 규칙은 줄이 있기만 하면 둔다"
 
 # ①의 기록이 있으면: 알림·보류한 것만 올리고 ①이 거른 것은 올리지 않는다
 a1 = {"alerts": [], "held": ["todo@3"]}
@@ -65,9 +73,13 @@ same = [{"kind": "open_todo", "target": "알림 시각 담당 없음", "why": "x
 got = merge_same_todo(same, {"agendas": []})
 assert len(got) == 2 and got[0]["why"] == "x · y" and got[1]["target"] == "다른 줄", got
 
-# 보류 키가 마지막 보드에 없으면 그 줄의 발언으로 보인다 (A2 todo@14)
+# 보류 키가 마지막 보드에 없으면(보드가 바뀌어 할 일이 사라짐) 올리지 않는다 (2차 고침 3, A6 "자, 시작할게요")
 tb = Toolbox(board, utt, search_fn=None)
 r = review(tb, Seq([]), a1={"alerts": [], "held": ["todo@2", "todo@99"]})
+assert not [i for i in r["items"] if i["kind"] == "held"], r["items"]
+# 고치기 전 규칙(평가 비교용): 그 줄의 발언으로 보인다
+tb = Toolbox(board, utt, search_fn=None)
+r = review(tb, Seq([]), a1={"alerts": [], "held": ["todo@2", "todo@99"]}, fixes=False)
 h = [i for i in r["items"] if i["kind"] == "held"]
 assert h[0]["target"].startswith("발언 2번에서 나온 할 일: 그럼 그렇게 가요") and h[0]["evidenceSeqs"] == [2], h
 assert h[1]["target"] == "todo@99" and h[1]["evidenceSeqs"] == [], "없는 줄이면 키 그대로"
@@ -80,7 +92,7 @@ bb = {"agendas": [{"decisionPoints": [{"status": "DECIDED", "evidenceSeqs": [40,
                              {"task": "흐름도 초안", "dueText": "금요일", "evidenceSeqs": [41, 53]},
                              {"task": "확인 중인 결정", "evidenceSeqs": [70]}]}]}
 assert board_todos(bb) == ["MVP 문서 정리 (담당 민지)", "흐름도 초안 (기한 금요일)", "확인 중인 결정"], board_todos(bb)
-# ② 는 결정을 다시 적은 할 일에 대한 빈 담당 항목을 거른다 (① 기록이 있을 때도, 없을 때도). 진짜 할 일은 그대로
+# ① 기록이 없으면 ② 가 결정을 다시 적은 할 일의 빈 담당 항목을 거른다. ① 기록이 있으면 ① 의 판단을 따른다 (2차 고침 1, A6 T26)
 be = {"agendas": [{"agendaId": 1, "status": "DECIDED", "summary": [],
                    "decisionPoints": [{"decisionPointId": 1, "status": "DECIDED", "decisionText": "정원 기본값은 30명", "evidenceSeqs": [1, 2]}],
                    "todos": [{"id": "e1", "task": "정원을 30명으로 정하기", "assigneeName": None, "dueText": None, "evidenceSeqs": [1]},
@@ -90,5 +102,9 @@ assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["인터
 r = review(Toolbox(be, utt, search_fn=None), Seq([]), a1={"held": [], "alerts": [
     {"kind": "missing_owner_or_due", "text": "정원 30명 담당 없음", "reason": "x", "evidenceSeqs": [1]},
     {"kind": "missing_owner_or_due", "text": "질문지 담당 없음", "reason": "y", "evidenceSeqs": [3]}]})
-assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["질문지 담당 없음"], r["items"]
-print("② 시험 통과 (근거 없는 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["정원 30명 담당 없음", "질문지 담당 없음"], r["items"]
+r = review(Toolbox(be, utt, search_fn=None), Seq([]), fixes=False, a1={"held": [], "alerts": [
+    {"kind": "missing_owner_or_due", "text": "정원 30명 담당 없음", "reason": "x", "evidenceSeqs": [1]},
+    {"kind": "missing_owner_or_due", "text": "질문지 담당 없음", "reason": "y", "evidenceSeqs": [3]}]})
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["질문지 담당 없음"], "고치기 전 규칙은 거른다"
+print("② 시험 통과 (근거 없는 충돌 버림, 결정과 상관없는 줄의 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
