@@ -84,6 +84,54 @@ assert cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": [{"seq": 0,
 assert cl.post(f"/wherewe/meetings/{mid}/utterances", json={"lines": []}).status_code == 400
 assert cl.post("/wherewe/meetings/999/utterances", json={"lines": [{"seq": 1, "text": "x"}]}).status_code == 404
 
+# ---- 진행자·안건·발언 읽기 ----
+assert m["host"] is None and m["agendas"] == [], "안 주면 진행자 없음, 안건 빈 목록"
+mid2 = new_meeting("주간", host="민지", agendas=[{"id": "a1", "title": "예산"}, {"id": "a2", "title": "일정"}])
+m2 = cl.get(f"/wherewe/meetings/{mid2}").json()
+assert m2["host"] == "민지" and m2["agendas"] == [{"id": "a1", "title": "예산"}, {"id": "a2", "title": "일정"}]
+assert cl.post("/wherewe/meetings", json={"title": "x", "agendas": [{"id": "a1"}]}).status_code == 400, "안건 제목 없으면 400"
+assert cl.post("/wherewe/meetings", json={"title": "x", "agendas": "예산"}).status_code == 400
+u = cl.get(f"/wherewe/meetings/{mid}/utterances").json()
+assert [x["seq"] for x in u["utterances"]] == [1, 2, 3] and u["more"] is False and u["utterances"][0]["startMs"] == 1000
+assert [x["seq"] for x in cl.get(f"/wherewe/meetings/{mid}/utterances?after=2").json()["utterances"]] == [3]
+assert cl.get("/wherewe/meetings/999/utterances").status_code == 404
+assert cl.get(f"/wherewe/meetings/{mid}/utterances?after=-1").status_code == 400
+
+# ---- 회의록 저장 ----
+mn = f"/wherewe/meetings/{mid2}/minutes"
+doc = [{"title": "결정 사항", "items": [{"id": "d1", "text": "예산 100만원", "cites": [2], "label": None, "extra": "버림"}]},
+       {"title": "할 일", "items": [{"id": "t1", "text": "", "cites": [], "manual": True, "owner": "민지", "due": None, "isTodo": True}]}]
+assert cl.get(mn).status_code == 404, "저장 전에는 404"
+r = cl.put(mn, json={"doc": doc, "status": "draft", "templateName": "기본", "baseVersion": None})
+assert r.status_code == 200, r.text
+saved = r.json()
+assert saved["version"] == 1 and saved["status"] == "draft" and saved["templateName"] == "기본" and saved["confirmedAt"] is None
+assert "extra" not in saved["doc"][0]["items"][0], "모르는 칸은 버린다"
+assert saved["doc"][1]["items"][0] == {"id": "t1", "text": "", "cites": [], "manual": True, "owner": "민지", "due": None, "isTodo": True}
+assert cl.get(mn).json()["doc"] == saved["doc"]
+lst = {x["id"]: x for x in cl.get("/wherewe/meetings").json()["meetings"]}
+assert lst[mid2]["minutes_status"] == "draft" and lst[mid2]["minutes_version"] == 1 and lst[mid]["minutes_status"] is None
+
+doc[0]["items"][0]["text"] = "예산 120만원"
+r = cl.put(mn, json={"doc": doc, "status": "draft", "baseVersion": 1})
+assert r.status_code == 200 and r.json()["version"] == 2
+r = cl.put(mn, json={"doc": doc, "status": "draft", "baseVersion": 1})
+assert r.status_code == 409 and r.json()["error"] == "VERSION_CONFLICT" and r.json()["current"]["version"] == 2, "옛 version 으로 저장하면 거절"
+r = cl.put(mn, json={"doc": doc, "status": "draft", "baseVersion": None})
+assert r.status_code == 409 and r.json()["error"] == "VERSION_CONFLICT", "이미 있는데 처음 저장처럼 보내면 거절"
+assert cl.put(f"/wherewe/meetings/{mid}/minutes", json={"doc": doc, "status": "draft", "baseVersion": 3}).json()["error"] == "VERSION_CONFLICT"
+for bad in ({"doc": doc, "status": "done", "baseVersion": 2}, {"doc": doc, "status": "draft"},
+            {"doc": "x", "status": "draft", "baseVersion": 2}, {"doc": [{"title": "t", "items": [{"id": "i", "cites": ["3"]}]}], "status": "draft", "baseVersion": 2},
+            {"doc": [{"title": "t", "items": [{"text": "id 없음"}]}], "status": "draft", "baseVersion": 2},
+            {"doc": [{"title": "t", "items": [{"id": "i", "manual": "yes"}]}], "status": "draft", "baseVersion": 2}):
+    assert cl.put(mn, json=bad).status_code == 400, bad
+assert cl.put("/wherewe/meetings/999/minutes", json={"doc": [], "status": "draft", "baseVersion": None}).status_code == 404
+
+r = cl.put(mn, json={"doc": doc, "status": "confirmed", "templateName": "기본", "baseVersion": 2})
+assert r.status_code == 200 and r.json()["status"] == "confirmed" and r.json()["version"] == 3 and r.json()["confirmedAt"]
+r = cl.put(mn, json={"doc": doc, "status": "draft", "baseVersion": 3})
+assert r.status_code == 409 and r.json()["error"] == "MINUTES_CONFIRMED" and r.json()["current"]["status"] == "confirmed", "확정 뒤에는 못 고침"
+
 # ---- 팀 AI 서버가 PUT 하는 결과 ----
 live = f"/internal/meetings/{mid}/live-summary"
 assert cl.put(live, json={"version": 5, "summary": ["a"]}).json() == {"accepted": True, "result": "stored"}
@@ -169,6 +217,8 @@ assert r.status_code == 503 and r.json()["error"] == "NOT_READY", "DB 가 꺼져
 
 # ---- 회의를 지우면 딸린 것도 같이 지워진다 ----
 with connect(URL) as c:
+    c.execute("DELETE FROM wherewe_meetings WHERE id = %s", (mid2,))
+    assert c.execute("SELECT count(*) FROM wherewe_minutes WHERE meeting_id = %s", (mid2,)).fetchone()[0] == 0
     c.execute("DELETE FROM wherewe_meetings WHERE id = %s", (mid,))
     for t in ("wherewe_utterances", "wherewe_boards", "wherewe_alerts", "wherewe_rechecks", "wherewe_review_items", "wherewe_agent_runs"):
         n = c.execute(f"SELECT count(*) FROM {t} WHERE meeting_id = %s", (mid,)).fetchone()[0]

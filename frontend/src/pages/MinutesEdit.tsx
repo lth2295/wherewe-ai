@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { blankCount, confirmMinutes } from '../data/store'
 import type { Meeting } from '../data/types'
 import { Modal } from '../components/ui'
-import { AgendaResult, MinutesBody } from '../components/MinutesDoc'
+import { AgendaResult, MinutesBody, SaveState } from '../components/MinutesDoc'
 
 export function MinutesEdit({ m }: { m: Meeting }) {
   const nav = useNavigate()
@@ -21,7 +21,7 @@ export function MinutesEdit({ m }: { m: Meeting }) {
       <div className="row wrap center between" style={{ gap: 12 }}>
         <div className="row wrap" style={{ alignItems: 'baseline', gap: 12 }}>
           <h1 className="title">{m.title}</h1>
-          <p className="muted" style={{ fontSize: 14 }}>회의록 작성 · {m.templateName} · 자동 저장됨</p>
+          <p className="muted" style={{ fontSize: 14 }}>회의록 작성 · {m.templateName} · <SaveState m={m} /></p>
         </div>
         <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
       </div>

@@ -9,7 +9,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
                     │  PUT live-summary / agenda-classification / agenda-board  (BACKEND_BASE_URL = 이 서버)
                     ▼
               wherewe/api (결과 받기) ──▶ DB: wherewe_boards
-화면 ◀── wherewe/api (회의·발언·보드 읽기, ① 돌리기·알림, ② 돌리기·확인 목록, 질문하기, 실행 기록)
+화면 ◀── wherewe/api (회의·발언·보드 읽기, 회의록 읽기·저장, ① 돌리기·알림, ② 돌리기·확인 목록, 질문하기, 실행 기록)
 ```
 
 ## 실행 (저장소 맨 위 폴더, Mac 터미널)
@@ -21,6 +21,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
    - 팀 compose 파일을 루트 `.env` 하나로 쓰는 방법이에요. 이미 `rag/` 쪽으로 띄워 둔 DB가 있으면 같은 DB가 그대로 이어져요.
    - 이 파일은 `rag`와 `rag_test` 두 DB를 만들어요. WhereWe 표도 `rag` DB 안에 `wherewe_` 접두어로 들어가요.
 4. 표 만들기 (처음 한 번, 표가 바뀌면 다시): `python -m wherewe.db.migrate`
+   - 빠진 것만 적용해요. 새 코드에 표·칸이 늘었는데 안 하면 API가 503 `NOT_READY`("마이그레이션 필요")를 돌려줘요.
    - 팀 표가 아직 없으면 `python -m rag.migrate`도 한 번 해요.
 5. 서버 켜기: `uvicorn wherewe.api.app:app --port 8000`
    - 주소 확인: <http://127.0.0.1:8000/docs>
@@ -31,7 +32,8 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 ## 표 (`wherewe_` 접두어)
 | 표 | 내용 |
 |---|---|
-| `wherewe_meetings` | 회의. `workspace_id`는 1 고정, 계정 표는 없음 |
+| `wherewe_meetings` | 회의. `workspace_id`는 1 고정, 계정 표는 없음. 진행자(`host`)·안건 목록(`agendas`)도 둠 |
+| `wherewe_minutes` | 회의록 본문 (회의마다 1줄). 화면의 절·줄 모양 그대로(`doc`), `draft`/`confirmed`, 저장할 때마다 오르는 `version` |
 | `wherewe_utterances` | 발언 줄. `seq`가 근거 줄 번호와 같음 |
 | `wherewe_boards` | 팀 서버가 보낸 가장 최신 결과 (요약, 분류, 안건 보드). 회의·종류마다 1줄 |
 | `wherewe_agent_runs` / `wherewe_tool_calls` | ①② 질문 답변의 실행 기록과 도구 호출 (입력, 결과, 호출 수, 멈춘 이유) |
@@ -45,6 +47,11 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
 - 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, `runs/{id}`
+- 발언 읽기: `GET /wherewe/meetings/{id}/utterances?after=0` (줄 번호 순 최대 2000줄, 더 있으면 `more: true`)
+- 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
+  - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.
+  - 회의 목록(`GET /wherewe/meetings`)에 `minutes_status`, `minutes_version`이 붙어요.
+  - 확정해도 아직 팀 RAG에 넣지는 않아요 (아래 `minutes-doc` 연결은 따로).
 - 회의록 연결: `PUT /wherewe/meetings/{id}/minutes-doc` (본문 `{"docId": 숫자}`, 연결을 풀려면 `null`). 팀 RAG 문서(`rag_documents.doc_id`)와 회의를 이어 줘요. 문서를 RAG에 넣는 일 자체는 팀 `rag/`가 하고, 여기서는 번호만 이어요.
 - 오류 형식은 팀 서버와 같아요: `{"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}`
 

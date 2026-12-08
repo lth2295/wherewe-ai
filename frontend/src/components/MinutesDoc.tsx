@@ -7,6 +7,7 @@ import { around, atOf } from '../data/format'
 import { Transcript } from './Transcript'
 
 export function AgendaResult({ m }: { m: Meeting }) {
+  if (m.server?.imported) return null // 다른 브라우저에서 받아 온 회의: 안건 완료 표시는 그 브라우저에만 있어 보여 주지 않는다
   return (
     <div className="row wrap" style={{ gap: 8 }}>
       {m.agendas.map((a) => {
@@ -97,6 +98,15 @@ export function MinutesBody({ m, edit }: { m: Meeting; edit: boolean }) {
       {showAll && <Transcript m={m} highlight={sel ?? undefined} onClose={() => setShowAll(false)} />}
     </div>
   )
+}
+
+// 회의록 저장 상태 한 줄. 서버 회의는 서버에 올렸는지, 아니면 이 브라우저에만 저장된다는 것을 보여 준다.
+export function SaveState({ m }: { m: Meeting }) {
+  const s = m.server
+  if (!s) return <>이 브라우저에 자동 저장됨</>
+  if (s.minutesError) return <span style={{ color: 'var(--accent-ink)' }} role="status">{s.minutesError}</span>
+  if (s.minutesDirty) return <>서버에 저장하는 중</>
+  return <>서버에 저장됨</>
 }
 
 function BlankNote({ m }: { m: Meeting }) {

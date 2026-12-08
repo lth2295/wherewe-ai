@@ -2,7 +2,7 @@
 import { useNavigate } from 'react-router-dom'
 import type { Meeting } from '../data/types'
 import { minutesOf } from '../data/format'
-import { AgendaResult, MinutesBody } from '../components/MinutesDoc'
+import { AgendaResult, MinutesBody, SaveState } from '../components/MinutesDoc'
 
 export function MinutesView({ m }: { m: Meeting }) {
   const nav = useNavigate()
@@ -13,7 +13,7 @@ export function MinutesView({ m }: { m: Meeting }) {
       <div className="row wrap center between" style={{ gap: 12, minHeight: 44 }}>
         <div className="row wrap" style={{ alignItems: 'baseline', gap: 12 }}>
           <h1 className="title">{m.title}</h1>
-          <p className="muted" style={{ fontSize: 14 }}>{mm}/{dd}{mins ? ` · ${mins}분` : ''} · {m.templateName} · 확정됨</p>
+          <p className="muted" style={{ fontSize: 14 }}>{mm}/{dd}{mins ? ` · ${mins}분` : ''} · {m.templateName} · 확정됨{m.server && <> · <SaveState m={m} /></>}</p>
         </div>
         <button className="btn" onClick={() => nav('/')}>홈으로</button>
       </div>
