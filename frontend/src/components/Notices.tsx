@@ -3,7 +3,7 @@ import { useState } from 'react'
 import type { Notice } from '../data/types'
 import { IconInbox } from './ui'
 
-const KIND: Record<Notice['kind'], string> = { term: '용어', past: '지난 회의', missing: '빈 칸', conflict: '달라 보여요' }
+const KIND: Record<Notice['kind'], string> = { term: '용어', past: '지난 회의', missing: '빈 칸', conflict: '달라 보여요', check: '확인' }
 
 export function Notices({ notices, onAsk, asking }: {
   notices: Notice[]

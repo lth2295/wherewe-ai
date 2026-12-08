@@ -76,6 +76,36 @@ def earlier_minutes(conn, meeting_id):
                 (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
 
 
+def previous_todos(conn, meeting_id):
+    """바로 앞 회의(같은 작업공간·같은 모임, earlier_minutes 와 같은 앞뒤 규칙)의 마지막 안건 보드에 있던 할 일.
+    확정 회의록 글은 팀 RAG 에 조각으로만 있어서, 회의 중 받아 둔 보드를 지난 할 일 목록으로 쓴다.
+    없으면 None. 할 일 글에는 담당·기한을 붙인다 (② 가 오늘 어떻게 됐는지 판단할 때 읽는다)."""
+    m = get_meeting(conn, meeting_id)
+    if m is None or not m["series"]:
+        return None
+    prev = _one(conn, "SELECT w.id, w.title, b.payload FROM wherewe_meetings w "
+                      "JOIN wherewe_boards b ON b.meeting_id = w.id AND b.kind = 'agenda_board' "
+                      "WHERE w.workspace_id = %s AND w.series = %s AND w.id <> %s "
+                      "AND (CASE WHEN %s::date IS NOT NULL AND w.meeting_date IS NOT NULL THEN w.meeting_date < %s::date "
+                      "ELSE w.id < %s END) ORDER BY w.meeting_date DESC NULLS LAST, w.id DESC LIMIT 1",
+                (m["workspace_id"], m["series"], meeting_id, m["meeting_date"], m["meeting_date"], meeting_id))
+    if prev is None:
+        return None
+    todos = []
+    for a in (prev["payload"] or {}).get("agendas") or []:
+        for t in a.get("todos") or []:
+            task = (t.get("task") or "").strip()
+            if not task:
+                continue
+            extra = []
+            if t.get("assigneeName"):
+                extra.append(f"담당 {t['assigneeName']}")
+            if t.get("dueText"):
+                extra.append(f"기한 {t['dueText']}")
+            todos.append(task + (f" ({', '.join(extra)})" if extra else ""))
+    return {"meetingId": prev["id"], "title": prev["title"], "todos": todos}
+
+
 # ---- 팀 AI 서버가 PUT 한 결과 ----
 def save_board(conn, meeting_id, kind, payload):
     """'stored' 또는 'stale'. payload 에는 정수 version 이 있어야 한다.
@@ -167,6 +197,27 @@ def add_recheck(conn, meeting_id, run_id, r):
 def list_rechecks(conn, meeting_id):
     return _all(conn, "SELECT id, run_id AS \"runId\", item_id AS \"itemId\", after_seq AS \"afterSeq\", reason, "
                       "created_at_seq AS \"createdAtSeq\" FROM wherewe_rechecks WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+
+
+def assistant_record(conn, meeting_id):
+    """② 에 넘길 ① 의 기록 (agents/agent2.review 의 a1 모양: alerts, held). 믿을 수 없으면 a1 은 None.
+    ① 이 회의를 끝까지 깨끗이 마쳤을 때만 넘긴다: 마무리 표시(end_of_meeting)가 있고, 모델 오류도 실패한 실행도 없어야 한다.
+    ① 은 '안 함'으로 거른 후보를 DB 에 남기지 않으므로, ① 이 중간에 멈췄다면 ② 는 빈 담당·기한을 전부 다시 본다.
+    시험용 가짜 ① (stop_reason 'fake') 의 실행과 알림은 보지 않는다."""
+    runs = _all(conn, "SELECT id, status FROM wherewe_agent_runs WHERE meeting_id = %s AND kind IN ('assistant_fixed', 'assistant_agent') "
+                      "AND stop_reason IS DISTINCT FROM 'fake'", (meeting_id,))
+    if not runs:
+        return {"a1": None, "why": "no_assistant"}
+    end = _one(conn, "SELECT c.result, c.error FROM wherewe_tool_calls c JOIN wherewe_agent_runs r ON r.id = c.run_id "
+                     "WHERE r.meeting_id = %s AND c.tool = 'end_of_meeting' ORDER BY c.id DESC LIMIT 1", (meeting_id,))
+    if not end:
+        return {"a1": None, "why": "not_finished"}
+    if end["error"] or (end["result"] or {}).get("modelErrors") or any(r["status"] == "failed" for r in runs):
+        return {"a1": None, "why": "assistant_errors"}
+    real = {r["id"] for r in runs}
+    alerts = [{"kind": a["kind"], "text": a["text"], "reason": a["reason"], "evidenceSeqs": list(a["evidenceSeqs"])}
+              for a in list_alerts(conn, meeting_id) if a["runId"] in real]
+    return {"a1": {"alerts": alerts, "held": list(end["result"].get("held") or [])}, "why": "used"}
 
 
 def replace_review(conn, meeting_id, run_id, items):

@@ -47,8 +47,9 @@ def prev_todos(minutes_path):
     return []
 
 
-def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0):
-    """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None."""
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None):
+    """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None.
+    지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다."""
     tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
     tb.calls["agent2"] = 0
     board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
@@ -78,6 +79,9 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0):
             for t in a.get("todos", []):
                 if t["evidenceSeqs"]:
                     by_key[f"todo@{min(t['evidenceSeqs'])}"] = t
+            for d in a.get("decisionPoints", []):           # 결정 후보 키(dp@번호)도 글로 보이게 한다
+                by_key[f"dp@{d['decisionPointId']}"] = {"task": d.get("decisionText") or d.get("text") or f"dp@{d['decisionPointId']}",
+                                                        "evidenceSeqs": d.get("evidenceSeqs") or []}
         for key in a1.get("held", []):
             t = by_key.get(key)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
@@ -108,7 +112,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0):
                     items.append({"kind": "conflict", "target": txt, "why": f"지난 회의록: {ref}", "evidenceSeqs": ev})
 
     # 3) 모델: 지난 회의의 할 일
-    past = prev_todos(prev_minutes)
+    past = list(past_todos) if past_todos is not None else prev_todos(prev_minutes)
     if past:
         body = "\n".join(f"[{u['seq']}] {u['text']}" for u in tb.utterances)
         raw = ask(JUDGE_CARRY, "[지난 회의 할 일]\n" + "\n".join(f"- {t}" for t in past) + "\n\n[오늘 발언]\n" + body)

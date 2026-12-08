@@ -51,6 +51,7 @@ function Answer({ m, qa }: { m: Meeting; qa: QA }) {
         <p>{qa.question}</p>
       </div>
       <div className="answer">
+        {qa.pending && <p className="muted">답을 찾는 중이에요…</p>}
         {qa.meeting && <Box m={m} label="회의에서는" box={qa.meeting} />}
         {qa.past && <Box m={m} label="지난 회의록에서는" box={qa.past} />}
         {qa.general && <Box m={m} label="일반 설명" box={qa.general} general />}
