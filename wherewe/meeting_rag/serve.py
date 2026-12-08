@@ -23,6 +23,8 @@ log = logging.getLogger("wherewe.meeting_rag")
 V5 = Config(reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True, reason_top=True)
 UNITS_VERSION = "u5"            # 단위 만드는 법(units.py)을 바꾸면 올린다 → 서버가 다음 검색 때 다시 색인한다
 EDGE_HEADINGS = ("머리글", "바닥글")
+SEARCH_K = 10                   # 검색 평가처럼 10개를 받아 앞 k 개를 쓴다. search 안의 보고·바뀜 잇기가 상위 k 안에서 고르므로
+                                # k 가 다르면 순위가 달라질 수 있다 (평가에서 잰 순위와 같게)
 LOCK_KEY = 74_201_018           # 같은 작업공간 색인을 여러 프로세스가 동시에 하지 않게 (pg_advisory_lock(key, workspace))
 
 
@@ -183,7 +185,7 @@ class MeetingRagSearch:
             except Exception as e:                       # 질문 읽기가 안 되면 규칙만으로 읽는다
                 log.error("질문 읽기 실패 error=%s", type(e).__name__)
                 read_error = type(e).__name__
-        found = search(conn, self.emb, workspace_id, ids, query, k, self.cfg, rewrites, flags) if ids else []
+        found = search(conn, self.emb, workspace_id, ids, query, max(k, SEARCH_K), self.cfg, rewrites, flags)[:k] if ids else []
         meta = {d["id"]: d for d in docs}
         hits = []
         for f in found:
