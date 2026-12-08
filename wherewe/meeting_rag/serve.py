@@ -115,11 +115,12 @@ def ensure_indexed(conn, emb, llms, workspace_id: int, meetings: list[dict]) -> 
 class MeetingRagSearch:
     """RealAI 의 검색 자리에 끼운다: search(workspace_id, docs, query, k) -> [{doc, title, text, score}] (+ info).
     연결·임베딩 모델·LLM 은 처음 쓸 때 만든다. 시험에서는 conn·emb·llm 을 끼운다.
-    한 프로세스 안에서는 검색을 하나씩 한다 (연결 하나를 같이 쓰므로)."""
+    한 프로세스 안에서는 검색을 하나씩 한다 (연결 하나를 같이 쓰므로).
+    caches: {"reader", "reports", "supersede", "query"} → LLM 답 캐시 파일 (평가에서 검색 평가의 캐시를 그대로 쓸 때). 서버는 없음(메모리만)"""
 
-    def __init__(self, url=None, conn=None, emb=None, llm=None, timeout_s=None, fallback=None, cfg: Config = V5):
+    def __init__(self, url=None, conn=None, emb=None, llm=None, timeout_s=None, fallback=None, cfg: Config = V5, caches=None):
         self.url, self.conn, self.emb, self.llm, self.timeout_s = url, conn, emb, llm, timeout_s
-        self.fallback, self.cfg = fallback, cfg
+        self.fallback, self.cfg, self.caches = fallback, cfg, caches or {}
         self._lock = threading.Lock()
         self._reader = self._qreader = self._reports = self._supersede = None
 
@@ -136,7 +137,7 @@ class MeetingRagSearch:
         def make(attr, cls):
             def get():
                 if getattr(self, attr) is None:
-                    setattr(self, attr, cls(*self._model(), None, max_calls=None))
+                    setattr(self, attr, cls(*self._model(), self.caches.get(attr[1:]), max_calls=None))
                 return getattr(self, attr)
             return get
         return {"reader": make("_reader", MeetingReader), "reports": make("_reports", ReportLinker),
@@ -179,7 +180,7 @@ class MeetingRagSearch:
         if ids and self.cfg.read:
             try:
                 if self._qreader is None:
-                    self._qreader = QueryReader(*self._model(), None, max_calls=None)
+                    self._qreader = QueryReader(*self._model(), self.caches.get("query"), max_calls=None)
                 r = self._qreader(query)
                 rewrites, flags = r.rewrites, r.flags
             except Exception as e:                       # 질문 읽기가 안 되면 규칙만으로 읽는다
@@ -191,7 +192,8 @@ class MeetingRagSearch:
         for f in found:
             d = meta[f.meeting_id]
             title = f"{d['title']} ({kdate(f.meeting_date)})"
-            hits.append({"doc": d["docId"], "title": title, "text": f.text, "score": round(f.score, 3), "kind": f.kind})
+            hits.append({"doc": d["docId"], "title": title, "text": f.text, "score": round(f.score, 3), "kind": f.kind,
+                         "meetingId": f.meeting_id, "source": f.source})
         after = self._usage()
         info = {"via": "meeting", "meetings": len(ids), "indexed": fresh, "llmCalls": after[0] - before[0],
                 "inputTokens": after[1] - before[1], "outputTokens": after[2] - before[2]}
