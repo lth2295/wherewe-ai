@@ -19,7 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe/data/synthetic"
 SERIES = {"A": ["A1", "A2", "A3", "A4", "A5", "A6"], "B": ["B1", "B2", "B3", "B4"]}
-for _s in ("C", "D"):                                 # C: v3 최종용, D: v4 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
+for _s in ("C", "D", "E"):                            # C·D·E: v3·v4·v5 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
     if (SYN / f"{_s}1.labels.json").exists():
         SERIES[_s] = sorted(p.name.split(".")[0] for p in SYN.glob(f"{_s}*.labels.json"))
 QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json",
@@ -160,7 +160,7 @@ class TeamRetriever:
 
 # ── 검색기: 내 회의 RAG (wherewe/meeting_rag) ──
 
-OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
+OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104, "E": 105}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
 
 
 REWRITE_CACHE = ROOT / "wherewe/eval/cache/query_rewrite.json"     # 저장소에 올린다 (다시 돌려도 돈이 안 들고 결과가 같게)
@@ -327,6 +327,7 @@ RETRIEVERS = {
     "own-v4": _own("own-v4", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
                    record_todo=False, supersede=True),                                                          # v4 본 설정
     # ── v5 (개발용 = v2 + v3 + v4 질문 전체). own-v4 에 하나씩 더한다 ──
+    "own-v5": _own("own-v5", **V4, reason_top=True),            # v5 본 설정 (= own-v5-rtop): v4 + 이유 발언 맨 위
     "own-v5-meta": _own("own-v5-meta", **V4, todo_meta=False),                                   # + 할 일 임베딩 글에서 담당·기한 빼기
     "own-v5-tr": _own("own-v5-tr", **V4, todo_record_only=True),                                  # + 할 일 질문이면 기록 가산은 할 일에만
     "own-v5-r3": _own("own-v5-r3", **{**V4, "reasons": 3}),                                       # + 이유를 붙일 결정 3개
