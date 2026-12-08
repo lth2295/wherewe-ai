@@ -10,6 +10,8 @@
 - 질문은 각 시리즈(C·D·E)가 끝난 뒤의 새 회의에서 묻는다. 서버 DB 에 시리즈마다 회의 4개(발언·회의록 연결)와 질문용 회의 1개를 만든다
 - 회의 RAG 의 색인 LLM·질문 읽기는 검색 평가 캐시만 쓴다. 캐시에 없으면 모델을 부르지 않고 멈춘다 (새 비용 0 을 보장)
 - 답변·판정 LLM 답은 캐시 파일에 원문으로 남긴다 (wherewe/eval/cache/answer_rag.json, answer_judge_rag.json)
+- WhereWe 표는 시험 DB 의 answer_eval 스키마에 따로 둔다. 같은 시험 DB 로 도는 시험(test_*.py)이 public 표를 비워도 평가가 끊기지 않게.
+  팀 회의록 조각(rag_documents·rag_chunks)과 vector 확장은 public 것을 읽는다 (search_path = answer_eval, public)
 """
 import argparse, hashlib, json, os, pathlib, sys, time
 from datetime import date, datetime, timedelta
@@ -22,6 +24,7 @@ CACHE = ROOT / "wherewe/eval/cache"
 ANSWER_CACHE, JUDGE_CACHE = CACHE / "answer_rag.json", CACHE / "answer_judge_rag.json"
 OUT = ROOT / "out/answer_rag"
 SERIES = ("C", "D", "E")
+SCHEMA = "answer_eval"
 WS = 1                        # 팀 RAG 회의록 문서가 들어 있는 작업공간 (검색 평가의 TeamRetriever 와 같다)
 PRICE_IN, PRICE_OUT = 0.10, 0.50
 TOPK = 5
@@ -93,11 +96,20 @@ class Spy:
     """검색 결과를 붙잡아 둔다 (RealAI 는 답만 돌려주므로)"""
 
     def __init__(self, inner):
-        self.inner, self.last = inner, None
+        self.inner, self.last, self.error = inner, None, None
 
     def __call__(self, ws, docs, query, k):
-        self.last = self.inner(ws, docs, query, k)
+        self.last, self.error = None, None
+        try:
+            self.last = self.inner(ws, docs, query, k)
+        except Exception as e:                  # RealAI 는 검색 오류를 삼키고 회의 칸만으로 답하므로 여기서 붙잡아 둔다
+            self.error = e
+            raise
         return self.last
+
+
+class Interference(Exception):
+    """같은 시험 DB 를 다른 시험이 비워 평가용 회의가 사라짐"""
 
 
 # ── 서버 DB 준비: 시리즈마다 회의 4개 + 질문용 회의 ──
@@ -201,8 +213,10 @@ def run(method, sample, provider, force):
     index_model = os.environ.get("RAG_LLM_MODEL")          # 검색 평가 캐시 열쇠의 모델 이름 (gpt-6-luna)
     if not index_model:
         sys.exit("RAG_LLM_MODEL 이 없음 (.env)")
+    os.environ["PGOPTIONS"] = f"-c search_path={SCHEMA},public"       # 이 프로세스의 모든 DB 연결 (팀 검색 연결 포함)
     url = database_url()
     conn = connect(url)
+    conn.execute(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA}")
     migrate(conn)
     asks = setup_meetings(conn)
     emb = embedder(threads=2)
@@ -219,11 +233,25 @@ def run(method, sample, provider, force):
     line_items, maps = ref_maps()
     keys = key_utterances()
     names_all = {mid: m for s in SERIES for mid, m in asks[s][1].items()}
-    rows, t0 = [], time.time()
+    rows, t0, interrupted = [], time.time(), []
+    from psycopg.errors import ForeignKeyViolation
     for q in gold["questions"]:
-        ask_mid = asks[q["series"]][0]
-        res = ai.ask(conn, q["question"], ask_mid)
-        ans = store.get_answer(conn, res["answerId"])
+        for attempt in range(4):                 # 다른 시험이 DB 를 비우면 회의를 다시 만들고 그 문항만 다시 묻는다 (답은 캐시라 같은 입력이면 돈이 안 든다)
+            try:
+                res = ai.ask(conn, q["question"], asks[q["series"]][0])
+                ans = store.get_answer(conn, res["answerId"])
+                if isinstance(search.error, ForeignKeyViolation) or ans is None:
+                    raise Interference()
+                if search.error is not None:
+                    sys.exit(f"{q['id']}: 검색 오류 {type(search.error).__name__}: {search.error}")
+                break
+            except (ForeignKeyViolation, Interference):
+                print(f"  {q['id']}: 평가용 회의가 사라짐 → 다시 만들고 다시 묻기 ({attempt + 1})", flush=True)
+                interrupted.append(q["id"])
+                asks = setup_meetings(conn)
+                names_all = {mid: m for s in SERIES for mid, m in asks[s][1].items()}
+        else:
+            sys.exit(f"{q['id']}: 다른 시험의 간섭이 계속됨")
         hits = list(search.last or [])
         info = dict(getattr(search.last, "info", None) or {})
         if info.get("readError") or info.get("via") == "team" and method == "meeting":
@@ -261,7 +289,7 @@ def run(method, sample, provider, force):
            "llm": {"answer": {"calls": answer_llm.all_calls, "new": answer_llm.new_calls, "in": answer_llm.all_in, "out": answer_llm.all_out},
                    "judge": {"calls": judge_llm.all_calls, "new": judge_llm.new_calls, "in": judge_llm.all_in, "out": judge_llm.all_out},
                    "new_cost_usd": round(cost, 4)},
-           "summary": summary, "rows": rows}
+           "summary": summary, "rows": rows, "interference_retries": interrupted}
     if provider == "echo":
         doc["echo_input_tokens"] = raw.inp
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -297,8 +325,11 @@ def report():
     L = [f"# 답변 평가: 팀 RAG 대 회의 RAG (기준 docs/ANSWER_EVAL_RAG.md)", ""]
 
     def rng(method, get):
-        vals = [get(runs[method][s]["summary"]) for s in sorted(runs.get(method, {}))]
-        return (f"{vals[0]}" + (f" ({min(vals)}~{max(vals)})" if len(vals) > 1 else "")) if vals else "-"
+        got = runs.get(method, {})
+        if 0 not in got:                                  # 본 결과는 표본 0 이다. 없으면 비워 둔다 (다른 표본을 대신 쓰지 않는다)
+            return "-"
+        vals = [get(got[s]["summary"]) for s in sorted(got)]
+        return f"{get(got[0]['summary'])}" + (f" ({min(vals)}~{max(vals)}, 표본 {len(vals)}개)" if len(vals) > 1 else "")
     for scope in ("all", "E"):
         L += [f"## {'전체 126문항' if scope == 'all' else '시리즈 E 만 (처음 본 데이터)'} — 표본 0 (세 표본 최소~최대)", "",
               "| 지표 | team | meeting |", "|---|---|---|"]
