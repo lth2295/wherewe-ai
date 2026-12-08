@@ -5,6 +5,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 from wherewe.meeting_rag.index import Found, _merge_talk         # noqa: E402
 from wherewe.meeting_rag.query import parse                     # noqa: E402
+from wherewe.meeting_rag.rewrite import clean                   # noqa: E402
 from wherewe.meeting_rag.units import meeting_units, topic_of   # noqa: E402
 
 MINUTES = {"sections": [
@@ -69,4 +70,7 @@ assert r[0].source["utterances"] == ["u5", "u4", "u6"] and "합침" in r[0].why
 r = _merge_talk([talk(1, 5, "a", .9), talk(2, 6, "b", .8), talk(3, 7, "c", .7)], 2, 2)
 assert [len(f.source["utterances"]) for f in r] == [2, 1], "상한을 넘으면 따로 둠"
 
-print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기)")
+assert clean("1. 10월 16일까지 할 일은?\n2) 기한이 10월 16일인 일\n- 셋째") == ["10월 16일까지 할 일은?", "기한이 10월 16일인 일"]
+assert clean("10월 16일까지 할 일") == ["10월 16일까지 할 일"], "줄 앞 번호만 지우고 '10월'은 남김"
+
+print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리)")
