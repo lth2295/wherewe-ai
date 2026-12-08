@@ -1,7 +1,7 @@
 {
-  "status": "draft_unconfirmed",
-  "confirmed_by": null,
-  "confirmed_at": null,
+  "status": "confirmed",
+  "confirmed_by": "lth2295(검토·승인)",
+  "confirmed_at": "2026-12-08",
   "meeting": {
     "id": "D3",
     "date": "2026-11-17",
