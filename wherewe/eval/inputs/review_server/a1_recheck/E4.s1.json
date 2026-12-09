@@ -1,0 +1,184 @@
+{
+ "meeting": "E4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 15,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8829,
+  "output_tokens": 4083,
+  "costUSD": 0.00292
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록의 6천5백 원과 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "발언의 가격이 지난 회의록에 기록된 가격과 다릅니다.",
+   "itemId": "scan@10",
+   "pastRef": "겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "계산대 가격 POP를 6천 원으로 바꾸는 일은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "기한은 발언에 있지만 담당자가 없고 보드에도 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "보류",
+   "reason": "판매 시점을 정해야 하지만 뒤이어 논의가 이어질 수 있어요.",
+   "key": "todo@5",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"evidence_seqs\":[5,6],\"reason\":\"판매 시점을 정해야 하지만 뒤이어 논의가 이어질 수 있어요.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":6}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "뒤에서 판매 시간이 정해져 후보 할 일이 해소됐어요.",
+   "key": "todo@5",
+   "atSeq": 8,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"뒤에서 판매 시간이 정해져 후보 할 일이 해소됐어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판매 시간에 대한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"판매 시간에 대한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판매 시간을 합의한 내용으로, 담당·기한을 알릴 할 일이 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"판매 시간을 합의한 내용으로, 담당·기한을 알릴 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "예약 판매를 하지 않겠다는 결정 내용이며 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[16],\"reason\":\"예약 판매를 하지 않겠다는 결정 내용이며 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록의 6천5백 원과 달라 보여요.\",\"evidence_seqs\":[12],\"past_ref\":\"겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다\",\"reason\":\"발언의 가격이 지난 회의록에 기록된 가격과 다릅니다.\",\"item_id\":\"scan@10\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 모두 있습니다.",
+   "key": "todo@22",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"근거 줄에 담당과 기한이 모두 있습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"계산대 가격 POP를 6천 원으로 바꾸는 일은 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[23,24],\"reason\":\"기한은 발언에 있지만 담당자가 없고 보드에도 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 27,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CE06",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 10,
+    "timely": false
+   },
+   {
+    "item": "TE13",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록의 6천5백 원과 달라 보여요.",
+    "evidenceSeqs": [
+     12
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

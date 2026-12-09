@@ -1,0 +1,275 @@
+{
+ "meeting": "D4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 15,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9241,
+  "output_tokens": 6394,
+  "costUSD": 0.00412
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "팀 코드 리뷰 참여 방식 변경의 담당이 비어 있어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "변경할 내용은 언급됐지만 뒤에 담당이 나오지 않았어요.",
+   "itemId": "todo@6",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 7
+  },
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 ‘2주 차에 실습 과제를 넣는다’와 달라 보여요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "이번 내용은 실습 과제를 빼고 팀 코드 리뷰에 참여하는 것으로 바뀌었습니다.",
+   "itemId": "dp@11",
+   "pastRef": "2주 차에 실습 과제를 넣는다",
+   "missing": [],
+   "atSeq": 7
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 5주로 반영하도록 일정표를 수정하는 작업의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    11,
+    13
+   ],
+   "reason": "일정표를 수정하겠다는 실행 의사는 있지만 기한은 언급되지 않았어요.",
+   "itemId": "todo@11",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 13
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "일정표를 6주에서 5주로 수정하는 작업의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "수정 작업을 하겠다는 말은 있지만 담당과 기한이 언급되지 않았고 뒤에 나올 가능성도 없습니다.",
+   "itemId": "todo@13",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 13
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간이 지난 회의록의 6주와 달라 보여요.",
+   "evidenceSeqs": [
+    11,
+    13
+   ],
+   "reason": "이번 회의에서는 5주로 줄이고 일정표를 고치겠다고 했어요.",
+   "itemId": "dp@21",
+   "pastRef": "온보딩 기간을 4주에서 6주로 늘린다",
+   "missing": [],
+   "atSeq": 13
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "코드 리뷰 참여 안내 작성은 다음 주 월요일까지 필요하지만 담당이 발언에 없어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "보드에는 참여 방식 변경 업무만 있고 안내 작성 담당은 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "변경할 내용은 언급됐지만 뒤에 담당이 나오지 않았어요.",
+   "key": "todo@6",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"팀 코드 리뷰 참여 방식 변경의 담당이 비어 있어요.\",\"evidence_seqs\":[6],\"reason\":\"변경할 내용은 언급됐지만 뒤에 담당이 나오지 않았어요.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 내용은 실습 과제를 빼고 팀 코드 리뷰에 참여하는 것으로 바뀌었습니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 ‘2주 차에 실습 과제를 넣는다’와 달라 보여요.\",\"evidence_seqs\":[6],\"reason\":\"이번 내용은 실습 과제를 빼고 팀 코드 리뷰에 참여하는 것으로 바뀌었습니다.\",\"past_ref\":\"2주 차에 실습 과제를 넣는다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "일정표를 수정하겠다는 실행 의사는 있지만 기한은 언급되지 않았어요.",
+   "key": "todo@11",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"온보딩 기간을 5주로 반영하도록 일정표를 수정하는 작업의 기한이 비어 있어요.\",\"evidence_seqs\":[11,13],\"reason\":\"일정표를 수정하겠다는 실행 의사는 있지만 기한은 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "수정 작업을 하겠다는 말은 있지만 담당과 기한이 언급되지 않았고 뒤에 나올 가능성도 없습니다.",
+   "key": "todo@13",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"일정표를 6주에서 5주로 수정하는 작업의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[13],\"reason\":\"수정 작업을 하겠다는 말은 있지만 담당과 기한이 언급되지 않았고 뒤에 나올 가능성도 없습니다.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서는 5주로 줄이고 일정표를 고치겠다고 했어요.",
+   "key": "dp@21",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"온보딩 기간이 지난 회의록의 6주와 달라 보여요.\",\"evidence_seqs\":[11,13],\"reason\":\"이번 회의에서는 5주로 줄이고 일정표를 고치겠다고 했어요.\",\"past_ref\":\"온보딩 기간을 4주에서 6주로 늘린다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"다음 기수 버디 신청을 받을 예정이나 기한이 발언에 없어요.\",\"evidence_seqs\":[20,21,22],\"reason\":\"보드에 해당 신청 업무가 없고 발언에도 기한이 없어요.\",\"item_id\":\"scan@20\",\"missing\":[\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"코드 리뷰 참여 안내 작성은 다음 주 월요일까지 필요하지만 담당이 발언에 없어요.\",\"evidence_seqs\":[23,24],\"reason\":\"보드에는 참여 방식 변경 업무만 있고 안내 작성 담당은 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 27,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD04",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 4,
+    "timely": false
+   },
+   {
+    "item": "CD05",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 9,
+    "timely": false
+   },
+   {
+    "item": "TD12",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 22,
+    "timely": false
+   },
+   {
+    "item": "TD13",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "팀 코드 리뷰 참여 방식 변경의 담당이 비어 있어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 7
+   },
+   {
+    "text": "지난 회의록의 ‘2주 차에 실습 과제를 넣는다’와 달라 보여요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 7
+   },
+   {
+    "text": "온보딩 기간을 5주로 반영하도록 일정표를 수정하는 작업의 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     11,
+     13
+    ],
+    "atSeq": 13
+   },
+   {
+    "text": "일정표를 6주에서 5주로 수정하는 작업의 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 13
+   },
+   {
+    "text": "온보딩 기간이 지난 회의록의 6주와 달라 보여요.",
+    "evidenceSeqs": [
+     11,
+     13
+    ],
+    "atSeq": 13
+   }
+  ]
+ }
+}

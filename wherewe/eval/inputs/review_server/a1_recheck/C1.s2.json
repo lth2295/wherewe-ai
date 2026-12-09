@@ -1,0 +1,240 @@
+{
+ "meeting": "C1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 14,
+ "llmCalls": 20,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10597,
+  "output_tokens": 6071,
+  "costUSD": 0.0041
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "근린공원 잔디광장 사용을 위해 구청에 신청해야 하지만 담당자와 기한이 발언에 없습니다.",
+   "evidenceSeqs": [
+    11
+   ],
+   "reason": "구청 신청이 필요한 할 일로 언급됐고 보드에는 신청 담당자나 기한이 없습니다.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "작년 옆 동네 장터 예산 자료를 구하는 일의 기한이 발언에 없어요.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "새로 언급된 할 일이며 보드에 없고, 기한이 제시되지 않았어요.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "천막이랑 테이블 빌릴 곳을 알아봐야 하는데 담당이 없어요.",
+   "evidenceSeqs": [
+    33
+   ],
+   "reason": "할 일과 기한은 언급됐지만 담당이 발언에 없고 보드에도 없어요.",
+   "itemId": "scan@33",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "날짜 합의 내용을 되풀이한 것으로, 알릴 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"날짜 합의 내용을 되풀이한 것으로, 알릴 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "장소 합의 내용을 되풀이할 뿐 별도 할 일이 없습니다.",
+   "key": "dp@21",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11,13,14],\"reason\":\"장소 합의 내용을 되풀이할 뿐 별도 할 일이 없습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"근린공원 잔디광장 사용을 위해 구청에 신청해야 하지만 담당자와 기한이 발언에 없습니다.\",\"evidence_seqs\":[11],\"reason\":\"구청 신청이 필요한 할 일로 언급됐고 보드에는 신청 담당자나 기한이 없습니다.\",\"item_id\":\"scan@11\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "셀러 수를 정한 내용을 되풀이한 것으로, 할 일 후보가 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[16,17],\"reason\":\"셀러 수를 정한 내용을 되풀이한 것으로, 할 일 후보가 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "‘20팀까지 받는 걸로 할게요’는 결정 내용을 말한 것이며, 별도의 할 일로 보이지 않습니다.",
+   "key": "todo@17",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17],\"reason\":\"‘20팀까지 받는 걸로 할게요’는 결정 내용을 말한 것이며, 별도의 할 일로 보이지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 정하는 내용의 되풀이로, 할 일이 아닙니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"참가비를 정하는 내용의 되풀이로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 정한 내용을 되풀이한 것이며, 할 일이나 실행 요청이 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22,23],\"reason\":\"참가비를 정한 내용을 되풀이한 것이며, 할 일이나 실행 요청이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "28번 줄에서 담당과 기한을 모두 말했어요.",
+   "key": "todo@27",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[27,28],\"reason\":\"28번 줄에서 담당과 기한을 모두 말했어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거에 작성 담당과 월요일 기한이 이미 언급돼 있어 알림이 필요하지 않습니다.",
+   "key": "todo@29",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[29],\"reason\":\"근거에 작성 담당과 월요일 기한이 이미 언급돼 있어 알림이 필요하지 않습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"작년 옆 동네 장터 예산 자료를 구하는 일의 기한이 발언에 없어요.\",\"evidence_seqs\":[30],\"reason\":\"새로 언급된 할 일이며 보드에 없고, 기한이 제시되지 않았어요.\",\"item_id\":\"scan@30\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 36,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"천막이랑 테이블 빌릴 곳을 알아봐야 하는데 담당이 없어요.\",\"evidence_seqs\":[33],\"reason\":\"할 일과 기한은 언급됐지만 담당이 발언에 없고 보드에도 없어요.\",\"item_id\":\"scan@33\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@37",
+   "atSeq": 40,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TC03",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 32,
+    "timely": false
+   },
+   {
+    "item": "TC04",
+    "alerted": true,
+    "atSeq": 36,
+    "afterSeq": 35,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "근린공원 잔디광장 사용을 위해 구청에 신청해야 하지만 담당자와 기한이 발언에 없습니다.",
+    "evidenceSeqs": [
+     11
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

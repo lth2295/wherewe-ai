@@ -1,0 +1,219 @@
+{
+ "meeting": "C1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 14,
+ "llmCalls": 22,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11684,
+  "output_tokens": 6085,
+  "costUSD": 0.00421
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "작년 옆 동네 장터 예산 자료를 구하는 일의 기한이 발언에 없습니다.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "자료를 구하겠다는 할 일이며 보드에 없고 기한이 없습니다.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "천막과 테이블을 빌릴 곳을 다음 주 목요일까지 알아봐야 하는데 담당자가 없습니다.",
+   "evidenceSeqs": [
+    33,
+    34,
+    35
+   ],
+   "reason": "발언에서 담당을 나중에 정한다고 했고 보드에 해당 할 일이 없습니다.",
+   "itemId": "scan@33",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "날짜를 정한 내용을 되풀이한 것이며 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"날짜를 정한 내용을 되풀이한 것이며 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "장소를 정한 결정 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11,13,14],\"reason\":\"장소를 정한 결정 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "셀러를 20팀까지 받기로 한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17],\"reason\":\"셀러를 20팀까지 받기로 한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "‘20팀까지 받는 걸로 할게요’는 할 일이라기보다 결정 내용을 되풀이한 표현입니다.",
+   "key": "todo@17",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17],\"reason\":\"‘20팀까지 받는 걸로 할게요’는 할 일이라기보다 결정 내용을 되풀이한 표현입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 정하는 결정 내용을 되풀이한 말로, 할 일이 아닙니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"참가비를 정하는 결정 내용을 되풀이한 말로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "셀러 참가비를 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22,23],\"reason\":\"셀러 참가비를 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "뒤이어 담당과 기한이 모두 언급됐어요.",
+   "key": "todo@27",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[27,28],\"reason\":\"뒤이어 담당과 기한이 모두 언급됐어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 모두 있습니다.",
+   "key": "todo@29",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[29],\"reason\":\"근거 줄에 담당과 기한이 모두 있습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"작년 옆 동네 장터 예산 자료를 구하는 일의 기한이 발언에 없습니다.\",\"evidence_seqs\":[30],\"reason\":\"자료를 구하겠다는 할 일이며 보드에 없고 기한이 없습니다.\",\"item_id\":\"scan@30\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 36,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"천막과 테이블을 빌릴 곳을 다음 주 목요일까지 알아봐야 하는데 담당자가 없습니다.\",\"evidence_seqs\":[33,34,35],\"reason\":\"발언에서 담당을 나중에 정한다고 했고 보드에 해당 할 일이 없습니다.\",\"item_id\":\"scan@33\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@37",
+   "atSeq": 40,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TC03",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 32,
+    "timely": false
+   },
+   {
+    "item": "TC04",
+    "alerted": true,
+    "atSeq": 36,
+    "afterSeq": 35,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

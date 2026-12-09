@@ -1,0 +1,194 @@
+{
+ "meeting": "C4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9795,
+  "output_tokens": 8085,
+  "costUSD": 0.00502
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락하는 할 일이 언급됐어요.",
+   "evidenceSeqs": [
+    17,
+    18
+   ],
+   "reason": "대기자 연락 할 일이 보드에 없고 발언에 담당자와 기한이 없어요.",
+   "itemId": "scan@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸드트럭 업체를 아직 구하지 못했어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "푸드트럭 업체를 구하는 할 일에 담당과 기한이 발언과 보드에 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "동네 단톡방과 아파트 게시판 홍보에 기한이 없어요.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "담당은 발언에서 드러나지만 기한이 없고 보드에도 해당 항목이 없어요.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"행사 이름 투표 올리기의 담당자와 기한이 발언에 없습니다.\",\"evidence_seqs\":[5,6],\"reason\":\"지난 회의에서 이어서 진행 중인 투표를 확인했지만 담당자와 기한이 제시되지 않았습니다.\",\"item_id\":\"scan@5\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "행사 이름을 정한다는 결정 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"행사 이름을 정한다는 결정 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "행사 이름을 정한 내용을 되풀이한 것으로, 할 일 항목이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8,9,10],\"reason\":\"행사 이름을 정한 내용을 되풀이한 것으로, 할 일 항목이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "운영 시간을 정하는 내용의 반복이며 할 일은 아닙니다.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[14],\"reason\":\"운영 시간을 정하는 내용의 반복이며 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "운영 시간을 정했다는 결정 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[14],\"reason\":\"운영 시간을 정했다는 결정 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락하는 할 일이 언급됐어요.\",\"evidence_seqs\":[17,18],\"reason\":\"대기자 연락 할 일이 보드에 없고 발언에 담당자와 기한이 없어요.\",\"item_id\":\"scan@17\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"푸드트럭 업체를 아직 구하지 못했어요.\",\"evidence_seqs\":[23,24],\"reason\":\"푸드트럭 업체를 구하는 할 일에 담당과 기한이 발언과 보드에 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"동네 단톡방과 아파트 게시판 홍보에 기한이 없어요.\",\"evidence_seqs\":[30],\"reason\":\"담당은 발언에서 드러나지만 기한이 없고 보드에도 해당 항목이 없어요.\",\"item_id\":\"scan@30\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 35,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TC17",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 32,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "푸드트럭 업체를 아직 구하지 못했어요.",
+    "nonItems": [
+     "N02"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "text": "빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락하는 할 일이 언급됐어요.",
+    "evidenceSeqs": [
+     17,
+     18
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

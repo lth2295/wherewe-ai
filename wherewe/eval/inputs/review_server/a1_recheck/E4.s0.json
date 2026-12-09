@@ -1,0 +1,184 @@
+{
+ "meeting": "E4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9274,
+  "output_tokens": 4313,
+  "costUSD": 0.00308
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "지난 회의록은 겨울 음료 가격을 6천5백 원으로 바꾸기로 했어요.",
+   "itemId": "scan@10",
+   "pastRef": "겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "계산대 가격 POP을 시즌 시작 전날까지 6천 원으로 바꾸는 일의 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "발언에 기한은 있지만 담당자가 없고 보드에도 해당 할 일이 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "보류",
+   "reason": "판매 시점을 정해야 한다는 말 뒤에 운영상 제약을 설명하고 있어 담당·기한이 후속 논의에서 나올 수 있습니다.",
+   "key": "todo@5",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[5,6],\"reason\":\"판매 시점을 정해야 한다는 말 뒤에 운영상 제약을 설명하고 있어 담당·기한이 후속 논의에서 나올 수 있습니다.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":6}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "뒤에서 판매 시간이 정해져 후보 할 일이 해소됐어요.",
+   "key": "todo@5",
+   "atSeq": 8,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[5,8],\"reason\":\"뒤에서 판매 시간이 정해져 후보 할 일이 해소됐어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판매 시간에 관한 결정 내용을 되풀이한 말로, 새 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"판매 시간에 관한 결정 내용을 되풀이한 말로, 새 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"크로플 판매의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[8],\"reason\":\"판매 실행 항목인데 뒤에 담당이나 기한이 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이번엔 예약 판매를 하지 않겠다는 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[16],\"reason\":\"이번엔 예약 판매를 하지 않겠다는 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[12],\"past_ref\":\"겨울 음료 가격은 6천 원에서 6천5백 원으로 바꾼다\",\"reason\":\"지난 회의록은 겨울 음료 가격을 6천5백 원으로 바꾸기로 했어요.\",\"item_id\":\"scan@10\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 모두 있어 누락 알림이 필요하지 않습니다.",
+   "key": "todo@22",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"근거 줄에 담당과 기한이 모두 있어 누락 알림이 필요하지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"계산대 가격 POP을 시즌 시작 전날까지 6천 원으로 바꾸는 일의 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[23,24],\"reason\":\"발언에 기한은 있지만 담당자가 없고 보드에도 해당 할 일이 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 27,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CE06",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 10,
+    "timely": false
+   },
+   {
+    "item": "TE13",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "겨울 음료 가격을 6천 원으로 돌린다는 발언은 지난 회의록과 달라 보여요.",
+    "evidenceSeqs": [
+     12
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

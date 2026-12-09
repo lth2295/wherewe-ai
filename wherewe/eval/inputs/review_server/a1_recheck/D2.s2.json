@@ -1,0 +1,310 @@
+{
+ "meeting": "D2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 11,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9253,
+  "output_tokens": 6522,
+  "costUSD": 0.00419
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "같은 팀 선배에게 묻기 어렵다는 응답이 있어, 같은 팀 선배를 버디로 붙이기로 한 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    3
+   ],
+   "reason": "새 발언의 설문 결과가 지난 회의의 버디 배정 방식과 맞지 않습니다.",
+   "itemId": "scan@3",
+   "pastRef": "신입마다 같은 팀 선배를 버디로 한 명씩 붙인다",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "위키 페이지 틀을 이번 주 안에 마저 만드는 일의 담당이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    5
+   ],
+   "reason": "이번 주 안에 마저 하겠다고 한 할 일에 담당이 없습니다.",
+   "itemId": "scan@5",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "계정 발급 확인의 담당과 기한이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "계정 발급 확인 할 일의 담당을 묻고 있지만 담당과 기한이 없습니다.",
+   "itemId": "scan@6",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "IT팀에 문의하는 일은 기한이 언급되지 않았어요.",
+   "evidenceSeqs": [
+    7
+   ],
+   "reason": "할 일이 언급됐지만 기한이 없고 보드에도 없어요.",
+   "itemId": "scan@7",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 12
+  },
+  {
+   "kind": "conflict",
+   "text": "버디를 다른 팀 선배로 바꾸겠다는 발언이 지난 회의록 내용과 달라 보여요.",
+   "evidenceSeqs": [
+    8,
+    9,
+    10
+   ],
+   "reason": "지난 회의록은 같은 팀 선배, 새 발언은 다른 팀 선배를 말해요.",
+   "itemId": "scan@8",
+   "pastRef": "신입마다 같은 팀 선배를 버디로 한 명씩 붙인다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "버디를 다른 팀 선배로 바꾸는 작업, 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    10
+   ],
+   "reason": "바꾸겠다는 실행 의사가 있고 담당과 기한이 언급되지 않았어요.",
+   "itemId": "todo@10",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 16
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "버디 시간 인정 공지의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    25,
+    26,
+    27
+   ],
+   "reason": "언제 나갈지 물었지만 기한을 답하지 못했습니다.",
+   "itemId": "todo@25",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 27
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "인사팀과 공지 문구를 맞춰야 하는데 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    27
+   ],
+   "reason": "필요한 업무로 언급됐지만 담당과 기한이 없습니다.",
+   "itemId": "todo@27",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 27
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 4,
+   "alerts": 3,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"같은 팀 선배에게 묻기 어렵다는 응답이 있어, 같은 팀 선배를 버디로 붙이기로 한 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[3],\"past_ref\":\"신입마다 같은 팀 선배를 버디로 한 명씩 붙인다\",\"reason\":\"새 발언의 설문 결과가 지난 회의의 버디 배정 방식과 맞지 않습니다.\",\"item_id\":\"scan@3\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"위키 페이지 틀을 이번 주 안에 마저 만드는 일의 담당이 발언과 보드에 없어요.\",\"evidence_seqs\":[5],\"reason\":\"이번 주 안에 마저 하겠다고 한 할 일에 담당이 없습니다.\",\"item_id\":\"scan@5\",\"missing\":[\"owner\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"계정 발급 확인의 담당과 기한이 발언과 보드에 없어요.\",\"evidence_seqs\":[6],\"reason\":\"계정 발급 확인 할 일의 담당을 묻고 있지만 담당과 기한이 없습니다.\",\"item_id\":\"scan@6\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 없는 줄 번호: [11]",
+   "key": "dp@11",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"버디 배정 기준이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[8,9,11],\"reason\":\"이번에는 다른 팀 선배를 언급해 지난 회의록의 같은 팀 선배 배정과 차이가 있습니다.\",\"past_ref\":\"신입마다 같은 팀 선배를 버디로 한 명씩 붙인다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "업무 시간 인정 기준을 정한 내용의 되풀이로, 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15,16],\"reason\":\"업무 시간 인정 기준을 정한 내용의 되풀이로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 2,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"IT팀에 문의하는 일은 기한이 언급되지 않았어요.\",\"evidence_seqs\":[7],\"reason\":\"할 일이 언급됐지만 기한이 없고 보드에도 없어요.\",\"item_id\":\"scan@7\",\"missing\":[\"due\"]},{\"kind\":\"conflict\",\"text\":\"버디를 다른 팀 선배로 바꾸겠다는 발언이 지난 회의록 내용과 달라 보여요.\",\"evidence_seqs\":[8,9,10],\"past_ref\":\"신입마다 같은 팀 선배를 버디로 한 명씩 붙인다\",\"reason\":\"지난 회의록은 같은 팀 선배, 새 발언은 다른 팀 선배를 말해요.\",\"item_id\":\"scan@8\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "바꾸겠다는 실행 의사가 있고 담당과 기한이 언급되지 않았어요.",
+   "key": "todo@10",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"버디를 다른 팀 선배로 바꾸는 작업, 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[10],\"reason\":\"바꾸겠다는 실행 의사가 있고 담당과 기한이 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "버디 활동 인정 기준을 정하는 내용의 반복이며, 별도의 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"버디 활동 인정 기준을 정하는 내용의 반복이며, 별도의 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 있습니다.",
+   "key": "todo@24",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[24],\"reason\":\"근거 줄에 담당자와 기한이 모두 있습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "언제 나갈지 물었지만 기한을 답하지 못했습니다.",
+   "key": "todo@25",
+   "atSeq": 27,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"버디 시간 인정 공지의 기한이 비어 있어요.\",\"evidence_seqs\":[25,26,27],\"reason\":\"언제 나갈지 물었지만 기한을 답하지 못했습니다.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "필요한 업무로 언급됐지만 담당과 기한이 없습니다.",
+   "key": "todo@27",
+   "atSeq": 27,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"인사팀과 공지 문구를 맞춰야 하는데 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[27],\"reason\":\"필요한 업무로 언급됐지만 담당과 기한이 없습니다.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD01",
+    "alerted": true,
+    "atSeq": 6,
+    "afterSeq": 3,
+    "timely": true
+   },
+   {
+    "item": "CD02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 17,
+    "timely": false
+   },
+   {
+    "item": "TD07",
+    "alerted": true,
+    "atSeq": 27,
+    "afterSeq": 27,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "위키 페이지 틀을 이번 주 안에 마저 만드는 일의 담당이 발언과 보드에 없어요.",
+    "evidenceSeqs": [
+     5
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "계정 발급 확인의 담당과 기한이 발언과 보드에 없어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "IT팀에 문의하는 일은 기한이 언급되지 않았어요.",
+    "evidenceSeqs": [
+     7
+    ],
+    "atSeq": 12
+   },
+   {
+    "text": "버디를 다른 팀 선배로 바꾸는 작업, 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     10
+    ],
+    "atSeq": 16
+   }
+  ]
+ }
+}
