@@ -118,6 +118,6 @@
 | S2 | 끝남 (12-08) | `feat/review-list` · #27 |
 | S3 | 끝남 (12-09) | `feat/ask-states` · #28 |
 | S4 | 끝남 (12-09) | `feat/live-cards` · #30 |
-| S5 | 대기 | |
+| S5 | 끝남 (12-09) | `feat/e2e-real` |
 | S6 | 끝남 (12-09, S5 숫자는 S5 브랜치에서 채움) | `docs/wrap-up` |
 | ② 2차 | 끝남 (12-09) | `feat/review-accuracy-2` |
