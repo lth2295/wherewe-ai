@@ -1,6 +1,7 @@
 // S5 진짜 모델로 처음부터 끝까지 (wherewe/docs/E2E_REAL.md 의 대본·순서).
 // 준비: 아무 폴더에서 npm i playwright-core@1.49.1 뒤 그 폴더로 이 파일을 복사해 돌린다 (Chrome 을 그대로 씀).
 // 사용: WEB=http://localhost:5175 API=http://127.0.0.1:8002 GAP_MS=4000 node e2e_real.mjs <결과 폴더> <모임 이름>
+// 캡처용(9절): VW=1440 VH=900 FRAMES=1 을 더하면 보이는 부분 캡처와 진행자 탭 2초 간격 그림(frames_m<n>/)을 남긴다
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
 
@@ -42,7 +43,16 @@ const M2 = {
 }
 
 const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
-const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+const ctx = await browser.newContext({ viewport: { width: Number(process.env.VW ?? 1280), height: Number(process.env.VH ?? 900) } })
+const FRAMES = process.env.FRAMES === '1'
+// 진행자 탭을 2초마다 찍는다 (GIF 재료). 진행 순서·시간은 바꾸지 않는다
+const startFrames = (page, dir) => {
+  if (!FRAMES) return () => {}
+  fs.mkdirSync(dir, { recursive: true })
+  let on = true, k = 0
+  ;(async () => { while (on) { try { await page.screenshot({ path: `${dir}/${String(k++).padStart(4, '0')}.png` }) } catch { /* 페이지 바뀌는 중 */ } await sleep(2000) } })()
+  return () => { on = false }
+}
 const errors = []
 const watch = (p, who) => {
   p.on('pageerror', (e) => errors.push(`${who} pageerror ${e}`))
@@ -87,6 +97,7 @@ async function runMeeting(M, n) {
   } else log('지난 할 일 칸 없음')
   await host.getByRole('button', { name: '회의 시작' }).click()
   await host.getByLabel('발언', { exact: true }).waitFor({ timeout: 15000 })
+  const stopFrames = startFrames(host, `${OUT}/frames_m${n}`)
   const url = host.url()
   log('url', url)
 
@@ -120,6 +131,11 @@ async function runMeeting(M, n) {
   log('참석자 답변', await texts(guest, '.answer'))
   await host.screenshot({ path: `${OUT}/m${n}_host.png`, fullPage: true })
   await guest.screenshot({ path: `${OUT}/m${n}_guest.png`, fullPage: true })
+  if (FRAMES) {
+    await host.screenshot({ path: `${OUT}/m${n}_host_view.png` })
+    await guest.screenshot({ path: `${OUT}/m${n}_guest_view.png` })
+  }
+  stopFrames()
   fs.writeFileSync(`${OUT}/m${n}_host.txt`, await host.locator('body').innerText())
   fs.writeFileSync(`${OUT}/m${n}_guest.txt`, await guest.locator('body').innerText())
   await guest.close()
