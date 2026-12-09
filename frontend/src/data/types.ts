@@ -61,6 +61,7 @@ export interface Live {
   decided?: string[] // 팀 서버 보드가 결정됨(DECIDED)으로 본 안건. 완료 표시를 안 눌러도 회의록에서 미완료로 쓰지 않는다
   decisions: Decision[]
   todos: Todo[]
+  gapTodos?: Todo[] // 회의 끝에 AI가 발언에서 찾은, 보드에 없는 할 일 (wherewe/docs/GAP_TODOS.md). 초안 할 일 칸에 보드 할 일과 함께 넣는다
   notices: Notice[]
   summaries: Record<string, string>
   issues: Record<string, string>
@@ -78,6 +79,7 @@ export interface MinutesItem {
   owner?: string | null
   due?: string | null
   isTodo?: boolean
+  found?: boolean // AI가 발언에서 찾은 할 일 (안건 보드에 없던 것)
 }
 
 export interface MinutesSection {

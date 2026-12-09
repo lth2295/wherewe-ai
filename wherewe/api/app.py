@@ -27,8 +27,9 @@ if ask_mode not in ("fixed", "agent"):
 past_search = os.environ.get("WHEREWE_PAST_SEARCH", "team")   # 세 칸 답변의 지난 회의 검색: team(기본, 팀 RAG) | meeting(회의 RAG v5)
 if past_search not in ("team", "meeting"):
     raise RuntimeError("WHEREWE_PAST_SEARCH 는 team 이나 meeting 이어야 함")
+gap_real = os.environ.get("WHEREWE_GAP_TODOS") == "real"   # 회의 끝에 보드에 없는 할 일 찾기 (팀 보드 빈틈 메우기 2단계, docs/GAP_TODOS.md)
 ai = None                                                   # None 이면 시험용 가짜(FakeAI)
-if ask_real or review_real:                                 # 모델·검색은 팀 rag 설정을 따른다
+if ask_real or review_real or gap_real:                     # 모델·검색은 팀 rag 설정을 따른다
     from .real_ai import RagSearch, RealAI
     team_search = RagSearch()
     ask_search = None
@@ -49,14 +50,34 @@ if os.environ.get("RAG_DATABASE_URL"):
     indexer = MinutesIndexer()
 app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None, on_confirm=indexer))
 
-if review_real or assistant_real:
+# 보드 밖 할 일을 찾는 중인 회의. 찾는 동안 /settled 는 false 라서 화면은 결과를 받은 뒤 회의록 초안을 만든다.
+# 메모리에만 둔다: 서버를 다시 켜면 비고, 그 회의는 보드 할 일만으로 초안을 만든다.
+_gap_pending = set()
+
+if review_real or assistant_real or gap_real:
     from server.main import registry, publisher
     from . import store
     from .on_end import install
 
     def _mark_ended(meeting_id):
+        if gap_real:
+            _gap_pending.add(meeting_id)
         with pool.connection() as conn:
             store.mark_ended(conn, meeting_id)
+
+    def _before_review(meeting_id):
+        """팀 처리가 끝난 뒤, ② 앞: 보드 밖 할 일 찾기(화면이 기다림) → ① 마무리."""
+        if gap_real:
+            try:
+                with pool.connection() as conn:
+                    ai.gap_todos(conn, meeting_id)
+            except Exception as e:                       # 찾기가 실패해도 ① 마무리·② 는 돈다
+                import logging
+                logging.getLogger("wherewe.gap_todos").error("보드 밖 할 일 찾기 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
+            finally:
+                _gap_pending.discard(meeting_id)
+        if live:
+            live.finish(meeting_id)
 
     def _run_review(meeting_id):
         if review_real:
@@ -64,7 +85,7 @@ if review_real or assistant_real:
                 ai.review(conn, meeting_id)
 
     install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")),
-            before_review=live.finish if live else None)
+            before_review=_before_review if (gap_real or live) else None)
 
 
 # 팀 서버가 종료 처리와 결과 전송을 다 끝냈나. 화면은 이것이 true 가 된 뒤에 회의록 초안을 만든다 (마지막 보드를 넣으려고).
@@ -75,7 +96,8 @@ from wherewe.team_api import team_settled                    # noqa: E402
 
 @app.get("/wherewe/meetings/{meeting_id}/settled", tags=["회의"])
 def get_settled(meeting_id: str):
-    """팀 서버의 종료 처리(요약·분류·보드 마무리)와 결과 전송이 끝났으면 settled=true. 팀 /status 의 queued 와 달리 처리 중인 일감도 센다."""
+    """팀 서버의 종료 처리(요약·분류·보드 마무리)와 결과 전송이 끝났으면 settled=true. 팀 /status 의 queued 와 달리 처리 중인 일감도 센다.
+    보드 밖 할 일 찾기(WHEREWE_GAP_TODOS=real)가 그 회의를 아직 찾는 중이면 false."""
     if not meeting_id.isdigit():
         return JSONResponse(status_code=400, content={"error": "INVALID_INPUT", "detail": "meetingId 는 숫자여야 함"})
-    return {"settled": team_settled(_team_registry, _team_publisher, meeting_id)}
+    return {"settled": team_settled(_team_registry, _team_publisher, meeting_id) and int(meeting_id) not in _gap_pending}

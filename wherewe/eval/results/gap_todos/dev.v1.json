@@ -1,0 +1,1385 @@
+{
+ "set": "dev",
+ "prompt": "v1",
+ "samples": {
+  "s0": {
+   "total": {
+    "items": 39,
+    "board": 23,
+    "boardPlus": 37,
+    "맞음": 14,
+    "겹침": 0,
+    "틀림": 10,
+    "ownerOk": 14,
+    "dueOk": 14,
+    "dropped": 0,
+    "proposed": 24
+   },
+   "meetings": {
+    "A1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "경쟁 앱 조사",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        52
+       ],
+       "verdict": "맞음",
+       "item": "T01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "개발 환경 세팅 마무리",
+       "owner": "준호",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "준호",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "오늘 정한 내용 정리해 공유하기",
+       "owner": "태화",
+       "due": "",
+       "evidenceSeqs": [
+        75
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N03",
+        "N04"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A2": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "인터뷰 질문지 다듬기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        8
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "크루 인터뷰 일정 잡기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        51,
+        55,
+        57
+       ],
+       "verdict": "맞음",
+       "item": "T08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "A3": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "크루 운영자 인터뷰 진행",
+       "owner": "",
+       "due": "다음 주 수요일 저녁",
+       "evidenceSeqs": [
+        4,
+        5
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "알림 문구 초안 작성",
+       "owner": "민지",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        41
+       ],
+       "verdict": "맞음",
+       "item": "T11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": "2026-10-23"
+      },
+      {
+       "task": "정원 설정 화면 시안 만들기",
+       "owner": "민지",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        43,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": null
+      },
+      {
+       "task": "출석 데이터 저장 구조 설계",
+       "owner": "서연",
+       "due": "10월 30일까지",
+       "evidenceSeqs": [
+        45,
+        46
+       ],
+       "verdict": "맞음",
+       "item": "T13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-10-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "A4": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [
+      "T15"
+     ],
+     "found": [
+      {
+       "task": "출석 데이터 저장 구조 마무리하기",
+       "owner": "",
+       "due": "다음 주",
+       "evidenceSeqs": [
+        4
+       ],
+       "notes": [
+        "담당 '서연'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "푸시 발송 주기 후보 세 안을 공유 문서에 올리기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        39
+       ],
+       "verdict": "맞음",
+       "item": "T18",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-30"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        43,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A5": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸시 발송 반응 공유 방식 정리하기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        30
+       ],
+       "verdict": "맞음",
+       "item": "T20",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "서연",
+       "due": "다음 주 금요일",
+       "evidenceSeqs": [
+        32,
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "T22",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "로그 이벤트 이름 맞추기",
+       "owner": "준호",
+       "due": "",
+       "evidenceSeqs": [
+        36
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A6": {
+     "items": 6,
+     "board": 4,
+     "boardPlus": 5,
+     "missed": [
+      "T26"
+     ],
+     "found": [
+      {
+       "task": "베타 첫 화면 비회원 둘러보기 구현",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        36,
+        38,
+        39,
+        40,
+        41,
+        42
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "D20"
+       ]
+      },
+      {
+       "task": "스토어 등록 준비",
+       "owner": "서연",
+       "due": "11월 20일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T28",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-20"
+      },
+      {
+       "task": "스토어 이름 후보 정리해 올리기",
+       "owner": "서연",
+       "due": "",
+       "evidenceSeqs": [
+        61
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "B1": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "모임 장소 섭외하기",
+       "owner": "지우",
+       "due": "이번 주 토요일까지",
+       "evidenceSeqs": [
+        27,
+        28
+       ],
+       "verdict": "맞음",
+       "item": "TB01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-10"
+      },
+      {
+       "task": "투표용 구글 폼 만들기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TB03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      },
+      {
+       "task": "단톡방 초대 링크 공유하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        36
+       ],
+       "notes": [
+        "담당 '소라'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "B2": {
+     "items": 2,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [],
+     "found": [
+      {
+       "task": "장소 예약 확정",
+       "owner": "지우",
+       "due": "이번 주 토요일까지",
+       "evidenceSeqs": [
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TB05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-24"
+      },
+      {
+       "task": "첫 모임용 명찰 구매",
+       "owner": "도윤",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "B3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "다음 책 투표하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        6
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "B4": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [],
+     "dropped": [],
+     "proposed": 0
+    }
+   }
+  },
+  "s1": {
+   "total": {
+    "items": 39,
+    "board": 23,
+    "boardPlus": 37,
+    "맞음": 14,
+    "겹침": 0,
+    "틀림": 11,
+    "ownerOk": 14,
+    "dueOk": 14,
+    "dropped": 0,
+    "proposed": 25
+   },
+   "meetings": {
+    "A1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "경쟁 앱 3개 조사하기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        52
+       ],
+       "verdict": "맞음",
+       "item": "T01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "개발 환경 세팅 마무리하기",
+       "owner": "준호",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "준호",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "오늘 정한 내용 정리해 공유하기",
+       "owner": "태화",
+       "due": "",
+       "evidenceSeqs": [
+        75
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N03",
+        "N04"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A2": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "애플 로그인 심사 규정 확인하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        15,
+        16,
+        17
+       ],
+       "notes": [
+        "기한 '등록 전에'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      },
+      {
+       "task": "크루 인터뷰 일정 잡기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        51,
+        55,
+        57
+       ],
+       "verdict": "맞음",
+       "item": "T08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "A3": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "크루 운영자 인터뷰 진행",
+       "owner": "",
+       "due": "다음 주 수요일 저녁",
+       "evidenceSeqs": [
+        4,
+        5
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "알림 문구 초안 작성",
+       "owner": "민지",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        41
+       ],
+       "verdict": "맞음",
+       "item": "T11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": "2026-10-23"
+      },
+      {
+       "task": "정원 설정 화면 시안 만들기",
+       "owner": "민지",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        43,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": null
+      },
+      {
+       "task": "출석 데이터 저장 구조 설계",
+       "owner": "서연",
+       "due": "10월 30일까지",
+       "evidenceSeqs": [
+        45,
+        46
+       ],
+       "verdict": "맞음",
+       "item": "T13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-10-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "A4": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [
+      "T15"
+     ],
+     "found": [
+      {
+       "task": "출석 데이터 저장 구조 마무리하기",
+       "owner": "",
+       "due": "다음 주에",
+       "evidenceSeqs": [
+        4
+       ],
+       "notes": [
+        "담당 '서연'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "푸시 발송 주기 후보를 공유 문서에 올리기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        39
+       ],
+       "verdict": "맞음",
+       "item": "T18",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-30"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        43,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      },
+      {
+       "task": "앱 이름 정하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        48,
+        49
+       ],
+       "notes": [
+        "기한 '나중에'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "A5": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸시 발송 반응 공유 방식 정리하기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        30
+       ],
+       "verdict": "맞음",
+       "item": "T20",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "서연",
+       "due": "다음 주 금요일",
+       "evidenceSeqs": [
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "T22",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "로그 이벤트 이름 맞추기",
+       "owner": "준호",
+       "due": "",
+       "evidenceSeqs": [
+        36,
+        37
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A6": {
+     "items": 6,
+     "board": 4,
+     "boardPlus": 5,
+     "missed": [
+      "T26"
+     ],
+     "found": [
+      {
+       "task": "스토어 등록 준비",
+       "owner": "서연",
+       "due": "11월 20일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T28",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-20"
+      },
+      {
+       "task": "스토어 이름 후보 정리해 올리기",
+       "owner": "서연",
+       "due": "",
+       "evidenceSeqs": [
+        61
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "B1": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "모임 장소 섭외하기",
+       "owner": "지우",
+       "due": "이번 주 토요일까지",
+       "evidenceSeqs": [
+        27,
+        28
+       ],
+       "verdict": "맞음",
+       "item": "TB01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-10"
+      },
+      {
+       "task": "투표용 구글 폼 만들기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TB03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      },
+      {
+       "task": "단톡방 초대 링크 공유하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        36
+       ],
+       "notes": [
+        "담당 '소라'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "B2": {
+     "items": 2,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [],
+     "found": [
+      {
+       "task": "장소 예약 확정하기",
+       "owner": "지우",
+       "due": "이번 주 토요일까지",
+       "evidenceSeqs": [
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TB05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-24"
+      },
+      {
+       "task": "첫 모임 명찰 사기",
+       "owner": "도윤",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "B3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "다음 책 투표하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        6,
+        7
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "B4": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "인스타 계정 만들기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        30
+       ],
+       "notes": [
+        "기한 '다음에'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    }
+   }
+  },
+  "s2": {
+   "total": {
+    "items": 39,
+    "board": 23,
+    "boardPlus": 38,
+    "맞음": 15,
+    "겹침": 0,
+    "틀림": 8,
+    "ownerOk": 15,
+    "dueOk": 15,
+    "dropped": 0,
+    "proposed": 23
+   },
+   "meetings": {
+    "A1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "경쟁 앱 조사하기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        52
+       ],
+       "verdict": "맞음",
+       "item": "T01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "개발 환경 세팅 마무리하기",
+       "owner": "준호",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "준호",
+       "labelDue": "2026-10-09"
+      },
+      {
+       "task": "오늘 정한 내용 정리해서 공유하기",
+       "owner": "태화",
+       "due": "",
+       "evidenceSeqs": [
+        75
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N03",
+        "N04"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A2": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "크루 인터뷰 일정 잡기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        51,
+        55,
+        57
+       ],
+       "verdict": "맞음",
+       "item": "T08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "A3": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "크루 운영자 인터뷰 진행",
+       "owner": "",
+       "due": "다음 주 수요일 저녁",
+       "evidenceSeqs": [
+        4,
+        5,
+        6
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "알림 문구 초안 작성",
+       "owner": "민지",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        41
+       ],
+       "verdict": "맞음",
+       "item": "T11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": "2026-10-23"
+      },
+      {
+       "task": "정원 설정 화면 시안 제작",
+       "owner": "민지",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        43,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "민지",
+       "labelDue": null
+      },
+      {
+       "task": "출석 데이터 저장 구조 설계",
+       "owner": "서연",
+       "due": "10월 30일까지",
+       "evidenceSeqs": [
+        45,
+        46
+       ],
+       "verdict": "맞음",
+       "item": "T13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-10-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "A4": {
+     "items": 5,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [
+      "T15"
+     ],
+     "found": [
+      {
+       "task": "출석 데이터 저장 구조 마무리하기",
+       "owner": "",
+       "due": "다음 주",
+       "evidenceSeqs": [
+        4
+       ],
+       "notes": [
+        "담당 '서연'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "푸시 발송 주기 후보 세 안을 공유 문서에 올리기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        39
+       ],
+       "verdict": "맞음",
+       "item": "T18",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-10-30"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        42,
+        44
+       ],
+       "verdict": "맞음",
+       "item": "T17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A5": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸시 발송 반응 공유 방식 정리하기",
+       "owner": "태화",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        30
+       ],
+       "verdict": "맞음",
+       "item": "T20",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "태화",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "가입 이탈 지표 정의하기",
+       "owner": "서연",
+       "due": "다음 주 금요일",
+       "evidenceSeqs": [
+        32,
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "T22",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "로그 이벤트 이름 맞추기",
+       "owner": "준호",
+       "due": "",
+       "evidenceSeqs": [
+        36
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "A6": {
+     "items": 6,
+     "board": 4,
+     "boardPlus": 6,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸시 반응 정리·공유",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        32,
+        33,
+        34
+       ],
+       "verdict": "맞음",
+       "item": "T26",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      },
+      {
+       "task": "스토어 등록 준비",
+       "owner": "서연",
+       "due": "11월 20일까지",
+       "evidenceSeqs": [
+        55
+       ],
+       "verdict": "맞음",
+       "item": "T28",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "서연",
+       "labelDue": "2026-11-20"
+      },
+      {
+       "task": "스토어 이름 후보 정리해 올리기",
+       "owner": "서연",
+       "due": "",
+       "evidenceSeqs": [
+        61
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "B1": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "모임 장소 섭외하기",
+       "owner": "지우",
+       "due": "이번 주 토요일",
+       "evidenceSeqs": [
+        27,
+        28
+       ],
+       "verdict": "맞음",
+       "item": "TB01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-10"
+      },
+      {
+       "task": "투표 양식 구글 폼 만들기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TB03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "B2": {
+     "items": 2,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [],
+     "found": [
+      {
+       "task": "장소 예약 확정하기",
+       "owner": "지우",
+       "due": "이번 주 토요일까지",
+       "evidenceSeqs": [
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TB05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "지우",
+       "labelDue": "2026-10-24"
+      },
+      {
+       "task": "명찰 사기",
+       "owner": "도윤",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "B3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "다음 책 투표하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        6
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "B4": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "인스타 계정 만들기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        29,
+        30
+       ],
+       "notes": [
+        "기한 '다음에'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N02"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    }
+   }
+  }
+ },
+ "newCost": {
+  "calls": 30,
+  "in": 50991,
+  "out": 14983,
+  "cached": 0,
+  "usd": 0.01259
+ }
+}

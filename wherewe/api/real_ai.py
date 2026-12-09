@@ -23,6 +23,7 @@ from ..agents.answer3 import answer3
 from ..agents.answer_agent import answer_agent
 from ..agents.agent1 import _board_brief
 from ..agents.agent2 import review as agent2_review
+from ..agents.gap_todos import PROMPT_VERSION as GAP_PROMPT, find_gap_todos
 from ..agents.tools import Toolbox
 
 log = logging.getLogger("wherewe.ask")
@@ -160,6 +161,38 @@ class RealAI(FakeAI):
                          input_tokens=(counter.input_tokens if counter else 0) + used["in"] if counter or used["calls"] else None,
                          output_tokens=(counter.output_tokens if counter else 0) + used["out"] if counter or used["calls"] else None)
         return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
+
+    def gap_todos(self, conn, meeting_id):
+        """팀 보드에 없는 할 일 찾기 (회의 끝 한 번, wherewe/docs/GAP_TODOS.md). 마지막 안건 보드와 전체 발언을 읽고 모델을 한 번 부른다.
+        보드가 없으면 빈 보드로 본다(팀 서버가 아무 보드도 못 보냈어도 회의 끝 할 일은 찾는다). 실패하면 failed 로 남기고 화면은 보드 할 일만 쓴다."""
+        run_id = store.start_run(conn, "gap_todos", meeting_id, self.model)
+        step, counter = 0, None
+
+        def log_tool(tool, inp, res=None, error=None):
+            nonlocal step
+            step += 1
+            store.log_tool_call(conn, run_id, step, tool, inp, res, error)
+
+        try:
+            b = store.get_board(conn, meeting_id, "agenda_board")
+            log_tool("get_board", {}, {"found": bool(b), "version": b["version"] if b else None,
+                                       "basedOnSeq": (b["payload"] or {}).get("basedOnSeq") if b else None})
+            lines = [{"seq": u["seq"], "speaker": u["speaker"], "text": u["text"]} for u in store.utterances(conn, meeting_id, limit=100000)]
+            log_tool("get_utterances", {"all": True}, {"count": len(lines)})
+            llm, timeout = self._model()
+            counter = _Counting(llm)
+            res = find_gap_todos(counter, lines, b["payload"] if b else {}, timeout_s=timeout)
+            log_tool("save_gap_todos", {"proposed": res["proposed"], "prompt": GAP_PROMPT},
+                     {"todos": res["todos"], "dropped": res["dropped"], "raw": (res["raw"] or "")[:4000]})
+            store.finish_run(conn, run_id, "done", "finished", llm_calls=counter.calls, tool_calls=step,
+                             input_tokens=counter.input_tokens, output_tokens=counter.output_tokens)
+            return {"runId": run_id, "count": len(res["todos"]), "status": "done"}
+        except Exception as e:
+            log.error("보드 밖 할 일 찾기 실패 run=%s error=%s", run_id, type(e).__name__)
+            store.finish_run(conn, run_id, "failed", "error", llm_calls=counter.calls if counter else 0, tool_calls=step,
+                             error=type(e).__name__, input_tokens=counter.input_tokens if counter else None,
+                             output_tokens=counter.output_tokens if counter else None)
+            return {"runId": run_id, "count": 0, "status": "failed", "errorCode": type(e).__name__}
 
     def review(self, conn, meeting_id):
         """② 진짜. 회의가 끝난 뒤 최신 안건 보드와 전체 발언으로 확인 목록을 만든다 (agents/agent2.py 를 그대로 쓴다).

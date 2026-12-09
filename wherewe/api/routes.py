@@ -475,6 +475,17 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
                 return not_found("알 수 없는 회의")
             return {"runs": store.list_runs(conn, mid)}
 
+    @router.get("/wherewe/meetings/{meeting_id}/gap-todos", tags=["회의"])
+    @guarded
+    def get_gap_todos(meeting_id: str):
+        """회의 끝에 AI 가 발언에서 찾은, 안건 보드에 없는 할 일 (wherewe/docs/GAP_TODOS.md). 화면은 회의록 초안을 만들 때 보드 할 일 뒤에 넣는다.
+        status: none(켜져 있지 않거나 아직 안 돎) | running | done | failed. done 일 때만 todos 가 찬다."""
+        mid = path_id(meeting_id, "meetingId")
+        with pool.connection() as conn:
+            if meeting_or_none(conn, mid) is None:
+                return not_found("알 수 없는 회의")
+            return store.gap_todos(conn, mid)
+
     @router.post("/wherewe/meetings/{meeting_id}/review/run", tags=["② 마무리 확인"])
     @guarded
     def run_review(meeting_id: str):
