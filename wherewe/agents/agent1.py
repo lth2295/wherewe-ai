@@ -51,10 +51,10 @@ TOOL_HELP = {
 }
 
 FIXED_SYSTEM = """너는 회의 중에 조용히 옆에서 보는 도우미야. 아래 후보 하나에 대해 알릴지 판단해. 담당·기한은 절대 채우지 마. "확정/결정됐어요" 같은 말은 쓰지 마.
-답은 JSON 하나: {{"decision": "알림" | "보류" | "안 함", "kind": "missing_owner_or_due|conflict|carry_over|weak_evidence", "text": "알림 문장(알림일 때만)", "evidence_seqs": [줄 번호], "reason": "한 줄 이유", "missing": ["owner" 또는 "due" 또는 둘 다](missing_owner_or_due 일 때, 근거 줄에 이미 담당·기한이 있으면 코드가 막아), "recheck_after_seq": 숫자(보류일 때만)}}
+답은 JSON 하나: {{"decision": "알림" | "보류" | "안 함", "kind": "missing_owner_or_due|conflict|carry_over|weak_evidence", "text": "알림 문장(알림일 때만)", "evidence_seqs": [줄 번호], "reason": "한 줄 이유", "missing": ["owner" 또는 "due" 또는 둘 다](missing_owner_or_due 일 때, 근거 줄에 이미 담당·기한이 있으면 코드가 막아), "past_ref": "견준 지난 회의록 줄(conflict 일 때만, [지난 회의록 검색]의 text 를 그대로)", "recheck_after_seq": 숫자(보류일 때만)}}
 - 할 일인데 담당·기한이 비었고 뒤에 나올 것 같지 않으면 알림, 뒤에 나올 수 있으면 보류
 - 일정 합의, 회의 정리 공유, 약한 언급은 안 함
-- 지난 회의록과 달라 보이면 conflict ("달라 보여요" 로 쓰고 근거 줄 필수)
+- 지난 회의록과 달라 보이면 conflict ("달라 보여요" 로 쓰고 근거 줄 필수, 견준 지난 회의록 줄을 past_ref 에 그대로. 없으면 코드가 막아)
 - "담당은 나중에 정하자", "다음 회의에 다시 얘기하자"처럼 담당이 비어 있다고 서로 확인한 말이 나왔으면 보류하지 말고 알림
 - 후보가 사실 결정 내용을 되풀이한 것("~로 정하기", "~를 포함하기")이면 할 일이 아니니 안 함
 - "~해볼까요", "~할 수도 있어요", "확인해 보자"처럼 가능성만 말한 약한 언급은 할 일이 아니니 안 함
@@ -225,7 +225,8 @@ class Agent1:
             d, v["reason"] = "안 함", "보류할 수 없는 때인데 보류로 답함 → 알리지 않음"
         if d == "알림":
             r = tb.call("emit_alert", kind=v.get("kind", "missing_owner_or_due"), text=v.get("text", ""),
-                        evidence_seqs=v.get("evidence_seqs") or c.evidence, reason=v.get("reason", ""), item_id=c.key, missing=v.get("missing") or c.missing)
+                        evidence_seqs=v.get("evidence_seqs") or c.evidence, reason=v.get("reason", ""), item_id=c.key, missing=v.get("missing") or c.missing,
+                        past_ref=v.get("past_ref"))   # 예전에는 넘기지 않아 고정 방식의 충돌 알림이 늘 막혔다 (S5 다시 실행 12-09)
             if not r.get("ok"):
                 return {"decision": "안 함", "reason": f"알림이 막힘: {r.get('error')}"}
         elif d == "보류":

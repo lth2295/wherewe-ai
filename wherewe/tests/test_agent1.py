@@ -132,4 +132,17 @@ assert ag.log[0]["raw"] == '{"final":{"decision":"안 함","reason":"r"}}', "에
 ag = Agent1(Seq([raw_ok, raw_ok]), Toolbox({}, utt), mode="fixed")
 ag.step(board(8, [todo(1, [5]), {**todo(2, [7]), "task": "포스터"}]))
 assert [x["raw"] for x in ag.log] == [raw_ok, raw_ok]
-print("① 시험 통과 (후보 키, 알림, 미래 줄 차단, 거짓 종료 차단, 보류·재판단, 고정 순서, 모델 답 원문)")
+# 9) 고정 방식의 결정 후보: 지난 회의록과 다르면 past_ref 로 견준 줄을 받아 충돌 알림을 낸다 (예전에는 past_ref 를 안 넘겨 늘 막힘)
+place = [{"seq": 7, "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."}, {"seq": 8, "text": "민지: 좋아요."}]
+dboard = {"basedOnSeq": 8, "agendas": [{"agendaId": 2, "status": "DECIDED", "todos": [],
+          "decisionPoints": [{"decisionPointId": 21, "status": "DECIDED", "decisionText": "장소를 2층 라운지로 바꾸기로 했어요.", "evidenceSeqs": [7, 8]}]}]}
+hit = lambda q, k: [{"text": "장소를 「3층 대회의실」로 정하기로 했어요. (담당 지수)", "score": .52}]
+conf = '{"decision":"알림","kind":"conflict","text":"지난 회의록에는 3층 대회의실인데 2층 라운지로 바뀌어 달라 보여요.","evidence_seqs":[7,8],"reason":"장소가 다름"%s}'
+ag = Agent1(Seq([conf % ',"past_ref":"장소를 「3층 대회의실」로 정하기로 했어요. (담당 지수)"']), Toolbox({}, place, search_fn=hit), mode="fixed")
+ag.step(dboard)
+assert ag.log[0]["decision"] == "알림" and ag.tb.alerts[0]["kind"] == "conflict" and "3층" in ag.tb.alerts[0]["pastRef"], ag.log
+ag = Agent1(Seq([conf % ""]), Toolbox({}, place, search_fn=hit), mode="fixed"); ag.step(dboard)
+assert ag.log[0]["decision"] == "안 함" and "past_ref" in ag.log[0]["reason"] and not ag.tb.alerts, "견준 줄이 없으면 여전히 막는다"
+ag = Agent1(Seq([conf % ',"past_ref":"장소는 1층 로비로 한다"']), Toolbox({}, place, search_fn=hit), mode="fixed"); ag.step(dboard)
+assert not ag.tb.alerts, "검색에 없던 줄은 막는다"
+print("① 시험 통과 (후보 키, 알림, 미래 줄 차단, 거짓 종료 차단, 보류·재판단, 고정 순서, 모델 답 원문, 고정 방식 충돌)")
