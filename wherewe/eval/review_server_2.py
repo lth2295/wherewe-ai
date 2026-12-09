@@ -34,7 +34,8 @@ SETS = {"dev": ["A1", "A2", "A3", "A4", "A5", "A6", "B1"],
         "final": ["C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4"]}
 MODES = ["S0", "S1", "S1-before", "S1-board"]
 EXTRA_MODES = ["S1-a1fix",   # ① 충돌 막힘 고친 뒤 다시 돌린 ① 기록 (docs/ASSISTANT_CONFLICT_RECHECK.md, 참고)
-               "S1-dec"]     # ① 이 결정을 되풀이한 보드 할 일에 낸 빈 담당·기한 알림을 막은 뒤 (docs/REVIEW_DECISION_NOISE.md)
+               "S1-dec",     # ① 이 결정을 되풀이한 보드 할 일에 낸 빈 담당·기한 알림을 막은 뒤 (docs/REVIEW_DECISION_NOISE.md)
+               "S1-carry"]   # S1-dec + 같은 줄의 빈 담당·지난 할 일 이어서 묶기 (docs/REVIEW_CARRY_MERGE.md)
 KINDS = ["open_todo", "conflict", "weak", "carry_over"]
 
 
@@ -61,14 +62,14 @@ def run_one(meeting, mode, llm, sample=0):
         return review(tb, llm, a1=None, prev_minutes=prev_minutes_path(meeting), merge=False)
     a1 = load(DATA / (f"a1_recheck/{meeting}.s{sample}.json" if mode == "S1-a1fix" else f"a1/{meeting}.json"))
     a1 = None if a1["modelErrors"] else {"alerts": a1["alerts"], "held": a1["held"]}   # 서버와 같음: 모델 오류가 있으면 안 넘김
-    if mode == "S1-dec" and a1:                      # 지금 emit_alert 가 막을 알림만 뺀다. 이 ① 기록은 겹침 줄이기(#35) 전 것이라 빼도 풀려나는 알림이 없다
+    if mode in ("S1-dec", "S1-carry") and a1:                      # 지금 emit_alert 가 막을 알림만 뺀다. 이 ① 기록은 겹침 줄이기(#35) 전 것이라 빼도 풀려나는 알림이 없다
         a1 = {**a1, "alerts": [al for al in a1["alerts"] if not (al["kind"] == "missing_owner_or_due" and tb.echo_todo(al.get("itemId")))]}
     pm = prev_meeting(meeting)
     if mode == "S1-board":
         past = board_todos(load(DATA / f"boards/{pm}.json")) if pm else []
     else:
         past = minutes_todos(minutes_doc(prev_minutes_path(meeting)))
-    return review(tb, llm, a1=a1, past_todos=past, merge=True, fixes=(mode != "S1-before"))
+    return review(tb, llm, a1=a1, past_todos=past, merge=True, fixes=(mode != "S1-before"), carry_lines=(mode == "S1-carry"))
 
 
 def by_kind(rs):
