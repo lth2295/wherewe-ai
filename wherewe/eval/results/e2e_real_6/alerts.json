@@ -1,0 +1,111 @@
+{
+ "11": [
+  {
+   "id": 21,
+   "runId": 63,
+   "kind": "missing_owner_or_due",
+   "text": "장소를 정하는 할 일의 기한이 발언과 보드에 없습니다.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "보드에 담당은 있지만 기한이 없습니다.",
+   "itemId": "scan@6",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 6,
+   "createdAt": "2026-12-09 08:03:39.316303+00:00"
+  },
+  {
+   "id": 22,
+   "runId": 67,
+   "kind": "missing_owner_or_due",
+   "text": "상품 예산을 알아보는 일은 준호가 맡는다고 했지만 기한이 없습니다.",
+   "evidenceSeqs": [
+    15,
+    17
+   ],
+   "reason": "새 할 일이며 보드에 없고 발언에 기한이 없습니다.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-09 08:05:23.372635+00:00"
+  },
+  {
+   "id": 23,
+   "runId": 67,
+   "kind": "missing_owner_or_due",
+   "text": "심사위원 섭외는 금요일까지 해야 한다고 했지만 담당자가 없습니다.",
+   "evidenceSeqs": [
+    18
+   ],
+   "reason": "새 할 일이며 보드에 없고 발언에 담당자가 없습니다.",
+   "itemId": "scan@18",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-09 08:05:23.373928+00:00"
+  },
+  {
+   "id": 24,
+   "runId": 67,
+   "kind": "missing_owner_or_due",
+   "text": "올려 두는 일의 담당과 기한이 발언에 없고 보드에도 없어 보여요.",
+   "evidenceSeqs": [
+    19,
+    20
+   ],
+   "reason": "새로 언급된 할 일이며 담당과 기한이 정해지지 않았습니다.",
+   "itemId": "scan@19",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 20,
+   "createdAt": "2026-12-09 08:05:23.374858+00:00"
+  }
+ ],
+ "12": [
+  {
+   "id": 25,
+   "runId": 71,
+   "kind": "conflict",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 확인해 주세요.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "reason": "이번 회의에서는 장소를 2층 라운지로 바꾼다고 했습니다.",
+   "itemId": "dp@21",
+   "pastRef": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+   "missing": [],
+   "atSeq": 8,
+   "createdAt": "2026-12-09 08:06:53.175836+00:00"
+  },
+  {
+   "id": 26,
+   "runId": 73,
+   "kind": "missing_owner_or_due",
+   "text": "간식 주문 담당이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "reason": "간식을 주문해야 하지만 담당자가 정해지지 않았어요.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 12,
+   "createdAt": "2026-12-09 08:08:17.455271+00:00"
+  }
+ ]
+}
