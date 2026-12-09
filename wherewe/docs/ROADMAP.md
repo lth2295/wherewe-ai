@@ -115,7 +115,7 @@
 | S1 | 끝남 (12-08) | `feat/agent-log` · #26 |
 | S2 | 끝남 (12-08) | `feat/review-list` · #27 |
 | S3 | 끝남 (12-09) | `feat/ask-states` · #28 |
-| S4 | 끝남 (12-09) | `feat/live-cards` |
+| S4 | 끝남 (12-09) | `feat/live-cards` · #30 |
 | S5 | 대기 | |
-| S6 | 대기 | |
+| S6 | 진행 중 (12-09) | `docs/wrap-up` |
 | ② 2차 | 끝남 (12-09) | `feat/review-accuracy-2` |
