@@ -1,0 +1,1361 @@
+{
+ "set": "final",
+ "prompt": "v3",
+ "samples": {
+  "s0": {
+   "total": {
+    "items": 43,
+    "board": 25,
+    "boardPlus": 42,
+    "맞음": 17,
+    "겹침": 0,
+    "틀림": 4,
+    "ownerOk": 17,
+    "dueOk": 17,
+    "dropped": 1,
+    "proposed": 22
+   },
+   "meetings": {
+    "C1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "작년 옆 동네 장터 예산 자료 구하기",
+       "owner": "재민",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TC03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": null
+      },
+      {
+       "task": "천막·테이블 빌릴 곳 알아보기",
+       "owner": "",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "TC04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-12"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "C2": {
+     "items": 5,
+     "board": 1,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "천막 업체 견적 받기",
+       "owner": "은비",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "맞음",
+       "item": "TC07",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-11-19"
+      },
+      {
+       "task": "공원 허가 서류 제출하기",
+       "owner": "현우",
+       "due": "28일까지",
+       "evidenceSeqs": [
+        22,
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TC05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-28"
+      },
+      {
+       "task": "이름 투표 단체방에 올리기",
+       "owner": "재민",
+       "due": "다음 주 수요일까지",
+       "evidenceSeqs": [
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TC08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-18"
+      },
+      {
+       "task": "셀러 공지용 주차 안내 정리하기",
+       "owner": "현우",
+       "due": "다음 주 화요일까지",
+       "evidenceSeqs": [
+        26
+       ],
+       "verdict": "맞음",
+       "item": "TC09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-17"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "C3": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸드트럭을 강당 밖에 세울 수 있는지 알아보기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      },
+      {
+       "task": "홍보 포스터 만들기",
+       "owner": "재민",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        31
+       ],
+       "verdict": "맞음",
+       "item": "TC12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-27"
+      }
+     ],
+     "dropped": [
+      {
+       "task": "신청자 연락처 정리",
+       "evidenceSeqs": [
+        28,
+        30
+       ],
+       "why": "보드 할 일과 근거가 겹침"
+      }
+     ],
+     "proposed": 3
+    },
+    "C4": {
+     "items": 4,
+     "board": 1,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "대기 명단 두 팀에 연락하기",
+       "owner": "다은",
+       "due": "금요일까지",
+       "evidenceSeqs": [
+        26,
+        27
+       ],
+       "verdict": "맞음",
+       "item": "TC14",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "다은",
+       "labelDue": "2026-11-27"
+      },
+      {
+       "task": "당일 진행 순서표 짜기",
+       "owner": "은비",
+       "due": "행사 사흘 전까지",
+       "evidenceSeqs": [
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TC16",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-12-09"
+      },
+      {
+       "task": "동네 단톡방과 아파트 게시판에 홍보하기",
+       "owner": "현우",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        32
+       ],
+       "notes": [
+        "기한 '포스터 나오는 대로'이 근거에 없어 비움"
+       ],
+       "verdict": "맞음",
+       "item": "TC17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "D1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "지난 기수 신입 설문 결과 정리",
+       "owner": "예린",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        21,
+        22
+       ],
+       "verdict": "맞음",
+       "item": "TD01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "예린",
+       "labelDue": "2026-11-09"
+      },
+      {
+       "task": "노트북·계정 발급 절차 확인",
+       "owner": "",
+       "due": "목요일까지",
+       "evidenceSeqs": [
+        27,
+        28,
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TD04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-05"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "위키 페이지 마무리",
+       "owner": "",
+       "due": "이번 주 안에",
+       "evidenceSeqs": [
+        5
+       ],
+       "notes": [
+        "담당 '성호'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "계정 발급 확인",
+       "owner": "성호",
+       "due": "",
+       "evidenceSeqs": [
+        6,
+        7
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [],
+     "dropped": [],
+     "proposed": 0
+    },
+    "D4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [
+      "TD12"
+     ],
+     "found": [
+      {
+       "task": "코드 리뷰 참여 안내 작성",
+       "owner": "",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TD13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E1": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울용 컵홀더와 포장재 주문하기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        28,
+        29,
+        30
+       ],
+       "verdict": "맞음",
+       "item": "TE04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "컵홀더와 포장재 거래처에 주문하기",
+       "owner": "지훈",
+       "due": "",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E3": {
+     "items": 3,
+     "board": 2,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "시즌 시작일 변경 사항 인스타그램에 게시하기",
+       "owner": "소연",
+       "due": "목요일",
+       "evidenceSeqs": [
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-10-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울 메뉴판 새로 뽑아 걸기",
+       "owner": "소연",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        20,
+        21
+       ],
+       "verdict": "맞음",
+       "item": "TE11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "계산대 가격 POP 바꾸기",
+       "owner": "",
+       "due": "시즌 시작 전날까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    }
+   }
+  },
+  "s1": {
+   "total": {
+    "items": 43,
+    "board": 25,
+    "boardPlus": 42,
+    "맞음": 17,
+    "겹침": 0,
+    "틀림": 4,
+    "ownerOk": 17,
+    "dueOk": 17,
+    "dropped": 0,
+    "proposed": 21
+   },
+   "meetings": {
+    "C1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "작년 옆 동네 장터 예산 자료 구하기",
+       "owner": "재민",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TC03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": null
+      },
+      {
+       "task": "천막·테이블 대여처 알아보기",
+       "owner": "",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "TC04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-12"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "C2": {
+     "items": 5,
+     "board": 1,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "천막 업체 견적 받기",
+       "owner": "은비",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "맞음",
+       "item": "TC07",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-11-19"
+      },
+      {
+       "task": "공원 허가 서류 제출하기",
+       "owner": "현우",
+       "due": "28일까지",
+       "evidenceSeqs": [
+        22,
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TC05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-28"
+      },
+      {
+       "task": "행사 이름 투표 올리기",
+       "owner": "재민",
+       "due": "다음 주 수요일까지",
+       "evidenceSeqs": [
+        21,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TC08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-18"
+      },
+      {
+       "task": "셀러 공지용 주차 안내 정리하기",
+       "owner": "현우",
+       "due": "다음 주 화요일까지",
+       "evidenceSeqs": [
+        26
+       ],
+       "verdict": "맞음",
+       "item": "TC09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-17"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "C3": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸드트럭 설치 가능 여부 알아보기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      },
+      {
+       "task": "홍보 포스터 만들기",
+       "owner": "재민",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        31
+       ],
+       "verdict": "맞음",
+       "item": "TC12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-27"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "C4": {
+     "items": 4,
+     "board": 1,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "대기 명단 두 팀에 연락하기",
+       "owner": "다은",
+       "due": "금요일까지",
+       "evidenceSeqs": [
+        26,
+        27
+       ],
+       "verdict": "맞음",
+       "item": "TC14",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "다은",
+       "labelDue": "2026-11-27"
+      },
+      {
+       "task": "당일 진행 순서표 짜기",
+       "owner": "은비",
+       "due": "행사 사흘 전까지",
+       "evidenceSeqs": [
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TC16",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-12-09"
+      },
+      {
+       "task": "동네 단톡방과 아파트 게시판에 홍보하기",
+       "owner": "현우",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        32
+       ],
+       "notes": [
+        "기한 '포스터 나오는 대로'이 근거에 없어 비움"
+       ],
+       "verdict": "맞음",
+       "item": "TC17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "D1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "지난 기수 신입 설문 결과 정리",
+       "owner": "예린",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        21,
+        22
+       ],
+       "verdict": "맞음",
+       "item": "TD01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "예린",
+       "labelDue": "2026-11-09"
+      },
+      {
+       "task": "노트북·계정 발급 절차 확인",
+       "owner": "",
+       "due": "목요일까지",
+       "evidenceSeqs": [
+        27,
+        28,
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TD04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-05"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "위키 페이지 틀 마저 만들기",
+       "owner": "",
+       "due": "이번 주 안에",
+       "evidenceSeqs": [
+        5
+       ],
+       "notes": [
+        "담당 '성호'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "계정 발급 확인",
+       "owner": "성호",
+       "due": "",
+       "evidenceSeqs": [
+        6,
+        7
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [],
+     "dropped": [],
+     "proposed": 0
+    },
+    "D4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [
+      "TD12"
+     ],
+     "found": [
+      {
+       "task": "코드 리뷰 참여 안내 작성",
+       "owner": "",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TD13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E1": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울용 컵홀더와 포장재 주문하기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        28,
+        30
+       ],
+       "verdict": "맞음",
+       "item": "TE04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "컵홀더·포장재 거래처 발주",
+       "owner": "지훈",
+       "due": "",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E3": {
+     "items": 3,
+     "board": 2,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "시즌 시작일 변경 인스타그램에 올리기",
+       "owner": "소연",
+       "due": "목요일까지",
+       "evidenceSeqs": [
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-10-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울 메뉴판 새로 뽑아 걸기",
+       "owner": "소연",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        20,
+        21
+       ],
+       "verdict": "맞음",
+       "item": "TE11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "계산대 가격 POP 6천 원으로 바꾸기",
+       "owner": "",
+       "due": "시즌 시작 전날까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    }
+   }
+  },
+  "s2": {
+   "total": {
+    "items": 43,
+    "board": 25,
+    "boardPlus": 42,
+    "맞음": 17,
+    "겹침": 0,
+    "틀림": 5,
+    "ownerOk": 17,
+    "dueOk": 17,
+    "dropped": 0,
+    "proposed": 22
+   },
+   "meetings": {
+    "C1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "작년 옆 동네 장터 예산 자료 구하기",
+       "owner": "재민",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        31,
+        32
+       ],
+       "verdict": "맞음",
+       "item": "TC03",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": null
+      },
+      {
+       "task": "천막·테이블 대여처 알아보기",
+       "owner": "",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        33,
+        34,
+        35
+       ],
+       "verdict": "맞음",
+       "item": "TC04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-12"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "C2": {
+     "items": 5,
+     "board": 1,
+     "boardPlus": 5,
+     "missed": [],
+     "found": [
+      {
+       "task": "천막 업체 견적 받기",
+       "owner": "은비",
+       "due": "다음 주 목요일까지",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "맞음",
+       "item": "TC07",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-11-19"
+      },
+      {
+       "task": "공원 허가 서류 제출하기",
+       "owner": "현우",
+       "due": "28일까지",
+       "evidenceSeqs": [
+        22,
+        23
+       ],
+       "verdict": "맞음",
+       "item": "TC05",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-28"
+      },
+      {
+       "task": "행사 이름 투표 올리기",
+       "owner": "재민",
+       "due": "다음 주 수요일까지",
+       "evidenceSeqs": [
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TC08",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-18"
+      },
+      {
+       "task": "셀러 공지용 주차 안내 정리하기",
+       "owner": "현우",
+       "due": "다음 주 화요일까지",
+       "evidenceSeqs": [
+        26
+       ],
+       "verdict": "맞음",
+       "item": "TC09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": "2026-11-17"
+      }
+     ],
+     "dropped": [],
+     "proposed": 4
+    },
+    "C3": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "푸드트럭 이용 조건 알아보기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        24,
+        25
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      },
+      {
+       "task": "홍보 포스터 만들기",
+       "owner": "재민",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        31
+       ],
+       "verdict": "맞음",
+       "item": "TC12",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "재민",
+       "labelDue": "2026-11-27"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "C4": {
+     "items": 4,
+     "board": 1,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "대기 명단 두 팀에 연락하기",
+       "owner": "다은",
+       "due": "금요일",
+       "evidenceSeqs": [
+        26,
+        27
+       ],
+       "verdict": "맞음",
+       "item": "TC14",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "다은",
+       "labelDue": "2026-11-27"
+      },
+      {
+       "task": "당일 진행 순서표 짜기",
+       "owner": "은비",
+       "due": "행사 사흘 전",
+       "evidenceSeqs": [
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TC16",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "은비",
+       "labelDue": "2026-12-09"
+      },
+      {
+       "task": "동네 단톡방과 아파트 게시판에 홍보하기",
+       "owner": "현우",
+       "due": "",
+       "evidenceSeqs": [
+        30,
+        32
+       ],
+       "notes": [
+        "기한 '포스터 나오는 대로'이 근거에 없어 비움"
+       ],
+       "verdict": "맞음",
+       "item": "TC17",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "현우",
+       "labelDue": null
+      }
+     ],
+     "dropped": [],
+     "proposed": 3
+    },
+    "D1": {
+     "items": 4,
+     "board": 2,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "지난 기수 신입 설문 결과 정리",
+       "owner": "예린",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        21,
+        22
+       ],
+       "verdict": "맞음",
+       "item": "TD01",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "예린",
+       "labelDue": "2026-11-09"
+      },
+      {
+       "task": "노트북 및 계정 발급 절차 확인",
+       "owner": "",
+       "due": "목요일까지",
+       "evidenceSeqs": [
+        27,
+        28,
+        29
+       ],
+       "verdict": "맞음",
+       "item": "TD04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-05"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "위키 페이지 마무리하기",
+       "owner": "",
+       "due": "이번 주 안에",
+       "evidenceSeqs": [
+        5
+       ],
+       "notes": [
+        "담당 '성호'이 근거에 없어 비움"
+       ],
+       "verdict": "틀림",
+       "labels": []
+      },
+      {
+       "task": "계정 발급 확인하기",
+       "owner": "성호",
+       "due": "",
+       "evidenceSeqs": [
+        6,
+        7
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    },
+    "D3": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "신입 발표회 발표 형식 정하기",
+       "owner": "",
+       "due": "",
+       "evidenceSeqs": [
+        19
+       ],
+       "verdict": "틀림",
+       "labels": [
+        "N01"
+       ]
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "D4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 2,
+     "missed": [
+      "TD12"
+     ],
+     "found": [
+      {
+       "task": "코드 리뷰 참여 안내 작성",
+       "owner": "",
+       "due": "다음 주 월요일까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TD13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-30"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E1": {
+     "items": 4,
+     "board": 3,
+     "boardPlus": 4,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울용 컵홀더와 포장재 주문하기",
+       "owner": "",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        28,
+        29,
+        30
+       ],
+       "verdict": "맞음",
+       "item": "TE04",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-10-16"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E2": {
+     "items": 3,
+     "board": 3,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "컵홀더와 포장재 거래처에 주문하기",
+       "owner": "지훈",
+       "due": "",
+       "evidenceSeqs": [
+        5
+       ],
+       "verdict": "틀림",
+       "labels": []
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E3": {
+     "items": 3,
+     "board": 2,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "시즌 시작일 변경 인스타그램에 올리기",
+       "owner": "소연",
+       "due": "목요일까지",
+       "evidenceSeqs": [
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE09",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-10-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 1
+    },
+    "E4": {
+     "items": 3,
+     "board": 1,
+     "boardPlus": 3,
+     "missed": [],
+     "found": [
+      {
+       "task": "겨울 메뉴판 새로 뽑아 걸기",
+       "owner": "소연",
+       "due": "다음 주 금요일까지",
+       "evidenceSeqs": [
+        20,
+        21
+       ],
+       "verdict": "맞음",
+       "item": "TE11",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "소연",
+       "labelDue": "2026-11-06"
+      },
+      {
+       "task": "계산대 가격 POP를 6천 원으로 변경",
+       "owner": "",
+       "due": "시즌 시작 전날까지",
+       "evidenceSeqs": [
+        23,
+        24,
+        25
+       ],
+       "verdict": "맞음",
+       "item": "TE13",
+       "ownerOk": true,
+       "dueOk": true,
+       "labelOwner": "",
+       "labelDue": "2026-11-22"
+      }
+     ],
+     "dropped": [],
+     "proposed": 2
+    }
+   }
+  }
+ },
+ "newCost": {
+  "calls": 36,
+  "in": 53331,
+  "out": 11303,
+  "cached": 0,
+  "usd": 0.01098
+ }
+}
