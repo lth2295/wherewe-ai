@@ -32,7 +32,8 @@ function Item({ m, it, edit, sel, onCite, plain }: {
   const citeBtn = cite && atOf(m, cite) ? (
     <button className={'cite' + (sel === cite ? ' on' : '')} onClick={() => onCite(cite)}>{atOf(m, cite)}</button>
   ) : null
-  const manual = it.manual ? <span className="tag">직접 작성</span> : null
+  const manual = it.manual ? <span className="tag">직접 작성</span>
+    : it.found ? <span className="tag" title="안건 보드에 없던 할 일을 회의가 끝난 뒤 AI가 발언에서 찾았어요. 맞는지 확인해 주세요">AI가 발언에서 찾음</span> : null
   const field = (key: 'owner' | 'due', v: string | null | undefined) =>
     edit ? (
       <input className="blank" aria-label={key === 'owner' ? '담당' : '기한'} placeholder="비어 있음" value={v ?? ''}

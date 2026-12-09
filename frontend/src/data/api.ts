@@ -82,10 +82,15 @@ export interface ServerAnswer {
   past: ServerBox | null
   general: ServerBox | null
 }
+export interface GapTodos {
+  status: 'none' | 'running' | 'done' | 'failed'
+  runId: number | null
+  todos: { task: string; owner: string | null; due: string | null; evidenceSeqs: number[] }[]
+}
 // AI가 한 일 보기 (E1)
 export interface RunSummary {
   id: number
-  kind: 'assistant_agent' | 'assistant_fixed' | 'review' | 'answer'
+  kind: 'assistant_agent' | 'assistant_fixed' | 'review' | 'answer' | 'gap_todos'
   status: 'running' | 'done' | 'failed'
   model: string | null
   llmCalls: number
@@ -153,6 +158,8 @@ export const api = {
   runs: (id: number) => call<{ runs: RunSummary[] }>('GET', `/wherewe/meetings/${id}/runs`),
   run: (runId: number) => call<RunDetail>('GET', `/wherewe/runs/${runId}`),
   decisions: (id: number) => call<{ decisions: AssistantDecision[] }>('GET', `/wherewe/meetings/${id}/assistant-decisions`),
+  // 회의 끝에 AI 가 발언에서 찾은, 안건 보드에 없는 할 일 (wherewe/docs/GAP_TODOS.md)
+  gapTodos: (id: number) => call<GapTodos>('GET', `/wherewe/meetings/${id}/gap-todos`),
 
   // 팀 서버 (회의 진행)
   event: (id: number, event: 'start' | 'end', atMs: number) =>

@@ -304,9 +304,12 @@ export function buildDraft(id: string) {
       {
         title: '할 일',
         // 결정을 되풀이한 할 일은 뺀다 (팀 서버가 결정을 할 일로도 올림, S5 12-09). 결정 사항 칸에 이미 있다
-        items: live.todos.filter((t) => !repeatsDecision(t, decisions))
-          .sort((a, b) => a.evidenceSeqs[0] - b.evidenceSeqs[0]).map((t) => ({
+        // 보드에 없던 할 일(회의 끝에 AI 가 발언에서 찾음, GAP_TODOS.md)도 발언 순서대로 함께 넣고 표시를 단다
+        items: [...live.todos.filter((t) => !repeatsDecision(t, decisions)).map((t) => ({ t, found: false })),
+          ...(live.gapTodos ?? []).map((t) => ({ t, found: true }))]
+          .sort((a, b) => a.t.evidenceSeqs[0] - b.t.evidenceSeqs[0]).map(({ t, found }) => ({
           id: uid(), text: t.task, cites: [t.evidenceSeqs.at(-1)!], isTodo: true, owner: t.owner, due: t.due,
+          ...(found ? { found: true } : {}),
         })),
       },
       {
@@ -658,11 +661,22 @@ async function syncOne(id: string) {
   if (m.server!.ended && !m.server!.settled) {
     const done = await teamSettled(id, sid)
     const late = m.endedAt !== null && Date.now() - m.endedAt > SETTLE_LIMIT_MS
-    if (done || late) { // 팀 서버가 종료 처리와 마지막 보드 전송까지 끝낸 뒤다
+    if (done || late) { // 팀 서버가 종료 처리와 마지막 보드 전송까지 끝낸 뒤다 (보드 밖 할 일 찾기도 끝남)
       await pullResults(id, sid)
+      await pullGapTodos(id, sid)
       patchLink(id, { settled: true, ...(late && !done ? { error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
     }
   }
+}
+
+// 회의 끝에 AI 가 발언에서 찾은, 보드에 없는 할 일. 서버에 없거나(예전 서버·꺼 둠) 실패했으면 비워 두고 보드 할 일만 쓴다
+async function pullGapTodos(id: string, sid: number) {
+  const g = await api.gapTodos(sid).catch(() => null)
+  const todos = g?.status === 'done' ? g.todos : []
+  withMeeting(id, (m) => {
+    m.live.gapTodos = todos.map((t, i) => ({ id: `gap-${i}`, agendaId: MISC, task: t.task, owner: t.owner || null, due: t.due || null,
+      evidenceSeqs: t.evidenceSeqs }))
+  })
 }
 
 // 팀 서버가 종료 처리(요약·분류·보드 마무리)와 결과 전송을 끝냈나. 팀 /status 의 queued 는 처리 중인 일감을 세지 않아
