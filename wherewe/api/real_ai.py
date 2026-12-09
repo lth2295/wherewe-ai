@@ -113,8 +113,9 @@ class RealAI(FakeAI):
                 brief, notes = "", notes + ["보드 모양을 읽지 못해 보드 없이 답함"]
             log_tool("get_board", {}, {"found": bool(b), "version": b["version"] if b else None})
             lines = [{"seq": u["seq"], "text": u["text"]} for u in store.utterances(conn, meeting_id, limit=100000)]
-            log_tool("get_utterances", {"all": True}, {"count": len(lines)})
             docs = store.earlier_minutes(conn, meeting_id)
+            # pastDocs: 화면이 답을 기다리는 동안 이 기록을 읽어 "지난 회의록 찾기"를 할지 건너뛸지 보인다 (B5-2)
+            log_tool("get_utterances", {"all": True}, {"count": len(lines), "pastDocs": len(docs)})
         agent = self.ask_mode == "agent"
         if docs and not agent:                          # 고정 방식: 질문 그대로 한 번 찾는다
             try:

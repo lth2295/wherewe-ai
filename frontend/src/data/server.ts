@@ -1,8 +1,8 @@
 // 서버 응답을 화면 데이터 모양으로 바꾸는 함수들 (부수 효과 없음).
 // 안건 번호: 화면의 안건 순서(0, 1, 2) ↔ 서버 agendaId(1, 2, 3).
 
-import type { BoardResponse, ServerAlert, ServerAnswer, TeamAgenda, TeamLine } from './api'
-import type { AnswerBox, Decision, Live, Meeting, Notice, QA, Todo, Utterance } from './types'
+import type { BoardResponse, ServerAlert, ServerAnswer, TeamAgenda, TeamLine, ToolCall } from './api'
+import type { AnswerBox, AskSteps, AskStatus, Decision, Live, Meeting, Notice, QA, Todo, Utterance } from './types'
 import { MISC } from './types'
 
 export const LINE_MS = 2500 // 대본 한 줄의 길이로 보는 시간 (팀 서버에 넣는 발언 시각)
@@ -84,14 +84,34 @@ export function alertsToNotices(m: Meeting, alerts: ServerAlert[]): Notice[] {
 export function answerToQA(qa: QA, a: ServerAnswer): QA {
   const box = (b: ServerAnswer['meeting']): AnswerBox | undefined =>
     b ? { text: b.text, cites: b.cites, mainSeq: b.cites?.at(-1) } : undefined
-  const out: QA = { ...qa, pending: false }
-  if (a.status === 'failed') {
-    out.meeting = { text: '답을 만들지 못했어요. 잠시 뒤 다시 물어봐 주세요' }
-    return out
-  }
+  const out: QA = { ...qa, pending: false, status: a.status, meeting: undefined, past: undefined, general: undefined, error: undefined }
+  if (a.status === 'failed') return out
   out.meeting = box(a.meeting)
   out.past = a.past ? { text: a.past.text } : undefined // 지난 회의록 근거 번호는 그 답 안에서만 쓰는 번호라 회의 줄로 잇지 않는다
   out.general = a.general ? { text: a.general.text } : undefined
-  if (a.status === 'not_found' && !out.meeting) out.meeting = { text: '이번 회의와 지난 회의록에서는 나오지 않았어요' }
   return out
+}
+
+// 답변 실행 기록(도구 호출) → 지금까지 한 단계. wherewe/api/real_ai.py 의 ask 가 남기는 순서를 따른다
+export function askSteps(calls: ToolCall[]): AskSteps {
+  const st: AskSteps = {}
+  for (const c of calls) {
+    const r = (c.result ?? {}) as Record<string, unknown>
+    if (c.tool === 'get_utterances') {
+      if (typeof r.count === 'number') st.lines = r.count
+      if (typeof r.pastDocs === 'number') st.pastDocs = r.pastDocs
+    } else if (c.tool === 'search_past_minutes') {
+      if (c.error) st.pastError = true
+      else st.pastHits = (st.pastHits ?? 0) + (typeof r.count === 'number' ? r.count : 0)
+    }
+  }
+  return st
+}
+
+// 저장된 질문의 지금 상태. 예전 질문(status 없음)과, 기다리는 중인 채로 남은 질문(답을 받기 전에 탭을 닫음)을 함께 다룬다
+export const ASK_GIVE_UP_MS = 120_000
+export function askStatus(qa: QA, now: number): AskStatus {
+  const s = qa.status ?? (qa.pending ? 'answering' : 'answered')
+  if (s === 'answering' && qa.askedAt && now - qa.askedAt > ASK_GIVE_UP_MS) return 'failed'
+  return s
 }

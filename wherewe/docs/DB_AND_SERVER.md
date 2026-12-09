@@ -69,7 +69,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 오류 형식은 팀 서버와 같아요: `{"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}`
 
 ## AI 자리
-기본은 시험용 가짜예요. `wherewe/api/slots.py`의 `FakeAI`가 ①②와 질문 답변을 `[시험용]` 표시로 답하고 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`).
+기본은 시험용 가짜예요. `wherewe/api/slots.py`의 `FakeAI`가 ①②와 질문 답변을 `[시험용]` 표시로 답하고 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`). 가짜 질문 답변은 질문 속 `[시험:느림]`·`[시험:실패]`·`[시험:없음]` 표시로 화면의 만드는 중·실패·없음 상태를 띄울 수 있어요. 질문 답변 실행 기록의 `get_utterances` 결과에는 읽은 줄 수(`count`)와 찾아볼 앞 회의록 수(`pastDocs`)가 남아, 화면이 답을 기다리는 동안 단계를 보여요.
 
 **세 칸 답변·②·① 자동 동작은 진짜로 바꿀 수 있어요** (직접 돌리는 `POST .../assistant/run`은 아직 가짜):
 - 켜기: 서버를 켜기 전에 `WHEREWE_ASK=real` (`.env`에 넣거나 `export`). 모델은 팀 설정 그대로 `RAG_LLM_PROVIDER`, `RAG_LLM_MODEL`, API 키를 써요.

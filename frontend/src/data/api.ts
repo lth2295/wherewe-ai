@@ -146,7 +146,7 @@ export const api = {
   alerts: (id: number) => call<{ alerts: ServerAlert[] }>('GET', `/wherewe/meetings/${id}/alerts`),
   reviewItems: (id: number) => call<{ items: ReviewItem[] }>('GET', `/wherewe/meetings/${id}/review-items`),
   ask: (question: string, meetingId: number) =>
-    call<{ answerId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
+    call<{ answerId: number; runId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
   answer: (answerId: number) => call<ServerAnswer>('GET', `/wherewe/answers/${answerId}`),
   runs: (id: number) => call<{ runs: RunSummary[] }>('GET', `/wherewe/meetings/${id}/runs`),
   run: (runId: number) => call<RunDetail>('GET', `/wherewe/runs/${runId}`),
