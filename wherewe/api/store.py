@@ -289,6 +289,19 @@ def get_run(conn, run_id):
     return run
 
 
+def gap_todos(conn, meeting_id):
+    """회의 끝에 찾은 '보드에 없는 할 일' (wherewe/docs/GAP_TODOS.md). 가장 나중 gap_todos 실행의 save_gap_todos 결과.
+    status: none(실행 없음) | running | done | failed. todos: [{task, owner, due, evidenceSeqs}]"""
+    run = _one(conn, "SELECT id, status FROM wherewe_agent_runs WHERE meeting_id = %s AND kind = 'gap_todos' ORDER BY id DESC LIMIT 1",
+               (meeting_id,))
+    if run is None:
+        return {"status": "none", "runId": None, "todos": []}
+    saved = _one(conn, "SELECT result FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'save_gap_todos' ORDER BY step DESC LIMIT 1",
+                 (run["id"],))
+    todos = [{k: t.get(k) for k in ("task", "owner", "due", "evidenceSeqs")} for t in ((saved or {}).get("result") or {}).get("todos") or []]
+    return {"status": run["status"], "runId": run["id"], "todos": todos if run["status"] == "done" else []}
+
+
 # ---- ① 알림·보류, ② 확인 목록 ----
 def add_alert(conn, meeting_id, run_id, a):
     """a 는 tools.emit_alert 가 쌓는 모양 (kind, text, evidenceSeqs, reason, itemId, pastRef, missing, atSeq)."""
