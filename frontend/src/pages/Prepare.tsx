@@ -79,6 +79,8 @@ export function Prepare({ m }: { m?: Meeting }) {
   const prev = usePreviousTodos(series, serverOn)
   const [done, setDone] = useState<string[]>(m?.carry?.done ?? []) // [끝남]으로 고른 할 일. 고르지 않으면 이어서
   const carry: CarryOver | undefined = prev ? { ...prev, done: done.filter((d) => prev.todos.includes(d)) } : undefined
+  // 할 일 글(담당·기한 포함)이 같은 줄은 한 줄로 묶는다. 서버도 [끝남]을 글로 맞춰 빼므로(store.carry_todos) 따로 고를 수 없다
+  const sameText = carry ? [...carry.todos.reduce((c, t) => c.set(t, (c.get(t) ?? 0) + 1), new Map<string, number>())] : []
   const choose = (todo: string, isDone: boolean) => setDone((d) => (isDone ? [...d.filter((x) => x !== todo), todo] : d.filter((x) => x !== todo)))
 
   const set = (i: number, t: string) => setAgendas(agendas.map((a, j) => (j === i ? { ...a, title: t } : a)))
@@ -120,13 +122,15 @@ export function Prepare({ m }: { m?: Meeting }) {
           <datalist id="series-names">{known.map((s) => <option key={s} value={s} />)}</datalist>
           {carry && (
             <section className="panel soft col" style={{ gap: 10 }} aria-label="지난 회의에서 안 끝난 일">
-              <p className="label">지난 회의에서 안 끝난 일 · {carry.todos.length}개 <span className="small muted" style={{ fontWeight: 400 }}>· {carry.title}</span></p>
+              <p className="label">지난 회의에서 안 끝난 일 · {sameText.length}개 <span className="small muted" style={{ fontWeight: 400 }}>· {carry.title}</span></p>
               <p className="small muted">[이어서]로 둔 것만 회의가 끝난 뒤 AI가 오늘 어떻게 됐는지 확인해요. 고르지 않으면 이어서로 봐요</p>
-              {carry.todos.map((todo) => {
+              {sameText.map(([todo, n]) => {
                 const isDone = carry.done.includes(todo)
                 return (
                   <div key={todo} className="row wrap center between" style={{ gap: 8 }}>
-                    <p style={{ fontSize: 15, flex: '1 1 200px', color: isDone ? 'var(--sub)' : undefined, textDecoration: isDone ? 'line-through' : undefined }}>{todo}</p>
+                    <p style={{ fontSize: 15, flex: '1 1 200px', color: isDone ? 'var(--sub)' : undefined, textDecoration: isDone ? 'line-through' : undefined }}>
+                      {todo}{n > 1 && <span className="small muted"> · 같은 글 {n}개</span>}
+                    </p>
                     <div className="row" style={{ gap: 6 }} role="radiogroup" aria-label={`${todo} 끝났나요`}>
                       <button className={'btn' + (isDone ? ' primary' : '')} style={{ height: 36 }} role="radio" aria-checked={isDone} onClick={() => choose(todo, true)}>끝남</button>
                       <button className={'btn' + (!isDone ? ' primary' : '')} style={{ height: 36 }} role="radio" aria-checked={!isDone} onClick={() => choose(todo, false)}>이어서</button>

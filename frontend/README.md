@@ -1,6 +1,6 @@
 # WhereWe 화면
 
-`WhereWe 화면 설계 v2` 의 37개 화면을 React + TypeScript + Vite 로 옮긴 것. WhereWe 서버(`wherewe/api`)가 켜져 있으면 새로 만든 회의는 **서버로 진행**하고, 꺼져 있으면 예전처럼 **가짜 데이터**로 돈다.
+`WhereWe 화면 설계 v2` 의 37개 화면을 React + TypeScript + Vite 로 옮기고, 화면 기획서 v4 의 AI 화면(AI가 한 일 보기, 확인 목록 처리, 더 물어보기의 세 상태, 회의 중 카드)을 더한 것. WhereWe 서버(`wherewe/api`)가 켜져 있으면 새로 만든 회의는 **서버로 진행**하고, 꺼져 있으면 예전처럼 **가짜 데이터**로 돈다.
 
 ## 실행
 
@@ -73,7 +73,9 @@ cd frontend && npm run dev
 
 ## 아직 가짜인 것
 
-최신 화면 기획서는 v4 다. v4 와 비교해 남은 화면, 이번에 만들 것과 범위 밖으로 둔 것은 `wherewe/docs/ROADMAP.md` 에 있다.
+최신 화면 기획서는 v4 다. v4 와 화면마다 대조한 표(S1~S4 뒤 상태 포함)와 범위 밖으로 둔 것은 `wherewe/docs/ROADMAP.md` 에 있다.
+
+- [도움 안 됨]은 누른 기록만 남긴다. 같은 종류 알림을 끄거나 ① 의 판단에 쓰지 않는다. 누른 사람은 브라우저마다 만든 이름(`wherewe-viewer`)으로 세서, 같은 사람이 다른 브라우저에서 누르면 두 번 센다.
 
 - 로그인, 양식, 질문 기록은 서버에 API 가 없어 `src/data/store.ts` 가 브라우저 localStorage 에 둔다.
 - 다른 브라우저에서 받아 오는 회의는 **회의록이 있는 것만**이다. 회의록 전인 서버 회의(예: `replay_to_server.py` 로 흘린 회의)는 목록에 안 나온다.
