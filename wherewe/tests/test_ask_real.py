@@ -129,7 +129,7 @@ assert run["kind"] == "answer" and run["status"] == "done" and run["llm_calls"] 
 assert run["input_tokens"] == 100 and run["output_tokens"] == 20, "토큰이 실행 기록에 남는다"
 assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "check_answer"] and spy.calls == [], "series 가 없으면 검색하지 않는다"
 ck = run["toolCalls"][2]
-assert ck["input"] == {"prompt": "v1"} and ck["result"]["kept"] == ["meeting", "general"] and ck["result"]["raw"].lstrip().startswith("{"), "모델 답 원문을 남긴다"
+assert ck["input"] == {"prompt": "v2"} and ck["result"]["kept"] == ["meeting", "general"] and ck["result"]["raw"].lstrip().startswith("{"), "모델 답 원문을 남긴다"
 assert run["toolCalls"][1]["result"] == {"count": len(LINES), "pastDocs": 0}, "화면이 지난 회의록 찾기를 건너뛰는지 알 수 있다"
 assert "30명" in llm.seen[0] and "[회2]" in llm.seen[0], "모델이 발언을 번호와 함께 받는다"
 

@@ -15,7 +15,7 @@ from .agent1 import _parse
 from .tools import unsupported_tokens
 
 PROMPTS = pathlib.Path(__file__).parent / "prompts"
-PROMPT_VERSION = "v1"                   # 서버·평가가 쓰는 판. v2 는 docs/ASK_CHANGED_DECISION.md 의 기준을 넘으면 바꾼다
+PROMPT_VERSION = "v2"                   # 서버가 쓰는 판. v2: 바뀐 결정도 회의 칸에 (docs/ASK_CHANGED_DECISION.md 기준을 넘어 12-09 바꿈)
 NOT_FOUND_TEXT = "이번 회의와 지난 회의록에서는 나오지 않았어요."
 GENERAL_MARK = "회의 내용이 아니라 일반 설명이에요"
 _INLINE = re.compile(r"\[(회|지)(\d+)\]")
@@ -66,6 +66,8 @@ def _check(box, valid, blob_of, prefix, inline_cites=True):
     bad += [n for n in inline if n not in valid]
     if bad:
         return None, f"범위 밖 번호 {sorted(set(bad))}"
+    if not re.sub(r"[\s.,·]", "", _INLINE.sub("", text)):    # "[회7]" 처럼 근거 표시만 있고 할 말이 없는 칸 (12-09 E2E 5차)
+        return None, "글 없이 근거 번호만 있음"
     _, missing = unsupported_tokens(_INLINE.sub("", text), blob_of(cites))     # [회1] 같은 근거 표시는 발언 글이 아니다
     if missing:
         return None, f"근거 글에 없는 말 {missing}"
