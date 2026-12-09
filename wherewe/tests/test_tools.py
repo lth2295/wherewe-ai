@@ -60,6 +60,22 @@ assert not e(["due"], [53])["ok"] and not e(["owner"], [53])["ok"], "이미 말�
 assert e(["owner", "due"], [60])["ok"], "정말 비었으면 통과"
 assert not tb.call("emit_alert", kind="missing_owner_or_due", text="비어 있어요", evidence_seqs=[60], reason="r", item_id="gx")["ok"], "missing 필수"
 
+# 기한을 묻는 말의 '까지'는 기한이 아니다 (12-09, D1 24~26줄 모양). 수량·시간 범위·날짜를 넣어 묻는 '까지'는 그대로 막는다
+from wherewe.agents.tools import due_word
+assert due_word("언제까지 될까요?") is None and due_word("며칠까지 돼요?") is None and due_word("몇 시까지 해요?") is None
+assert due_word("셀러는 24팀까지 받는 걸로 바꿀게요") == "까지", "수량의 '까지'는 그대로"
+assert due_word("오후 2시부터 5시까지만 팔게요") == "까지", "시간 범위의 '까지'는 그대로"
+assert due_word("금요일까지 될까요?") == "금요일", "날짜를 넣어 묻는 말은 그대로"
+assert due_word("언제까지 될까요? 행사 전날까지요") == "까지", "묻는 말 뒤에 답한 기한은 그대로"
+Q = [{"seq": i, "text": t} for i, t in enumerate(["", "위키 온보딩 페이지 틀은 제가 잡아 볼게요.", "언제까지 될까요?",
+                                                  "다른 일이 좀 밀려 있어서 날짜는 지금 말씀드리기 어려워요.", "그럼 크로플은 평일 오후 2시부터 5시까지만 팔게요."], 0) if i]
+tb = Toolbox({}, Q)
+tb.scope = "q"
+q = lambda ev, iid: tb.call("emit_alert", kind="missing_owner_or_due", text="기한이 비어 있어요", evidence_seqs=ev, reason="r", item_id=iid, missing=["due"])
+assert q([1, 2, 3], "todo@1")["ok"], "기한을 물었는데 답이 없으면 기한 없음 알림이 나가야 한다"
+r = q([4], "todo@4")
+assert not r["ok"] and "'까지'" in r["error"], "시간 범위의 '까지'는 여전히 막는다"
+
 # 이미 낸 알림과 같은 일은 다시 알리지 않는다 (12-09 겹침 줄이기: 보드 후보와 새 발언 읽기는 항목 이름이 달라 항목 중복 검사로는 못 막는다)
 U = [{"seq": i, "text": t} for i, t in enumerate(["", "간식 주문해야 해요", "간식은 누가 하죠", "일단 올려 두고 정해요",
                                                   "포스터도 만들어야 해요", "장소는 2층 라운지로 바꿔요", "현수막도 필요해요",
@@ -83,4 +99,4 @@ assert c([3], "dp@9", "정원은 30명으로 한다")["ok"], "다른 지난 결�
 assert m([6], "scan@1", "scan@1")["ok"]
 assert m([7], "scan@7", "scan@7")["ok"], "이웃 줄은 막지 않는다 (창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
-print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침)")
+print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말)")
