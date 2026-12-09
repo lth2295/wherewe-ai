@@ -10,10 +10,10 @@
 import { useSyncExternalStore } from 'react'
 import { SCRIPT, PAST_SOURCE } from './script'
 import { api, ApiError } from './api'
-import { alertsToNotices, answerToQA, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
+import { alertsToNotices, answerToQA, askSteps, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
 import { clock } from './format'
-import type { ServerMeeting, ServerMinutes } from './api'
-import type { Agenda, DB, InputMode, Live, Meeting, MinutesSection, QA, Role, ServerLink, Template, User } from './types'
+import type { ReviewItem, ServerMeeting, ServerMinutes } from './api'
+import type { Agenda, AskSteps, CarryOver, DB, InputMode, Live, Meeting, MinutesSection, QA, ReviewNote, Role, ServerLink, Template, User } from './types'
 import { MISC } from './types'
 
 const KEY = 'wherewe-demo-v1'
@@ -138,12 +138,13 @@ export function resetDemo(empty = false) {
 // ---------- 회의 ----------
 const newLink = (): ServerLink => ({ id: null, started: false, sent: 0, ended: false, settled: false, boardVersion: null, error: null })
 
-export function createMeeting(title: string, agendas: string[], host: string, series = '', input: InputMode = 'script'): string {
+export function createMeeting(title: string, agendas: string[], host: string, series = '', input: InputMode = 'script', carry?: CarryOver): string {
   const id = `m-${uid()}`
   update((db) => {
     db.meetings.unshift({
       id, title, date: new Date().toISOString().slice(0, 10), host, input,
       ...(series ? { series } : {}),
+      ...(series && carry ? { carry } : {}),
       agendas: agendas.map((t) => ({ id: `a-${uid()}`, title: t })),
       status: 'new', minutes: 'none', startedAt: null, endedAt: null, utterances: [], live: emptyLive(), doc: null,
       templateName: db.template?.name ?? '기본 양식',
@@ -153,8 +154,8 @@ export function createMeeting(title: string, agendas: string[], host: string, se
   return id
 }
 
-export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '', input: InputMode = 'script') {
-  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined; m.input = input })
+export function saveAgendas(id: string, title: string, agendas: Agenda[], series = '', input: InputMode = 'script', carry?: CarryOver) {
+  withMeeting(id, (m) => { m.title = title; m.agendas = agendas; m.series = series || undefined; m.input = input; m.carry = series && carry ? carry : undefined })
 }
 
 // 실제 회의: 진행자가 넣은 발언 한 줄. 지금 안건과 회의 시작부터 잰 시각을 붙인다.
@@ -370,6 +371,47 @@ export function removeItem(id: string, itemId: string) {
   })
 }
 
+// 회의록 작성의 "확인이 필요해요" 한 줄을 확인함으로 표시한다 (서버 회의면 서버에도 남긴다). 확정은 하지 않는다.
+export function checkReview(id: string, itemId: number, checked: boolean, resolution: string | null = null) {
+  withMeeting(id, (m) => {
+    const r = m.review?.find((x) => x.id === itemId)
+    if (r) { r.checked = checked; r.resolution = checked ? resolution : null }
+  })
+  const sid = current(id)?.server?.id
+  if (sid != null) {
+    api.checkReview(sid, itemId, checked, resolution).catch((e) => {
+      // 저장하지 못했으면 표시를 되돌리고, 그사이 ② 가 목록을 바꿨을 수 있으니 다시 읽는다
+      withMeeting(id, (m) => {
+        const r = m.review?.find((x) => x.id === itemId)
+        if (r) { r.checked = !checked; r.resolution = null }
+        if (m.server) m.server.error = `확인 표시를 저장하지 못함: ${e instanceof Error ? e.message : e}`
+      })
+      void refreshReview(id).catch(() => {})
+    })
+  }
+}
+
+// ② 는 회의가 끝난 뒤 따로 돈다. 위 동기화는 정리(settled)될 때까지만 목록을 읽어서, ② 가 그보다 늦게 끝나면 목록을 놓친다.
+// 그래서 회의록 작성 화면이 열릴 때와 ② 가 도는 동안 다시 읽는다. ② 가 끝났으면 true (서버 회의가 아니어도 true)
+export async function refreshReview(id: string): Promise<boolean> {
+  const sid = current(id)?.server?.id
+  if (sid == null) return true
+  const [{ items }, { runs }] = await Promise.all([api.reviewItems(sid), api.runs(sid)])
+  withMeeting(id, (m) => { m.review = items.map(toNote) })
+  const last = runs.filter((r) => r.kind === 'review').at(-1)
+  return last != null && last.status !== 'running'
+}
+
+// "미완료 안건에 넣기":회의록의 미완료 안건 절에 직접 쓴 줄로 넣는다 (절이 없으면 만든다)
+export function addUnfinished(id: string, text: string) {
+  editDoc(id, (m) => {
+    if (!m.doc) return
+    let s = m.doc.find((x) => x.title.includes('미완료'))
+    if (!s) { s = { title: `${m.doc.length + 1}. 미완료 안건`, items: [] }; m.doc.push(s) }
+    if (!s.items.some((x) => x.text === text)) s.items.push({ id: uid(), text, cites: [], manual: true })
+  })
+}
+
 export function confirmMinutes(id: string) {
   editDoc(id, (m) => { m.minutes = 'confirmed' })
   void saveMinutes(id) // 확정은 바로 올린다
@@ -397,7 +439,7 @@ export function ask(meetingId: string, question: string, quote?: string) {
   }
   const said = (n: number) => m.utterances.some((u) => u.seq === n)
   const q = `${quote ?? ''} ${question}`
-  const qa: QA = { id: uid(), question, quote }
+  const qa: QA = { id: uid(), question, quote, status: 'answered', askedAt: Date.now() }
   if (/지난|처음|저번|전에/.test(question)) {
     qa.past = {
       text: '10/16 "푸시 알림 1차 논의" 회의에서 야간(22~8시)에는 푸시를 보내지 않기로 정했어요. 빈도는 다음 회의에서 정하기로 했어요',
@@ -429,7 +471,7 @@ export function ask(meetingId: string, question: string, quote?: string) {
       qa.meeting = { text: '아직 나온 이야기가 없어요' }
     }
   } else {
-    qa.meeting = { text: '이 질문에 맞는 이야기는 회의에서 나오지 않았어요' }
+    qa.status = 'not_found' // 대본에도 지난 회의록 예시에도 없음 (B5-4)
   }
   update((db) => {
     db.chats[meetingId] = [...(db.chats[meetingId] ?? []), qa]
@@ -443,16 +485,51 @@ const putQA = (meetingId: string, qa: QA) =>
     db.chats[meetingId] = i < 0 ? [...list, qa] : list.map((x) => (x.id === qa.id ? qa : x))
   })
 
-async function askServer(meetingId: string, serverId: number, question: string, quote?: string) {
-  const qa: QA = { id: uid(), question, quote, pending: true }
+// 서버는 답을 다 만든 뒤에 응답한다. 기다리는 동안 이 회의의 새 답변 실행 기록을 읽어 단계를 보인다 (B5-2).
+// 실행 기록은 단계마다 바로 DB 에 남는다 (autocommit). 보내기 전 마지막 답변 실행 번호보다 큰 첫 실행을 이 질문의 것으로 본다.
+const STEP_POLL_MS = 700
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
+const lastAnswerRun = async (sid: number) =>
+  (await api.runs(sid)).runs.filter((r) => r.kind === 'answer').reduce((n, r) => Math.max(n, r.id), 0)
+
+async function askServer(meetingId: string, serverId: number, question: string, quote?: string, id = uid()) {
+  const qa: QA = { id, question, quote, status: 'answering', steps: {}, askedAt: Date.now() }
   putQA(meetingId, qa)
-  try {
-    const full = quote ? `「${quote}」 ${question}` : question
-    const { answerId } = await api.ask(full, serverId)
-    putQA(meetingId, answerToQA(qa, await api.answer(answerId)))
-  } catch (e) {
-    putQA(meetingId, { ...qa, pending: false, meeting: { text: `답을 받지 못했어요 (${errText(e)})` } })
+  let done = false
+  let steps: AskSteps = {}
+  const watch = async (before: number) => {
+    while (!done) {
+      await sleep(STEP_POLL_MS)
+      if (done) return
+      try {
+        const run = (await api.runs(serverId)).runs.filter((r) => r.kind === 'answer' && r.id > before).sort((a, b) => a.id - b.id)[0]
+        if (!run) continue
+        const next = askSteps((await api.run(run.id)).toolCalls)
+        if (!done && JSON.stringify(next) !== JSON.stringify(steps)) { steps = next; putQA(meetingId, { ...qa, steps }) }
+      } catch { /* 단계는 못 읽어도 답은 기다린다 */ }
+    }
   }
+  try {
+    const before = await lastAnswerRun(serverId).catch(() => null)
+    if (before != null) void watch(before)
+    const full = quote ? `「${quote}」 ${question}` : question
+    const { answerId, runId } = await api.ask(full, serverId)
+    const [a, run] = await Promise.all([api.answer(answerId), api.run(runId).catch(() => null)])
+    done = true
+    putQA(meetingId, answerToQA({ ...qa, steps: run ? askSteps(run.toolCalls) : steps }, a))
+  } catch (e) {
+    done = true
+    putQA(meetingId, { ...qa, steps, status: 'failed', error: errText(e) })
+  }
+}
+
+// B5-3 [다시 시도]: 같은 질문·인용으로 그 자리에서 다시 묻는다
+export function retryAsk(meetingId: string, qaId: string) {
+  const m = cache.meetings.find((x) => x.id === meetingId)
+  const qa = cache.chats[meetingId]?.find((x) => x.id === qaId)
+  if (!m || !qa) return
+  if (m.server?.id) void askServer(meetingId, m.server.id, qa.question, qa.quote, qa.id)
+  else putQA(meetingId, { ...qa, status: 'failed', error: '서버 없이 진행한 회의라 다시 물을 곳이 없어요' })
 }
 
 // ---------- 서버와 주고받기 ----------
@@ -522,13 +599,15 @@ export async function syncServer() {
 }
 
 const current = (id: string) => cache.meetings.find((x) => x.id === id)
+const toNote = (r: ReviewItem): ReviewNote => ({ id: r.id, kind: r.kind, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs, checked: r.checked, resolution: r.resolution })
 
 async function syncOne(id: string) {
   let m = current(id)
   if (!m?.server) return
   // 1) 서버 회의 만들기
   if (m.server.id === null) {
-    const created = await api.createMeeting(m.title, m.date, m.series, m.host, m.agendas)
+    const created = await api.createMeeting(m.title, m.date, m.series, m.host, m.agendas,
+      m.carry ? { meetingId: m.carry.meetingId, done: m.carry.done } : undefined)
     patchLink(id, { id: created.id })
     m = current(id)!
   }
@@ -585,7 +664,7 @@ async function pullResults(id: string, sid: number) {
       m.server!.boardVersion = board.version
     }
     m.live.notices = alertsToNotices(m, alerts)
-    if (review) m.review = review.map((r) => ({ id: r.id, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs }))
+    if (review) m.review = review.map(toNote)
   })
 }
 
@@ -707,7 +786,7 @@ async function importMeeting(sm: ServerMeeting): Promise<Meeting> {
     server: {
       ...newLink(), id: sm.id, started: true, sent: lines.at(-1)?.seq ?? 0, ended: true, settled: true, imported: true,
     },
-    review: review.map((r) => ({ id: r.id, target: r.target, why: r.why, evidenceSeqs: r.evidenceSeqs })),
+    review: review.map(toNote),
   }
   applyServerMinutes(m, mn)
   return m

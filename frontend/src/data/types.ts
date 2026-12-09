@@ -99,6 +99,7 @@ export interface Meeting {
   input?: InputMode // 없으면 script (예전에 만든 회의)
   server?: ServerLink // 서버로 진행하는 회의만 있다
   review?: ReviewNote[] // ② 마무리 확인 목록 (서버 회의만)
+  carry?: CarryOver // 앞 회의 할 일 고르기 (서버 회의, 같은 모임에 앞 회의가 있을 때만)
 }
 
 // 서버와 어디까지 주고받았는지. 탭끼리 나눠 쓰도록 회의 안에 둔다.
@@ -124,9 +125,20 @@ export type RagStatus = 'sent' | 'ready' | 'failed' | 'not_sent'
 
 export interface ReviewNote {
   id: number
+  kind: string // conflict | open_todo | carry_over | held | citation | weak (② 가 정한 종류)
   target: string
   why: string
   evidenceSeqs: number[]
+  checked?: boolean // 사람이 확인함 (서버에 남는다)
+  resolution?: string | null // 고른 버튼 이름 (예: 바뀐 결정이에요)
+}
+
+// 회의 준비(A4)에서 본 앞 회의 할 일과 [끝남]으로 고른 것. 나머지는 [이어서] (② 가 오늘 어떻게 됐는지 본다)
+export interface CarryOver {
+  meetingId: number // 서버의 앞 회의 번호
+  title: string
+  todos: string[]
+  done: string[]
 }
 
 export interface Template {
@@ -155,7 +167,22 @@ export interface QA {
   meeting?: AnswerBox
   past?: AnswerBox
   general?: AnswerBox
-  pending?: boolean // 서버 답을 기다리는 중
+  pending?: boolean // 예전에 저장한 질문의 "기다리는 중" 표시. 지금은 status 를 쓴다
+  status?: AskStatus
+  steps?: AskSteps
+  askedAt?: number // 보낸 시각 (ms). 기다리는 중인 채로 너무 오래되면 실패로 본다 (탭을 닫아 답을 놓친 경우)
+  error?: string // 서버에 닿지 못했을 때의 오류 글
+}
+
+// B5-1~4: 답변 중 / 답함 / 어디에도 없음 / 만들지 못함
+export type AskStatus = 'answering' | 'answered' | 'not_found' | 'failed'
+
+// 서버가 답을 만드는 동안 실행 기록에 쌓은 단계 (B5-2). 모르는 칸은 비워 둔다
+export interface AskSteps {
+  lines?: number // 읽은 이 회의 발언 줄 수
+  pastDocs?: number // 찾아볼 앞 회의록 수 (0 이면 지난 회의록 찾기를 건너뜀)
+  pastHits?: number // 지난 회의록에서 찾은 조각 수
+  pastError?: boolean // 지난 회의록 검색이 실패함 (회의 내용으로만 답함)
 }
 
 export interface DB {

@@ -59,7 +59,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 ## API
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
-- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`
+- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`, 회의 준비의 앞 회의 할 일 `GET /wherewe/previous-todos?series=`(회의 만들 때 `carryOver: {meetingId, done}` 로 [끝남] 고른 것을 보냄 → ② 는 그 할 일을 빼고 받음, 0009), 확인 목록 한 줄 확인 표시 `PUT .../review-items/{itemId}` (`checked`, `resolution`)
 - 발언 읽기: `GET /wherewe/meetings/{id}/utterances?after=0` (줄 번호 순 최대 2000줄, 더 있으면 `more: true`)
 - 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
   - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.
@@ -69,7 +69,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 오류 형식은 팀 서버와 같아요: `{"error": "INVALID_INPUT" | "NOT_FOUND" | "NOT_READY" | "NO_UTTERANCES", "detail": "..."}`
 
 ## AI 자리
-기본은 시험용 가짜예요. `wherewe/api/slots.py`의 `FakeAI`가 ①②와 질문 답변을 `[시험용]` 표시로 답하고 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`).
+기본은 시험용 가짜예요. `wherewe/api/slots.py`의 `FakeAI`가 ①②와 질문 답변을 `[시험용]` 표시로 답하고 모델은 부르지 않아요 (`model = "fake"`, `stop_reason = "fake"`). 가짜 질문 답변은 질문 속 `[시험:느림]`·`[시험:실패]`·`[시험:없음]` 표시로 화면의 만드는 중·실패·없음 상태를 띄울 수 있어요. 질문 답변 실행 기록의 `get_utterances` 결과에는 읽은 줄 수(`count`)와 찾아볼 앞 회의록 수(`pastDocs`)가 남아, 화면이 답을 기다리는 동안 단계를 보여요.
 
 **세 칸 답변·②·① 자동 동작은 진짜로 바꿀 수 있어요** (직접 돌리는 `POST .../assistant/run`은 아직 가짜):
 - 켜기: 서버를 켜기 전에 `WHEREWE_ASK=real` (`.env`에 넣거나 `export`). 모델은 팀 설정 그대로 `RAG_LLM_PROVIDER`, `RAG_LLM_MODEL`, API 키를 써요.

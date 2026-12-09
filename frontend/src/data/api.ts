@@ -72,7 +72,8 @@ export interface Board { basedOnSeq?: number; currentAgendaId: number | string |
 export interface BoardResponse { version: number; board: Board; updatedAt: string }
 
 export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string }
-export interface ReviewItem { id: number; kind: string; target: string; why: string; evidenceSeqs: number[] }
+export interface ReviewItem { id: number; kind: string; target: string; why: string; evidenceSeqs: number[]; checked: boolean; resolution: string | null }
+export interface PreviousTodos { meetingId: number | null; title: string | null; source: 'minutes' | 'board' | null; todos: string[] }
 export interface ServerBox { text: string; cites?: number[]; mark?: string }
 export interface ServerAnswer {
   id: number
@@ -123,10 +124,15 @@ export interface TeamAgenda {
 // ---------- 호출 ----------
 export const api = {
   listMeetings: () => call<{ meetings: ServerMeeting[] }>('GET', '/wherewe/meetings', undefined, 4000),
-  createMeeting: (title: string, meetingDate: string, series: string | undefined, host: string, agendas: { id: string; title: string }[]) =>
+  createMeeting: (title: string, meetingDate: string, series: string | undefined, host: string, agendas: { id: string; title: string }[],
+    carryOver?: { meetingId: number; done: string[] }) =>
     call<ServerMeeting>('POST', '/wherewe/meetings', {
-      title, meetingDate, agendas, ...(series ? { series } : {}), ...(host.trim() ? { host } : {}),
+      title, meetingDate, agendas, ...(series ? { series } : {}), ...(host.trim() ? { host } : {}), ...(carryOver ? { carryOver } : {}),
     }),
+  previousTodos: (series: string) =>
+    call<PreviousTodos>('GET', `/wherewe/previous-todos?series=${encodeURIComponent(series)}`, undefined, 4000),
+  checkReview: (id: number, itemId: number, checked: boolean, resolution: string | null) =>
+    call<ReviewItem>('PUT', `/wherewe/meetings/${id}/review-items/${itemId}`, { checked, ...(resolution ? { resolution } : {}) }),
   utterances: (id: number, after = 0) =>
     call<{ utterances: ServerUtterance[]; more: boolean }>('GET', `/wherewe/meetings/${id}/utterances?after=${after}`),
   minutes: (id: number) => call<ServerMinutes>('GET', `/wherewe/meetings/${id}/minutes`),
@@ -140,7 +146,7 @@ export const api = {
   alerts: (id: number) => call<{ alerts: ServerAlert[] }>('GET', `/wherewe/meetings/${id}/alerts`),
   reviewItems: (id: number) => call<{ items: ReviewItem[] }>('GET', `/wherewe/meetings/${id}/review-items`),
   ask: (question: string, meetingId: number) =>
-    call<{ answerId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
+    call<{ answerId: number; runId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),
   answer: (answerId: number) => call<ServerAnswer>('GET', `/wherewe/answers/${answerId}`),
   runs: (id: number) => call<{ runs: RunSummary[] }>('GET', `/wherewe/meetings/${id}/runs`),
   run: (runId: number) => call<RunDetail>('GET', `/wherewe/runs/${runId}`),

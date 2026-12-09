@@ -196,6 +196,17 @@ assert len(items) == 1 and items[0]["runId"] == r1["runId"] and items[0]["eviden
 r2 = cl.post(f"/wherewe/meetings/{mid}/review/run").json()
 items = cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"]
 assert len(items) == 1 and items[0]["runId"] == r2["runId"], "확인 목록은 덮어쓴다 (쌓이지 않음)"
+it = items[0]["id"]
+assert items[0]["checked"] is False and items[0]["resolution"] is None
+r = cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": True, "resolution": "바뀐 결정이에요"})
+assert r.status_code == 200 and r.json()["checked"] is True and r.json()["resolution"] == "바뀐 결정이에요", r.text
+assert cl.get(f"/wherewe/meetings/{mid}/review-items").json()["items"][0]["checked"] is True, "확인 표시는 남는다"
+r = cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": False, "resolution": "고칠게요"})
+assert r.json()["checked"] is False and r.json()["resolution"] is None, "끄면 고른 버튼도 지운다"
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": "yes"}).status_code == 400
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/{it}", json={"checked": True, "resolution": "가" * 41}).status_code == 400
+assert cl.put(f"/wherewe/meetings/{mid}/review-items/99999", json={"checked": True}).status_code == 404
+assert cl.put(f"/wherewe/meetings/{empty}/review-items/{it}", json={"checked": True}).status_code == 404, "다른 회의의 항목은 못 고친다"
 r3 = cl.post(f"/wherewe/meetings/{empty}/review/run")
 assert r3.status_code == 200 and cl.get(f"/wherewe/meetings/{empty}/review-items").json()["items"][0]["evidenceSeqs"] == []
 
@@ -212,6 +223,16 @@ assert ans["status"] == "answered" and ans["meeting"]["cites"] == [3] and ans["p
 assert ans["general"]["mark"] == "회의 내용이 아니라 일반 설명이에요"
 assert cl.get("/wherewe/answers/999").status_code == 404
 assert cl.get(f"/wherewe/runs/{ok['runId']}").json()["kind"] == "answer"
+# 화면 세 상태를 띄우는 시험용 표시 (B5-2·3·4)
+run = cl.get(f"/wherewe/runs/{ok['runId']}").json()
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances"] and run["toolCalls"][1]["result"]["pastDocs"] == 0
+bad = cl.post("/wherewe/ask", json={"question": "[시험:실패] 정원?", "meetingId": mid}).json()
+assert bad["status"] == "failed" and cl.get(f"/wherewe/runs/{bad['runId']}").json()["status"] == "failed"
+nope = cl.post("/wherewe/ask", json={"question": "[시험:없음] 정원?", "meetingId": mid}).json()
+assert nope["status"] == "not_found"
+import time as _t
+t0 = _t.monotonic(); slow = cl.post("/wherewe/ask", json={"question": "[시험:느림] 정원?", "meetingId": mid}).json()
+assert slow["status"] == "answered" and _t.monotonic() - t0 >= 2.9, "느림: 단계마다 1.5초"
 
 # ---- DB 가 없을 때 ----
 class DownPool:

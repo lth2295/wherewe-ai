@@ -256,7 +256,7 @@ c2 = meeting(cl_f, "C-2", "C", "2026-11-08", lines=LINES, board=BOARD)
 meeting(cl_f, "C-3", "C", "2026-11-15", lines=["첫 줄"], board=todo_board(("미래 할 일", "", "")))
 out7, items7, rn7 = run(cl_f, c2)
 pt = [t for t in rn7["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"]
-assert pt == {"meetingId": c1, "source": "board", "count": 2}, pt
+assert pt == {"meetingId": c1, "source": "board", "count": 2, "skipped": 0}, pt
 assert len(llm7.prompts) == 1 and "포스터 제작 (담당 민지, 기한 금요일)" in llm7.prompts[0] and "- 예산안 정리" in llm7.prompts[0]
 assert "미래 할 일" not in llm7.prompts[0] and "다른 모임 할 일" not in llm7.prompts[0], "앞선 같은 모임 회의만"
 # 오늘 '포스터 제작'(줄 3)은 담당이 비어 open_todo 로도 올라온다 → 같은 할 일이라 한 항목으로 묶이고 이유가 둘 다 남는다
@@ -268,7 +268,7 @@ assert out7["status"] == "done" and rn7["llm_calls"] == 1
 
 c0 = meeting(cl_f, "C-0", "C", "2026-10-25", lines=LINES, board=BOARD)    # 앞선 회의가 없으면 모델을 부르지 않는다
 _, items8, rn8 = run(cl_f, c0)
-assert [t for t in rn8["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": None, "source": None, "count": 0}
+assert [t for t in rn8["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": None, "source": None, "count": 0, "skipped": 0}
 assert rn8["llm_calls"] == 0 and not any(i["kind"] == "carry_over" for i in items8)
 
 # 같은 날 회의는 만든 순서로 앞뒤를 가른다 (화면에서 만든 회의는 모두 오늘 날짜)
@@ -279,7 +279,7 @@ with pool_g.connection() as conn:
     assert store.previous_todos(conn, e2)["meetingId"] == e1
     assert store.previous_todos(conn, e1) is None, "나중에 만든 같은 날 회의는 앞선 회의가 아님"
 _, _, rn9 = run(cl_g, e2)
-assert [t for t in rn9["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "source": "board", "count": 1}
+assert [t for t in rn9["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "source": "board", "count": 1, "skipped": 0}
 
 # 앞 회의에 확정 회의록이 있으면 보드 대신 회의록의 할 일을 쓴다 (사람이 고친 담당·기한, 직접 쓴 줄, 지운 줄이 반영된다)
 mdoc = [{"title": "1. 결정 사항", "items": [{"id": "d", "text": "장소는 광장", "cites": [1]}]},
@@ -304,8 +304,32 @@ with pool_g.connection() as conn:
 llm_g = RecLLM({"items": []})
 cl_h, _, _ = make(llm_g, SpySearch())
 _, _, rn10 = run(cl_h, e2)
-assert [t for t in rn10["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "source": "minutes", "count": 3}
+assert [t for t in rn10["toolCalls"] if t["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": e1, "source": "minutes", "count": 3, "skipped": 0}
 assert "현수막 주문 (담당 지수, 기한 수요일)" in llm_g.prompts[0] and "- 자원봉사자 모집" in llm_g.prompts[0]
+
+# 회의 준비에서 [끝남]으로 고른 앞 회의 할 일은 ② 에 넘기지 않는다 (앞 회의가 바뀌었으면 고른 것을 쓰지 않는다)
+cl_k, pool_k, _ = make(RecLLM({"items": []}), SpySearch())
+k1 = meeting(cl_k, "K-1", "K", "2026-11-20", lines=["첫 줄"], board=todo_board(("현수막 주문", "", ""), ("포스터 제작", "민지", "")))
+pre = cl_k.get("/wherewe/previous-todos", params={"series": "K"}).json()
+assert pre == {"meetingId": k1, "title": "K-1", "source": "board", "todos": ["현수막 주문", "포스터 제작 (담당 민지)"]}, pre
+assert cl_k.get("/wherewe/previous-todos", params={"series": "없는 모임"}).json()["meetingId"] is None
+assert cl_k.get("/wherewe/previous-todos").status_code == 400
+k2 = cl_k.post("/wherewe/meetings", json={"title": "K-2", "series": "K", "meetingDate": "2026-11-20",
+                                          "carryOver": {"meetingId": k1, "done": ["현수막 주문"]}}).json()
+assert k2["carryOver"] == {"meetingId": k1, "done": ["현수막 주문"]}, k2
+cl_k.post(f"/wherewe/meetings/{k2['id']}/utterances", json={"lines": [{"seq": i + 1, "text": x} for i, x in enumerate(LINES)]})
+cl_k.put(f"/internal/meetings/{k2['id']}/agenda-board", json=BOARD)
+_, _, rn11 = run(cl_k, k2["id"])
+assert [x for x in rn11["toolCalls"] if x["tool"] == "get_previous_todos"][0]["result"] == {"meetingId": k1, "source": "board", "count": 1, "skipped": 1}
+with pool_k.connection() as conn:
+    assert store.carry_todos(conn, k2["id"])["todos"] == ["포스터 제작 (담당 민지)"]
+k3 = cl_k.post("/wherewe/meetings", json={"title": "K-3", "series": "K", "meetingDate": "2026-11-21",
+                                          "carryOver": {"meetingId": 999, "done": ["포스터 제작 (담당 민지)"]}}).json()["id"]
+with pool_k.connection() as conn:
+    ct = store.carry_todos(conn, k3)
+assert ct["meetingId"] == k2["id"] and ct["skipped"] == 0, "고를 때와 앞 회의가 다르면 고른 것을 쓰지 않는다"
+for bad in ({"meetingId": 0, "done": []}, {"meetingId": k1, "done": "현수막"}, {"meetingId": k1, "done": [""]}, "x"):
+    assert cl_k.post("/wherewe/meetings", json={"title": "X", "carryOver": bad}).status_code == 400, bad
 
 # ---- 7) 종료 훅 ----
 class Reg:

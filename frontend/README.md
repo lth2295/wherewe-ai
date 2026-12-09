@@ -35,20 +35,21 @@ cd frontend && npm run dev
 
 | 화면에서 | 서버로 |
 |---|---|
-| 회의 시작 | `POST /wherewe/meetings` (회의 만들기, 진행자·안건 포함) → 팀 서버에 시작 알림·안건 목록 |
+| 회의 준비 "지난 회의에서 안 끝난 일" | 모임 이름을 쓰면 `GET /wherewe/previous-todos?series=` (0.4초 기다렸다 읽음). [끝남]/[이어서] 고른 것은 회의 만들 때 `carryOver` 로 같이 보낸다 |
+| 회의 시작 | `POST /wherewe/meetings` (회의 만들기, 진행자·안건·`carryOver` 포함) → 팀 서버에 시작 알림·안건 목록 |
 | 발언 한 줄 (입력·음성·대본) | `POST .../utterances` (발언 저장) + 팀 서버 줄 묶음 (한 줄 = 묶음 하나, 실제 회의는 시작부터 잰 시각을 같이 보냄) |
 | 결정·할 일·요약·지금 안건 | 안건 보드 `GET .../board` 를 2.5초마다 읽어 바꾼다 |
 | 먼저 알려드려요 | ① 알림 `GET .../alerts` |
 | 회의 마무리 | 팀 서버에 종료 알림 → 팀 대기열이 빌 때까지 기다린 뒤 초안을 만든다 (최대 90초) |
-| 회의록 작성 위 "확인해 볼 곳" | ② 확인 목록 `GET .../review-items` (종료 뒤 3분 동안 읽는다) |
+| 회의록 작성 위 "확인이 필요해요" | ② 확인 목록 `GET .../review-items`. 정리 중에 읽고, 회의록 작성을 열 때와 ② 가 도는 동안(`GET .../runs`) 4초마다 다시 읽는다 (최대 3분). 종류별 버튼으로 확인하면 `PUT .../review-items/{itemId}` (`checked`, `resolution`) |
 | AI가 한 일 보기 (회의록 작성·열람의 버튼, `/meetings/:id/ai-log`) | 회의별 실행 목록 `GET .../runs` → 마지막 ② 실행의 도구 호출 `GET /wherewe/runs/{id}`, ① 판단 기록 `GET .../assistant-decisions`. 열 때와 "다시 읽기"를 누를 때만 읽는다 |
-| 더 물어보기 | `POST /wherewe/ask` → `GET /wherewe/answers/{id}` |
+| 더 물어보기 | `POST /wherewe/ask` → `GET /wherewe/answers/{id}`. 서버는 답을 다 만든 뒤 응답하므로, 기다리는 동안 0.7초마다 이 회의의 새 답변 실행(`GET .../runs` → `GET /wherewe/runs/{id}`)을 읽어 "발언에서 찾기 · N줄 → 지난 회의록 찾기(앞 회의록이 없으면 건너뜀) → 세 칸으로 정리"를 보인다. 실패면 [다시 시도], 어디에도 없으면 두 칸과 안건 제목으로 만든 다시 물어볼 질문 2개 |
 | 회의록 초안·고치기·확정 | `PUT .../minutes` (고친 뒤 0.8초 기다렸다 올림, 확정은 바로). 화면 위에 "서버에 저장됨 / 저장하는 중 / 오류"가 보인다 |
 | 확정한 회의록 열람 위 "다음 회의에서 찾아볼 수 있어요" | 서버가 확정 회의록을 팀 RAG 에 넣은 상태 (`GET .../minutes` 의 `ragStatus`, 넣는 중이면 5초마다). 넣지 못했으면 "다시 넣기" → `POST .../minutes/rag` |
 | 홈 목록 | `GET /wherewe/meetings` 를 30초마다·창으로 돌아올 때 읽어, 회의록이 있는 서버 회의를 받아 온다 (`GET .../minutes`, `.../utterances`, `.../review-items`) |
 
 - 서버와 주고받는 일은 회의를 진행하는 탭 하나만 한다. 어디까지 보냈는지는 회의 안(`server`)에 적어 두어 탭이 바뀌어도 이어진다.
-- 서버의 ①②·질문은 기본이 시험용 가짜(`[시험용]`)다. 진짜로 돌리려면 서버를 `WHEREWE_ASK=real`, `WHEREWE_REVIEW=real`, `WHEREWE_ASSISTANT=real` 로 켠다 (모델 비용이 든다). 가짜 서버에서는 ①②가 저절로 돌지 않으니 `POST .../assistant/run`, `POST .../review/run` 을 직접 부른다.
+- 서버의 ①②·질문은 기본이 시험용 가짜(`[시험용]`)다. 진짜로 돌리려면 서버를 `WHEREWE_ASK=real`, `WHEREWE_REVIEW=real`, `WHEREWE_ASSISTANT=real` 로 켠다 (모델 비용이 든다). 가짜 서버에서는 ①②가 저절로 돌지 않으니 `POST .../assistant/run`, `POST .../review/run` 을 직접 부른다. 더 물어보기의 세 상태는 질문에 `[시험:느림]`(단계마다 1.5초), `[시험:실패]`, `[시험:없음]`을 넣어 띄운다.
 - 서버 없이 만든 회의(처음 들어 있는 예시 회의 포함)는 서버가 켜져도 가짜로 돈다.
 - 서버 회의의 회의록은 **서버가 원본**이고 localStorage 는 사본이다. 올리지 못한 고침은 표시(`minutesDirty`)를 남겨 두었다가 다시 올린다.
   저장할 때 마지막으로 읽은 `version` 을 같이 보내서, 그사이 다른 브라우저가 고쳤으면 서버가 거절한다(409). 그때는 서버 쪽 회의록으로 바꾸고
@@ -64,7 +65,7 @@ cd frontend && npm run dev
 | A5·A6 진행자 회의·마무리 확인 | `pages/HostRoom.tsx` |
 | B3~B6 참석자 대기·회의·더 물어보기·종료 | `pages/GuestRoom.tsx` |
 | A7 초안 만드는 중 | `pages/Drafting.tsx` |
-| A8~A10 회의록 작성·전체 발언·확정 | `pages/MinutesEdit.tsx`, `components/MinutesDoc.tsx`, `components/Transcript.tsx` |
+| A8~A10 회의록 작성·전체 발언·확정 | `pages/MinutesEdit.tsx`, `components/MinutesDoc.tsx`, `components/Transcript.tsx`, `components/ReviewList.tsx` (확인 목록) |
 | A12·B8 회의록 열람 | `pages/MinutesView.tsx` |
 | C2~C5 공용 보드 | `pages/Board.tsx` |
 | D3~D7 회의록 양식 | `pages/Templates.tsx` |

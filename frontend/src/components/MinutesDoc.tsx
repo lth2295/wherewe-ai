@@ -45,13 +45,13 @@ function Item({ m, it, edit, sel, onCite, plain }: {
 
   if (!edit) {
     return (
-      <p>
+      <p id={`mi-${it.id}`}>
         {bullet}{it.label && <><b>{it.label}</b> · </>}{it.text}{todoTail}{citeBtn}{manual}
       </p>
     )
   }
   return (
-    <div className="item">
+    <div className="item" id={`mi-${it.id}`}>
       <span>{bullet}</span>
       {it.label && <><b>{it.label}</b><span>&nbsp;·&nbsp;</span></>}
       <input className="edit" aria-label="회의록 문장" value={it.text} placeholder="직접 써 넣기"

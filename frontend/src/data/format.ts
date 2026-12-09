@@ -62,3 +62,15 @@ export function around(m: Meeting, seq: number) {
   return m.utterances.filter((u) => u.seq >= seq - 2 && u.seq <= seq + 1)
 }
 
+
+// B5-4 "이렇게 물어보면 찾을 수 있을지도 몰라요": 안건 제목으로 다시 물어볼 질문 두 개 (모델 호출 없음).
+// 질문에 이미 들어 있는 안건은 빼고, 안건이 모자라면 기본 질문으로 채운다. 조사는 받침에 기대지 않는 꼴만 쓴다
+export function retryQuestions(titles: string[], question = ''): string[] {
+  const t = titles.map((s) => s.trim()).filter((s) => s && !question.includes(s))
+  const out: string[] = []
+  if (t[0]) out.push(`${t[0]}에서 정한 것만 알려줘`)
+  if (t[1]) out.push(`${t[1]} 이야기는 어디까지 했어?`)
+  else if (t[0]) out.push(`${t[0]} 이야기는 어디까지 했어?`)
+  for (const d of ['방금 무슨 얘기 했어?', '이 안건 지난 회의에서 뭐 정했어?']) if (out.length < 2 && !out.includes(d)) out.push(d)
+  return out.slice(0, 2)
+}
