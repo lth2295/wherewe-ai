@@ -151,7 +151,7 @@ export function HostRoom({ m }: { m: Meeting }) {
       </div>
 
       <div className="split">
-        <Notices notices={live.notices} />
+        <Notices m={m} notices={live.notices} />
         <div className="main panel col" style={{ gap: 12 }}>
           <p className="label">AI가 정리한 결정</p>
           {!focus ? (

@@ -168,7 +168,7 @@ function Room({ m }: { m: Meeting }) {
       <RoomHead m={m} />
       <AgendaChips m={m} />
       <div className="split">
-        <Notices notices={m.live.notices} onAsk={pickQuote} asking={quote?.id} />
+        <Notices m={m} notices={m.live.notices} onAsk={pickQuote} asking={quote?.id} />
         <div ref={box} className="main panel col" style={{ gap: 12, maxHeight: 'calc(100vh - 150px)', overflow: 'auto' }}>
           {list.length === 0 ? (
             <div className="empty bare">

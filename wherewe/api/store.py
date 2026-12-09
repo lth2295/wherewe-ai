@@ -298,9 +298,21 @@ def add_alert(conn, meeting_id, run_id, a):
 
 
 def list_alerts(conn, meeting_id):
-    return _all(conn, "SELECT id, run_id AS \"runId\", kind, text, evidence_seqs AS \"evidenceSeqs\", reason, item_id AS \"itemId\", "
-                      "past_ref AS \"pastRef\", missing, at_seq AS \"atSeq\", created_at AS \"createdAt\" "
-                      "FROM wherewe_alerts WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+    """notHelpful: [도움 안 됨]을 누른 사람 수 (0010)."""
+    return _all(conn, "SELECT a.id, a.run_id AS \"runId\", a.kind, a.text, a.evidence_seqs AS \"evidenceSeqs\", a.reason, "
+                      "a.item_id AS \"itemId\", a.past_ref AS \"pastRef\", a.missing, a.at_seq AS \"atSeq\", a.created_at AS \"createdAt\", "
+                      "(SELECT count(*) FROM wherewe_alert_feedback f WHERE f.alert_id = a.id)::int AS \"notHelpful\" "
+                      "FROM wherewe_alerts a WHERE a.meeting_id = %s ORDER BY a.id", (meeting_id,))
+
+
+def add_alert_feedback(conn, meeting_id, alert_id, role, viewer):
+    """① 알림에 [도움 안 됨]을 누른 기록. 그 회의의 알림이 아니면 None. 같은 viewer 가 다시 누르면 그대로 둔다.
+    돌려주는 값은 그 알림의 지금 notHelpful 수."""
+    if _one(conn, "SELECT 1 AS ok FROM wherewe_alerts WHERE id = %s AND meeting_id = %s", (alert_id, meeting_id)) is None:
+        return None
+    conn.execute("INSERT INTO wherewe_alert_feedback (alert_id, role, viewer) VALUES (%s, %s, %s) ON CONFLICT DO NOTHING",
+                 (alert_id, role, viewer))
+    return _one(conn, "SELECT count(*)::int AS n FROM wherewe_alert_feedback WHERE alert_id = %s", (alert_id,))["n"]
 
 
 def add_recheck(conn, meeting_id, run_id, r):

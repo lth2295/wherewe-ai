@@ -179,6 +179,17 @@ run_f = cl.post(f"/wherewe/meetings/{mid}/assistant/run").json()["runId"]
 assert cl.get(f"/wherewe/runs/{run_f}").json()["kind"] == "assistant_fixed", "mode 를 안 주면 고정 순서"
 assert len(cl.get(f"/wherewe/meetings/{mid}/alerts").json()["rechecks"]) == 1, "같은 항목의 보류는 한 번만"
 assert cl.get("/wherewe/runs/999").status_code == 404
+# [도움 안 됨]: 누른 사실만, 같은 viewer 는 한 번, 다른 회의의 알림·잘못된 값은 거절 (0010)
+aid = a["id"]
+assert a["notHelpful"] == 0
+nh = lambda body, m=mid, x=aid: cl.post(f"/wherewe/meetings/{m}/alerts/{x}/not-helpful", json=body)
+assert nh({"role": "guest", "viewer": "v1"}).json() == {"alertId": aid, "notHelpful": 1}
+assert nh({"role": "guest", "viewer": "v1"}).json()["notHelpful"] == 1, "같은 사람이 다시 눌러도 한 번"
+assert nh({"role": "host", "viewer": "v2"}).json()["notHelpful"] == 2
+assert cl.get(f"/wherewe/meetings/{mid}/alerts").json()["alerts"][0]["notHelpful"] == 2
+assert nh({"role": "boss", "viewer": "v3"}).status_code == 400 and nh({"role": "host"}).status_code == 400
+assert nh({"role": "host", "viewer": "v3"}, m=empty).status_code == 404, "다른 회의의 알림"
+assert nh({"role": "host", "viewer": "v3"}, x=999999).status_code == 404
 dec = cl.get(f"/wherewe/meetings/{mid}/assistant-decisions").json()["decisions"]
 assert [d["decision"] for d in dec] == ["알림", "보류", "안 함"] * 2 and all(d["reason"] and d["runId"] for d in dec), dec
 assert dec[2]["itemType"] == "other" and dec[2]["atSeq"] == 3, "가짜 판단도 진짜와 같은 모양 ('안 함'도 이유와 함께)"
@@ -252,6 +263,7 @@ with connect(URL) as c:
     for t in ("wherewe_utterances", "wherewe_boards", "wherewe_alerts", "wherewe_rechecks", "wherewe_review_items", "wherewe_agent_runs"):
         n = c.execute(f"SELECT count(*) FROM {t} WHERE meeting_id = %s", (mid,)).fetchone()[0]
         assert n == 0, f"{t} 에 남아 있음"
+    assert c.execute("SELECT count(*) FROM wherewe_alert_feedback WHERE alert_id = %s", (aid,)).fetchone()[0] == 0, "알림과 같이 지워짐"
 
 pool.close()
 print("OK  test_api_db")

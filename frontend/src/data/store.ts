@@ -13,7 +13,7 @@ import { api, ApiError } from './api'
 import { alertsToNotices, answerToQA, askSteps, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
 import { clock } from './format'
 import type { ReviewItem, ServerMeeting, ServerMinutes } from './api'
-import type { Agenda, AskSteps, CarryOver, DB, InputMode, Live, Meeting, MinutesSection, QA, ReviewNote, Role, ServerLink, Template, User } from './types'
+import type { Agenda, AskSteps, CarryOver, DB, InputMode, Live, Meeting, MinutesSection, Notice, QA, ReviewNote, Role, ServerLink, Template, User } from './types'
 import { MISC } from './types'
 
 const KEY = 'wherewe-demo-v1'
@@ -820,5 +820,32 @@ export async function resendRag(id: string) {
     withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: mn.ragStatus, ragError: mn.ragError }) })
   } catch (e) {
     withMeeting(id, (x) => { if (x.server) Object.assign(x.server, { ragStatus: 'not_sent', ragError: errText(e) }) })
+  }
+}
+
+// ---------- ① 알림 [도움 안 됨] (S4) ----------
+// 누른 사실만 남긴다. 서버 알림이면 서버에도 (브라우저마다 만든 viewer 로 같은 사람은 한 번만 센다)
+const VIEWER_KEY = 'wherewe-viewer'
+function viewerId(): string {
+  try {
+    const v = localStorage.getItem(VIEWER_KEY)
+    if (v) return v
+    const id = uid() + uid()
+    localStorage.setItem(VIEWER_KEY, id)
+    return id
+  } catch {
+    return 'anonymous'
+  }
+}
+
+export function markNotHelpful(meetingId: string, n: Notice) {
+  update((db) => {
+    const mine = db.notHelpful?.[meetingId] ?? []
+    if (!mine.includes(n.id)) db.notHelpful = { ...(db.notHelpful ?? {}), [meetingId]: [...mine, n.id] }
+  })
+  const sid = cache.meetings.find((x) => x.id === meetingId)?.server?.id
+  if (sid != null && n.alertId != null) {
+    api.notHelpful(sid, n.alertId, role, viewerId()).catch((e) =>
+      withMeeting(meetingId, (m) => { if (m.server) m.server.error = `도움 안 됨을 저장하지 못함: ${errText(e)}` }))
   }
 }
