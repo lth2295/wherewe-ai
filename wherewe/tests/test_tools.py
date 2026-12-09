@@ -59,4 +59,30 @@ e = lambda miss, ev: tb.call("emit_alert", kind="missing_owner_or_due", text="�
 assert not e(["due"], [53])["ok"] and not e(["owner"], [53])["ok"], "이미 말해진 기한·담당"
 assert e(["owner", "due"], [60])["ok"], "정말 비었으면 통과"
 assert not tb.call("emit_alert", kind="missing_owner_or_due", text="비어 있어요", evidence_seqs=[60], reason="r", item_id="gx")["ok"], "missing 필수"
-print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록)")
+
+# 이미 낸 알림과 같은 일은 다시 알리지 않는다 (12-09 겹침 줄이기: 보드 후보와 새 발언 읽기는 항목 이름이 달라 항목 중복 검사로는 못 막는다)
+U = [{"seq": i, "text": t} for i, t in enumerate(["", "간식 주문해야 해요", "간식은 누가 하죠", "일단 올려 두고 정해요",
+                                                  "포스터도 만들어야 해요", "장소는 2층 라운지로 바꿔요", "현수막도 필요해요",
+                                                  "그건 누가 하죠", "배너 시안도 필요해요"], 0) if i]
+tb = Toolbox({}, U, search_fn=lambda q, k: [{"text": "장소는 3층 대회의실로 한다"}, {"text": "정원은 30명으로 한다"}])
+tb.scope = "c"; tb.call("search_past_minutes", query="장소", k=2)
+m = lambda ev, iid, scope="todo": (setattr(tb, "scope", scope), tb.call("emit_alert", kind="missing_owner_or_due", text="담당이 비어 있어요",
+                                    evidence_seqs=ev, reason="r", item_id=iid, missing=["owner"]))[1]
+c = lambda ev, iid, ref: tb.call("emit_alert", kind="conflict", text="지난 회의록과 달라 보여요", evidence_seqs=ev, reason="r", item_id=iid, past_ref=ref)
+assert m([1, 2], "todo@1")["ok"]
+r = m([2], "scan@1", "scan@1")
+assert not r["ok"] and "같은 줄" in r["error"], "근거 줄이 겹치는 같은 종류 알림은 막는다"
+assert m([4], "todo@4")["ok"], "겹치지 않으면 통과"
+tb.scope = "c"
+assert c([5], "dp@5", "장소는 3층 대회의실로 한다")["ok"]
+assert not c([5], "scan@1", "장소는 3층 대회의실로 한다")["ok"], "같은 줄 충돌 다시 금지"
+r = c([3], "scan@1", "장소는 3층 대회의실로 한다")
+assert not r["ok"] and "같은 지난 회의록 줄" in r["error"], "같은 지난 결정과의 충돌은 한 번만"
+tb.call("search_past_minutes", query="정원", k=2)
+assert c([3], "dp@9", "정원은 30명으로 한다")["ok"], "다른 지난 결정과의 충돌은 따로 알린다"
+assert m([6], "scan@1", "scan@1")["ok"]
+r = m([7], "scan@7", "scan@7")
+assert not r["ok"] and "앞 발언 묶음" in r["error"], "창 첫 줄이 앞 창 끝 줄 알림을 잇는 것은 막는다 (\"그건 누가 하죠\")"
+assert m([8], "scan@7", "scan@7")["ok"], "창 첫 줄이 아니면 이웃 줄이어도 막지 않는다 (서로 다른 일일 수 있다)"
+assert len(tb.alerts) == 6, tb.alerts
+print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침)")
