@@ -171,10 +171,29 @@ class Toolbox:
                 return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
         if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):
             return {"ok": False, "error": "같은 항목에 같은 알림을 이미 냈어요"}
+        dup = self._same_as_earlier(kind, evidence_seqs, past_ref)
+        if dup:
+            return {"ok": False, "error": dup}
         rec = {"kind": kind, "text": text, "evidenceSeqs": sorted(set(evidence_seqs)), "reason": reason, "itemId": item_id,
                "pastRef": past_ref, "missing": missing, "atSeq": self.now_seq}
         self.alerts.append(rec)
         return {"ok": True, "alertIndex": len(self.alerts) - 1}
+
+    def _same_as_earlier(self, kind, evidence_seqs, past_ref):
+        """이미 낸 알림과 같은 일인지 (12-09 겹침 줄이기). 보드 후보와 새 발언 읽기는 항목 이름이 달라 위 검사로는 못 막는다.
+        - 같은 종류이고 근거 줄이 하나라도 겹침
+        - 충돌이고 견준 지난 회의록 줄(past_ref)이 같음: 한 회의에서 지난 결정 하나와의 충돌은 한 번만
+        새 발언 읽기 6줄 창 경계에서 한 일이 잘려 두 번 알리는 것("섭외도 해야 해요" / "그건 누가 하죠?")도 막아 봤지만,
+        규칙을 정할 때 안 본 회의(A2)에서 앞 창의 잡음을 남기고 다음 창의 진짜 할 일을 지워서 넣지 않았다 (wherewe/docs/ALERT_DEDUP.md)."""
+        ev = set(evidence_seqs)
+        for i, a in enumerate(self.alerts):
+            if a["kind"] != kind:
+                continue
+            if ev & set(a["evidenceSeqs"]):
+                return f"같은 줄에 같은 종류 알림을 이미 냈어요 (알림 {i}). 같은 일이면 다시 알리지 마세요"
+            if kind == "conflict" and past_ref and (a.get("pastRef") or "").strip() == past_ref.strip():
+                return f"같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 {i})"
+        return None
 
     def schedule_recheck(self, item_id, after_seq, reason):
         if not (reason or "").strip():
