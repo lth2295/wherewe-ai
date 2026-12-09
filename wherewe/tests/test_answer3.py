@@ -63,6 +63,15 @@ assert r["meeting"] is None and "근거 번호가 없음" in r["notes"][0], r
 r = answer3(One({"meeting": {"text": "40명이에요 [회1]", "cites": []}, "past": None, "general": None}), "q", "", lines, hits)
 assert r["meeting"] is None and "근거 글에 없는 말" in r["notes"][0], "글 안 번호로 읽어도 근거 검사는 같다"
 from wherewe.agents.answer3 import check_answer
+# 회의 칸에 "달라 보여요 [회2][지1]" 을 쓰고 cites 에 1 을 같이 넣으면: 1 은 지난 회의록 번호라 뺀다 (회의 1번 줄은 근거가 아니다)
+r = check_answer(json.dumps({"meeting": {"text": "다음 주 금요일까지예요 [회2]. 지난 회의와 달라 보여요 [지1]", "cites": [2, 1]}}), lines, hits)
+assert r["meeting"]["cites"] == [2], r
+r = check_answer(json.dumps({"meeting": {"text": "다음 주 금요일까지예요 [회2] [회1] [지1]", "cites": [2, 1]}}), lines, hits)
+assert r["meeting"]["cites"] == [1, 2], "회 로도 적은 번호는 둔다"
+r = check_answer(json.dumps({"meeting": {"text": "다음 주 금요일까지예요 [회2]", "cites": [2, "지1"]}}), lines, hits)
+assert r["meeting"]["cites"] == [2], "cites 의 '지1' 은 회의 칸 근거가 아니다"
+r = check_answer(json.dumps({"meeting": {"text": "지난 회의와 달라 보여요 [지1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None and "근거 번호가 없음" in r["notes"][0], "회의 근거가 하나도 없으면 버린다"
 r = check_answer(json.dumps({"meeting": {"text": "30명이에요 [회1]", "cites": []}}), lines, hits, inline_cites=False)
 assert r["meeting"] is None, "고치기 전 검사(비교용)"
 print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기)")

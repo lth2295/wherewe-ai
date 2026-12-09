@@ -1,0 +1,425 @@
+{
+ "e2e|v1|s0": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의와 달라 보여요. 현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의와 달라 보여요. 현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 달라 보여요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 달라 보여요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v1|s1": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 달라 보여요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 달라 보여요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "meetingOk": false,
+   "pastOk": true,
+   "modelMeeting": false
+  }
+ },
+ "e2e|v1|s2": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "장소는 3층 대회의실로 정했어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"장소는 3층 대회의실로 정했어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "meetingOk": false,
+   "pastOk": true,
+   "modelMeeting": false
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "meetingOk": false,
+   "pastOk": true,
+   "modelMeeting": false
+  }
+ },
+ "e2e|v1|s3": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 지난 회의와 장소가 달라 보여요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 지난 회의와 장소가 달라 보여요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "meetingOk": false,
+   "pastOk": true,
+   "modelMeeting": false
+  }
+ },
+ "e2e|v1|s4": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2] 현재 장소와 달라 보여요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"현재 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지2] 현재 장소와 달라 보여요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 「2층 라운지」로 바꾸기로 했어요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 「2층 라운지」로 바꾸기로 했어요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v2|s0": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "장소는 2층 라운지로 바꾸기로 했어요 [회7]. 지난 회의와 달라 보여요 [회7][지2].",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요 [지2].",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"장소는 2층 라운지로 바꾸기로 했어요 [회7]. 지난 회의와 달라 보여요 [회7][지2].\",\"cites\":[7,2]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요 [지2].\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의와 달라 보여요. 이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7][회8].",
+    "cites": [
+     7,
+     8
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의와 달라 보여요. 이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7][회8].\",\"cites\":[7,8]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v2|s1": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의와 달라 보여요. 이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7].",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "장소는 3층 대회의실로 정했어요 [지2].",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의와 달라 보여요. 이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7].\",\"cites\":[7]},\"past\":{\"text\":\"장소는 3층 대회의실로 정했어요 [지2].\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7][회8]. 지난 회의와 달라 보여요 [회7][지1].",
+    "cites": [
+     7,
+     8
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7][회8]. 지난 회의와 달라 보여요 [회7][지1].\",\"cites\":[7,8]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v2|s2": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7]. 달라 보여요 [회7][지2].",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "장소는 3층 대회의실로 정했어요 [지2].",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7]. 달라 보여요 [회7][지2].\",\"cites\":[7,2]},\"past\":{\"text\":\"장소는 3층 대회의실로 정했어요 [지2].\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "장소는 2층 라운지로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회7][지1]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "장소는 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"장소는 2층 라운지로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회7][지1]\",\"cites\":[7,1]},\"past\":{\"text\":\"장소는 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v2|s3": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7]. 지난 회의와 달라 보여요.",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 3층 대회의실로 정했어요 [지2].",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요 [회7]. 지난 회의와 달라 보여요.\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 3층 대회의실로 정했어요 [지2].\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "장소는 2층 라운지로 바꾸기로 했어요. 지난 회의에서 정한 장소와 달라 보여요. [회7][지1]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"장소는 2층 라운지로 바꾸기로 했어요. 지난 회의에서 정한 장소와 달라 보여요. [회7][지1]\",\"cites\":[7,1]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ },
+ "e2e|v2|s4": {
+  "e2e-m6": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7][회8]",
+    "cites": [
+     7,
+     8
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요. 달라 보여요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. [회7][회8]\",\"cites\":[7,8]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요. 달라 보여요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  },
+  "e2e-m8": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회7] [지1]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 3층 대회의실로 정했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 장소를 2층 라운지로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회7] [지1]\",\"cites\":[7,1]},\"past\":{\"text\":\"지난 회의에서는 3층 대회의실로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "meetingOk": true,
+   "pastOk": true,
+   "modelMeeting": true
+  }
+ }
+}

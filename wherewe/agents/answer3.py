@@ -4,6 +4,7 @@
   - general 칸: 근거가 없으니 "회의 내용이 아님" 표시를 붙여 따로 보인다
   - meeting 과 past 가 모두 비면 status = not_found ("나오지 않았어요"). general 칸만 남을 수 있다
   - cites 가 비었어도 글 안에 [회N]/[지N] 을 적었으면 그 번호를 근거로 읽는다 (같은 검사를 받는다, docs/ASK_CHANGED_DECISION.md)
+  - 글에 다른 칸 표시([지1])로만 나온 번호는 이 칸의 cites 에서 뺀다
 팀 폴더(rag/prompts)는 가장 큰 번호를 자동으로 고르므로 이 프롬프트는 wherewe/ 에 따로 둔다.
 """
 import json
@@ -44,14 +45,21 @@ def _check(box, valid, blob_of, prefix, inline_cites=True):
     if not box or not (box.get("text") or "").strip():
         return None, None
     text = box["text"].strip()
+    other = "지" if prefix == "회" else "회"
     cites = []
     for c in box.get("cites") or []:                        # 37, "37", "회37", "[회37]" 모두 같은 번호로 읽는다
         m = re.search(r"\d+", str(c))
-        if m:
+        if m and not (inline_cites and other in str(c)):    # 회의 칸 cites 에 "지1" 처럼 다른 칸 번호를 적은 것은 읽지 않는다
             cites.append(int(m.group(0)))
-    inline = [int(n) for p, n in _INLINE.findall(text) if p == prefix]
-    if not cites and inline_cites:                          # 글에는 [회7] 을 적고 cites 를 비운 답 (12-09 P4)
-        cites = list(inline)
+    found = _INLINE.findall(text)
+    inline = [int(n) for p, n in found if p == prefix]
+    if inline_cites:
+        # 회의 칸 글에 "달라 보여요 [회7][지1]" 처럼 양쪽 근거를 적고 cites 에 1 을 같이 넣은 답 (v2 개발용에서 찾음):
+        # 1 은 지난 회의록 번호라 회의 1번 줄을 근거로 붙이면 틀린 근거가 된다. 글에 [지1] 로만 나온 번호는 뺀다
+        only_other = {int(n) for p, n in found if p == other} - set(inline)
+        cites = [c for c in cites if c not in only_other]
+        if not cites:                                       # 글에는 [회7] 을 적고 cites 를 비운 답 (12-09 P4)
+            cites = list(inline)
     if not cites:
         return None, "근거 번호가 없음"
     bad = [c for c in cites if c not in valid]
