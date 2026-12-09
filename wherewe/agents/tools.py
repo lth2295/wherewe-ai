@@ -15,7 +15,17 @@ CONFLICT_PHRASE = "달라 보여요"
 
 
 DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수목금토일]요일|[0-9]+월|[0-9]+일|까지|다음 회의|주말")
+# 기한을 묻는 말의 '까지'("언제까지 될까요?")는 기한이 아직 없다는 뜻이라 기한 표현에서 뺀다 (wherewe/docs/DUE_QUESTION.md).
+# 수량·시간 범위의 '까지'("24팀까지", "5시까지")는 그대로 둔다.
+DUE_QUESTION = re.compile(r"(언제|며칠|몇 ?[시일주])\s*까지")
+
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
+
+
+def due_word(text):
+    """근거 글에 기한 표현이 있으면 그 낱말, 없으면 None."""
+    m = DUE_WORDS.search(DUE_QUESTION.sub(" ", text))
+    return m.group(0) if m else None
 
 
 _PARTICLE = set("까로으입이은는을를에와과부도의가라야예께쯤엔")     # 숫자 뒤에 붙는 조사·어미의 첫 글자 (단위 글자 월·일·개·명·원·만·천 등은 넣지 않는다)
@@ -165,8 +175,8 @@ class Toolbox:
                 return {"ok": False, "error": "missing 에 무엇이 비었는지(owner, due) 적어야 해요"}
             m = self._seq_map()
             said = " ".join(m[s]["text"] for s in evidence_seqs if s in m)
-            if "due" in missing and DUE_WORDS.search(said):
-                return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{DUE_WORDS.search(said).group(0)}'). 기한이 비었다고 알릴 수 없어요"}
+            if "due" in missing and due_word(said):
+                return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{due_word(said)}'). 기한이 비었다고 알릴 수 없어요"}
             if "owner" in missing and (SELF_WORDS.search(said) or any(n and n in said for n in self.names)):
                 return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
         if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):

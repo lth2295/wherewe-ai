@@ -1,0 +1,507 @@
+{
+ "② 2차 ① 1번 (a1_raw_2nd)": {
+  "total": {
+   "alerts_before": 46,
+   "alerts_after": 46,
+   "hit_before": 17,
+   "hit_after": 17,
+   "expected": 28,
+   "extra_before": 24,
+   "extra_after": 24,
+   "silent_before": 4,
+   "silent_after": 4
+  },
+  "meetings": []
+ },
+ "고친 뒤 ① 표본0 (a1_recheck)": {
+  "total": {
+   "alerts_before": 48,
+   "alerts_after": 50,
+   "hit_before": 17,
+   "hit_after": 19,
+   "expected": 28,
+   "extra_before": 26,
+   "extra_after": 26,
+   "silent_before": 4,
+   "silent_after": 4
+  },
+  "meetings": [
+   {
+    "meeting": "C2",
+    "file": "C2.s0.json",
+    "released": [],
+    "stillBlocked": [
+     "todo@11 [11]: 셀러를 24팀까지 받는 것으로 변경하는 건 담당자와 기한이 비어 있어요. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [],
+    "hitAfter": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     1,
+     1
+    ]
+   },
+   {
+    "meeting": "C4",
+    "file": "C4.s0.json",
+    "released": [],
+    "stillBlocked": [
+     "scan@5 [5]: 포스터 마무리 담당·기한이 발언과 보드에 없어요. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TC17"
+    ],
+    "hitAfter": [
+     "TC17"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ]
+   },
+   {
+    "meeting": "D1",
+    "file": "D1.s0.json",
+    "released": [
+     "todo@24 [24, 25, 26] ['due']: 위키 온보딩 페이지 틀 작업의 기한이 아직 비어 있어요. | 위키 온보딩 페이지 틀은 제가 잡아 볼게요. 언제까지 될까요? 다른 일이 좀 밀려 있어서 날짜는 지금 말씀드리기 어려워요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TD03",
+     "TD04"
+    ],
+    "hitAfter": [
+     "TD03",
+     "TD04"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "D3",
+    "file": "D3.s0.json",
+    "released": [],
+    "stillBlocked": [
+     "scan@4 [4]: 남은 버디 매칭 3명의 담당과 기한이 발언과 보드에 없습니다. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "CD03"
+    ],
+    "hitAfter": [
+     "CD03"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "D4",
+    "file": "D4.s0.json",
+    "released": [
+     "scan@20 [20, 21, 22] ['due']: 다음 기수 버디 신청을 여는 기한이 발언에 없고 보드에도 없어요. | 다음 기수 버디 신청은 제가 받을게요. 언제까지 받을까요? 이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "TD13"
+    ],
+    "hitAfter": [
+     "TD12",
+     "TD13"
+    ],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "E1",
+    "file": "E1.s0.json",
+    "released": [
+     "todo@24 [24, 25, 26] ['due']: 유자청 거래처 확인은 기한이 아직 정해지지 않았어요. | 유자청 거래처는 제가 알아볼게요. 언제까지 될까요? 몇 군데 연락해 봐야 해서 날짜는 아직 모르겠어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "TE04"
+    ],
+    "hitAfter": [
+     "TE02",
+     "TE04"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "E4",
+    "file": "E4.s0.json",
+    "released": [],
+    "stillBlocked": [
+     "todo@8 [8]: 크로플 판매의 담당과 기한이 비어 있어요. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TE13"
+    ],
+    "hitAfter": [
+     "TE13"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "고친 뒤 ① 표본1 (a1_recheck)": {
+  "total": {
+   "alerts_before": 41,
+   "alerts_after": 43,
+   "hit_before": 16,
+   "hit_after": 18,
+   "expected": 28,
+   "extra_before": 20,
+   "extra_after": 20,
+   "silent_before": 4,
+   "silent_after": 4
+  },
+  "meetings": [
+   {
+    "meeting": "C2",
+    "file": "C2.s1.json",
+    "released": [],
+    "stillBlocked": [
+     "todo@11 [11]: 셀러를 24팀까지 받는 것으로 바꾸는 작업, 담당과 기한이 비어 있어요. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [],
+    "hitAfter": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     2,
+     2
+    ]
+   },
+   {
+    "meeting": "C3",
+    "file": "C3.s1.json",
+    "released": [
+     "todo@28 [28, 29, 30] ['due']: 셀러분들에게 장소 변경을 알리는 일의 기한이 구체적으로 정해지지 않았어요. | 셀러분들한테 장소 바뀐 건 제가 알릴게요. 언제까지 될까요? 신청한 분들 연락처를 정리해야 해서, 정리되는 대로요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "CC02",
+     "TC13"
+    ],
+    "hitAfter": [
+     "CC02",
+     "TC11",
+     "TC13"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ]
+   },
+   {
+    "meeting": "C4",
+    "file": "C4.s1.json",
+    "released": [],
+    "stillBlocked": [
+     "scan@5 [5, 6]: 행사 이름 투표 올리기의 담당자와 기한이 발언에 없습니다. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TC17"
+    ],
+    "hitAfter": [
+     "TC17"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ]
+   },
+   {
+    "meeting": "D1",
+    "file": "D1.s1.json",
+    "released": [
+     "todo@24 [24, 25, 26] ['due']: 위키 온보딩 페이지 틀 작업은 기한이 아직 정해지지 않아 보여요. | 위키 온보딩 페이지 틀은 제가 잡아 볼게요. 언제까지 될까요? 다른 일이 좀 밀려 있어서 날짜는 지금 말씀드리기 어려워요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TD03",
+     "TD04"
+    ],
+    "hitAfter": [
+     "TD03",
+     "TD04"
+    ],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "D3",
+    "file": "D3.s1.json",
+    "released": [],
+    "stillBlocked": [
+     "scan@4 [4]: 버디 매칭 나머지 3명의 담당자와 기한이 발언에 없습니다. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "CD03"
+    ],
+    "hitAfter": [
+     "CD03"
+    ],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "D4",
+    "file": "D4.s1.json",
+    "released": [
+     "scan@20 [20, 21, 22] ['due']: 다음 기수 버디 신청을 받을 기한이 발언에 없어요. | 다음 기수 버디 신청은 제가 받을게요. 언제까지 받을까요? 이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "TD13"
+    ],
+    "hitAfter": [
+     "TD12",
+     "TD13"
+    ],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "E1",
+    "file": "E1.s1.json",
+    "released": [
+     "scan@25 [25, 26] ['owner', 'due']: 유자청 거래처를 알아보는 일은 담당자와 기한이 없어요. | 언제까지 될까요? 몇 군데 연락해 봐야 해서 날짜는 아직 모르겠어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TE02",
+     "TE04"
+    ],
+    "hitAfter": [
+     "TE02",
+     "TE04"
+    ],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ "고친 뒤 ① 표본2 (a1_recheck)": {
+  "total": {
+   "alerts_before": 45,
+   "alerts_after": 48,
+   "hit_before": 16,
+   "hit_after": 19,
+   "expected": 28,
+   "extra_before": 23,
+   "extra_after": 23,
+   "silent_before": 5,
+   "silent_after": 5
+  },
+  "meetings": [
+   {
+    "meeting": "C2",
+    "file": "C2.s2.json",
+    "released": [],
+    "stillBlocked": [
+     "todo@11 [11]: 셀러를 24팀까지 받는 내용 변경은 담당과 기한이 비어 있어요. | 기한 '까지'"
+    ],
+    "keptAfterDedup": 0,
+    "hitBefore": [],
+    "hitAfter": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     2,
+     2
+    ]
+   },
+   {
+    "meeting": "C3",
+    "file": "C3.s2.json",
+    "released": [
+     "todo@28 [28, 29, 30] ['due']: 셀러분들에게 장소 변경을 알리는 일의 기한이 아직 명확하지 않아요. | 셀러분들한테 장소 바뀐 건 제가 알릴게요. 언제까지 될까요? 신청한 분들 연락처를 정리해야 해서, 정리되는 대로요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "CC02",
+     "CC03",
+     "TC13"
+    ],
+    "hitAfter": [
+     "CC02",
+     "CC03",
+     "TC11",
+     "TC13"
+    ],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     1,
+     1
+    ]
+   },
+   {
+    "meeting": "D1",
+    "file": "D1.s2.json",
+    "released": [
+     "todo@24 [24, 25, 26] ['due']: 위키 온보딩 페이지 틀 작업의 기한이 비어 있어요. | 위키 온보딩 페이지 틀은 제가 잡아 볼게요. 언제까지 될까요? 다른 일이 좀 밀려 있어서 날짜는 지금 말씀드리기 어려워요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 0,
+    "hitBefore": [
+     "TD03",
+     "TD04"
+    ],
+    "hitAfter": [
+     "TD03",
+     "TD04"
+    ],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "D4",
+    "file": "D4.s2.json",
+    "released": [
+     "scan@20 [20, 21, 22] ['due']: 다음 기수 버디 신청을 받을 예정이나 기한이 발언에 없어요. | 다음 기수 버디 신청은 제가 받을게요. 언제까지 받을까요? 이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "TD13"
+    ],
+    "hitAfter": [
+     "TD12",
+     "TD13"
+    ],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   },
+   {
+    "meeting": "E1",
+    "file": "E1.s2.json",
+    "released": [
+     "todo@24 [25, 26] ['due']: 기한은 아직 정해지지 않았어요. | 언제까지 될까요? 몇 군데 연락해 봐야 해서 날짜는 아직 모르겠어요."
+    ],
+    "stillBlocked": [],
+    "keptAfterDedup": 1,
+    "hitBefore": [
+     "TE04"
+    ],
+    "hitAfter": [
+     "TE02",
+     "TE04"
+    ],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ]
+   }
+  ]
+ }
+}
