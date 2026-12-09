@@ -1,10 +1,13 @@
 // A5 진행자 회의 (시작 직후 · 진행 중) + A6 마무리 확인
-import { useCallback, useState, type ReactNode } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { addUtterance, endMeeting, setBoardView, setCurrentAgenda, toggleCancel, toggleDone, useServerOn } from '../data/store'
 import { speechSupported, useSpeech } from '../data/speech'
-import type { Decision, Meeting } from '../data/types'
+import type { Decision, Meeting, Todo } from '../data/types'
 import { MISC } from '../data/types'
 import { Notices } from '../components/Notices'
+import { Transcript } from '../components/Transcript'
+import { AskPanel } from '../components/Ask'
+import { repeatsDecision } from '../data/server'
 import { EvidenceLines, IconCheck, IconMic, IconSpark, Modal } from '../components/ui'
 import { agendaChips, clock, linesOf, useNow } from '../data/format'
 
@@ -24,7 +27,7 @@ export function RoomHead({ m, children }: { m: Meeting; children?: ReactNode }) 
 function DecisionCard({ m, d, latest, onCancel }: { m: Meeting; d: Decision; latest: boolean; onCancel: () => void }) {
   const title = d.agendaId === MISC ? '미정 안건' : m.agendas.find((a) => a.id === d.agendaId)?.title
   return (
-    <div className="panel strong grow col" style={{ gap: 14, padding: 20, opacity: d.canceled ? 0.6 : 1 }}>
+    <div className="panel strong col" style={{ gap: 14, padding: 20, opacity: d.canceled ? 0.6 : 1 }}>
       <div className="row wrap between" style={{ gap: 12, alignItems: 'flex-start' }}>
         <div className="col" style={{ gap: 4 }}>
           <p className="small muted">{title} · {latest ? '방금' : d.at}{d.canceled && ' · 취소함'}</p>
@@ -32,9 +35,94 @@ function DecisionCard({ m, d, latest, onCancel }: { m: Meeting; d: Decision; lat
         </div>
         <button className="btn" style={{ padding: '0 20px' }} onClick={onCancel}>{d.canceled ? '되돌리기' : '취소'}</button>
       </div>
-      <div className="grow col" style={{ gap: 8, padding: '14px 16px', background: 'var(--bg-soft)', borderRadius: 10 }}>
+      <div className="col" style={{ gap: 8, padding: '14px 16px', background: 'var(--bg-soft)', borderRadius: 10 }}>
         <p className="small" style={{ fontWeight: 700, color: 'var(--sub)' }}>근거 발언 {d.at}</p>
         <EvidenceLines lines={linesOf(m, d.evidenceSeqs)} main={d.mainSeq} />
+      </div>
+    </div>
+  )
+}
+
+// 회의 중 나온 할 일. 담당·기한이 빈 칸은 주황으로 두어 마무리 전에 눈에 띄게 한다. 근거 시각을 누르면 그 발언을 펼친다
+function TodoRow({ m, t }: { m: Meeting; t: Todo }) {
+  const [open, setOpen] = useState(false)
+  const main = t.evidenceSeqs.at(-1)
+  const at = m.utterances.find((u) => u.seq === main)?.at
+  const slot = (v: string | null, empty: string) => (
+    <span className={'slot' + (v ? '' : ' blank-slot')}>{v ?? empty}</span>
+  )
+  return (
+    <div className="todo-row">
+      <p style={{ fontSize: 15, fontWeight: 700, lineHeight: 1.5 }}>{t.task}</p>
+      <div className="row wrap center" style={{ gap: 6, marginTop: 6 }}>
+        {slot(t.owner, '담당 없음')}
+        {slot(t.due, '기한 없음')}
+        {at && <button className={'cite' + (open ? ' on' : '')} aria-expanded={open} onClick={() => setOpen(!open)}>{at}</button>}
+      </div>
+      {open && (
+        <div style={{ marginTop: 8, padding: '10px 12px', background: 'var(--bg-soft)', borderRadius: 8 }}>
+          <EvidenceLines lines={linesOf(m, t.evidenceSeqs)} main={main} size="tiny" />
+        </div>
+      )}
+    </div>
+  )
+}
+
+function TodoPanel({ m }: { m: Meeting }) {
+  const decisions = m.live.decisions.filter((d) => !d.canceled)
+  const todos = m.live.todos.filter((t) => !repeatsDecision(t, decisions))
+  const blank = todos.filter((t) => !t.owner || !t.due).length
+  return (
+    <section className="panel col" style={{ gap: 10 }} aria-label="할 일">
+      <div className="row wrap center between" style={{ gap: 8 }}>
+        <p className="label">할 일 {todos.length}</p>
+        {blank > 0 && <p className="small" style={{ color: 'var(--accent-ink)', fontWeight: 700 }}>담당·기한 빈 칸 {blank}개</p>}
+      </div>
+      {todos.length === 0
+        ? <p className="small muted" style={{ padding: '8px 0' }}>누가 무엇을 언제까지 할지 나오면 여기에 모여요</p>
+        : <div className="col">{todos.map((t) => <TodoRow key={t.id} m={m} t={t} />)}</div>}
+    </section>
+  )
+}
+
+// 대본 회의: 방금 나온 발언 몇 줄. 실제 회의는 발언 넣기 칸이 같은 일을 한다
+function RecentLines({ m, onAll }: { m: Meeting; onAll: () => void }) {
+  const recent = m.utterances.slice(-4)
+  return (
+    <section className="panel col" style={{ gap: 8 }} aria-label="방금 나온 발언">
+      <div className="row center between">
+        <p className="label">방금 나온 발언 · {m.utterances.length}줄</p>
+        <button className="btn sm" onClick={onAll} disabled={!m.utterances.length}>전체 보기</button>
+      </div>
+      {recent.length === 0
+        ? <p className="small muted" style={{ padding: '8px 0' }}>회의가 시작되면 발언이 여기에 쌓여요</p>
+        : <div className="lines compact" aria-live="polite">
+            {recent.map((u, i) => (
+              <div key={u.seq} className={'line' + (i === recent.length - 1 ? ' main' : '')}><p className="muted" style={{ fontWeight: 400 }}>{u.at}</p><p>{u.text}</p></div>
+            ))}
+          </div>}
+    </section>
+  )
+}
+
+// 진행자도 회의 중에 물어볼 수 있다. 오른쪽에서 여는 창 (참석자 회의실과 같은 세 칸 답변)
+function AskDrawer({ m, onClose }: { m: Meeting; onClose: () => void }) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [onClose])
+  return (
+    <div className="dim light" onClick={(e) => e.target === e.currentTarget && onClose()}>
+      <div className="drawer" role="dialog" aria-modal="true" aria-label="더 물어보기" style={{ maxWidth: 560, overflow: 'hidden' }}>
+        <div className="row center between">
+          <div>
+            <p style={{ fontSize: 20, fontWeight: 700 }}>더 물어보기</p>
+            <p className="small muted">이 회의 발언과 지난 회의록에서 찾아 답해요. 나에게만 보여요</p>
+          </div>
+          <button className="btn" onClick={onClose}>닫기</button>
+        </div>
+        <AskPanel m={m} style={{ flex: 1, minHeight: 0 }} />
       </div>
     </div>
   )
@@ -106,6 +194,8 @@ export function HostRoom({ m }: { m: Meeting }) {
   const live_ = m.input === 'live'
   const [ending, setEnding] = useState(false)
   const [picked, setPicked] = useState<string | null>(null)
+  const [showAll, setShowAll] = useState(false)
+  const [asking, setAsking] = useState(false)
   const live = m.live
   const chips = agendaChips(m)
   const decisions = [...live.decisions].reverse()
@@ -125,6 +215,8 @@ export function HostRoom({ m }: { m: Meeting }) {
               <button aria-pressed={live.boardView === 'all'} onClick={() => setBoardView(m.id, 'all')}>전체 정리</button>
             </div>
           </div>
+          <button className="btn" onClick={() => setShowAll(true)} disabled={!m.utterances.length}>발언 기록</button>
+          <button className="btn" onClick={() => setAsking(true)}><IconSpark size={18} />더 물어보기</button>
           <button className="btn outline" style={{ padding: '0 18px' }} onClick={() => setEnding(true)}>회의 마무리</button>
         </div>
       </div>
@@ -153,7 +245,7 @@ export function HostRoom({ m }: { m: Meeting }) {
       <div className="split">
         <Notices m={m} notices={live.notices} />
         <div className="main panel col" style={{ gap: 12 }}>
-          <p className="label">AI가 정리한 결정</p>
+          <p className="label">AI가 정리한 결정{decisions.length ? ` ${decisions.filter((d) => !d.canceled).length}` : ''}</p>
           {!focus ? (
             <div className="empty">
               <span className="muted"><IconSpark size={36} /></span>
@@ -179,9 +271,15 @@ export function HostRoom({ m }: { m: Meeting }) {
             </>
           )}
         </div>
+        <div className="side col" style={{ gap: 16, flex: '1 1 360px' }}>
+          <TodoPanel m={m} />
+          {!live_ && <RecentLines m={m} onAll={() => setShowAll(true)} />}
+        </div>
       </div>
 
       {live_ && <LiveInput m={m} speech={speech} />}
+      {showAll && <Transcript m={m} onClose={() => setShowAll(false)} />}
+      {asking && <AskDrawer m={m} onClose={() => setAsking(false)} />}
 
       {ending && (
         <Modal onClose={() => setEnding(false)}>

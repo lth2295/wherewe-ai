@@ -450,6 +450,10 @@ export function ask(meetingId: string, question: string, quote?: string) {
       text: '10/16 "푸시 알림 1차 논의" 회의에서 야간(22~8시)에는 푸시를 보내지 않기로 정했어요. 빈도는 다음 회의에서 정하기로 했어요',
       source: PAST_SOURCE,
     }
+    // 빈도를 물었고 이 회의에서도 정했으면 "회의에서는" 칸도 채운다 (세 칸 답변)
+    if (/빈도/.test(q) && said(16)) {
+      qa.meeting = { text: '이번 회의에서는 주 3회는 피로도가 높다는 이야기가 나와서 주 2회로 정했어요', cites: [14, 15, 16], mainSeq: 15 }
+    }
   } else if (/리텐션/.test(q)) {
     qa.meeting = said(12)
       ? { text: '푸시를 줄이면 리텐션이 떨어질 수 있다는 걱정에서 나온 말이에요. 앱을 다시 여는 사용자가 줄어들까 봐 주 3회보다 주 2회를 골랐어요', cites: [12], mainSeq: 12 }
@@ -467,11 +471,19 @@ export function ask(meetingId: string, question: string, quote?: string) {
     const term = m.live.notices.find((n) => n.kind === 'term')
     qa.meeting = term ? { text: term.text, cites: [term.seq], mainSeq: term.seq } : { text: '아직 새로 나온 용어가 없어요' }
   } else if (/빈도|방금|무슨 얘기|뭐라고/.test(q)) {
-    if (said(16)) {
+    // 빈도를 물었거나, 빈도 이야기 바로 뒤(대본 16~18줄)에 "방금"을 물으면 빈도 답. 그 뒤로는 마지막 발언을 짚는다
+    if (said(16) && (/빈도/.test(q) || m.utterances.length <= 18)) {
       qa.meeting = { text: '주 3회는 피로도가 높다는 이야기가 나와서 주 2회로 정했어요. 반응을 보고 조정하기로 했어요', cites: [14, 15, 16], mainSeq: 15 }
     } else if (m.utterances.length) {
       const last = m.utterances.slice(-2)
-      qa.meeting = { text: `방금은 "${last.at(-1)!.text}"라는 이야기가 나왔어요`, cites: last.map((u) => u.seq), mainSeq: last.at(-1)!.seq }
+      const cur = m.live.currentAgendaId
+      const summary = cur ? m.live.summaries[cur] : undefined
+      const title = m.agendas.find((a) => a.id === cur)?.title
+      // 지금 안건 요약이 있으면 그것으로 답한다 (근거는 그 안건의 마지막 세 줄)
+      const tail = summary ? m.utterances.filter((u) => u.agendaId === cur).slice(-3) : last
+      qa.meeting = summary && title && tail.length
+        ? { text: `「${title}」 이야기 중이에요. ${summary}`, cites: tail.map((u) => u.seq), mainSeq: tail.at(-1)!.seq }
+        : { text: `방금은 "${last.at(-1)!.text}"라는 이야기가 나왔어요`, cites: last.map((u) => u.seq), mainSeq: last.at(-1)!.seq }
     } else {
       qa.meeting = { text: '아직 나온 이야기가 없어요' }
     }
