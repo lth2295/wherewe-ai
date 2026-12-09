@@ -42,8 +42,10 @@ export function boardToLive(m: Meeting, res: BoardResponse): Partial<Live> {
   const decisions: Decision[] = []
   const todos: Todo[] = []
   const summaries: Record<string, string> = {}
+  const decided: string[] = []
   for (const a of res.board.agendas ?? []) {
     const agendaId = localAgendaId(m, a.agendaId)
+    if (a.status === 'DECIDED' && agendaId !== MISC) decided.push(agendaId)
     for (const p of a.decisionPoints ?? []) {
       if (p.status !== 'DECIDED' || !p.decisionText) continue
       const id = `dp-${a.agendaId}-${p.decisionPointId}`
@@ -58,7 +60,7 @@ export function boardToLive(m: Meeting, res: BoardResponse): Partial<Live> {
     if (text) summaries[agendaId] = text
   }
   decisions.sort((x, y) => x.mainSeq - y.mainSeq)
-  const out: Partial<Live> = { decisions, todos, summaries, aiAt: hhmm(res.updatedAt) || m.live.aiAt }
+  const out: Partial<Live> = { decisions, todos, summaries, decided, aiAt: hhmm(res.updatedAt) || m.live.aiAt }
   if (res.board.currentAgendaId !== null && res.board.currentAgendaId !== undefined) {
     out.currentAgendaId = localAgendaId(m, res.board.currentAgendaId)
   }

@@ -280,6 +280,9 @@ function playLine(m: Meeting) {
 }
 
 // ---------- 회의록 ----------
+// 회의록에서 끝난 안건: 진행자가 완료로 표시했거나, 팀 서버 보드가 결정됨(DECIDED)으로 본 안건
+export const agendaDone = (live: Live, agendaId: string) => live.done.includes(agendaId) || !!live.decided?.includes(agendaId)
+
 // 회의가 끝나면 AI 초안을 만든다 (지금은 회의 중 결정·할 일에서 바로 만든다).
 export function buildDraft(id: string) {
   withMeeting(id, (m, db) => {
@@ -287,7 +290,7 @@ export function buildDraft(id: string) {
     const decisions = live.decisions.filter((d) => !d.canceled)
     const agendaDecisions = decisions.filter((d) => d.agendaId !== MISC)
     const titled = m.agendas.filter((a) => m.utterances.some((u) => u.agendaId === a.id)).map((a) => a.title)
-    const undone = m.agendas.filter((a) => !live.done.includes(a.id))
+    const undone = m.agendas.filter((a) => !agendaDone(live, a.id)) // 완료 표시를 안 눌러도 보드가 결정됨으로 본 안건은 뺀다 (S5 12-09)
     const firstSeq = m.utterances.find((u) => u.agendaId !== MISC)?.seq
     const sections: MinutesSection[] = [
       {
@@ -536,8 +539,8 @@ export function retryAsk(meetingId: string, qaId: string) {
 // 대본을 트는 탭(driver) 하나만 서버와 주고받는다. 어디까지 보냈는지는 회의 안(server)에 두어 탭이 바뀌어도 이어진다.
 let serverOn = false
 let syncing = false
-const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수
-const SETTLE_LIMIT_MS = 90_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다
+const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수 (/settled 가 없는 예전 서버일 때만 씀)
+const SETTLE_LIMIT_MS = 150_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다 (서버가 ② 전에 기다리는 120초보다 길게)
 const REVIEW_POLL_MS = 180_000 // 종료 뒤 ② 확인 목록을 기다리는 시간
 const PULL_MS = 30_000 // 서버 회의 목록·회의록을 다시 받아 오는 간격
 
@@ -639,14 +642,26 @@ async function syncOne(id: string) {
   await pullResults(id, sid)
   m = current(id)!
   if (m.server!.ended && !m.server!.settled) {
-    const st = await api.teamStatus(sid).catch(() => ({ queued: 1 }))
+    const done = await teamSettled(id, sid)
+    const late = m.endedAt !== null && Date.now() - m.endedAt > SETTLE_LIMIT_MS
+    if (done || late) { // 팀 서버가 종료 처리와 마지막 보드 전송까지 끝낸 뒤다
+      await pullResults(id, sid)
+      patchLink(id, { settled: true, ...(late && !done ? { error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
+    }
+  }
+}
+
+// 팀 서버가 종료 처리(요약·분류·보드 마무리)와 결과 전송을 끝냈나. 팀 /status 의 queued 는 처리 중인 일감을 세지 않아
+// 종료 처리가 도는 30초 안팎 동안에도 0 이라, 그것만 보면 마지막 보드보다 먼저 초안을 만든다 (S5 12-09). 그래서 WhereWe 의 /settled 를 본다.
+async function teamSettled(id: string, sid: number): Promise<boolean> {
+  try {
+    return (await api.settled(sid)).settled
+  } catch (e) {
+    if (!(e instanceof ApiError && e.status === 404)) return false
+    const st = await api.teamStatus(sid).catch(() => ({ queued: 1 })) // /settled 가 없는 예전 서버: 대기열이 3번 연달아 비면 끝으로 본다
     const n = st.queued === 0 ? (quiet.get(id) ?? 0) + 1 : 0
     quiet.set(id, n)
-    const late = m.endedAt !== null && Date.now() - m.endedAt > SETTLE_LIMIT_MS
-    if (n >= 3 || late) { // 대기열이 연달아 비었으면 팀 publisher 가 마지막 보드까지 보낸 뒤다
-      await pullResults(id, sid)
-      patchLink(id, { settled: true, ...(late && n < 3 ? { error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
-    }
+    return n >= 3
   }
 }
 

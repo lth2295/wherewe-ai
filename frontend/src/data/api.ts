@@ -162,4 +162,5 @@ export const api = {
   batch: (id: number, batch: number, lines: TeamLine[]) =>
     call('POST', `/internal/meetings/${id}/batches`, { meetingId: id, batch, lines, edits: [] }),
   teamStatus: (id: number) => call<TeamStatus>('GET', `/internal/meetings/${id}/status`),
+  settled: (id: number) => call<{ settled: boolean }>('GET', `/wherewe/meetings/${id}/settled`),
 }
