@@ -59,11 +59,13 @@ def _todo_of(ev, todos):
     return scores[0][1]
 
 
-def merge_same_todo(items, board):
+def merge_same_todo(items, board, carry_lines=True):
     """같은 할 일을 가리키는 항목(①의 빈 담당 알림 + 지난 할 일 이어서 진행 등)을 하나로 묶는다. 모델 호출 없음.
     같은 할 일 = 근거 줄이 오늘 보드의 같은 할 일과 가장 많이 겹침. 보드에서 가를 수 없으면 근거 줄이 똑같은 open_todo 끼리만 같음.
     먼저 나온 항목을 남기고(종류·글 그대로),
-    뒤 항목의 이유는 why 에 붙이고 근거 줄은 합친다. 뒤 항목의 종류는 alsoKinds 에 남긴다 (평가 채점용)."""
+    뒤 항목의 이유는 why 에 붙이고 근거 줄은 합친다. 뒤 항목의 종류는 alsoKinds 에 남긴다 (평가 채점용).
+    carry_lines: 오늘 보드의 어느 할 일과도 안 겹치는 지난 할 일 이어서의 근거 줄이 앞서 나온 빈 담당 알림과 똑같으면 같은 것으로 보고,
+    지난 할 일(담당·기한이 적힌 기록)을 앞에 보인다. 이어서끼리는 묶지 않는다 (wherewe/docs/REVIEW_CARRY_MERGE.md)."""
     todos = [set(t.get("evidenceSeqs") or []) for a in board.get("agendas", []) for t in a.get("todos", [])]
     out, first = [], {}
     for it in items:
@@ -73,6 +75,13 @@ def merge_same_todo(items, board):
             k = _todo_of(ev, todos)
             if k is None and ev and it["kind"] == "open_todo":   # 보드에 없는 할 일이라도 근거 줄이 똑같은 빈 담당 알림은 같은 것
                 k = ("same_lines", tuple(sorted(ev)))         # (지난 할 일 둘이 같은 줄을 근거로 들면 글이 사라지므로 carry_over 는 안 묶음)
+            elif k is None and ev and carry_lines and not any(set(ev) & t for t in todos) and ("same_lines", tuple(sorted(ev))) in first:
+                m = out[first[("same_lines", tuple(sorted(ev)))]]
+                if m["kind"] == "open_todo":                 # 빈 담당 알림 그룹에만 들어간다. 지난 할 일이 앞에 온다
+                    also = [k2 for k2 in m.get("alsoKinds", []) if k2 != "carry_over"]
+                    m.update({"kind": "carry_over", "target": it["target"], "why": it["why"] + " · " + m["why"],
+                              "evidenceSeqs": sorted(set(m["evidenceSeqs"]) | set(ev)), "alsoKinds": also + ["open_todo"]})
+                    continue
         if k is None or k not in first:
             if k is not None:
                 first[k] = len(out)
@@ -94,14 +103,15 @@ def _held_from_line(key, tb):
     return {"task": f"발언 {u['seq']}번에서 나온 할 일: {u['text'][:50]}", "evidenceSeqs": [u["seq"]]} if u else None
 
 
-def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True, fixes=True):
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True, fixes=True, carry_lines=True):
     """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None.
     지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다.
     merge=False 는 평가에서 묶기 전 목록을 볼 때만 쓴다.
     fixes=False 는 평가 2차(docs/REVIEW_SERVER_EVAL_2.md 1절)에서 고치기 전 규칙과 비교할 때만 쓴다. 모델 답은 같고 코드 단계만 다르다.
       1) ①이 알린 빈 담당을 "결정을 다시 적은 할 일"이라는 이유로 다시 거르지 않는다 (①의 판단을 따름)
       2) 충돌의 오늘 근거 줄이 그 결정의 근거 줄과 하나도 겹치지 않으면 버린다
-      3) 보류 키의 할 일이 마지막 보드에 없으면(보드가 바뀌어 사라짐) 올리지 않는다"""
+      3) 보류 키의 할 일이 마지막 보드에 없으면(보드가 바뀌어 사라짐) 올리지 않는다
+    carry_lines=False 는 같은 줄의 빈 담당·이어서 묶기 전과 비교할 때만 쓴다 (merge_same_todo)."""
     tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
     tb.calls["agent2"] = 0
     board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
@@ -191,6 +201,6 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
                 items.append({"kind": "carry_over", "target": it.get("todo", ""), "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": ev})
 
     if merge:
-        items = merge_same_todo(items, board)
+        items = merge_same_todo(items, board, carry_lines=carry_lines)
     res = tb.save_review_list(items=items) if items else {"ok": True, "count": 0}
     return {"items": tb.review_list, "llmCalls": calls["llm"], "modelErrors": calls["errors"], "saved": res}

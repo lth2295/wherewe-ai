@@ -59,6 +59,17 @@ b3 = {"agendas": [{"todos": [{"task": "가", "evidenceSeqs": [1, 2]}, {"task": "
 two = [{"kind": "open_todo", "target": "가?", "why": "a", "evidenceSeqs": [2]}, {"kind": "carry_over", "target": "나?", "why": "b", "evidenceSeqs": [2]},
        {"kind": "carry_over", "target": "다?", "why": "c", "evidenceSeqs": [9]}, {"kind": "carry_over", "target": "라?", "why": "c", "evidenceSeqs": [9]}]
 assert len(merge_same_todo(two, b3)) == 4
+# 보드 할 일과 안 겹치는 줄에서 ① 빈 담당 알림과 지난 할 일 이어서가 근거 줄이 똑같으면 묶고 지난 할 일을 앞에 보인다 (② 2차 C2 [4], REVIEW_CARRY_MERGE.md)
+pair = [{"kind": "open_todo", "target": "예산 자료 수령의 담당자가 발언에 없어요.", "why": "①이 회의 중 알림: 담당 없음", "evidenceSeqs": [4]},
+        {"kind": "open_todo", "target": "다른 일 담당 없음", "why": "x", "evidenceSeqs": [4, 5]},
+        {"kind": "carry_over", "target": "예산 자료 구하기 (재민, 기한 미정)", "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": [4]},
+        {"kind": "carry_over", "target": "또 다른 지난 할 일", "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": [4]},
+        {"kind": "carry_over", "target": "줄 하나만 겹침", "why": "지난 회의 할 일을 이어서 진행 중", "evidenceSeqs": [5]}]
+got = merge_same_todo(pair, b3)
+assert [(i["kind"], i["target"]) for i in got] == [("carry_over", "예산 자료 구하기 (재민, 기한 미정)"), ("open_todo", "다른 일 담당 없음"),
+                                                   ("carry_over", "또 다른 지난 할 일"), ("carry_over", "줄 하나만 겹침")], got
+assert got[0]["alsoKinds"] == ["open_todo"] and got[0]["why"] == "지난 회의 할 일을 이어서 진행 중 · ①이 회의 중 알림: 담당 없음"
+assert len(merge_same_todo(pair, b3, carry_lines=False)) == 5
 # review 를 거쳐 저장된 목록에도 묶인 결과가 남는다 (① 알림과 지난 할 일이 같은 '인터뷰 질문지')
 tb = Toolbox(board, utt, search_fn=None)
 r = review(tb, Seq(['{"items":[{"todo":"질문지 초안","state":"ongoing","evidence_seqs":[4]}]}']),
