@@ -128,6 +128,7 @@ assert ans["general"]["mark"] == "회의 내용이 아니라 일반 설명이에
 assert run["kind"] == "answer" and run["status"] == "done" and run["llm_calls"] == 1
 assert run["input_tokens"] == 100 and run["output_tokens"] == 20, "토큰이 실행 기록에 남는다"
 assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances"] and spy.calls == [], "series 가 없으면 검색하지 않는다"
+assert run["toolCalls"][1]["result"] == {"count": len(LINES), "pastDocs": 0}, "화면이 지난 회의록 찾기를 건너뛰는지 알 수 있다"
 assert "30명" in llm.seen[0] and "[회2]" in llm.seen[0], "모델이 발언을 번호와 함께 받는다"
 
 # ---- 2) 지난 회의록 칸: 범위(같은 모임·앞선 회의·문서 연결됨)만 검색 ----
@@ -147,6 +148,7 @@ assert spy.calls == [{"ws": 1, "docIds": [101, 102], "query": "행사 장소가 
 assert out["status"] == "answered" and ans["past"]["cites"] == [1] and ans["meeting"] is None
 assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes"]
 st = run["toolCalls"][2]
+assert run["toolCalls"][1]["result"]["pastDocs"] == 2, "찾을 앞 회의록 2개 (101·102)"
 assert st["result"]["docs"] == [102] and st["result"]["count"] == 1 and "광장" not in json.dumps(st["result"], ensure_ascii=False), "검색 기록에 본문은 남기지 않는다"
 assert "시청 앞 광장" in llm.seen[0] and "A-2" in llm.seen[0]
 

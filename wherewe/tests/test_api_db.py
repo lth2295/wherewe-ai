@@ -223,6 +223,16 @@ assert ans["status"] == "answered" and ans["meeting"]["cites"] == [3] and ans["p
 assert ans["general"]["mark"] == "회의 내용이 아니라 일반 설명이에요"
 assert cl.get("/wherewe/answers/999").status_code == 404
 assert cl.get(f"/wherewe/runs/{ok['runId']}").json()["kind"] == "answer"
+# 화면 세 상태를 띄우는 시험용 표시 (B5-2·3·4)
+run = cl.get(f"/wherewe/runs/{ok['runId']}").json()
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances"] and run["toolCalls"][1]["result"]["pastDocs"] == 0
+bad = cl.post("/wherewe/ask", json={"question": "[시험:실패] 정원?", "meetingId": mid}).json()
+assert bad["status"] == "failed" and cl.get(f"/wherewe/runs/{bad['runId']}").json()["status"] == "failed"
+nope = cl.post("/wherewe/ask", json={"question": "[시험:없음] 정원?", "meetingId": mid}).json()
+assert nope["status"] == "not_found"
+import time as _t
+t0 = _t.monotonic(); slow = cl.post("/wherewe/ask", json={"question": "[시험:느림] 정원?", "meetingId": mid}).json()
+assert slow["status"] == "answered" and _t.monotonic() - t0 >= 2.9, "느림: 단계마다 1.5초"
 
 # ---- DB 가 없을 때 ----
 class DownPool:

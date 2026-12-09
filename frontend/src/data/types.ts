@@ -167,7 +167,22 @@ export interface QA {
   meeting?: AnswerBox
   past?: AnswerBox
   general?: AnswerBox
-  pending?: boolean // 서버 답을 기다리는 중
+  pending?: boolean // 예전에 저장한 질문의 "기다리는 중" 표시. 지금은 status 를 쓴다
+  status?: AskStatus
+  steps?: AskSteps
+  askedAt?: number // 보낸 시각 (ms). 기다리는 중인 채로 너무 오래되면 실패로 본다 (탭을 닫아 답을 놓친 경우)
+  error?: string // 서버에 닿지 못했을 때의 오류 글
+}
+
+// B5-1~4: 답변 중 / 답함 / 어디에도 없음 / 만들지 못함
+export type AskStatus = 'answering' | 'answered' | 'not_found' | 'failed'
+
+// 서버가 답을 만드는 동안 실행 기록에 쌓은 단계 (B5-2). 모르는 칸은 비워 둔다
+export interface AskSteps {
+  lines?: number // 읽은 이 회의 발언 줄 수
+  pastDocs?: number // 찾아볼 앞 회의록 수 (0 이면 지난 회의록 찾기를 건너뜀)
+  pastHits?: number // 지난 회의록에서 찾은 조각 수
+  pastError?: boolean // 지난 회의록 검색이 실패함 (회의 내용으로만 답함)
 }
 
 export interface DB {

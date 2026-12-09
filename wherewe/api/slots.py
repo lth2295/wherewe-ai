@@ -6,6 +6,8 @@
 
 가짜 규칙: 문구에 [시험용] 을 붙이고, 근거 줄은 실제 있는 줄 번호만 쓰며, 확정·공유 표현은 쓰지 않는다.
 """
+import time
+
 from . import store
 
 GENERAL_MARK = "회의 내용이 아니라 일반 설명이에요"     # wherewe/agents/answer3.py 와 같은 문구
@@ -55,10 +57,30 @@ class FakeAI:
         return {"runId": run_id, "count": len(items)}
 
     def ask(self, conn, question, meeting_id=None, workspace_id=1):
-        """세 칸 답변 가짜. 회의에 줄이 있으면 회의 칸과 일반 설명 칸을, 없으면 '나오지 않았어요'를 남긴다."""
+        """세 칸 답변 가짜. 회의에 줄이 있으면 회의 칸과 일반 설명 칸을, 없으면 '나오지 않았어요'를 남긴다.
+        화면의 세 상태(B5-2 만드는 중, B5-3 실패, B5-4 없음)를 띄워 보려고 질문 속 표시를 받는다:
+        [시험:느림] 단계마다 1.5초 쉬며 진짜와 같은 순서로 기록, [시험:실패] 답을 만들지 못함, [시험:없음] 어디에도 없음."""
+        slow, fail, none = "[시험:느림]" in question, "[시험:실패]" in question, "[시험:없음]" in question
         lines = store.utterances(conn, meeting_id, limit=100000) if meeting_id else []
+        docs = store.earlier_minutes(conn, meeting_id) if meeting_id else []
         run_id = store.start_run(conn, "answer", meeting_id, self.model)
-        if lines:
+        step = 0
+
+        def log_tool(tool, inp, res, error=None):
+            nonlocal step
+            step += 1
+            store.log_tool_call(conn, run_id, step, tool, inp, res, error)
+            if slow:
+                time.sleep(1.5)
+
+        log_tool("get_board", {}, {"ok": True})
+        if meeting_id is not None:
+            log_tool("get_utterances", {"all": True}, {"count": len(lines), "pastDocs": len(docs)})
+            if docs:
+                log_tool("search_past_minutes", {"query": question}, {"count": 0})
+        if fail:
+            result = {"status": "failed", "errorCode": "FakeFailure", "meeting": None, "past": None, "general": None, "notes": []}
+        elif lines and not none:
             result = {"status": "answered",
                       "meeting": {"text": "[시험용 답변] 이 칸은 가짜 응답이에요", "cites": [lines[-1]["seq"]]},
                       "past": None,
@@ -66,7 +88,8 @@ class FakeAI:
                       "notes": []}
         else:
             result = {"status": "not_found", "meeting": None, "past": None, "general": None, "notes": []}
-        store.log_tool_call(conn, run_id, 1, "get_board", {}, {"ok": True})
         answer_id = store.add_answer(conn, question, result, meeting_id=meeting_id, run_id=run_id, workspace_id=workspace_id)
-        store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=1)
+        failed = result["status"] == "failed"
+        store.finish_run(conn, run_id, "failed" if failed else "done", "error" if failed else "fake", llm_calls=0, tool_calls=step,
+                         error="FakeFailure" if failed else None)
         return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
