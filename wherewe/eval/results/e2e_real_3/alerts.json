@@ -1,0 +1,100 @@
+{
+ "source": "개발 DB wherewe_alerts, 회의 5·6 (E2E 3차, DB 저장 순서)",
+ "alerts": {
+  "5": [
+   {
+    "kind": "missing_owner_or_due",
+    "text": "심사위원 섭외의 담당자가 발언과 보드에 없습니다.",
+    "evidenceSeqs": [
+     18
+    ],
+    "itemId": "scan@18",
+    "pastRef": "",
+    "atSeq": 18,
+    "reason": "금요일까지 해야 하는 일로 언급됐지만 담당자는 없고 보드에도 없습니다."
+   },
+   {
+    "kind": "missing_owner_or_due",
+    "text": "올려 두는 일의 담당과 기한이 발언에 없고 보드에도 없어요.",
+    "evidenceSeqs": [
+     19,
+     20
+    ],
+    "itemId": "scan@19",
+    "pastRef": null,
+    "atSeq": 20,
+    "reason": "발언에서 올려 두는 일을 제안했지만 담당과 기한이 언급되지 않았어요."
+   }
+  ],
+  "6": [
+   {
+    "kind": "missing_owner_or_due",
+    "text": "장소를 2층 라운지로 바꾸는 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     7
+    ],
+    "itemId": "todo@7",
+    "pastRef": null,
+    "atSeq": 8,
+    "reason": "장소 변경을 하겠다는 말은 있지만 기한은 뒤에 나오지 않았어요."
+   },
+   {
+    "kind": "conflict",
+    "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+    "evidenceSeqs": [
+     7,
+     8
+    ],
+    "itemId": "dp@21",
+    "pastRef": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+    "atSeq": 8,
+    "reason": "이번 회의에서 장소를 2층 라운지로 바꾸겠다는 말에 동의했어요."
+   },
+   {
+    "kind": "conflict",
+    "text": "3층 대회의실 사용 가능 여부가 지난 회의록의 장소 결정과 달라 보여요.",
+    "evidenceSeqs": [
+     5
+    ],
+    "itemId": "scan@5",
+    "pastRef": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+    "atSeq": 6,
+    "reason": "지난 회의에서 정한 장소가 해당 주에 공사 중이라고 언급됐어요."
+   },
+   {
+    "kind": "conflict",
+    "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+    "evidenceSeqs": [
+     7
+    ],
+    "itemId": "scan@7",
+    "pastRef": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+    "atSeq": 12,
+    "reason": "새 발언에서 장소를 2층 라운지로 변경했어요."
+   },
+   {
+    "kind": "missing_owner_or_due",
+    "text": "간식 주문 담당자가 발언에 없어요.",
+    "evidenceSeqs": [
+     11,
+     12
+    ],
+    "itemId": "scan@11",
+    "pastRef": null,
+    "atSeq": 12,
+    "reason": "간식 주문은 해야 하지만 담당자가 정해지지 않았고 보드에도 없어요."
+   },
+   {
+    "kind": "missing_owner_or_due",
+    "text": "일단 올려 두고 정하자는 할 일이 있는데 담당과 기한이 발언에 없어요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "itemId": "scan@13",
+    "pastRef": null,
+    "atSeq": 13,
+    "reason": "할 일이며 보드에 해당 항목이 없어요."
+   }
+  ]
+ }
+}
