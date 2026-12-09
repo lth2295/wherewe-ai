@@ -1,0 +1,71 @@
+{
+ "meeting": "E3",
+ "source": "out/agent1/E3/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8820,
+  "output_tokens": 4661,
+  "costUSD": 0.00321
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "포장재를 따로 주문하지 않기로 한 내용이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "지난 회의록에는 겨울용 컵홀더·포장재를 주문하기로 기록되어 있어요.",
+   "itemId": "scan@6",
+   "pastRef": "겨울용 컵홀더·포장재 주문 (담당 미정, 2026-10-16)",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "시작일이 지난 회의록의 12월 1일에서 11월 23일로 달라 보여요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "발언에서 겨울 메뉴 시작일을 11월 23일로 변경한다고 했어요.",
+   "itemId": "scan@13",
+   "pastRef": "겨울 메뉴는 12월 1일부터 판다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플 메뉴 사진 촬영은 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    26,
+    27,
+    28
+   ],
+   "reason": "담당을 기계가 들어오는 것을 보고 정하기로 해 담당이 비어 있음이 확인됐어요.",
+   "itemId": "todo@26",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 28
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플 메뉴 사진 촬영 담당자가 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    26,
+    27,
+    28
+   ],
+   "reason": "보드와 발언에 담당자가 없고, 기계가 들어온 뒤 정하기로 했어요.",
+   "itemId": "scan@26",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 29
+  }
+ ],
+ "held": []
+}

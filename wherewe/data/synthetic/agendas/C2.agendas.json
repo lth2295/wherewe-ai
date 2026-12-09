@@ -1,0 +1,53 @@
+{
+  "meetingId": 302,
+  "status": "confirmed",
+  "note": "회의 전에 사용자가 등록한 안건 (2차 ② 평가용, LLM 초안 → 사용자 검토·확정). 결정 내용은 쓰지 않고 질문 형태로만 둔다. 회의 제목과 여는 말에 나온 주제만 등록하고, 회의 중에 새로 나온 주제는 등록하지 않았다.",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "은비"
+    },
+    {
+      "userId": 2,
+      "name": "현우"
+    },
+    {
+      "userId": 3,
+      "name": "다은"
+    },
+    {
+      "userId": 4,
+      "name": "재민"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "셀러 모집 규모",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "셀러 모집 팀 수를 다시 볼지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "셀러 선정 방식",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "셀러를 어떤 방식으로 고를지 정한다"
+        }
+      ]
+    }
+  ],
+  "confirmed_by": "user",
+  "confirmed_at": "2026-12-08"
+}

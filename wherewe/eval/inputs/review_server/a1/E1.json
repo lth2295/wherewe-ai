@@ -1,0 +1,46 @@
+{
+ "meeting": "E1",
+ "source": "out/agent1/E1/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12385,
+  "output_tokens": 6535,
+  "costUSD": 0.00451
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "평일 마감 시간을 10시에서 9시로 당기는 작업은 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "마감 시간을 당기겠다는 실행 의사가 있지만 뒤에 담당자나 기한이 나오지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 23
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울용 컵홀더와 포장재 주문은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    28,
+    29,
+    30
+   ],
+   "reason": "주문할 일이며 발언에 담당자가 없고 보드에도 없어요.",
+   "itemId": "scan@28",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "held": []
+}

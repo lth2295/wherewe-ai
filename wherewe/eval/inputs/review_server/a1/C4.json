@@ -1,0 +1,62 @@
+{
+ "meeting": "C4",
+ "source": "out/agent1/C4/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9110,
+  "output_tokens": 5766,
+  "costUSD": 0.00379
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락해야 해요.",
+   "evidenceSeqs": [
+    16,
+    17,
+    18
+   ],
+   "reason": "새로 제안된 할 일이며 보드에 없고, 발언에 담당과 기한이 없어요.",
+   "itemId": "scan@16",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸드트럭 업체를 아직 구하지 못했어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "업체를 구해야 하지만 발언과 보드에 담당·기한이 없습니다.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "동네 단톡방과 아파트 게시판 홍보는 기한이 발언에 없고 보드에도 없어요.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "할 일로 언급됐지만 기한이 없고 보드에도 등록되어 있지 않아요.",
+   "itemId": "scan@30",
+   "pastRef": "",
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "held": []
+}

@@ -1,0 +1,341 @@
+{
+ "version": 1796737910708,
+ "basedOnSeq": 22,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxerakg562-5",
+     "text": "아침에는 출근 손님의 커피 주문이 몰리고 기계도 「한 대」뿐이라 크로플까지 구울 틈이 없다는 말이 나옴. 점심 지나 한가할 때 팔자는 의견과 평일 「오후 2시부터 5시」까지만 팔겠다는 말이 나옴 (한 대로 읽힘, 오후 2시부터 5시로 읽힘).",
+     "evidenceSeqs": [
+      5,
+      6,
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxerakg562-6",
+     "text": "크로플 생지 첫 발주는 「목요일까지」 넣겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxerakg5fe-o7",
+     "text": "점심 지나 한가할 때인 평일 오후 2시부터 5시까지만 크로플을 팔자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxerakg5fe-o8",
+     "text": "아침에는 출근 손님 커피 주문이 몰려 크로플까지 구울 틈이 없고 기계도 한 대뿐이라는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxerakg55d-t3",
+     "task": "평일 「오후 2시」부터 「5시」까지 크로플을 팔아야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxerakg55d-t4",
+     "task": "크로플 생지 첫 발주를 넣어야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "목요일까지",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     8,
+     9
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "크로플은 평일 오후 2시부터 5시까지만 팔기로 했어요.",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxerakg562-4",
+     "text": "크리스마스 케이크 예약 여부를 묻고, 크로플 생지가 들어오면 냉동고와 쇼케이스가 꽉 차 케이크를 넣을 자리가 없어 이번 예약 판매는 하지 않겠다는 말이 나옴. 「아쉽지만 네」라는 반응도 나옴.",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxerakg5fe-o5",
+     "text": "이번에는 케이크 예약 판매를 하지 말자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxerakg5fe-o6",
+     "text": "크로플 생지가 들어오면 냉동고와 쇼케이스가 꽉 차 케이크를 넣을 자리가 없다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "이번엔 크리스마스 케이크 예약 판매를 하지 않기로 했어요.",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      8,
+      9
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "크로플은 평일 오후 2시부터 5시까지만 팔기로 했어요.",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxerakg562-5",
+      "text": "아침에는 출근 손님의 커피 주문이 몰리고 기계도 「한 대」뿐이라 크로플까지 구울 틈이 없다는 말이 나옴. 점심 지나 한가할 때 팔자는 의견과 평일 「오후 2시부터 5시」까지만 팔겠다는 말이 나옴 (한 대로 읽힘, 오후 2시부터 5시로 읽힘).",
+      "evidenceSeqs": [
+       5,
+       6,
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxerakg562-6",
+      "text": "크로플 생지 첫 발주는 「목요일까지」 넣겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxerakg5fe-o7",
+      "text": "점심 지나 한가할 때인 평일 오후 2시부터 5시까지만 크로플을 팔자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxerakg5fe-o8",
+      "text": "아침에는 출근 손님 커피 주문이 몰려 크로플까지 구울 틈이 없고 기계도 한 대뿐이라는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxerakg55d-t3",
+      "task": "평일 「오후 2시」부터 「5시」까지 크로플을 팔아야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxerakg55d-t4",
+      "task": "크로플 생지 첫 발주를 넣어야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "목요일까지",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "이번엔 크리스마스 케이크 예약 판매를 하지 않기로 했어요.",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxerakg562-4",
+      "text": "크리스마스 케이크 예약 여부를 묻고, 크로플 생지가 들어오면 냉동고와 쇼케이스가 꽉 차 케이크를 넣을 자리가 없어 이번 예약 판매는 하지 않겠다는 말이 나옴. 「아쉽지만 네」라는 반응도 나옴.",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxerakg5fe-o5",
+      "text": "이번에는 케이크 예약 판매를 하지 말자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxerakg5fe-o6",
+      "text": "크로플 생지가 들어오면 냉동고와 쇼케이스가 꽉 차 케이크를 넣을 자리가 없다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": []
+   }
+  ]
+ }
+}

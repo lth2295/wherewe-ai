@@ -1,0 +1,623 @@
+{
+ "version": 1796737506946,
+ "basedOnSeq": 27,
+ "currentAgendaId": 4,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer1s281d-1",
+     "text": "작년에는 「11월 첫 주」에 시작했지만 「11월 초」에는 따뜻한 음료가 거의 안 나가 재료를 버렸고, 「12월」 들어서야 찾는 손님이 생겨 「12월 1일」부터 팔겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      3,
+      4,
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer1s28d7-o1",
+     "text": "겨울 메뉴를 12월 1일부터 판매하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer1s28d7-o2",
+     "text": "11월 초에는 아직 따뜻해 따뜻한 음료가 거의 안 나가고 재료만 버렸으며, 12월이 되어서야 찾는 손님이 생겼다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer1s28a0-t1",
+     "task": "겨울 메뉴를 「12월 1일」부터 팔아야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "12월 1일부터",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     6
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "겨울 메뉴는 12월 1일부터 팔기로 했어요.",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer1s281d-7",
+     "text": "뱅쇼와 유자차가 작년에 손님들이 가장 많이 찾은 음료였고, 미리 끓여 두거나 청만 있으면 바쁠 때 빨리 나간다는 설명과 함께 겨울 한정 음료로 두 가지를 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer1s281d-8",
+     "text": "뱅쇼 레시피를 「금요일」까지 시험해 달라는 말이 나왔고, 해 보겠다는 응답이 나옴.",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer1s281d-9",
+     "text": "유자청 거래처를 알아보겠다는 말에 언제까지 될지 질문이 나왔고, 몇 군데 연락해 봐야 해서 날짜는 아직 모른다는 답이 나옴.",
+     "evidenceSeqs": [
+      24,
+      25,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer1s28d7-o5",
+     "text": "겨울 한정 음료로 뱅쇼와 유자차 두 가지를 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer1s28d7-o6",
+     "text": "작년에 손님들이 뱅쇼와 유자차를 가장 많이 찾았고, 미리 끓여 두거나 청만 있으면 바쁠 때도 빨리 나간다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer1s28a0-t5",
+     "task": "뱅쇼 레시피를 시험해 보기로 했어요.",
+     "assigneeName": "가람",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer1s28a0-t6",
+     "task": "유자청 거래처를 알아봐야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     12
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 정했어요.",
+     "evidenceSeqs": [
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxer1s28a0-t3",
+     "task": "겨울 음료 가격을 한 잔에 「6천 원」으로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "겨울 음료 가격은 「6천 원」으로 정했어요.",
+     "evidenceSeqs": [
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 4,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer1s281d-10",
+     "text": "평일 마감을 「밤 10시에서 9시로」 당기고, 영업시간 변경 안내문은 발언자가 작성해 「토요일까지」 붙이겠다는 말이 나옴",
+     "evidenceSeqs": [
+      17,
+      27
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxer1s28a0-t7",
+     "task": "평일 마감 시간을 밤 「10시」에서 「9시」로 당겨야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer1s28a0-t8",
+     "task": "영업시간 변경 안내문을 작성해 붙여야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "토요일까지",
+     "evidenceSeqs": [
+      27
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     17,
+     18
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 41,
+     "status": "DECIDED",
+     "decisionText": "평일 마감을 밤 9시로 정했어요.",
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      6
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "겨울 메뉴는 12월 1일부터 팔기로 했어요.",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer1s281d-1",
+      "text": "작년에는 「11월 첫 주」에 시작했지만 「11월 초」에는 따뜻한 음료가 거의 안 나가 재료를 버렸고, 「12월」 들어서야 찾는 손님이 생겨 「12월 1일」부터 팔겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       3,
+       4,
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer1s28d7-o1",
+      "text": "겨울 메뉴를 12월 1일부터 판매하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer1s28d7-o2",
+      "text": "11월 초에는 아직 따뜻해 따뜻한 음료가 거의 안 나가고 재료만 버렸으며, 12월이 되어서야 찾는 손님이 생겼다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer1s28a0-t1",
+      "task": "겨울 메뉴를 「12월 1일」부터 팔아야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "12월 1일부터",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 정했어요.",
+      "evidenceSeqs": [
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer1s281d-7",
+      "text": "뱅쇼와 유자차가 작년에 손님들이 가장 많이 찾은 음료였고, 미리 끓여 두거나 청만 있으면 바쁠 때 빨리 나간다는 설명과 함께 겨울 한정 음료로 두 가지를 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer1s281d-8",
+      "text": "뱅쇼 레시피를 「금요일」까지 시험해 달라는 말이 나왔고, 해 보겠다는 응답이 나옴.",
+      "evidenceSeqs": [
+       22,
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer1s281d-9",
+      "text": "유자청 거래처를 알아보겠다는 말에 언제까지 될지 질문이 나왔고, 몇 군데 연락해 봐야 해서 날짜는 아직 모른다는 답이 나옴.",
+      "evidenceSeqs": [
+       24,
+       25,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer1s28d7-o5",
+      "text": "겨울 한정 음료로 뱅쇼와 유자차 두 가지를 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer1s28d7-o6",
+      "text": "작년에 손님들이 뱅쇼와 유자차를 가장 많이 찾았고, 미리 끓여 두거나 청만 있으면 바쁠 때도 빨리 나간다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer1s28a0-t5",
+      "task": "뱅쇼 레시피를 시험해 보기로 했어요.",
+      "assigneeName": "가람",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer1s28a0-t6",
+      "task": "유자청 거래처를 알아봐야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "겨울 음료 가격은 「6천 원」으로 정했어요.",
+      "evidenceSeqs": [
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxer1s28a0-t3",
+      "task": "겨울 음료 가격을 한 잔에 「6천 원」으로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 4,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      17,
+      18
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 41,
+      "status": "DECIDED",
+      "decisionText": "평일 마감을 밤 9시로 정했어요.",
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer1s281d-10",
+      "text": "평일 마감을 「밤 10시에서 9시로」 당기고, 영업시간 변경 안내문은 발언자가 작성해 「토요일까지」 붙이겠다는 말이 나옴",
+      "evidenceSeqs": [
+       17,
+       27
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxer1s28a0-t7",
+      "task": "평일 마감 시간을 밤 「10시」에서 「9시」로 당겨야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer1s28a0-t8",
+      "task": "영업시간 변경 안내문을 작성해 붙여야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "토요일까지",
+      "evidenceSeqs": [
+       27
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

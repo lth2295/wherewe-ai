@@ -94,10 +94,14 @@ def _held_from_line(key, tb):
     return {"task": f"발언 {u['seq']}번에서 나온 할 일: {u['text'][:50]}", "evidenceSeqs": [u["seq"]]} if u else None
 
 
-def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True):
+def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None, merge=True, fixes=True):
     """확인 목록을 만들어 tb.review_list 에 저장한다. a1 은 ①의 결과(JSON dict)이거나 None.
     지난 회의 할 일은 past_todos(글 목록)를 주면 그것을, 아니면 prev_minutes(확정 회의록 파일)에서 읽는다.
-    merge=False 는 평가에서 묶기 전 목록을 볼 때만 쓴다."""
+    merge=False 는 평가에서 묶기 전 목록을 볼 때만 쓴다.
+    fixes=False 는 평가 2차(docs/REVIEW_SERVER_EVAL_2.md 1절)에서 고치기 전 규칙과 비교할 때만 쓴다. 모델 답은 같고 코드 단계만 다르다.
+      1) ①이 알린 빈 담당을 "결정을 다시 적은 할 일"이라는 이유로 다시 거르지 않는다 (①의 판단을 따름)
+      2) 충돌의 오늘 근거 줄이 그 결정의 근거 줄과 하나도 겹치지 않으면 버린다
+      3) 보류 키의 할 일이 마지막 보드에 없으면(보드가 바뀌어 사라짐) 올리지 않는다"""
     tb.scope, tb.now_seq = "agent2", 0                       # 회의가 끝났으니 전체를 본다
     tb.calls["agent2"] = 0
     board, items, calls = tb.board, [], {"llm": 0, "errors": 0}
@@ -130,7 +134,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
     else:                                                    # ①이 알렸거나 보류한 것만 올린다. ①이 '안 함'으로 거른 것은 다시 올리지 않는다
         for al in a1.get("alerts", []):
             kind = "conflict" if al["kind"] == "conflict" else "open_todo"
-            if kind == "open_todo" and on_echo(al.get("evidenceSeqs") or []):   # 결정을 다시 적은 할 일의 빈 담당 알림은 거른다
+            if not fixes and kind == "open_todo" and on_echo(al.get("evidenceSeqs") or []):   # 고치기 전: 결정을 다시 적은 할 일의 빈 담당 알림은 거른다
                 continue
             items.append({"kind": kind, "target": al["text"], "why": "①이 회의 중 알림: " + al["reason"], "evidenceSeqs": al["evidenceSeqs"]})
         by_key = {}
@@ -142,6 +146,8 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
                 by_key[f"dp@{d['decisionPointId']}"] = {"task": d.get("decisionText") or d.get("text") or f"dp@{d['decisionPointId']}",
                                                         "evidenceSeqs": d.get("evidenceSeqs") or []}
         for key in a1.get("held", []):
+            if fixes and key not in by_key:                 # 보드에서 사라진 할 일: 발언 줄을 할 일처럼 보이지 않는다
+                continue
             t = by_key.get(key) or _held_from_line(key, tb)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
     for a in board.get("agendas", []):
@@ -167,6 +173,10 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
             for c in (_parse(raw or "") or {}).get("conflicts") or []:
                 ref, txt = (c.get("past_ref") or "").strip(), c.get("text", "")
                 ev = [s for s in c.get("evidence_seqs") or [] if s in tb._seq_map()]
+                d = c.get("decision")
+                d = int(d) if isinstance(d, str) and d.strip().isdigit() else d     # 모델이 "0" 처럼 글로 줄 때
+                if fixes and not (isinstance(d, int) and 0 <= d < len(found) and set(ev) & set(decisions[d][1])):
+                    continue                                 # 오늘 근거 줄이 그 결정과 상관없음
                 if CONFLICT_PHRASE in txt and ref and any(ref in t for t in tb.seen_past) and ev:    # 코드가 근거를 다시 확인
                     items.append({"kind": "conflict", "target": txt, "why": f"지난 회의록: {ref}", "evidenceSeqs": ev})
 

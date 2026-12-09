@@ -1,0 +1,633 @@
+{
+ "version": 1796737678909,
+ "basedOnSeq": 30,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer4d8o9b-4",
+     "text": "뱅쇼 레시피를 두 가지로 시험해 봤고, 오늘 시음해 보라는 말이 나옴.",
+     "evidenceSeqs": [
+      2,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o9b-5",
+     "text": "맛은 좋지만 와인이 들어가 낮에 차를 끌고 오는 손님에게 권하기 어렵고, 아이를 데리고 오는 손님과 술 파는 신고 문제가 언급됨. 끓일 때 알코올을 다 날리면 된다는 의견과 포도주스로 만든 쪽도 맛이 괜찮았다는 말에 이어 알코올 없는 버전으로만 팔겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer4d8o77-o15",
+     "text": "와인이 들어가 맛은 좋지만 낮에 차를 끌고 오는 손님에게 권하기 어렵고, 아이를 데리고 오는 손님이 많으며 술 판매 신고도 걸린다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o16",
+     "text": "끓일 때 알코올을 다 날리는 방법을 제안했어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o17",
+     "text": "포도주스로 만든 쪽도 맛이 괜찮았다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o18",
+     "text": "뱅쇼는 알코올 없는 버전으로만 팔자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o19",
+     "text": "과일과 향신료가 생각보다 비싸고 「6천 원」이면 남는 게 거의 없다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o20",
+     "text": "근처 다른 카페들도 겨울 음료를 「6천5백 원」 정도에 판다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o21",
+     "text": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꾸자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer4d8o7a-t5",
+     "task": "뱅쇼를 알코올 없는 버전으로만 팔아야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer4d8o7a-t6",
+     "task": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer4d8o7a-t7",
+     "task": "메뉴판에 겨울 음료를 넣어야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      27
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer4d8o7a-t8",
+     "task": "무알코올 뱅쇼 원가를 계산하기로 했어요.",
+     "assigneeName": "가람",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "수요일까지",
+     "evidenceSeqs": [
+      30
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     10,
+     11
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "뱅쇼는 알코올 없는 버전으로만 팔기로 했어요.",
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxer4d8o9b-7",
+     "text": "길 건너 프랜차이즈가 앱 적립을 시작해 단골이 빠졌고, 앱은 어르신 손님들이 어려워한다는 말과 함께 도장 카드 제안이 나옴. 「열 개」를 모으면 「한 잔」을 무료로 주는 방식이 언급됨(10개, 1잔으로 읽힘).",
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o9b-8",
+     "text": "도장 「열 개」에 음료 「한 잔」을 무료로 주고, 겨울 음료를 사도 도장은 「하나」씩 찍는 방식이 언급됨(10개, 1잔, 1개로 읽힘). 스탬프 카드를 디자인해 「다음 주 금요일」까지 인쇄를 맡기는 내용이 나옴.",
+     "evidenceSeqs": [
+      18,
+      20,
+      25
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxer4d8o77-o22",
+     "text": "도장 열 개를 모으면 음료 한 잔을 무료로 주는 적립 방식을 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o23",
+     "text": "어르신 손님들은 앱을 어려워하신다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxer4d8o77-o24",
+     "text": "겨울 음료를 사도 도장을 똑같이 하나 찍자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxer4d8o7a-t9",
+     "task": "도장 「열 개」를 모으면 음료 「한 잔」을 무료로 제공해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer4d8o7a-t10",
+     "task": "겨울 음료를 사도 도장을 「하나」 찍어 줘야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxer4d8o7a-t11",
+     "task": "단골 적립 스탬프 카드를 디자인하고 인쇄를 맡기기로 했어요.",
+     "assigneeName": "윤서",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": "다음 주 금요일까지",
+     "evidenceSeqs": [
+      25
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     17,
+     18,
+     19
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "도장 열 개에 음료 한 잔을 무료로 하기로 했어요.",
+     "evidenceSeqs": [
+      17,
+      18,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      10,
+      11
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "뱅쇼는 알코올 없는 버전으로만 팔기로 했어요.",
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer4d8o9b-4",
+      "text": "뱅쇼 레시피를 두 가지로 시험해 봤고, 오늘 시음해 보라는 말이 나옴.",
+      "evidenceSeqs": [
+       2,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o9b-5",
+      "text": "맛은 좋지만 와인이 들어가 낮에 차를 끌고 오는 손님에게 권하기 어렵고, 아이를 데리고 오는 손님과 술 파는 신고 문제가 언급됨. 끓일 때 알코올을 다 날리면 된다는 의견과 포도주스로 만든 쪽도 맛이 괜찮았다는 말에 이어 알코올 없는 버전으로만 팔겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer4d8o77-o15",
+      "text": "와인이 들어가 맛은 좋지만 낮에 차를 끌고 오는 손님에게 권하기 어렵고, 아이를 데리고 오는 손님이 많으며 술 판매 신고도 걸린다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o16",
+      "text": "끓일 때 알코올을 다 날리는 방법을 제안했어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o17",
+      "text": "포도주스로 만든 쪽도 맛이 괜찮았다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o18",
+      "text": "뱅쇼는 알코올 없는 버전으로만 팔자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o19",
+      "text": "과일과 향신료가 생각보다 비싸고 「6천 원」이면 남는 게 거의 없다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o20",
+      "text": "근처 다른 카페들도 겨울 음료를 「6천5백 원」 정도에 판다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o21",
+      "text": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꾸자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer4d8o7a-t5",
+      "task": "뱅쇼를 알코올 없는 버전으로만 팔아야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer4d8o7a-t6",
+      "task": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer4d8o7a-t7",
+      "task": "메뉴판에 겨울 음료를 넣어야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       27
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer4d8o7a-t8",
+      "task": "무알코올 뱅쇼 원가를 계산하기로 했어요.",
+      "assigneeName": "가람",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "수요일까지",
+      "evidenceSeqs": [
+       30
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      17,
+      18,
+      19
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "도장 열 개에 음료 한 잔을 무료로 하기로 했어요.",
+      "evidenceSeqs": [
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxer4d8o9b-7",
+      "text": "길 건너 프랜차이즈가 앱 적립을 시작해 단골이 빠졌고, 앱은 어르신 손님들이 어려워한다는 말과 함께 도장 카드 제안이 나옴. 「열 개」를 모으면 「한 잔」을 무료로 주는 방식이 언급됨(10개, 1잔으로 읽힘).",
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o9b-8",
+      "text": "도장 「열 개」에 음료 「한 잔」을 무료로 주고, 겨울 음료를 사도 도장은 「하나」씩 찍는 방식이 언급됨(10개, 1잔, 1개로 읽힘). 스탬프 카드를 디자인해 「다음 주 금요일」까지 인쇄를 맡기는 내용이 나옴.",
+      "evidenceSeqs": [
+       18,
+       20,
+       25
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxer4d8o77-o22",
+      "text": "도장 열 개를 모으면 음료 한 잔을 무료로 주는 적립 방식을 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o23",
+      "text": "어르신 손님들은 앱을 어려워하신다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxer4d8o77-o24",
+      "text": "겨울 음료를 사도 도장을 똑같이 하나 찍자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxer4d8o7a-t9",
+      "task": "도장 「열 개」를 모으면 음료 「한 잔」을 무료로 제공해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer4d8o7a-t10",
+      "task": "겨울 음료를 사도 도장을 「하나」 찍어 줘야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxer4d8o7a-t11",
+      "task": "단골 적립 스탬프 카드를 디자인하고 인쇄를 맡기기로 했어요.",
+      "assigneeName": "윤서",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": "다음 주 금요일까지",
+      "evidenceSeqs": [
+       25
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

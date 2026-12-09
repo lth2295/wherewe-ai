@@ -88,11 +88,14 @@ def main():
         real, tmo = make_llm(RAG_LLM_PROVIDER="openai")
         class Cap:                                   # 총 호출 상한 (비용 보호)
             name, model = real.name, real.model
-            n = 0
+            n, tin, tout = 0, 0, 0
             def generate(self, s, u, t):
                 Cap.n += 1
                 if Cap.n > a.max_calls: raise RuntimeError(f"총 호출 상한 {a.max_calls} 도달")
-                return real.generate(s, u, tmo)
+                r = real.generate(s, u, tmo)
+                Cap.tin += getattr(r, "input_tokens", None) or 0          # 실제 비용을 보고하려고 토큰을 센다
+                Cap.tout += getattr(r, "output_tokens", None) or 0
+                return r
         llm = Cap()
     else:
         llm = HeuristicLLM()
@@ -125,6 +128,8 @@ def main():
     out = ROOT / f"out/agent1/{a.meeting}"
     out.mkdir(parents=True, exist_ok=True)
     json.dump({"meeting": a.meeting, "mode": a.mode, "provider": a.provider, "boards": len(boards), "llmCalls": ag.llm_calls, "modelErrors": ag.model_errors,
+               "usage": {"input_tokens": getattr(llm, "tin", 0), "output_tokens": getattr(llm, "tout", 0),
+                         "costUSD": round(getattr(llm, "tin", 0) * 0.10 / 1e6 + getattr(llm, "tout", 0) * 0.50 / 1e6, 5)},
                "alerts": tb.alerts, "rechecks": tb.rechecks, "held": sorted(ag.held), "log": ag.log, "score": res},
               open(out / f"{a.mode}{'_past' if a.past else ''}{'_scan' if a.scan else ''}{('_' + a.tag) if a.tag else ''}.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"{a.meeting} {a.mode}/{a.provider}: 보드 {len(boards)}장, 모델 호출 {ag.llm_calls}번(실패 {ag.model_errors}번), 알림 {len(tb.alerts)}개, 보류 대기 {len(tb.rechecks)}개")

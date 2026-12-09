@@ -1,0 +1,10 @@
+{
+ "meeting": "D4",
+ "usage": {
+  "calls": 27,
+  "input_tokens": 31014,
+  "output_tokens": 10691,
+  "costUSD": 0.00845
+ },
+ "errors": 0
+}

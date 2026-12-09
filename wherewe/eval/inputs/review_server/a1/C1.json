@@ -1,0 +1,45 @@
+{
+ "meeting": "C1",
+ "source": "out/agent1/C1/fixed_past_scan_final.json",
+ "mode": "fixed",
+ "provider": "openai",
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10854,
+  "output_tokens": 6390,
+  "costUSD": 0.00428
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "작년에 옆 동네에서 했던 장터 예산 자료를 구하는 일의 기한이 발언에 없고 보드에도 없습니다.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "담당은 발언에 있지만 기한은 발언과 보드 모두에 없습니다.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "천막이랑 테이블 빌릴 곳을 알아볼 담당자가 없어요.",
+   "evidenceSeqs": [
+    33,
+    34,
+    35
+   ],
+   "reason": "할 일과 기한은 언급됐지만 담당자는 정해지지 않았고 보드에도 없어요.",
+   "itemId": "scan@33",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "held": []
+}

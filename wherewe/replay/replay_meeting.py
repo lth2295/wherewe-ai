@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe" / "data" / "synthetic"
-MIDS = {"A1": 101, "A2": 102, "A3": 103, "A4": 104, "A5": 105, "A6": 106, "B1": 201, "B2": 202, "B3": 203, "B4": 204}
+MIDS = {"A1": 101, "A2": 102, "A3": 103, "A4": 104, "A5": 105, "A6": 106, "B1": 201, "B2": 202, "B3": 203, "B4": 204,
+        "C1": 301, "C2": 302, "C3": 303, "C4": 304, "D1": 401, "D2": 402, "D3": 403, "D4": 404,
+        "E1": 501, "E2": 502, "E3": 503, "E4": 504}
 # 이번 회의에서 쓸 모델 호출 상한 (구성요소별). 합계가 이 회의에서 쓸 수 있는 최대 호출 수다
 CAPS = {"MAX_CALLS_PER_MEETING": 1,                 # 회의 중 요약: 보드에 안 쓰이므로 최소로
         "MAX_CLASSIFY_CALLS_PER_MEETING": 40, "MAX_AGENDA_SUMMARY_CALLS_PER_MEETING": 20,
@@ -75,6 +77,15 @@ def main():
 
     from server.publisher import Publisher
     from server.service import Registry, cfg_from_env
+    import meeting_summary            # 팀 코드는 summary/ 를 경로에 넣고 이 이름으로 부른다 (summary.meeting_summary 는 다른 사본)
+
+    usage = {"calls": 0, "input_tokens": 0, "output_tokens": 0}
+
+    def count_usage(provider, model, task, tin, tout):      # 팀 코드의 토큰 연결점 (server/main.py 와 같은 자리)
+        usage["calls"] += 1
+        usage["input_tokens"] += tin
+        usage["output_tokens"] += tout
+    meeting_summary.USAGE_HOOK = count_usage
 
     out = Path(a.out) / a.meeting
     out.mkdir(parents=True, exist_ok=True)
@@ -88,6 +99,8 @@ def main():
     reg = Registry(cfg_from_env(env), publisher=pub, env=env)
     lines = load_lines(a.meeting, not a.no_backchannel)
     ag = json.load(open(SYN / "agendas" / f"{a.meeting}.agendas.json", encoding="utf-8"))
+    if a.provider != "echo" and ag.get("status", "confirmed") != "confirmed":     # 평가 입력은 사용자가 확정한 안건만
+        sys.exit(f"{a.meeting} 안건이 아직 확정되지 않음 (status={ag['status']})")
 
     assert reg.receive_event(str(mid), {"meetingId": mid, "event": "start", "atMs": 0, "wall": "2026-10-02T19:00:00.000+09:00"})["accepted"]
     r = reg.receive_agendas(str(mid), {"meetingId": mid, "version": 1, "attendees": ag["attendees"], "agendas": ag["agendas"]})
@@ -109,13 +122,14 @@ def main():
         json.dump(max(boards, key=lambda b: b.get("version", 0)), open(out / "final_board.json", "w", encoding="utf-8"),
                   ensure_ascii=False, indent=1)
     st = reg.status(str(mid))
+    st["usage"] = dict(usage, costUSD=round(usage["input_tokens"] * 0.10 / 1e6 + usage["output_tokens"] * 0.50 / 1e6, 5))
     json.dump(st, open(out / "status.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1, default=str)
     kinds = {}
     for g in got:
         kinds[g["url"]] = kinds.get(g["url"], 0) + 1
     print(f"줄 {len(lines)}개, 묶음 {len(batches(mid, lines))}개 재생. 받은 PUT: {kinds}")
     print(f"저장: {out}")
-    for k in ("llmCalls", "errors", "agendaClassification", "agendaSummary", "agendaStatus", "agendaOpinions", "agendaTodos", "agendaOffTopic"):
+    for k in ("usage", "llmCalls", "errors", "agendaClassification", "agendaSummary", "agendaStatus", "agendaOpinions", "agendaTodos", "agendaOffTopic"):
         print(" ", k, json.dumps(st.get(k), ensure_ascii=False, default=str)[:300])
 
 
