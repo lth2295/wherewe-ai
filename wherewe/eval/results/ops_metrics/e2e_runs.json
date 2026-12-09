@@ -1,0 +1,991 @@
+{
+ "source": "개발 DB wherewe_agent_runs·wherewe_tool_calls (읽기만)",
+ "note": "① 실행(assistant_*)의 seconds 는 이 실행들 당시 코드에서 판단 뒤 기록 시각이라 실제 걸린 시간이 아니다 (7907e90 에서 고침)",
+ "rows": [
+  {
+   "run": "e2e_real",
+   "runId": 1,
+   "meeting": 1,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 959,
+   "outputTokens": 151,
+   "seconds": 2.020418,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.003782
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003305
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 2,
+   "meeting": 1,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 2,
+   "inputTokens": 1072,
+   "outputTokens": 241,
+   "seconds": 0.012196,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003655
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002216
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 3,
+   "meeting": 1,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 1213,
+   "outputTokens": 264,
+   "seconds": 2.487142,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002353
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002634
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 4,
+   "meeting": 1,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 1,
+   "inputTokens": 519,
+   "outputTokens": 120,
+   "seconds": 0.006943,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003424
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 5,
+   "meeting": 1,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 530,
+   "outputTokens": 229,
+   "seconds": 0.010786,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003435
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001789
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 6,
+   "meeting": 1,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.002077,
+   "steps": [
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.001147
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 7,
+   "meeting": 1,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 6,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.017292,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002135
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001762
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.003378
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.002957
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 0.002492
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.003786
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 8,
+   "meeting": 2,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1117,
+   "outputTokens": 236,
+   "seconds": 2.952428,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002382
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002751
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.837748
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 9,
+   "meeting": 2,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1213,
+   "outputTokens": 184,
+   "seconds": 1.893441,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002279
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003244
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.016227
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 10,
+   "meeting": 2,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 3,
+   "inputTokens": 1193,
+   "outputTokens": 462,
+   "seconds": 0.00922,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002422
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001113
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.000931
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 11,
+   "meeting": 2,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.002248,
+   "steps": [
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.001188
+    }
+   ]
+  },
+  {
+   "run": "e2e_real",
+   "runId": 12,
+   "meeting": 2,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 7,
+   "inputTokens": 902,
+   "outputTokens": 424,
+   "seconds": 4.160866,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.001989
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001557
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.002613
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.002816
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 4.144052
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.002735
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.004161
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 13,
+   "meeting": 3,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 959,
+   "outputTokens": 127,
+   "seconds": 1.505231,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.003128
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003355
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 14,
+   "meeting": 3,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 2,
+   "inputTokens": 1073,
+   "outputTokens": 289,
+   "seconds": 0.011317,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003595
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002703
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 15,
+   "meeting": 3,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 1206,
+   "outputTokens": 153,
+   "seconds": 1.99704,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002572
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.00368
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 16,
+   "meeting": 3,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 1,
+   "inputTokens": 519,
+   "outputTokens": 110,
+   "seconds": 0.007025,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003211
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 17,
+   "meeting": 3,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 530,
+   "outputTokens": 151,
+   "seconds": 0.004717,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001275
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.000718
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 18,
+   "meeting": 3,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.001579,
+   "steps": [
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.000945
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 19,
+   "meeting": 3,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 6,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.009733,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.001133
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001349
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.001821
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.001395
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 0.001495
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.002038
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 20,
+   "meeting": 4,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1116,
+   "outputTokens": 789,
+   "seconds": 5.981834,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.003015
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002834
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.872188
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 21,
+   "meeting": 4,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1214,
+   "outputTokens": 182,
+   "seconds": 2.350619,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002812
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003732
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.020106
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 22,
+   "meeting": 4,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 4,
+   "inputTokens": 1192,
+   "outputTokens": 314,
+   "seconds": 0.012772,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003452
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001698
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001284
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.002539
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 23,
+   "meeting": 4,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 0,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.002571,
+   "steps": [
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.001355
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_2",
+   "runId": 24,
+   "meeting": 4,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 2,
+   "toolCalls": 7,
+   "inputTokens": 913,
+   "outputTokens": 943,
+   "seconds": 7.520252,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.0015
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001423
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.003262
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.002879
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 7.50174
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.002946
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.005189
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 25,
+   "meeting": 5,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 959,
+   "outputTokens": 183,
+   "seconds": 2.084385,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.004778
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003669
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 26,
+   "meeting": 5,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 4,
+   "toolCalls": 5,
+   "inputTokens": 2186,
+   "outputTokens": 927,
+   "seconds": 0.015027,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002962
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.00199
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001216
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.00241
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001247
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 27,
+   "meeting": 5,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 2,
+   "inputTokens": 1216,
+   "outputTokens": 340,
+   "seconds": 3.165293,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.003182
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.00295
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 28,
+   "meeting": 5,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 3,
+   "toolCalls": 2,
+   "inputTokens": 1636,
+   "outputTokens": 560,
+   "seconds": 0.011291,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.004566
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001744
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 29,
+   "meeting": 5,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 4,
+   "toolCalls": 3,
+   "inputTokens": 2024,
+   "outputTokens": 1613,
+   "seconds": 0.016074,
+   "steps": [
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.003089
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001486
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001063
+    },
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.009042
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 30,
+   "meeting": 5,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 0,
+   "toolCalls": 6,
+   "inputTokens": 0,
+   "outputTokens": 0,
+   "seconds": 0.018036,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002516
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.001633
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.003492
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.002784
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 0.00259
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.004226
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 31,
+   "meeting": 6,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1044,
+   "outputTokens": 150,
+   "seconds": 2.8738,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.00197
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002712
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.886138
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 32,
+   "meeting": 6,
+   "kind": "answer",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 1132,
+   "outputTokens": 182,
+   "seconds": 1.928912,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.002338
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.003038
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.019583
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 33,
+   "meeting": 6,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 4,
+   "toolCalls": 9,
+   "inputTokens": 2971,
+   "outputTokens": 2549,
+   "seconds": 0.019908,
+   "steps": [
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.002764
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001199
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.00195
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001331
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001194
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001004
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001079
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.000851
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.000909
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 34,
+   "meeting": 6,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 4,
+   "toolCalls": 4,
+   "inputTokens": 2117,
+   "outputTokens": 2383,
+   "seconds": 0.010428,
+   "steps": [
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.002452
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.001215
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.000873
+    },
+    {
+     "tool": "emit_alert",
+     "secondsSincePrev": 0.000657
+    },
+    {
+     "tool": "end_of_meeting",
+     "secondsSincePrev": 0.004622
+    }
+   ]
+  },
+  {
+   "run": "e2e_real_3",
+   "runId": 35,
+   "meeting": 6,
+   "kind": "review",
+   "status": "done",
+   "stopReason": "finished",
+   "llmCalls": 1,
+   "toolCalls": 7,
+   "inputTokens": 399,
+   "outputTokens": 167,
+   "seconds": 1.805566,
+   "steps": [
+    {
+     "tool": "get_board",
+     "secondsSincePrev": 0.000836
+    },
+    {
+     "tool": "get_utterances",
+     "secondsSincePrev": 0.000724
+    },
+    {
+     "tool": "get_assistant_record",
+     "secondsSincePrev": 0.001626
+    },
+    {
+     "tool": "get_previous_todos",
+     "secondsSincePrev": 0.001592
+    },
+    {
+     "tool": "verify_citation",
+     "secondsSincePrev": 1.791935
+    },
+    {
+     "tool": "search_past_minutes",
+     "secondsSincePrev": 0.001886
+    },
+    {
+     "tool": "save_review_list",
+     "secondsSincePrev": 0.006622
+    }
+   ]
+  }
+ ]
+}
