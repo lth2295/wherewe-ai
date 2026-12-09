@@ -100,3 +100,14 @@ assert m([6], "scan@1", "scan@1")["ok"]
 assert m([7], "scan@7", "scan@7")["ok"], "이웃 줄은 막지 않는다 (창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
 print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말)")
+
+# 근거의 고유어 수 + 단위는 숫자 + 단위로도 읽는다 (CITATION_NUMBER_WORDS.md). P4 ② 확인 목록 잡음 사례
+from wherewe.agents.tools import unsupported_tokens
+blob = "준호: 상품 예산은 견적 두 곳 중 한 곳만 왔어요. 이번 주 안에 나머지도 받을게요."
+assert unsupported_tokens("견적은 「두 곳」 중 「한 곳」만 왔고 (2곳 중 1곳)", blob)[1] == []
+assert unsupported_tokens("견적 3곳 중 1곳", blob)[1] == ["3곳"], "근거에 없는 수는 그대로 막는다"
+assert unsupported_tokens("30명까지", "민지: 서른 명까지 들어가요")[1] == []
+assert unsupported_tokens("20명까지", "민지: 서른 명까지 들어가요")[1] == ["20명"]
+assert unsupported_tokens("23명", "스물세 명이 왔어요")[1] == [] and unsupported_tokens("12개", "열두 개")[1] == []
+assert unsupported_tokens("2곳", "두세 곳 알아볼게요")[1] == ["2곳"], "어림수는 읽지 않는다"
+assert unsupported_tokens("3번", "주세요")[1] == ["3번"], "낱말 속 글자는 수가 아니다"

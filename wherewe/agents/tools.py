@@ -38,12 +38,34 @@ def _with_date_forms(blob):
     return blob + (" " + " ".join(extra) if extra else "")
 
 
+_NATIVE_ONES = {"한": 1, "하나": 1, "두": 2, "둘": 2, "세": 3, "셋": 3, "네": 4, "넷": 4, "다섯": 5,
+                "여섯": 6, "일곱": 7, "여덟": 8, "아홉": 9}
+_NATIVE_TENS = {"열": 10, "스무": 20, "스물": 20, "서른": 30, "마흔": 40, "쉰": 50}
+_ONES_ALT = "|".join(sorted(_NATIVE_ONES, key=len, reverse=True))
+_TENS_ALT = "|".join(sorted(_NATIVE_TENS, key=len, reverse=True))
+# 고유어 수 + (띄어쓰기 0~1칸) + 단위 글자 하나. 앞이 한글이면 낱말 속이라 뺀다 ("주세 요" 같은)
+_NATIVE_NUM = re.compile(rf"(?<![가-힣])(?:({_TENS_ALT})({_ONES_ALT})?|({_ONES_ALT}))( ?)([가-힣])")
+_ROUGH_NEXT = set("한두세네너")   # "한두 명", "두세 곳", "서너 개" 같은 어림수: 바로 뒤가 또 수 글자면 읽지 않는다
+
+
+def _with_number_forms(blob):
+    """근거 글의 '두 곳'·'서른 명'·'열두 개'를 '2곳'·'30명'·'12개'로도 읽게 덧붙인다 (CITATION_NUMBER_WORDS.md)."""
+    extra = []
+    for m in _NATIVE_NUM.finditer(blob):
+        tens, ones_after, ones, gap, unit = m.groups()
+        if not gap and unit in _ROUGH_NEXT:
+            continue
+        n = (_NATIVE_TENS[tens] + (_NATIVE_ONES[ones_after] if ones_after else 0)) if tens else _NATIVE_ONES[ones]
+        extra.append(f"{n}{unit}")
+    return blob + (" " + " ".join(extra) if extra else "")
+
+
 def unsupported_tokens(claim, blob):
     """문장 속 숫자·「」 말 중 근거 글(blob)에 없는 것. 팀 요약의 해석 메모 "(1개월 안으로 읽힘)"은 뺀다.
     숫자 뒤가 단위(11월, 30명)면 단위까지 글자 그대로 있어야 하고, 조사(11까지, 02로)면 숫자만 다른 숫자에 붙지 않은 채 있으면 된다.
-    근거의 2026-11-27 은 '11월 27일'로도 읽는다."""
+    근거의 2026-11-27 은 '11월 27일'로도, '두 곳'은 '2곳'으로도 읽는다."""
     claim = re.sub(r"\([^)]*읽힘\)", "", claim)
-    blob = _with_date_forms(blob)
+    blob = _with_number_forms(_with_date_forms(blob))
     tokens = [t.strip("「」") for t in re.findall(r"[0-9]+[가-힣%]?|「[^」]+」", claim)]
 
     def ok(t):
