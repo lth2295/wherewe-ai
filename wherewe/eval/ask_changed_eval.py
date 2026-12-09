@@ -5,7 +5,7 @@
   python -m wherewe.eval.ask_changed_eval --build
   # 2) 실행. 모델 답은 원문으로 캐시에 남긴다 (다시 돌리면 캐시만 써서 0원)
   python -m wherewe.eval.ask_changed_eval --run --versions v1,v2 --samples 0,1,2,3,4 --set e2e
-  python -m wherewe.eval.ask_changed_eval --run --versions v1,v2 --samples 0,1,2 --set eval
+  python -m wherewe.eval.ask_changed_eval --run --versions v1,v2 --samples 0,1 --set eval   # 1단계가 K1 을 넘었을 때만
   # 3) 표
   python -m wherewe.eval.ask_changed_eval --report
 
@@ -103,6 +103,8 @@ def run(versions, samples, sets, cache_only):
     spent = [0, 0, 0]
     for st in sets:
         cases = json.loads((INP / f"{st}.json").read_text(encoding="utf-8"))
+        if st == "eval":                                    # 2단계는 바꾼 줄이 영향을 줄 질문만 (기준 문서 3절)
+            cases = [q for q in cases if q["type"] in ("past_minutes", "both", "none")]
         for v in versions:
             for s in samples:
                 c = Cached(llm, CACHE, s)
@@ -142,7 +144,7 @@ def run(versions, samples, sets, cache_only):
 def report():
     from wherewe.agents.answer3 import check_answer
     res = json.loads(RES.read_text(encoding="utf-8"))
-    evalq = {q["id"]: q for q in json.loads((INP / "eval.json").read_text(encoding="utf-8"))}
+    evalq = {q["id"]: q for q in json.loads((INP / "eval.json").read_text(encoding="utf-8")) if q["type"] in ("past_minutes", "both", "none")}
     cases = {**evalq, **{q["id"]: q for q in json.loads((INP / "e2e.json").read_text(encoding="utf-8"))}}
     for key in sorted(res):
         st, v, s = key.split("|")
