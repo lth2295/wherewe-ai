@@ -201,6 +201,8 @@ class Toolbox:
                 return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{due_word(said)}'). 기한이 비었다고 알릴 수 없어요"}
             if "owner" in missing and (SELF_WORDS.search(said) or any(n and n in said for n in self.names)):
                 return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
+            if self.echo_todo(item_id):
+                return {"ok": False, "error": "결정을 되풀이한 할 일이에요(팀 보드가 결정을 할 일로 한 번 더 적음). 빈 담당·기한을 알리지 않아요"}
         if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):
             return {"ok": False, "error": "같은 항목에 같은 알림을 이미 냈어요"}
         dup = self._same_as_earlier(kind, evidence_seqs, past_ref)
@@ -210,6 +212,16 @@ class Toolbox:
                "pastRef": past_ref, "missing": missing, "atSeq": self.now_seq}
         self.alerts.append(rec)
         return {"ok": True, "alertIndex": len(self.alerts) - 1}
+
+    def echo_todo(self, item_id):
+        """알림 대상이 팀 보드 할 일 후보(todo@첫 근거 줄, agent1.candidates 의 이름)이고 그 할 일이 결정을 되풀이한 것인가.
+        새 발언 읽기(scan@)·결정 후보(dp@)는 보드 할 일이 없어 대상이 아니다 (wherewe/docs/REVIEW_DECISION_NOISE.md)."""
+        m = re.fullmatch(r"todo@(\d+)", item_id or "")
+        if not m:
+            return False
+        k = int(m.group(1))
+        return any(t.get("evidenceSeqs") and min(t["evidenceSeqs"]) == k and repeats_decision(t, a)
+                   for a in self.board.get("agendas", []) for t in a.get("todos", []))
 
     def _same_as_earlier(self, kind, evidence_seqs, past_ref):
         """이미 낸 알림과 같은 일인지 (12-09 겹침 줄이기). 보드 후보와 새 발언 읽기는 항목 이름이 달라 위 검사로는 못 막는다.
@@ -273,6 +285,33 @@ AGENT1_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_
                 "emit_alert", "schedule_recheck"]
 AGENT2_TOOLS = ["get_board", "get_utterances", "search_past_minutes", "get_open_items", "get_recent_alerts",
                 "verify_citation", "save_review_list"]
+
+
+DUP_OVERLAP = 0.5                                    # 화면 frontend/src/data/server.ts 의 DUP_OVERLAP 과 같은 값
+_ENDING = re.compile(r"\s*(하기로|기로|해야)?\s*(했어요|해요)\.?$")
+_MARKS = re.compile(r"[\s「」『』\"'.,!?·:()\[\]]")
+
+
+def _bigrams(s):
+    t = _MARKS.sub("", _ENDING.sub("", (s or "").strip()))
+    return {t[i:i + 2] for i in range(len(t) - 1)}
+
+
+def repeats_decision(todo, agenda):
+    """팀 보드 할 일이 같은 안건의 정해진 결정을 되풀이한 것인가. 화면 회의록 초안의 repeatsDecision(#34)을 그대로 옮겼다.
+    근거 줄이 결정 하나의 근거 줄 안에 모두 들어가고, 끝말을 뗀 할 일 글의 두 글자 조각 중 결정 글에도 있는 비율이 0.5 이상.
+    근거 줄만 보는 decision_echo 는 "결정 값 + 새 행동"(개발용 A6 "푸시를 주 2회 보내고 반응 확인하기")까지 지워서, 글 겹침을 더했다.
+    기준은 E2E 보드와 데모 대본에서 정했다: 되풀이 0.44~1.00, 진짜 할 일 0.00~0.38 (wherewe/docs/REVIEW_DECISION_NOISE.md)."""
+    ev = set(todo.get("evidenceSeqs") or [])
+    tb = _bigrams(todo.get("task"))
+    if not ev or not tb:
+        return False
+    for d in agenda.get("decisionPoints") or []:
+        if d.get("status") != "DECIDED" or not d.get("decisionText") or not ev <= set(d.get("evidenceSeqs") or []):
+            continue
+        if len(tb & _bigrams(d["decisionText"])) / len(tb) >= DUP_OVERLAP:
+            return True
+    return False
 
 
 def decision_echo(todo, agenda):

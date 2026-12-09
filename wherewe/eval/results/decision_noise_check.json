@@ -1,0 +1,1537 @@
+{
+ "note": "모델 호출 0번. 기준 wherewe/docs/REVIEW_DECISION_NOISE.md",
+ "A~B": {
+  "total": {
+   "before": {
+    "hit": 14,
+    "expected": 14,
+    "extra": 14,
+    "silent": 8,
+    "alerts": 38
+   },
+   "after": {
+    "hit": 14,
+    "expected": 14,
+    "extra": 13,
+    "silent": 8,
+    "alerts": 37
+   },
+   "gone": 1,
+   "released": 0
+  },
+  "meetings": [
+   {
+    "file": "A1.json",
+    "meeting": "A1",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "T04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "T04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@49",
+      "text": "모바일 앱을 먼저 만드는 일의 담당자와 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       49
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "A2.json",
+    "meeting": "A2",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 3,
+     "hitItems": [
+      "T06",
+      "T08"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 3,
+     "hitItems": [
+      "T06",
+      "T08"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "A3.json",
+    "meeting": "A3",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "C01",
+      "T12"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "C01",
+      "T12"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "A4.json",
+    "meeting": "A4",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "T14",
+      "T17"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "T14",
+      "T17"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "A5.json",
+    "meeting": "A5",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "A6.json",
+    "meeting": "A6",
+    "before": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "C02",
+      "T26",
+      "T27"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "C02",
+      "T26",
+      "T27"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "B1.json",
+    "meeting": "B1",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TB03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TB03"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "B2.json",
+    "meeting": "B2",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "B3.json",
+    "meeting": "B3",
+    "before": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "C03",
+      "TB06",
+      "TB08"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "C03",
+      "TB06",
+      "TB08"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "B4.json",
+    "meeting": "B4",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   }
+  ]
+ },
+ "C~E s0": {
+  "total": {
+   "before": {
+    "hit": 17,
+    "expected": 28,
+    "extra": 26,
+    "silent": 4,
+    "alerts": 48
+   },
+   "after": {
+    "hit": 17,
+    "expected": 28,
+    "extra": 20,
+    "silent": 4,
+    "alerts": 42
+   },
+   "gone": 6,
+   "released": 0
+  },
+  "meetings": [
+   {
+    "file": "C1.s0.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C2.s0.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 4,
+     "silent": 1,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 4,
+     "silent": 1,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C3.s0.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 4,
+     "expected": 4,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC11",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 4,
+     "expected": 4,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC11",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C4.s0.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D1.s0.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@16",
+      "text": "온보딩 자료를 사내 위키 한 곳에 모으는 일이 나왔는데, 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       16
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "D2.s0.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@10",
+      "text": "버디를 다른 팀 선배로 바꾸는 작업의 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       10
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "D3.s0.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D4.s0.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@11",
+      "text": "온보딩 기간을 5주로 줄이고 일정표를 수정하는 작업에 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       11,
+       13
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E1.s0.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@6",
+      "text": "겨울 메뉴 판매 담당자가 아직 없어 보여요.",
+      "evidenceSeqs": [
+       6
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E2.s0.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@10",
+      "text": "뱅쇼를 알코올 없는 버전으로만 판매하는 건 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       10
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E3.s0.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@21",
+      "text": "디저트에 크로플을 새로 넣는 건 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       21
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E4.s0.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   }
+  ]
+ },
+ "C~E s1": {
+  "total": {
+   "before": {
+    "hit": 16,
+    "expected": 28,
+    "extra": 20,
+    "silent": 4,
+    "alerts": 41
+   },
+   "after": {
+    "hit": 16,
+    "expected": 28,
+    "extra": 18,
+    "silent": 4,
+    "alerts": 39
+   },
+   "gone": 4,
+   "released": 0
+  },
+  "meetings": [
+   {
+    "file": "C1.s1.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C2.s1.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C3.s1.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 2,
+     "expected": 4,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 4,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C4.s1.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D1.s1.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D2.s1.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@10",
+      "text": "버디를 다른 팀 선배로 바꾸는 작업의 담당자와 기한을 정해야 해요.",
+      "evidenceSeqs": [
+       10
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "D3.s1.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D4.s1.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@11",
+      "text": "온보딩 기간을 5주로 줄이는 일정표 수정의 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       11,
+       13
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E1.s1.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE02",
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE02",
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@6",
+      "text": "겨울 메뉴 판매 담당자가 아직 언급되지 않았어요.",
+      "evidenceSeqs": [
+       6
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E2.s1.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 5,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 5,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "E3.s1.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@21",
+      "text": "디저트에 크로플을 새로 넣는 작업은 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       21
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E4.s1.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   }
+  ]
+ },
+ "C~E s2": {
+  "total": {
+   "before": {
+    "hit": 16,
+    "expected": 28,
+    "extra": 23,
+    "silent": 5,
+    "alerts": 45
+   },
+   "after": {
+    "hit": 16,
+    "expected": 28,
+    "extra": 19,
+    "silent": 5,
+    "alerts": 41
+   },
+   "gone": 5,
+   "released": 0
+  },
+  "meetings": [
+   {
+    "file": "C1.s2.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C2.s2.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 1,
+     "silent": 2,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 1,
+     "silent": 2,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C3.s2.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "C4.s2.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D1.s2.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D2.s2.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@10",
+      "text": "버디를 다른 팀 선배로 바꾸는 작업, 담당과 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       10
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "D3.s2.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 1,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 1,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "D4.s2.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@6",
+      "text": "팀 코드 리뷰 참여 방식 변경의 담당이 비어 있어요.",
+      "evidenceSeqs": [
+       6
+      ],
+      "afterDedup": true
+     },
+     {
+      "itemId": "todo@11",
+      "text": "온보딩 기간을 5주로 반영하도록 일정표를 수정하는 작업의 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       11,
+       13
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E1.s2.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@6",
+      "text": "겨울 메뉴 판매의 담당자가 정해지지 않았어요.",
+      "evidenceSeqs": [
+       6
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E2.s2.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   },
+   {
+    "file": "E3.s2.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "itemId": "todo@21",
+      "text": "디저트에 크로플을 새로 넣는 일은 담당자와 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       21
+      ],
+      "afterDedup": true
+     }
+    ],
+    "released": []
+   },
+   {
+    "file": "E4.s2.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": [],
+    "released": []
+   }
+  ]
+ },
+ "e2e": [
+  {
+   "run": "3차",
+   "meeting": 5,
+   "itemId": "scan@18",
+   "text": "심사위원 섭외의 담당자가 발언과 보드에 없습니다.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 5,
+   "itemId": "scan@19",
+   "text": "올려 두는 일의 담당과 기한이 발언에 없고 보드에도 없어요.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "todo@7",
+   "text": "장소를 2층 라운지로 바꾸는 기한이 비어 있어요.",
+   "blocked": true
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "dp@21",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@5",
+   "text": "3층 대회의실 사용 가능 여부가 지난 회의록의 장소 결정과 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@7",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 발언에 없어요.",
+   "blocked": false
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@13",
+   "text": "일단 올려 두고 정하자는 할 일이 있는데 담당과 기한이 발언에 없어요.",
+   "blocked": false
+  },
+  {
+   "run": "4차",
+   "meeting": 7,
+   "itemId": "todo@18",
+   "text": "심사위원 섭외 담당이 아직 비어 있어요.",
+   "blocked": false
+  },
+  {
+   "run": "4차",
+   "meeting": 7,
+   "itemId": "scan@15",
+   "text": "상품 예산을 알아보는 할 일의 기한이 없어요.",
+   "blocked": false
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "todo@7",
+   "text": "2층 라운지로 장소를 바꾸는 일의 기한이 비어 있어요.",
+   "blocked": true
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "dp@21",
+   "text": "장소가 지난 회의록과 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "scan@4",
+   "text": "심사위원 섭외 기한이 금요일까지에서 다음 주 월요일까지로 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 정해지지 않았어요.",
+   "blocked": false
+  },
+  {
+   "run": "5차",
+   "meeting": 9,
+   "itemId": "todo@18",
+   "text": "심사위원 섭외는 담당이 아직 비어 있어요.",
+   "blocked": false
+  },
+  {
+   "run": "5차",
+   "meeting": 9,
+   "itemId": "scan@15",
+   "text": "상품 예산을 알아보는 일에 기한이 없습니다.",
+   "blocked": false
+  },
+  {
+   "run": "5차",
+   "meeting": 10,
+   "itemId": "dp@21",
+   "text": "지난 회의록에는 장소가 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾸자는 내용이라 달라 보여요.",
+   "blocked": false
+  },
+  {
+   "run": "5차",
+   "meeting": 10,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 정해지지 않았어요.",
+   "blocked": false
+  }
+ ]
+}
