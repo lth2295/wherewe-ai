@@ -16,6 +16,7 @@
 이미 알린 알림은 DB 에 남아 있지만 '안 함'으로 끝낸 후보는 다시 판단될 수 있다.
 """
 import logging
+from datetime import datetime, timezone
 import threading
 from dataclasses import dataclass, field
 
@@ -176,6 +177,7 @@ class LiveAssistant:
     def _run(self, conn, meeting_id, s, action, version, end=False):
         calls0, trace0 = s.counter.calls, len(s.tb.trace)
         in0, out0 = s.counter.input_tokens, s.counter.output_tokens
+        started = datetime.now(timezone.utc)                 # 기록은 판단 뒤에 남기므로 시작 시각을 따로 잡는다
         error = None
         try:
             action()
@@ -191,7 +193,7 @@ class LiveAssistant:
         if not (new_alerts or new_rechecks or new_log or llm_calls or error or end):
             return None
         kind = "assistant_agent" if self.mode == "agent" else "assistant_fixed"
-        run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset")
+        run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset", started_at=started)
         trace = s.tb.trace[trace0:]
         for i, (tool, args, res) in enumerate(trace, 1):
             store.log_tool_call(conn, run_id, i, tool, _jsonable(args), _jsonable(res))
