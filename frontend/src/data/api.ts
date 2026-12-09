@@ -71,7 +71,7 @@ export interface BoardAgenda {
 export interface Board { basedOnSeq?: number; currentAgendaId: number | string | null; agendas: BoardAgenda[] }
 export interface BoardResponse { version: number; board: Board; updatedAt: string }
 
-export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string }
+export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string; pastRef?: string | null; notHelpful?: number }
 export interface ReviewItem { id: number; kind: string; target: string; why: string; evidenceSeqs: number[]; checked: boolean; resolution: string | null }
 export interface PreviousTodos { meetingId: number | null; title: string | null; source: 'minutes' | 'board' | null; todos: string[] }
 export interface ServerBox { text: string; cites?: number[]; mark?: string }
@@ -144,6 +144,8 @@ export const api = {
     call<{ added: number }>('POST', `/wherewe/meetings/${id}/utterances`, { lines }),
   board: (id: number) => call<BoardResponse>('GET', `/wherewe/meetings/${id}/board`),
   alerts: (id: number) => call<{ alerts: ServerAlert[] }>('GET', `/wherewe/meetings/${id}/alerts`),
+  notHelpful: (id: number, alertId: number, role: 'host' | 'guest', viewer: string) =>
+    call<{ alertId: number; notHelpful: number }>('POST', `/wherewe/meetings/${id}/alerts/${alertId}/not-helpful`, { role, viewer }),
   reviewItems: (id: number) => call<{ items: ReviewItem[] }>('GET', `/wherewe/meetings/${id}/review-items`),
   ask: (question: string, meetingId: number) =>
     call<{ answerId: number; runId: number; status: string }>('POST', '/wherewe/ask', { question, meetingId }, 120000),

@@ -39,7 +39,7 @@ cd frontend && npm run dev
 | 회의 시작 | `POST /wherewe/meetings` (회의 만들기, 진행자·안건·`carryOver` 포함) → 팀 서버에 시작 알림·안건 목록 |
 | 발언 한 줄 (입력·음성·대본) | `POST .../utterances` (발언 저장) + 팀 서버 줄 묶음 (한 줄 = 묶음 하나, 실제 회의는 시작부터 잰 시각을 같이 보냄) |
 | 결정·할 일·요약·지금 안건 | 안건 보드 `GET .../board` 를 2.5초마다 읽어 바꾼다 |
-| 먼저 알려드려요 | ① 알림 `GET .../alerts` |
+| 먼저 알려드려요 | ① 알림 `GET .../alerts`. 카드마다 근거 발언(`evidenceSeqs`)을 펼쳐 보고, 지난 결정과 달라 보이면 지난 회의록 줄(`pastRef`)을 보인다. "챙길 것"(담당·기한 없음)은 진행자 탭에만 보인다. [도움 안 됨]은 `POST .../alerts/{alertId}/not-helpful` 로 누른 사실만 남기고, AI가 한 일 보기에 "도움 안 됨이 눌린 알림 k개 / 알림 n개"로 보인다 |
 | 회의 마무리 | 팀 서버에 종료 알림 → 팀 대기열이 빌 때까지 기다린 뒤 초안을 만든다 (최대 90초) |
 | 회의록 작성 위 "확인이 필요해요" | ② 확인 목록 `GET .../review-items`. 정리 중에 읽고, 회의록 작성을 열 때와 ② 가 도는 동안(`GET .../runs`) 4초마다 다시 읽는다 (최대 3분). 종류별 버튼으로 확인하면 `PUT .../review-items/{itemId}` (`checked`, `resolution`) |
 | AI가 한 일 보기 (회의록 작성·열람의 버튼, `/meetings/:id/ai-log`) | 회의별 실행 목록 `GET .../runs` → 마지막 ② 실행의 도구 호출 `GET /wherewe/runs/{id}`, ① 판단 기록 `GET .../assistant-decisions`. 열 때와 "다시 읽기"를 누를 때만 읽는다 |

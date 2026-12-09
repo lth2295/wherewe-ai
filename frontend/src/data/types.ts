@@ -49,6 +49,9 @@ export interface Notice {
   at: string
   text: string
   seq: number
+  evidence?: number[] // 근거 발언 줄 (없으면 seq 한 줄)
+  pastRef?: string // 지난 결정과 달라 보일 때 근거가 된 지난 회의록 줄
+  alertId?: number // 서버 ① 알림 번호 ([도움 안 됨]을 서버에 남길 때)
 }
 
 export interface Live {
@@ -190,4 +193,5 @@ export interface DB {
   meetings: Meeting[]
   template: Template | null
   chats: Record<string, QA[]> // 회의별 내 질문 (나에게만 보임)
+  notHelpful?: Record<string, string[]> // 회의별로 내가 [도움 안 됨]을 누른 알림 id
 }

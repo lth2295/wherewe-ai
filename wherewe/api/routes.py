@@ -437,6 +437,24 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
                 return not_found("알 수 없는 회의")
             return {"alerts": store.list_alerts(conn, mid), "rechecks": store.list_rechecks(conn, mid)}
 
+    @router.post("/wherewe/meetings/{meeting_id}/alerts/{alert_id}/not-helpful", tags=["① 회의 중 도우미"])
+    @guarded
+    def alert_not_helpful(meeting_id: str, alert_id: str, body: Any = Body(...)):
+        """① 알림 카드의 [도움 안 됨]. 누른 사실만 남긴다 (이유·글은 받지 않음). 본문 {role: host|guest, viewer}.
+        viewer 는 브라우저마다 화면이 만든 임의 문자열이라, 같은 사람이 여러 번 눌러도 한 번으로 센다."""
+        mid, aid = path_id(meeting_id, "meetingId"), path_id(alert_id, "alertId")
+        body = need_dict(body)
+        role = body.get("role")
+        if role not in ("host", "guest"):
+            raise InvalidInput("role 은 host 나 guest 여야 함")
+        viewer = text_field(body, "viewer", 64)
+        with pool.connection() as conn:
+            n = store.add_alert_feedback(conn, mid, aid, role, viewer)
+        if n is None:
+            return not_found("이 회의의 알림이 아님")
+        log.info("도움 안 됨 meeting=%s alert=%s role=%s", mid, aid, role)
+        return {"alertId": aid, "notHelpful": n}
+
     @router.get("/wherewe/meetings/{meeting_id}/assistant-decisions", tags=["① 회의 중 도우미"])
     @guarded
     def get_assistant_decisions(meeting_id: str):

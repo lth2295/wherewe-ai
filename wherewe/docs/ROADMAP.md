@@ -114,8 +114,8 @@
 |---|---|---|
 | S1 | 끝남 (12-08) | `feat/agent-log` · #26 |
 | S2 | 끝남 (12-08) | `feat/review-list` · #27 |
-| S3 | 끝남 (12-09) | `feat/ask-states` |
-| S4 | 대기 | |
+| S3 | 끝남 (12-09) | `feat/ask-states` · #28 |
+| S4 | 끝남 (12-09) | `feat/live-cards` |
 | S5 | 대기 | |
 | S6 | 대기 | |
 | ② 2차 | 끝남 (12-09) | `feat/review-accuracy-2` |

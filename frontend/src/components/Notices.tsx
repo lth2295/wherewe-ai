@@ -1,17 +1,64 @@
-// ① 먼저 알려드려요. 가장 최근 알림은 흰 카드로, 나머지는 아래 목록으로 보여 준다.
+// ① 먼저 알려드려요 (A5-1·B4-1). 가장 최근 알림과 "챙길 것"·"지난 결정과 달라 보여요"는 카드로, 나머지는 아래 목록으로 보여 준다.
+// "챙길 것"(담당·기한 없음)은 진행자에게만 보인다. 카드마다 근거 발언을 펼쳐 볼 수 있고, [도움 안 됨]은 누른 사실만 남긴다.
 import { useState } from 'react'
-import type { Notice } from '../data/types'
-import { IconInbox } from './ui'
+import type { Meeting, Notice } from '../data/types'
+import { markNotHelpful, useDB, useRole } from '../data/store'
+import { linesOf } from '../data/format'
+import { EvidenceLines, IconInbox } from './ui'
 
-const KIND: Record<Notice['kind'], string> = { term: '용어', past: '지난 회의', missing: '빈 칸', conflict: '달라 보여요', check: '확인' }
+const KIND: Record<Notice['kind'], string> = { term: '용어', past: '지난 회의', missing: '챙길 것', conflict: '지난 결정과 달라 보여요', check: '확인' }
 
-export function Notices({ notices, onAsk, asking }: {
+// 진행자에게만 보이는 알림 (참석자 탭에는 나오지 않는다)
+const hostOnly = (n: Notice) => n.kind === 'missing'
+
+function NoticeCard({ m, n, top, onAsk, asking }: {
+  m: Meeting; n: Notice; top: boolean; onAsk?: (n: Notice) => void; asking?: string | null
+}) {
+  const { notHelpful } = useDB()
+  const [open, setOpen] = useState(false)
+  const off = (notHelpful?.[m.id] ?? []).includes(n.id)
+  const seqs = n.evidence?.length ? n.evidence : [n.seq]
+  const lines = linesOf(m, seqs)
+  const flagged = n.kind === 'missing' || n.kind === 'conflict'
+  return (
+    <div className="notice-top" style={flagged && !top ? { padding: '12px 14px' } : undefined}>
+      <p className="tiny" style={{ fontWeight: 700, color: flagged ? 'var(--accent-ink)' : 'var(--sub)' }}>
+        {n.at} · {KIND[n.kind]}{hostOnly(n) ? ' · 진행자에게만 보여요' : ''}
+      </p>
+      <p style={{ fontSize: top ? 15 : 14, lineHeight: 1.6 }}>{n.text}</p>
+      {n.pastRef && <p className="tiny muted">근거 · 지난 회의록 「{n.pastRef}」</p>}
+      {open && lines.length > 0 && (
+        <div style={{ padding: '10px 12px', background: 'var(--bg-soft)', borderRadius: 8 }}>
+          <EvidenceLines lines={lines} main={n.seq} size="tiny" />
+        </div>
+      )}
+      <div className="row wrap" style={{ gap: 6 }}>
+        {lines.length > 0 && (
+          <button className="btn sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+            {open ? '근거 접기' : `근거 발언 ${lines.length}줄`}
+          </button>
+        )}
+        {onAsk && (asking === n.id
+          ? <button className="btn sm hot" aria-pressed="true" onClick={() => onAsk(n)}>더 물어보는 중</button>
+          : <button className="btn sm primary" onClick={() => onAsk(n)}>더 물어보기</button>)}
+        {off
+          ? <button className="btn sm" disabled aria-pressed="true">도움 안 됨으로 남겼어요</button>
+          : <button className="btn sm" onClick={() => markNotHelpful(m.id, n)}>도움 안 됨</button>}
+      </div>
+    </div>
+  )
+}
+
+export function Notices({ m, notices, onAsk, asking }: {
+  m: Meeting
   notices: Notice[]
   onAsk?: (n: Notice) => void // 참석자만: 더 물어보기
   asking?: string | null // 지금 인용 중인 알림
 }) {
+  const role = useRole()
   const [on, setOn] = useState(true)
-  const [top, ...rest] = notices
+  const shown = role === 'host' ? notices : notices.filter((n) => !hostOnly(n))
+  const [top, ...rest] = shown
   return (
     <div className="side panel soft col" style={{ gap: 10 }}>
       <div className="row center between">
@@ -31,25 +78,15 @@ export function Notices({ notices, onAsk, asking }: {
         </div>
       ) : (
         <>
-          <div className="notice-top">
-            <p className="tiny" style={{ fontWeight: 700, color: 'var(--sub)' }}>{top.at} · {KIND[top.kind]}</p>
-            <p style={{ fontSize: 15, lineHeight: 1.6 }}>{top.text}</p>
-            {onAsk && (
-              <div className="row" style={{ gap: 6 }}>
-                {asking === top.id ? (
-                  <button className="btn sm hot" aria-pressed="true" onClick={() => onAsk(top)}>더 물어보는 중</button>
-                ) : (
-                  <button className="btn sm primary" onClick={() => onAsk(top)}>더 물어보기</button>
-                )}
+          <NoticeCard m={m} n={top} top onAsk={onAsk} asking={asking} />
+          {rest.map((n) => (n.kind === 'missing' || n.kind === 'conflict'
+            ? <NoticeCard key={n.id} m={m} n={n} top={false} onAsk={onAsk} asking={asking} />
+            : (
+              <div key={n.id} className="notice-row">
+                <p className="tiny muted">{n.at} · {KIND[n.kind]}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.6 }}>{n.text}</p>
               </div>
-            )}
-          </div>
-          {rest.map((n) => (
-            <div key={n.id} className="notice-row">
-              <p className="tiny muted">{n.at} · {KIND[n.kind]}</p>
-              <p style={{ fontSize: 14, lineHeight: 1.6 }}>{n.text}</p>
-            </div>
-          ))}
+            )))}
         </>
       )}
     </div>

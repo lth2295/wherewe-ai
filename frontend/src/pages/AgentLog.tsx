@@ -3,17 +3,17 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { Meeting } from '../data/types'
-import { api, type AssistantDecision, type RunDetail, type RunSummary } from '../data/api'
+import { api, type AssistantDecision, type RunDetail, type RunSummary, type ServerAlert } from '../data/api'
 import { atOf, minutesOf } from '../data/format'
 import { CAP, TRIGGER, decisionCounts, seconds, stepText, stopText } from '../data/agentlog'
 
-interface Loaded { runs: RunSummary[]; review: RunDetail | null; decisions: AssistantDecision[] }
+interface Loaded { runs: RunSummary[]; review: RunDetail | null; decisions: AssistantDecision[]; alerts: ServerAlert[] }
 
 async function fetchLog(sid: number): Promise<Loaded> {
-  const [{ runs }, { decisions }] = await Promise.all([api.runs(sid), api.decisions(sid)])
+  const [{ runs }, { decisions }, { alerts }] = await Promise.all([api.runs(sid), api.decisions(sid), api.alerts(sid)])
   const last = [...runs].reverse().find((r) => r.kind === 'review')
   const review = last ? await api.run(last.id) : null
-  return { runs, review, decisions }
+  return { runs, review, decisions, alerts }
 }
 
 const PILL: Record<AssistantDecision['decision'], string> = { 알림: 'pill hot', 보류: 'pill dark', '안 함': 'pill grey' }
@@ -68,7 +68,7 @@ export function AgentLog({ m }: { m: Meeting }) {
       ) : (
         <>
           <Review review={data.review} summary={data.runs.filter((r) => r.kind === 'review').at(-1) ?? null} />
-          <Assistant runs={data.runs.filter((r) => r.kind.startsWith('assistant'))} decisions={data.decisions} at={at} />
+          <Assistant runs={data.runs.filter((r) => r.kind.startsWith('assistant'))} decisions={data.decisions} alerts={data.alerts} at={at} />
         </>
       )}
     </div>
@@ -107,8 +107,9 @@ function Review({ review, summary }: { review: RunDetail | null; summary: RunSum
   )
 }
 
-function Assistant({ runs, decisions, at }: { runs: RunSummary[]; decisions: AssistantDecision[]; at: (s: number | null) => string }) {
+function Assistant({ runs, decisions, alerts, at }: { runs: RunSummary[]; decisions: AssistantDecision[]; alerts: ServerAlert[]; at: (s: number | null) => string }) {
   const c = decisionCounts(decisions)
+  const flagged = alerts.filter((a) => (a.notHelpful ?? 0) > 0).length // [도움 안 됨]을 한 사람이라도 누른 알림
   const mode = runs.some((r) => r.kind === 'assistant_agent') ? '에이전트 방식 (도구를 스스로 골라 씀)' : '고정 순서 방식'
   const llm = runs.reduce((n, r) => n + r.llmCalls, 0)
   return (
@@ -142,8 +143,9 @@ function Assistant({ runs, decisions, at }: { runs: RunSummary[]; decisions: Ass
         <Stat k="알림" v={String(c['알림'])} />
         <Stat k="보류" v={String(c['보류'])} />
         <Stat k="안 함" v={String(c['안 함'])} />
+        <Stat k="도움 안 됨이 눌린 알림" v={alerts.length ? `${flagged}개 / 알림 ${alerts.length}개` : '-'} />
       </div>
-      <p className="small muted">"안 함"과 "보류"는 회의 화면에는 보이지 않는 판단이에요. 너무 자주 끼어드는지, 놓치는지를 이 기록으로 재요</p>
+      <p className="small muted">"안 함"과 "보류"는 회의 화면에는 보이지 않는 판단이에요. 너무 자주 끼어드는지, 놓치는지를 이 기록으로 재요. 회의 중 카드의 [도움 안 됨]은 누른 사실만 남아요</p>
     </section>
   )
 }
