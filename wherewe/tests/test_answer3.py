@@ -78,4 +78,17 @@ r = check_answer(json.dumps({"meeting": {"text": "지난 회의와 달라 보여
 assert r["meeting"] is None and "근거 번호가 없음" in r["notes"][0], "회의 근거가 하나도 없으면 버린다"
 r = check_answer(json.dumps({"meeting": {"text": "30명이에요 [회1]", "cites": []}}), lines, hits, inline_cites=False)
 assert r["meeting"] is None, "고치기 전 검사(비교용)"
+# R6: 회의 칸 "지난 회의의 20명과 달라 보여요 [회1][지1]" 의 '20명' 은 [지1] 에 있다 → 통과, cites 는 회의 번호만 (E2E 6차 실행 69)
+cross = {"meeting": {"text": "30명으로 바꾸자고 했어요. 지난 회의의 20명과 달라 보여요 [회1][지1]", "cites": [1, 1]}}
+r = check_answer(json.dumps(cross), lines, hits)
+assert r["meeting"] and r["meeting"]["cites"] == [1] and not r["notes"], r
+assert check_answer(json.dumps(cross), lines, hits, inline_cites=False)["meeting"] is None, "고치기 전 검사(비교용)에서는 R6 도 끈다"
+r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의는 20명 [회1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None, "[지1] 을 적지 않았으면 지난 회의록 글은 근거가 아니다"
+r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의와 달리 40명 [회1][지1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None and "40명" in r["notes"][0], "양쪽 글 어디에도 없는 말은 여전히 버린다"
+r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의는 20명 [회1][지9]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None, "범위 밖 다른 칸 번호는 근거로 보지 않는다"
+r = check_answer(json.dumps({"past": {"text": "지난 회의록에는 20명, 이번 회의에서 30명 제안 [지1][회1]", "cites": [1]}}), lines, hits)
+assert r["past"] and r["past"]["cites"] == [1], "지난 회의록 칸의 [회N] 도 같다"
 print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기)")
