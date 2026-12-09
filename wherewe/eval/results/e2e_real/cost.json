@@ -1,0 +1,82 @@
+{
+ "model": "gpt-6-luna",
+ "price_per_1M": {
+  "input": 0.1,
+  "output": 0.5
+ },
+ "team_server": {
+  "by_task": {
+   "agenda_classification": {
+    "calls": 5,
+    "input": 3181,
+    "output": 686
+   },
+   "agenda_status": {
+    "calls": 6,
+    "input": 7912,
+    "output": 1560
+   },
+   "agenda_summary": {
+    "calls": 6,
+    "input": 9547,
+    "output": 4772
+   },
+   "agenda_opinions": {
+    "calls": 6,
+    "input": 6082,
+    "output": 3925
+   },
+   "agenda_todos": {
+    "calls": 6,
+    "input": 7312,
+    "output": 2497
+   },
+   "live_summary": {
+    "calls": 3,
+    "input": 5349,
+    "output": 4480
+   }
+  },
+  "total": {
+   "calls": 32,
+   "input": 39383,
+   "output": 17920,
+   "usd": 0.0129
+  },
+  "source": "/metrics gen_ai.client.token.usage (서버 새로 띄운 뒤 0에서 시작)"
+ },
+ "wherewe": {
+  "by_kind": {
+   "answer": {
+    "runs": 4,
+    "calls": 4,
+    "input": 4502,
+    "output": 835
+   },
+   "assistant_fixed": {
+    "runs": 6,
+    "calls": 6,
+    "input": 3314,
+    "output": 1052
+   },
+   "review": {
+    "runs": 2,
+    "calls": 2,
+    "input": 902,
+    "output": 424
+   }
+  },
+  "total": {
+   "calls": 12,
+   "input": 8718,
+   "output": 2311,
+   "usd": 0.00203
+  },
+  "source": "개발 DB wherewe_agent_runs (이 실행 전 회의 0개)"
+ },
+ "all": {
+  "calls": 44,
+  "usd": 0.01493
+ },
+ "openai_requests_in_server_log": 44
+}
