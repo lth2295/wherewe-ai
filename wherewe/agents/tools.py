@@ -183,15 +183,9 @@ class Toolbox:
         """이미 낸 알림과 같은 일인지 (12-09 겹침 줄이기). 보드 후보와 새 발언 읽기는 항목 이름이 달라 위 검사로는 못 막는다.
         - 같은 종류이고 근거 줄이 하나라도 겹침
         - 충돌이고 견준 지난 회의록 줄(past_ref)이 같음: 한 회의에서 지난 결정 하나와의 충돌은 한 번만
-        - 새 발언 읽기의 담당·기한 알림이 창 첫 줄에서 시작하고, 앞 창 끝 줄에 같은 종류 알림이 있음
-          (6줄 창 경계에서 "심사위원 섭외도 해야 해요" / "그건 누가 하죠?"처럼 한 일이 잘린 것)"""
+        새 발언 읽기 6줄 창 경계에서 한 일이 잘려 두 번 알리는 것("섭외도 해야 해요" / "그건 누가 하죠?")도 막아 봤지만,
+        규칙을 정할 때 안 본 회의(A2)에서 앞 창의 잡음을 남기고 다음 창의 진짜 할 일을 지워서 넣지 않았다 (wherewe/docs/ALERT_DEDUP.md)."""
         ev = set(evidence_seqs)
-        start = None
-        if str(self.scope).startswith("scan@"):
-            try:
-                start = int(str(self.scope).split("@", 1)[1])
-            except ValueError:
-                start = None
         for i, a in enumerate(self.alerts):
             if a["kind"] != kind:
                 continue
@@ -199,9 +193,6 @@ class Toolbox:
                 return f"같은 줄에 같은 종류 알림을 이미 냈어요 (알림 {i}). 같은 일이면 다시 알리지 마세요"
             if kind == "conflict" and past_ref and (a.get("pastRef") or "").strip() == past_ref.strip():
                 return f"같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 {i})"
-            if (kind == "missing_owner_or_due" and start is not None and min(ev) == start
-                    and max(a["evidenceSeqs"]) == start - 1):
-                return f"앞 발언 묶음 끝 줄의 알림(알림 {i})과 이어지는 같은 일로 보여요. 다시 알리지 마세요"
         return None
 
     def schedule_recheck(self, item_id, after_seq, reason):

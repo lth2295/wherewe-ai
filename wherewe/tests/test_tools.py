@@ -81,8 +81,6 @@ assert not r["ok"] and "같은 지난 회의록 줄" in r["error"], "같은 지�
 tb.call("search_past_minutes", query="정원", k=2)
 assert c([3], "dp@9", "정원은 30명으로 한다")["ok"], "다른 지난 결정과의 충돌은 따로 알린다"
 assert m([6], "scan@1", "scan@1")["ok"]
-r = m([7], "scan@7", "scan@7")
-assert not r["ok"] and "앞 발언 묶음" in r["error"], "창 첫 줄이 앞 창 끝 줄 알림을 잇는 것은 막는다 (\"그건 누가 하죠\")"
-assert m([8], "scan@7", "scan@7")["ok"], "창 첫 줄이 아니면 이웃 줄이어도 막지 않는다 (서로 다른 일일 수 있다)"
+assert m([7], "scan@7", "scan@7")["ok"], "이웃 줄은 막지 않는다 (창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
 print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침)")
