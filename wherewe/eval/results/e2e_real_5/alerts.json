@@ -1,64 +1,77 @@
-[
- {
-  "id": 17,
-  "meeting_id": 9,
-  "run_id": 53,
-  "evidence_seqs": "missing_owner_or_due",
-  "at_seq": "심사위원 섭외는 담당이 아직 비어 있어요.",
-  "created_at": "[18, 19, 20]",
-  "reason": "담당을 다음에 정하기로 했다고 확인했습니다.",
-  "item_id": "todo@18",
-  "past_ref": null,
-  "kind": [
-   "owner"
-  ],
-  "text": 20,
-  "missing": "2026-12-09 07:19:13.154575+00:00"
- },
- {
-  "id": 18,
-  "meeting_id": 9,
-  "run_id": 53,
-  "evidence_seqs": "missing_owner_or_due",
-  "at_seq": "상품 예산을 알아보는 일에 기한이 없습니다.",
-  "created_at": "[15, 17]",
-  "reason": "발언에 기한이 없고 보드에도 해당 할 일이 없습니다.",
-  "item_id": "scan@15",
-  "past_ref": null,
-  "kind": [
-   "due"
-  ],
-  "text": 18,
-  "missing": "2026-12-09 07:19:13.156058+00:00"
- },
- {
-  "id": 19,
-  "meeting_id": 10,
-  "run_id": 58,
-  "evidence_seqs": "conflict",
-  "at_seq": "지난 회의록에는 장소가 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾸자는 내용이라 달라 보여요.",
-  "created_at": "[7, 8]",
-  "reason": "이번 회의에서 언급한 장소가 지난 회의록의 장소와 다릅니다.",
-  "item_id": "dp@21",
-  "past_ref": "일정은 12월 19일 금요일로 정했고, 장소는 3층 대회의실로 정했어요.",
-  "kind": [],
-  "text": 8,
-  "missing": "2026-12-09 07:20:58.701436+00:00"
- },
- {
-  "id": 20,
-  "meeting_id": 10,
-  "run_id": 60,
-  "evidence_seqs": "missing_owner_or_due",
-  "at_seq": "간식 주문 담당자가 정해지지 않았어요.",
-  "created_at": "[11, 12]",
-  "reason": "행사 전날까지 도착해야 하는 간식 주문의 담당자가 발언과 보드에 없어요.",
-  "item_id": "scan@11",
-  "past_ref": null,
-  "kind": [
-   "owner"
-  ],
-  "text": 12,
-  "missing": "2026-12-09 07:22:19.030628+00:00"
- }
-]
+{
+ "9": [
+  {
+   "id": 17,
+   "runId": 53,
+   "kind": "missing_owner_or_due",
+   "text": "심사위원 섭외는 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    18,
+    19,
+    20
+   ],
+   "reason": "담당을 다음에 정하기로 했다고 확인했습니다.",
+   "itemId": "todo@18",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 20,
+   "createdAt": "2026-12-09 07:19:13.154575+00:00"
+  },
+  {
+   "id": 18,
+   "runId": 53,
+   "kind": "missing_owner_or_due",
+   "text": "상품 예산을 알아보는 일에 기한이 없습니다.",
+   "evidenceSeqs": [
+    15,
+    17
+   ],
+   "reason": "발언에 기한이 없고 보드에도 해당 할 일이 없습니다.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-09 07:19:13.156058+00:00"
+  }
+ ],
+ "10": [
+  {
+   "id": 19,
+   "runId": 58,
+   "kind": "conflict",
+   "text": "지난 회의록에는 장소가 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾸자는 내용이라 달라 보여요.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "reason": "이번 회의에서 언급한 장소가 지난 회의록의 장소와 다릅니다.",
+   "itemId": "dp@21",
+   "pastRef": "일정은 12월 19일 금요일로 정했고, 장소는 3층 대회의실로 정했어요.",
+   "missing": [],
+   "atSeq": 8,
+   "createdAt": "2026-12-09 07:20:58.701436+00:00"
+  },
+  {
+   "id": 20,
+   "runId": 60,
+   "kind": "missing_owner_or_due",
+   "text": "간식 주문 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "reason": "행사 전날까지 도착해야 하는 간식 주문의 담당자가 발언과 보드에 없어요.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 12,
+   "createdAt": "2026-12-09 07:22:19.030628+00:00"
+  }
+ ]
+}
