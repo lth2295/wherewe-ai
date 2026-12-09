@@ -1,0 +1,69 @@
+{
+ "boards": {
+  "sentences": 268,
+  "unsupported": {
+   "before": 1,
+   "after": 0
+  },
+  "changed": [
+   {
+    "meeting": "B2",
+    "kind": "summary",
+    "text": "블로그는 좋지만 다들 쓰지 않게 될 것 같다는 의견이 있었고, 단톡방에 「사진 한 장」(사진 1장)과 「한 줄」(1줄)로 올리면 편하고 모임에 오지 않은 사람도 볼 수 있다는 말이 나옴. 단톡방에 후기를 올리자는 제안에 이어 그렇게 하겠다는 말이 나옴.",
+    "evidenceSeqs": [
+     12,
+     13,
+     14,
+     15,
+     16,
+     20
+    ],
+    "before": [
+     "1장",
+     "1줄"
+    ],
+    "after": [],
+    "evidence": [
+     "다음은 후기요. 모임 끝나고 후기를 어떻게 남길지요.",
+     "블로그에 쓰면 좋긴 한데 다들 안 쓰게 될 것 같아요.",
+     "단톡방에 짧게 올리는 게 제일 편해요. 사진 한 장이랑 한 줄이면 돼요.",
+     "단톡방이면 안 온 사람도 볼 수 있고요.",
+     "그럼 모임 후기는 단톡방에 올리는 걸로 하면 어때요?",
+     "그럼 후기는 단톡방에 올리는 걸로 정할게요."
+    ]
+   }
+  ]
+ },
+ "answers": [
+  {
+   "run": "meeting/s0.json",
+   "questions": 126,
+   "changed": []
+  },
+  {
+   "run": "meeting/s1.json",
+   "questions": 126,
+   "changed": []
+  },
+  {
+   "run": "meeting/s2.json",
+   "questions": 126,
+   "changed": []
+  },
+  {
+   "run": "team/s0.json",
+   "questions": 126,
+   "changed": []
+  },
+  {
+   "run": "team/s1.json",
+   "questions": 126,
+   "changed": []
+  },
+  {
+   "run": "team/s2.json",
+   "questions": 126,
+   "changed": []
+  }
+ ]
+}
