@@ -1,0 +1,59 @@
+{
+ "C1_run69": {
+  "before": {
+   "meeting": null,
+   "past": true,
+   "notes": [
+    "meeting 칸을 버림: 근거 글에 없는 말 ['3층']"
+   ]
+  },
+  "after": {
+   "meeting": {
+    "text": "장소는 2층 라운지로 바꿀게요. 지난 회의의 3층 대회의실과 달라 보여요. [회7][지1]",
+    "cites": [
+     7
+    ]
+   },
+   "past": true,
+   "notes": []
+  }
+ },
+ "C2_ask_changed": {
+  "answers": 148,
+  "crossBoxes": 8,
+  "changed": [
+   {
+    "key": "eval|v1|s0",
+    "id": "Q33",
+    "box": "past",
+    "before": false,
+    "after": true,
+    "text": "지난 회의록에는 모임 알림을 모임 하루 전과 1시간 전에 두 번 보내고, 모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 한다고 적혀 있어요 [지1][지2]. 주 2회와 발송 기준이 달라 보여요. 새 결정이 기존 알림 결정을 대체하는지, 별도 푸시에 적용되는지는 자료에 나오지 않아요 [회29][지1][지2].",
+    "notesBefore": [
+     "past 칸을 버림: 근거 글에 없는 말 ['2회']"
+    ]
+   }
+  ]
+ },
+ "C2_answer_rag": {
+  "answers": 757,
+  "crossBoxes": 0
+ },
+ "C2_dev_db": {
+  "checkAnswerRows": 4,
+  "withCross": [
+   {
+    "run": 69,
+    "boxes": [
+     "meeting"
+    ],
+    "kept": [
+     "past"
+    ],
+    "dropped": [
+     "meeting 칸을 버림: 근거 글에 없는 말 ['3층']"
+    ]
+   }
+  ]
+ }
+}
