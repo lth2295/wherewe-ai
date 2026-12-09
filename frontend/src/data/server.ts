@@ -118,3 +118,28 @@ export function askStatus(qa: QA, now: number): AskStatus {
   if (s === 'answering' && qa.askedAt && now - qa.askedAt > ASK_GIVE_UP_MS) return 'failed'
   return s
 }
+
+// 팀 서버는 결정을 할 일로도 올린다 (S5 12-09: 1차 회의 결정 3개가 할 일 칸에도). 회의록 할 일 칸에서 그런 것을 뺀다.
+// 같은 안건의 결정 근거 줄 안에 할 일 근거 줄이 다 들어 있고, 끝말(…하기로 했어요/…해야 해요)을 뗀 할 일 글의 두 글자 조각 중
+// 결정 글에도 있는 비율이 DUP_OVERLAP 이상이면 결정의 되풀이로 본다.
+// 기준은 S5 두 실행(회의 1~4) 보드와 데모 대본에서 정했다: 되풀이 0.44~1.00, 진짜 할 일 0.00~0.38 (데모 "주 2회 발송 반응 공유").
+// 진짜 할 일을 빼면 회의록에서 사라지고 되풀이를 남기면 한 줄 더 보일 뿐이라, 기준을 높게(0.5) 잡았다. 그래서 0.44 하나는 남는다.
+export const DUP_OVERLAP = 0.5
+const bigrams = (s: string) => {
+  const t = s.trim().replace(/\s*(하기로|기로|해야)?\s*(했어요|해요)\.?$/, '').replace(/[\s「」『』"'.,!?·:()[\]]/g, '')
+  const out = new Set<string>()
+  for (let i = 0; i < t.length - 1; i++) out.add(t.slice(i, i + 2))
+  return out
+}
+export function repeatsDecision(t: Todo, decisions: Decision[]): boolean {
+  if (!t.evidenceSeqs.length) return false
+  const tb = bigrams(t.task)
+  if (!tb.size) return false
+  return decisions.some((d) => {
+    if (d.agendaId !== t.agendaId || !t.evidenceSeqs.every((s) => d.evidenceSeqs.includes(s))) return false
+    const db = bigrams(d.text)
+    let hit = 0
+    for (const g of tb) if (db.has(g)) hit++
+    return hit / tb.size >= DUP_OVERLAP
+  })
+}
