@@ -97,7 +97,9 @@ assert not r["ok"] and "같은 지난 회의록 줄" in r["error"], "같은 지�
 tb.call("search_past_minutes", query="정원", k=2)
 assert c([3], "dp@9", "정원은 30명으로 한다")["ok"], "다른 지난 결정과의 충돌은 따로 알린다"
 assert m([6], "scan@1", "scan@1")["ok"]
-assert m([7], "scan@7", "scan@7")["ok"], "이웃 줄은 막지 않는다 (창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
+r = m([7], "scan@7", "scan@7")
+assert not r["ok"] and "앞 줄의 일을 가리켜요" in r["error"], "'그건'으로 시작하는 줄의 바로 앞 줄에 같은 종류 알림이 있으면 막는다 (SCAN_ALERT_NOISE.md 규칙 B)"
+assert m([8], "scan@7", "scan@7")["ok"], "'그건' 없이 이웃한 줄은 막지 않는다 (위치만 보는 창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
 print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말)")
 
@@ -133,3 +135,19 @@ assert tb.emit_alert("missing_owner_or_due", "반응 공유 담당이 비어 있
 assert tb.emit_alert("missing_owner_or_due", "장소 바꾸기 기한이 비어 있어요", [7], "기한 없음", item_id="scan@7", missing=["due"])["ok"], \
     "새 발언 읽기 알림은 보드 할 일이 없어 이 규칙의 대상이 아니다"
 print("결정 되풀이 할 일 알림 막기 시험 통과")
+
+# 새 발언 읽기 알림의 근거 줄이 모두 정해진 결정의 근거 줄이고, 진짜 할 일(결정 되풀이가 아닌 보드 할 일)이 그 줄을 안 쓰면 막는다 (SCAN_ALERT_NOISE.md 규칙 A)
+ag = {"decisionPoints": [{"status": "DECIDED", "decisionText": "장소는 3층 대회의실로 정했어요.", "evidenceSeqs": [5, 6]},
+                         {"status": "DECIDED", "decisionText": "발송 빈도는 주 2회로 한다", "evidenceSeqs": [8]},
+                         {"status": "PROPOSED", "decisionText": "간식은 행사 전날 받는다", "evidenceSeqs": [10]}],
+      "todos": [{"task": "장소는 3층 대회의실로 하기로 했어요.", "evidenceSeqs": [6]},          # 결정 되풀이
+                {"task": "주 2회 발송 반응 공유", "evidenceSeqs": [8]}]}                       # 결정 줄에 붙은 진짜 할 일
+tb = Toolbox({"agendas": [ag]}, [{"seq": i, "text": "지수: 그럼 그렇게 할게요."} for i in range(1, 12)])
+al = lambda ev, iid: tb.emit_alert("missing_owner_or_due", "기한이 비어 있어요", ev, "기한 없음", item_id=iid, missing=["due"])
+r = al([6], "scan@6")
+assert not r["ok"] and "정해진 결정을 말한 줄" in r["error"], "E2E 6차 회의 1 scan@6: 결정을 말한 줄"
+assert al([8], "scan@8")["ok"], "결정 줄에 진짜 할 일이 있으면 막지 않는다"
+assert al([10], "scan@10")["ok"], "정해지지 않은 결정은 보지 않는다"
+assert al([6, 7], "scan@7")["ok"], "근거 줄이 결정 밖으로 나가면 막지 않는다"
+assert not tb.scan_on_decision("todo@6", [6]) and not tb.scan_on_decision("dp@1", [6]), "보드 후보는 이 규칙의 대상이 아니다 (글 겹침으로 가름)"
+print("새 발언 읽기 알림 잡음 막기 시험 통과 (결정을 말한 줄, 창 경계의 '그건')")

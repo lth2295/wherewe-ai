@@ -20,6 +20,7 @@ DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수
 DUE_QUESTION = re.compile(r"(언제|며칠|몇 ?[시일주])\s*까지")
 
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
+REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)")     # 앞 줄의 일을 가리키며 시작하는 말 (앞에 붙은 "이름: " 은 건너뜀)
 
 
 def due_word(text):
@@ -203,6 +204,11 @@ class Toolbox:
                 return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
             if self.echo_todo(item_id):
                 return {"ok": False, "error": "결정을 되풀이한 할 일이에요(팀 보드가 결정을 할 일로 한 번 더 적음). 빈 담당·기한을 알리지 않아요"}
+            if self.scan_on_decision(item_id, evidence_seqs):
+                return {"ok": False, "error": "근거 줄이 모두 정해진 결정을 말한 줄이에요(팀 보드가 결정으로 적고 할 일은 따로 적지 않음). 빈 담당·기한을 알리지 않아요"}
+            prev = self.refers_back(kind, evidence_seqs)
+            if prev is not None:
+                return {"ok": False, "error": f"첫 근거 줄이 앞 줄의 일을 가리켜요('그건' 등). 바로 앞 줄에 같은 종류 알림을 이미 냈어요 (알림 {prev})"}
         if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):
             return {"ok": False, "error": "같은 항목에 같은 알림을 이미 냈어요"}
         dup = self._same_as_earlier(kind, evidence_seqs, past_ref)
@@ -222,6 +228,29 @@ class Toolbox:
         k = int(m.group(1))
         return any(t.get("evidenceSeqs") and min(t["evidenceSeqs"]) == k and repeats_decision(t, a)
                    for a in self.board.get("agendas", []) for t in a.get("todos", []))
+
+    def scan_on_decision(self, item_id, evidence_seqs):
+        """새 발언 읽기(scan@) 알림의 근거 줄이 모두 보드의 정해진(DECIDED) 결정 근거 줄 안이고,
+        결정을 되풀이하지 않은 보드 할 일이 그 줄을 쓰지 않는가 (wherewe/docs/SCAN_ALERT_NOISE.md 규칙 A).
+        보드 할 일 후보(todo@)는 할 일 글이 있어 글 겹침으로 가르므로(echo_todo) 여기서 보지 않는다."""
+        if not (item_id or "").startswith("scan@") or not evidence_seqs:
+            return False
+        ev = set(evidence_seqs)
+        agendas = self.board.get("agendas", [])
+        if not any(ev <= set(d.get("evidenceSeqs") or []) for a in agendas for d in a.get("decisionPoints", []) if d.get("status") == "DECIDED"):
+            return False
+        return not any(ev & set(t.get("evidenceSeqs") or []) and not repeats_decision(t, a) for a in agendas for t in a.get("todos", []))
+
+    def refers_back(self, kind, evidence_seqs):
+        """첫 근거 줄이 '그건·그거·그것·그 일'로 시작하고, 바로 앞 줄로 끝나는 같은 종류 알림이 이미 있으면 그 알림 번호
+        (6줄 창 경계에서 잘린 같은 일, wherewe/docs/SCAN_ALERT_NOISE.md 규칙 B). 없으면 None."""
+        if not evidence_seqs:
+            return None
+        first = min(evidence_seqs)
+        u = self._seq_map().get(first)
+        if not u or not REFER_START.search(u["text"]):
+            return None
+        return next((i for i, a in enumerate(self.alerts) if a["kind"] == kind and max(a["evidenceSeqs"]) == first - 1), None)
 
     def _same_as_earlier(self, kind, evidence_seqs, past_ref):
         """이미 낸 알림과 같은 일인지 (12-09 겹침 줄이기). 보드 후보와 새 발언 읽기는 항목 이름이 달라 위 검사로는 못 막는다.

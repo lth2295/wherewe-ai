@@ -1,0 +1,1534 @@
+{
+ "note": "모델 호출 0번. 규칙을 정할 때 본 자료. 기준 wherewe/docs/SCAN_ALERT_NOISE.md",
+ "C~E a1": {
+  "total": {
+   "before": {
+    "alerts": 44,
+    "hit": 17,
+    "expected": 28,
+    "extra": 22,
+    "silent": 4
+   },
+   "after": {
+    "alerts": 40,
+    "hit": 17,
+    "expected": 28,
+    "extra": 19,
+    "silent": 3
+   }
+  },
+  "meetings": [
+   {
+    "file": "C1.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C2.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 3,
+     "silent": 1,
+     "hitItems": [
+      "CC01"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 3,
+     "silent": 1,
+     "hitItems": [
+      "CC01"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C3.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 3,
+     "silent": 2,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@19",
+      "evidenceSeqs": [
+       21
+      ],
+      "text": "보증금 만 원을 당일에 돌려주는 일의 담당자가 없어요.",
+      "label": "정답 밖"
+     },
+     {
+      "rule": "B",
+      "itemId": "scan@25",
+      "evidenceSeqs": [
+       25
+      ],
+      "text": "추가로 알아볼 일의 담당과 기한이 발언에 없어요.",
+      "label": "알리면 안 되는 것"
+     }
+    ]
+   },
+   {
+    "file": "C4.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D1.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D2.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "B",
+      "itemId": "scan@7",
+      "evidenceSeqs": [
+       7
+      ],
+      "text": "IT팀에 물어보는 일의 기한이 발언에 없어요.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "D3.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D4.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@11",
+      "evidenceSeqs": [
+       11
+      ],
+      "text": "온보딩 기간을 5주로 줄이는 일의 기한이 발언과 보드에 없습니다.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "E1.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E2.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E3.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E4.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   }
+  ]
+ },
+ "C~E s0": {
+  "total": {
+   "before": {
+    "alerts": 42,
+    "hit": 17,
+    "expected": 28,
+    "extra": 20,
+    "silent": 4
+   },
+   "after": {
+    "alerts": 40,
+    "hit": 17,
+    "expected": 28,
+    "extra": 19,
+    "silent": 3
+   }
+  },
+  "meetings": [
+   {
+    "file": "C1.s0.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C2.s0.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 4,
+     "silent": 1,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 4,
+     "silent": 1,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C3.s0.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 4,
+     "expected": 4,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC11",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 4,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC11",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "B",
+      "itemId": "scan@25",
+      "evidenceSeqs": [
+       25
+      ],
+      "text": "좀 더 알아보라는 일이 나왔지만 담당과 기한이 없어요.",
+      "label": "알리면 안 되는 것"
+     }
+    ]
+   },
+   {
+    "file": "C4.s0.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D1.s0.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D2.s0.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "B",
+      "itemId": "scan@7",
+      "evidenceSeqs": [
+       7
+      ],
+      "text": "IT팀에 문의하는 일의 기한이 발언에 없고 보드에도 없습니다.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "D3.s0.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D4.s0.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E1.s0.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E2.s0.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E3.s0.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E4.s0.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   }
+  ]
+ },
+ "C~E s1": {
+  "total": {
+   "before": {
+    "alerts": 39,
+    "hit": 16,
+    "expected": 28,
+    "extra": 18,
+    "silent": 4
+   },
+   "after": {
+    "alerts": 37,
+    "hit": 16,
+    "expected": 28,
+    "extra": 16,
+    "silent": 4
+   }
+  },
+  "meetings": [
+   {
+    "file": "C1.s1.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@11",
+      "evidenceSeqs": [
+       11
+      ],
+      "text": "구청에 신청해야 해요.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "C2.s1.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C3.s1.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 2,
+     "expected": 4,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 4,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C4.s1.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D1.s1.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D2.s1.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D3.s1.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D4.s1.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E1.s1.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE02",
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TE02",
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@1",
+      "evidenceSeqs": [
+       6
+      ],
+      "text": "겨울 메뉴 판매의 담당자가 비어 있어요.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "E2.s1.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 5,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 5,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E3.s1.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E4.s1.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   }
+  ]
+ },
+ "C~E s2": {
+  "total": {
+   "before": {
+    "alerts": 41,
+    "hit": 16,
+    "expected": 28,
+    "extra": 19,
+    "silent": 5
+   },
+   "after": {
+    "alerts": 39,
+    "hit": 16,
+    "expected": 28,
+    "extra": 17,
+    "silent": 5
+   }
+  },
+  "meetings": [
+   {
+    "file": "C1.s2.json",
+    "meeting": "C1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TC03",
+      "TC04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@11",
+      "evidenceSeqs": [
+       11
+      ],
+      "text": "근린공원 잔디광장 사용을 위해 구청에 신청해야 하지만 담당자와 기한이 발언에 없습니다.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "C2.s2.json",
+    "meeting": "C2",
+    "before": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 1,
+     "silent": 2,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 1,
+     "extra": 1,
+     "silent": 2,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C3.s2.json",
+    "meeting": "C3",
+    "before": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 4,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "CC02",
+      "CC03",
+      "TC13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "C4.s2.json",
+    "meeting": "C4",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "TC17"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D1.s2.json",
+    "meeting": "D1",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TD03",
+      "TD04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D2.s2.json",
+    "meeting": "D2",
+    "before": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 3,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "CD01",
+      "TD07"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "B",
+      "itemId": "scan@7",
+      "evidenceSeqs": [
+       7
+      ],
+      "text": "IT팀에 문의하는 일은 기한이 언급되지 않았어요.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "D3.s2.json",
+    "meeting": "D3",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 1,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 1,
+     "hitItems": [
+      "CD03"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "D4.s2.json",
+    "meeting": "D4",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 3,
+     "silent": 0,
+     "hitItems": [
+      "TD13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E1.s2.json",
+    "meeting": "E1",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE04"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E2.s2.json",
+    "meeting": "E2",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 4,
+     "silent": 0,
+     "hitItems": [
+      "TE06"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E3.s2.json",
+    "meeting": "E3",
+    "before": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 4,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "TE10"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "E4.s2.json",
+    "meeting": "E4",
+    "before": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 2,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "TE13"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   }
+  ]
+ },
+ "e2e": [
+  {
+   "run": "3차",
+   "meeting": 5,
+   "itemId": "scan@18",
+   "text": "심사위원 섭외의 담당자가 발언과 보드에 없습니다.",
+   "blocked": "-"
+  },
+  {
+   "run": "3차",
+   "meeting": 5,
+   "itemId": "scan@19",
+   "text": "올려 두는 일의 담당과 기한이 발언에 없고 보드에도 없어요.",
+   "blocked": "B"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "todo@7",
+   "text": "장소를 2층 라운지로 바꾸는 기한이 비어 있어요.",
+   "blocked": "#44"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "dp@21",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@5",
+   "text": "3층 대회의실 사용 가능 여부가 지난 회의록의 장소 결정과 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@7",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 발언에 없어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "3차",
+   "meeting": 6,
+   "itemId": "scan@13",
+   "text": "일단 올려 두고 정하자는 할 일이 있는데 담당과 기한이 발언에 없어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "4차",
+   "meeting": 7,
+   "itemId": "todo@18",
+   "text": "심사위원 섭외 담당이 아직 비어 있어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "4차",
+   "meeting": 7,
+   "itemId": "scan@15",
+   "text": "상품 예산을 알아보는 할 일의 기한이 없어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "todo@7",
+   "text": "2층 라운지로 장소를 바꾸는 일의 기한이 비어 있어요.",
+   "blocked": "#44"
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "dp@21",
+   "text": "장소가 지난 회의록과 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "scan@4",
+   "text": "심사위원 섭외 기한이 금요일까지에서 다음 주 월요일까지로 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "4차",
+   "meeting": 8,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 정해지지 않았어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "5차",
+   "meeting": 9,
+   "itemId": "todo@18",
+   "text": "심사위원 섭외는 담당이 아직 비어 있어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "5차",
+   "meeting": 9,
+   "itemId": "scan@15",
+   "text": "상품 예산을 알아보는 일에 기한이 없습니다.",
+   "blocked": "-"
+  },
+  {
+   "run": "5차",
+   "meeting": 10,
+   "itemId": "dp@21",
+   "text": "지난 회의록에는 장소가 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾸자는 내용이라 달라 보여요.",
+   "blocked": "-"
+  },
+  {
+   "run": "5차",
+   "meeting": 10,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당자가 정해지지 않았어요.",
+   "blocked": "-"
+  },
+  {
+   "run": "6차",
+   "meeting": 11,
+   "itemId": "scan@6",
+   "text": "장소를 정하는 할 일의 기한이 발언과 보드에 없습니다.",
+   "blocked": "A"
+  },
+  {
+   "run": "6차",
+   "meeting": 11,
+   "itemId": "scan@15",
+   "text": "상품 예산을 알아보는 일은 준호가 맡는다고 했지만 기한이 없습니다.",
+   "blocked": "-"
+  },
+  {
+   "run": "6차",
+   "meeting": 11,
+   "itemId": "scan@18",
+   "text": "심사위원 섭외는 금요일까지 해야 한다고 했지만 담당자가 없습니다.",
+   "blocked": "-"
+  },
+  {
+   "run": "6차",
+   "meeting": 11,
+   "itemId": "scan@19",
+   "text": "올려 두는 일의 담당과 기한이 발언에 없고 보드에도 없어 보여요.",
+   "blocked": "B"
+  },
+  {
+   "run": "6차",
+   "meeting": 12,
+   "itemId": "dp@21",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 확인해 주세요.",
+   "blocked": "-"
+  },
+  {
+   "run": "6차",
+   "meeting": 12,
+   "itemId": "scan@11",
+   "text": "간식 주문 담당이 발언과 보드에 없어요.",
+   "blocked": "-"
+  }
+ ]
+}

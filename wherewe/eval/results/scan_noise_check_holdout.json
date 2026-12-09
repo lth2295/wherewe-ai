@@ -1,0 +1,285 @@
+{
+ "note": "모델 호출 0번. 규칙을 커밋한 뒤 처음 연 자료. 기준 wherewe/docs/SCAN_ALERT_NOISE.md",
+ "A~B": {
+  "total": {
+   "before": {
+    "alerts": 37,
+    "hit": 14,
+    "expected": 14,
+    "extra": 13,
+    "silent": 8
+   },
+   "after": {
+    "alerts": 35,
+    "hit": 14,
+    "expected": 14,
+    "extra": 11,
+    "silent": 8
+   }
+  },
+  "meetings": [
+   {
+    "file": "A1.json",
+    "meeting": "A1",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 2,
+     "silent": 0,
+     "hitItems": [
+      "T04"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "T04"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@40",
+      "evidenceSeqs": [
+       40
+      ],
+      "text": "MVP 세 가지를 만드는 할 일에 담당과 기한이 없습니다.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "A2.json",
+    "meeting": "A2",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 3,
+     "hitItems": [
+      "T06",
+      "T08"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 3,
+     "hitItems": [
+      "T06",
+      "T08"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "A3.json",
+    "meeting": "A3",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": [
+      "C01",
+      "T12"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "C01",
+      "T12"
+     ]
+    },
+    "lost": [],
+    "gone": [
+     {
+      "rule": "A",
+      "itemId": "scan@29",
+      "evidenceSeqs": [
+       29
+      ],
+      "text": "하루 전 알림의 구체적인 오전 시각을 정하기: 담당자와 기한이 발언에 없습니다.",
+      "label": "정답 밖"
+     }
+    ]
+   },
+   {
+    "file": "A4.json",
+    "meeting": "A4",
+    "before": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "T14",
+      "T17"
+     ]
+    },
+    "after": {
+     "hit": 2,
+     "expected": 2,
+     "extra": 1,
+     "silent": 1,
+     "hitItems": [
+      "T14",
+      "T17"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "A5.json",
+    "meeting": "A5",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 2,
+     "silent": 1,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "A6.json",
+    "meeting": "A6",
+    "before": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "C02",
+      "T26",
+      "T27"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 2,
+     "silent": 2,
+     "hitItems": [
+      "C02",
+      "T26",
+      "T27"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "B1.json",
+    "meeting": "B1",
+    "before": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TB03"
+     ]
+    },
+    "after": {
+     "hit": 1,
+     "expected": 1,
+     "extra": 0,
+     "silent": 0,
+     "hitItems": [
+      "TB03"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "B2.json",
+    "meeting": "B2",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "B3.json",
+    "meeting": "B3",
+    "before": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "C03",
+      "TB06",
+      "TB08"
+     ]
+    },
+    "after": {
+     "hit": 3,
+     "expected": 3,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": [
+      "C03",
+      "TB06",
+      "TB08"
+     ]
+    },
+    "lost": [],
+    "gone": []
+   },
+   {
+    "file": "B4.json",
+    "meeting": "B4",
+    "before": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "after": {
+     "hit": 0,
+     "expected": 0,
+     "extra": 1,
+     "silent": 0,
+     "hitItems": []
+    },
+    "lost": [],
+    "gone": []
+   }
+  ]
+ }
+}
