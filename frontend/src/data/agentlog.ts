@@ -57,6 +57,13 @@ export function stepText(c: ToolCall): string {
       s = `확인이 필요한 항목 ${num(r.count ?? i.items)}개를 저장했어요${kinds.length ? ` (${kinds.join(' · ')})` : ''}`
       break
     }
+    case 'check_answer': {
+      const names: Record<string, string> = { meeting: '회의', past: '지난 회의록', general: '일반 설명' }
+      const kept = arr(r.kept).map((k) => names[String(k)] ?? String(k))
+      const dropped = arr(r.dropped).length
+      s = `답의 근거를 확인했어요 → ${kept.length ? `${kept.join('·')} 칸` : '남은 칸 없음'}${dropped ? `, 버린 칸 ${dropped}개` : ''}`
+      break
+    }
     case 'emit_alert':
       s = '알림 카드를 띄웠어요'
       break

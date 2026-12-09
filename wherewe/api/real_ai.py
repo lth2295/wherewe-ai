@@ -19,7 +19,7 @@ import os
 
 from . import store
 from .slots import FakeAI
-from ..agents.answer3 import answer3
+from ..agents.answer3 import PROMPT_VERSION as ASK_PROMPT, answer3
 from ..agents.answer_agent import answer_agent
 from ..agents.agent1 import _board_brief
 from ..agents.agent2 import review as agent2_review
@@ -152,6 +152,10 @@ class RealAI(FakeAI):
         except Exception as e:                          # 설정 오류·모델 오류(answer3 가 다시 올린 RuntimeError 포함)
             log.error("답변 실패 run=%s error=%s", run_id, type(e).__name__)
             result = {"status": "failed", "errorCode": type(e).__name__, "meeting": None, "past": None, "general": None, "notes": []}
+        if result.get("raw") is not None:               # 칸을 버린 이유를 나중에 원문으로 본다 (docs/ASK_CHANGED_DECISION.md)
+            log_tool("check_answer", {"prompt": ASK_PROMPT},
+                     {"kept": [k for k in ("meeting", "past", "general") if result.get(k)], "dropped": list(result.get("notes") or []),
+                      "raw": result["raw"][:4000]})
         result["notes"] = notes + list(result.get("notes") or [])
         answer_id = store.add_answer(conn, question, result, meeting_id=meeting_id, run_id=run_id, workspace_id=workspace_id)
         failed = result["status"] == "failed"

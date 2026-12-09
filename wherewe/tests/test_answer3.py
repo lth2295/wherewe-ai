@@ -55,4 +55,14 @@ for say in ["현우가 11월 13일까지 맡았어요 [지1]", "현우가 2026-1
 # 단위는 글자 그대로: 근거 "20명" 에 "20개" 는 없다
 r = answer3(One({"meeting": None, "past": {"text": "20개로 정했어요 [지1]", "cites": [1]}, "general": None}), "q", "", lines, hits)
 assert r["status"] == "not_found", r
+# cites 가 비었어도 글 안 [회N]/[지N] 은 근거 번호로 읽는다. 다른 칸 표시([지1] 을 회의 칸에)는 읽지 않는다
+r = answer3(One({"meeting": {"text": "30명으로 하자는 제안이 나왔어요 [회1]", "cites": []}, "past": {"text": "20명이에요 [지1]"}, "general": None}), "q", "", lines, hits)
+assert r["meeting"]["cites"] == [1] and r["past"]["cites"] == [1] and r["raw"], r
+r = answer3(One({"meeting": {"text": "30명이에요 [지1]", "cites": []}, "past": None, "general": None}), "q", "", lines, hits)
+assert r["meeting"] is None and "근거 번호가 없음" in r["notes"][0], r
+r = answer3(One({"meeting": {"text": "40명이에요 [회1]", "cites": []}, "past": None, "general": None}), "q", "", lines, hits)
+assert r["meeting"] is None and "근거 글에 없는 말" in r["notes"][0], "글 안 번호로 읽어도 근거 검사는 같다"
+from wherewe.agents.answer3 import check_answer
+r = check_answer(json.dumps({"meeting": {"text": "30명이에요 [회1]", "cites": []}}), lines, hits, inline_cites=False)
+assert r["meeting"] is None, "고치기 전 검사(비교용)"
 print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기)")

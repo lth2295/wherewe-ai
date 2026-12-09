@@ -8,7 +8,7 @@ import json
 import pathlib
 
 from .agent1 import _parse
-from .answer3 import _prompt, build_user, check_answer
+from .answer3 import build_user, check_answer, prompt_text
 
 AGENT_PROMPT = pathlib.Path(__file__).parent / "prompts" / "answer_agent_v1.md"
 MAX_SEARCH = 3
@@ -16,7 +16,7 @@ TOOL = "search_past_minutes"
 
 
 def _agent_prompt():
-    return _prompt() + "\n\n" + AGENT_PROMPT.read_text(encoding="utf-8").split("---", 2)[2].strip()
+    return prompt_text() + "\n\n" + AGENT_PROMPT.read_text(encoding="utf-8").split("---", 2)[2].strip()
 
 
 def _is_answer(obj):

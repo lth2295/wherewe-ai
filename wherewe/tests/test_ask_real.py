@@ -127,7 +127,9 @@ assert out["status"] == "answered" and ans["meeting"]["cites"] == [2] and ans["p
 assert ans["general"]["mark"] == "회의 내용이 아니라 일반 설명이에요"
 assert run["kind"] == "answer" and run["status"] == "done" and run["llm_calls"] == 1
 assert run["input_tokens"] == 100 and run["output_tokens"] == 20, "토큰이 실행 기록에 남는다"
-assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances"] and spy.calls == [], "series 가 없으면 검색하지 않는다"
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "check_answer"] and spy.calls == [], "series 가 없으면 검색하지 않는다"
+ck = run["toolCalls"][2]
+assert ck["input"] == {"prompt": "v1"} and ck["result"]["kept"] == ["meeting", "general"] and ck["result"]["raw"].lstrip().startswith("{"), "모델 답 원문을 남긴다"
 assert run["toolCalls"][1]["result"] == {"count": len(LINES), "pastDocs": 0}, "화면이 지난 회의록 찾기를 건너뛰는지 알 수 있다"
 assert "30명" in llm.seen[0] and "[회2]" in llm.seen[0], "모델이 발언을 번호와 함께 받는다"
 
@@ -146,7 +148,7 @@ cl = client(llm, spy)
 out, ans, run = ask(cl, "행사 장소가 어디였죠?", cur)
 assert spy.calls == [{"ws": 1, "docIds": [101, 102], "query": "행사 장소가 어디였죠?"}], f"검색 범위: {spy.calls}"
 assert out["status"] == "answered" and ans["past"]["cites"] == [1] and ans["meeting"] is None
-assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes"]
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes", "check_answer"]
 st = run["toolCalls"][2]
 assert run["toolCalls"][1]["result"]["pastDocs"] == 2, "찾을 앞 회의록 2개 (101·102)"
 assert st["result"]["docs"] == [102] and st["result"]["count"] == 1 and "광장" not in json.dumps(st["result"], ensure_ascii=False), "검색 기록에 본문은 남기지 않는다"
@@ -160,6 +162,13 @@ out, ans, run = ask(cl, "정원이 몇 명이죠?", cur)
 assert out["status"] == "not_found" and ans["meeting"] is None and ans["past"] is None
 assert any("meeting 칸을 버림" in n for n in ans["notes"]) and any("past 칸을 버림" in n for n in ans["notes"])
 assert run["status"] == "done", "근거 검사에서 버린 것은 실패가 아니다"
+ck = run["toolCalls"][-1]
+assert ck["tool"] == "check_answer" and ck["result"]["kept"] == [] and len(ck["result"]["dropped"]) == 2 and "50명" in ck["result"]["raw"]
+# 글에는 [회2] 를 적고 cites 를 비운 답: 글 안 번호로 읽는다 (12-09 P4). 같은 근거 검사를 받는다
+for txt, ok in [("정원 기본값은 30명이에요 [회2]", True), ("정원 기본값은 50명이에요 [회2]", False), ("정원 기본값은 30명이에요", False)]:
+    cl = client(ScriptedLLM({"meeting": {"text": txt, "cites": []}, "past": {"text": "", "cites": []}, "general": {"text": ""}}), SpySearch([hit]))
+    out, ans, run = ask(cl, "정원이 몇 명이죠?", cur)
+    assert (out["status"] == "answered") == ok and (not ok or ans["meeting"]["cites"] == [2]), (txt, ans)
 
 # ---- 4) 모델 오류 → failed, 기록은 남는다 ----
 cl = client(ScriptedLLM(RuntimeError("모델 시간 초과")), SpySearch([hit]))
@@ -180,7 +189,7 @@ llm = ScriptedLLM({"meeting": {"text": "", "cites": []}, "past": {"text": "", "c
 cl = client(llm, SpySearch())
 out, ans, run = ask(cl, "회의록이 뭐예요?")
 assert out["status"] == "not_found" and ans["general"]["text"].startswith("회의록은") and ans["meeting"] is None
-assert run["toolCalls"] == [] and run["meeting_id"] is None
+assert [t["tool"] for t in run["toolCalls"]] == ["check_answer"] and run["meeting_id"] is None
 
 # ---- 7) 에이전트 방식: 모델이 고른 말로 찾고, 범위·기록·호출 수가 고정 방식과 같은 규칙을 따른다 ----
 tool = {"tool": "search_past_minutes", "args": {"query": "행사 개최 장소", "k": 3}}
@@ -191,7 +200,7 @@ cl = client(llm, spy, ask_mode="agent")
 out, ans, run = ask(cl, "행사 장소가 어디였죠?", cur)
 assert spy.calls == [{"ws": 1, "docIds": [101, 102], "query": "행사 개최 장소"}], f"모델이 고른 말로 같은 범위에서 찾음: {spy.calls}"
 assert out["status"] == "answered" and ans["past"]["cites"] == [1]
-assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes"]
+assert [t["tool"] for t in run["toolCalls"]] == ["get_board", "get_utterances", "search_past_minutes", "check_answer"]
 assert run["toolCalls"][2]["input"]["query"] == "행사 개최 장소" and "광장" not in json.dumps(run["toolCalls"][2]["result"], ensure_ascii=False)
 assert run["llm_calls"] == 2 and run["status"] == "done"
 # 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델도 한 번만 부른다

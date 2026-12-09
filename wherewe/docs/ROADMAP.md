@@ -147,3 +147,4 @@
 | P4 진짜 모델 한 번 → 캡처·GIF, ① 걸린 시간 (E2E_REAL 9절, 54번 $0.0177) | 끝남 (12-09) | `feat/demo-capture` |
 | ② 근거 검사 숫자 표기 잡음 ("두 곳" ↔ "2곳", 보드 문장 1 → 0, 답변 변화 0) | 끝남 (12-09) | `feat/citation-number-words` |
 | 팀 보드 빈틈 메우기 2단계 (보드에 없는 할 일을 회의 끝에 찾아 회의록 초안에 넣기) | 끝남 (12-09, 최종 F1~F5 맞음) | `feat/gap-todos` |
+| 세 칸 답변이 이번 회의에서 바뀐 결정도 같이 말하기 (P4 E9: 회의 칸 2층 라운지 빠짐, `ASK_CHANGED_DECISION.md`) | 진행 중 (12-09) | `feat/ask-changed-decision` |
