@@ -111,3 +111,25 @@ assert unsupported_tokens("20명까지", "민지: 서른 명까지 들어가요"
 assert unsupported_tokens("23명", "스물세 명이 왔어요")[1] == [] and unsupported_tokens("12개", "열두 개")[1] == []
 assert unsupported_tokens("2곳", "두세 곳 알아볼게요")[1] == ["2곳"], "어림수는 읽지 않는다"
 assert unsupported_tokens("3번", "주세요")[1] == ["3번"], "낱말 속 글자는 수가 아니다"
+
+# 결정을 되풀이한 팀 보드 할 일의 빈 담당·기한 알림은 막는다 (REVIEW_DECISION_NOISE.md). 규칙은 화면 repeatsDecision(#34)과 같다
+from wherewe.agents.tools import repeats_decision
+ag = {"decisionPoints": [{"status": "DECIDED", "decisionText": "장소를 2층 라운지로 바꾸기로 했어요.", "evidenceSeqs": [7]},
+                         {"status": "DECIDED", "decisionText": "발송 빈도는 주 2회로 한다", "evidenceSeqs": [2, 3]},
+                         {"status": "PROPOSED", "decisionText": "온보딩 기간을 6주로 늘린다", "evidenceSeqs": [5]}],
+      "todos": [{"task": "장소를 「2층」 라운지로 바꾸기로 했어요.", "evidenceSeqs": [7]},
+                {"task": "주 2회 발송 반응 공유", "evidenceSeqs": [3]},
+                {"task": "온보딩 기간을 6주로 늘리기", "evidenceSeqs": [5]},
+                {"task": "장소를 2층 라운지로 바꾸기", "evidenceSeqs": [7, 8]}]}
+assert repeats_decision(ag["todos"][0], ag), "결정을 그대로 다시 적은 할 일"
+assert not repeats_decision(ag["todos"][1], ag), "결정 값 + 새 행동(데모, 0.38)은 진짜 할 일"
+assert not repeats_decision(ag["todos"][2], ag), "정해지지 않은 결정은 보지 않는다"
+assert not repeats_decision(ag["todos"][3], ag), "근거 줄이 결정 밖으로 나가면 되풀이로 보지 않는다"
+lines = [{"seq": i, "text": "준호: 좋아요."} for i in range(1, 10)]
+tb = Toolbox({"agendas": [ag]}, lines)
+r = tb.emit_alert("missing_owner_or_due", "장소 바꾸기 기한이 비어 있어요", [7], "기한 없음", item_id="todo@7", missing=["due"])
+assert not r["ok"] and "결정을 되풀이" in r["error"], r
+assert tb.emit_alert("missing_owner_or_due", "반응 공유 담당이 비어 있어요", [3], "담당 없음", item_id="todo@3", missing=["owner"])["ok"]
+assert tb.emit_alert("missing_owner_or_due", "장소 바꾸기 기한이 비어 있어요", [7], "기한 없음", item_id="scan@7", missing=["due"])["ok"], \
+    "새 발언 읽기 알림은 보드 할 일이 없어 이 규칙의 대상이 아니다"
+print("결정 되풀이 할 일 알림 막기 시험 통과")
