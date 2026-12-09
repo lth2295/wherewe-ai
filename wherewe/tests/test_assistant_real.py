@@ -362,6 +362,25 @@ assert live121.wait_idle(20)
 live121.finish(m121)
 assert llm121.windows == [] and alerts(cl121, m121)["alerts"] == []
 
+# ---- 13) 실행 기록의 시작 시각은 판단을 시작한 때다 (기록은 판단 뒤에 남겨도 걸린 시간이 맞아야 운영 지표로 쓴다) ----
+import time
+
+
+class Slow(Scripted):
+    def generate(self, system, user, timeout_s):
+        time.sleep(0.3)
+        return super().generate(system, user, timeout_s)
+
+
+cl13, pool13, live13, _ = make(Slow({"decision": "안 함", "reason": "느린 모델"}))
+m13 = meeting(cl13, "느림")
+put(cl13, m13, board(1, 4, [T1]))
+assert live13.wait_idle(20)
+with pool13.connection() as conn:
+    took = store._one(conn, "SELECT extract(epoch FROM finished_at - started_at)::float AS s, llm_calls FROM wherewe_agent_runs "
+                            "WHERE meeting_id = %s ORDER BY id LIMIT 1", (m13,))
+assert took["llm_calls"] >= 1 and took["s"] >= 0.3 * took["llm_calls"] - 0.05, took
+
 for p in POOLS:
     p.close()
-print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리, 새 발언 읽기")
+print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리, 새 발언 읽기, 실행 시각")

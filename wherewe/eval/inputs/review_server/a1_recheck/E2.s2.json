@@ -1,0 +1,296 @@
+{
+ "meeting": "E2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 12,
+ "llmCalls": 20,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12418,
+  "output_tokens": 5887,
+  "costUSD": 0.00419
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "유자청 거래처 답변 시점이 지난 회의록의 기한 미정과 달라 보여요.",
+   "evidenceSeqs": [
+    3
+   ],
+   "reason": "지난 회의록에는 기한 미정으로 기록됐지만 이번 주에 답이 온다고 했어요.",
+   "itemId": "scan@3",
+   "pastRef": "유자청 거래처 알아보기: 기한 미정",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "컵홀더와 포장재 거래처 주문의 기한이 없어요.",
+   "evidenceSeqs": [
+    5
+   ],
+   "reason": "거래처에 주문하겠다고 했지만 기한은 발언과 보드에 없어요.",
+   "itemId": "scan@5",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울 음료 가격 변경 건은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    14
+   ],
+   "reason": "가격 변경 작업이 언급됐고 뒤에 담당이나 기한이 나오지 않았어요.",
+   "itemId": "todo@14",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 15
+  },
+  {
+   "kind": "conflict",
+   "text": "겨울 음료 가격이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    14
+   ],
+   "reason": "새 발언에서는 가격을 6천5백 원으로 바꾸겠다고 했어요.",
+   "itemId": "scan@13",
+   "pastRef": "겨울 음료는 한 잔에 6천 원으로 한다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울 음료를 메뉴판에 넣는 일은 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    27,
+    29
+   ],
+   "reason": "할 일은 있으나 기한이 정해지지 않았어요.",
+   "itemId": "todo@27",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 32
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 2,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"유자청 거래처 답변 시점이 지난 회의록의 기한 미정과 달라 보여요.\",\"evidence_seqs\":[3],\"past_ref\":\"유자청 거래처 알아보기: 기한 미정\",\"reason\":\"지난 회의록에는 기한 미정으로 기록됐지만 이번 주에 답이 온다고 했어요.\",\"item_id\":\"scan@3\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"컵홀더와 포장재 거래처 주문의 기한이 없어요.\",\"evidence_seqs\":[5],\"reason\":\"거래처에 주문하겠다고 했지만 기한은 발언과 보드에 없어요.\",\"item_id\":\"scan@5\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "시음은 제안 형태로 언급됐고, 뒤에서 맛에 대한 평가도 나와 미완료 할 일로 보기 어렵습니다.",
+   "key": "todo@2",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[2,6,7],\"reason\":\"시음은 제안 형태로 언급됐고, 뒤에서 맛에 대한 평가도 나와 미완료 할 일로 보기 어렵습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알코올 없는 버전으로만 팔기로 한 결정 내용을 되풀이한 말입니다.",
+   "key": "dp@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10,11],\"reason\":\"알코올 없는 버전으로만 팔기로 한 결정 내용을 되풀이한 말입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알코올 없는 버전만 판매하겠다는 결정 내용을 되풀이한 말로, 할 일 항목이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"알코올 없는 버전만 판매하겠다는 결정 내용을 되풀이한 말로, 할 일 항목이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "가격 변경 작업이 언급됐고 뒤에 담당이나 기한이 나오지 않았어요.",
+   "key": "todo@14",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"겨울 음료 가격 변경 건은 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[14],\"reason\":\"가격 변경 작업이 언급됐고 뒤에 담당이나 기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17,18],\"reason\":\"이미 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"겨울 음료 가격이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[14],\"past_ref\":\"겨울 음료는 한 잔에 6천 원으로 한다\",\"reason\":\"새 발언에서는 가격을 6천5백 원으로 바꾸겠다고 했어요.\",\"item_id\":\"scan@13\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄은 도장 적립 방식을 정한 내용이며, 별도의 할 일은 아닙니다.",
+   "key": "todo@18",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[18],\"reason\":\"근거 줄은 도장 적립 방식을 정한 내용이며, 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "보류",
+   "reason": "담당은 말했고 날짜는 더 살펴본다고 해 기한이 뒤에 나올 수 있어요.",
+   "key": "todo@27",
+   "atSeq": 30,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[27,28,29],\"reason\":\"담당은 말했고 날짜는 더 살펴본다고 해 기한이 뒤에 나올 수 있어요.\",\"missing\":[\"due\"],\"recheck_after_seq\":30}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 음료에도 도장을 하나 찍는다는 운영 내용을 말한 것이며, 할 일은 아닙니다.",
+   "key": "todo@20",
+   "atSeq": 30,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[20],\"reason\":\"겨울 음료에도 도장을 하나 찍는다는 운영 내용을 말한 것이며, 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "보류",
+   "reason": "기한은 좀 더 살펴보겠다고 했으므로 뒤에 정해질 수 있어요.",
+   "key": "todo@27",
+   "atSeq": 30,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[27,28,29],\"reason\":\"기한은 좀 더 살펴보겠다고 했으므로 뒤에 정해질 수 있어요.\",\"recheck_after_seq\":30}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "할 일은 있으나 기한이 정해지지 않았어요.",
+   "key": "todo@27",
+   "atSeq": 32,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"겨울 음료를 메뉴판에 넣는 일은 기한이 비어 있어요.\",\"evidence_seqs\":[27,29],\"reason\":\"할 일은 있으나 기한이 정해지지 않았어요.\",\"missing\":[\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CE02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 12,
+    "timely": false
+   },
+   {
+    "item": "TE06",
+    "alerted": true,
+    "atSeq": 32,
+    "afterSeq": 29,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "유자청 거래처 답변 시점이 지난 회의록의 기한 미정과 달라 보여요.",
+    "evidenceSeqs": [
+     3
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "컵홀더와 포장재 거래처 주문의 기한이 없어요.",
+    "evidenceSeqs": [
+     5
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "겨울 음료 가격 변경 건은 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     14
+    ],
+    "atSeq": 15
+   },
+   {
+    "text": "겨울 음료 가격이 지난 회의록과 달라 보여요.",
+    "evidenceSeqs": [
+     14
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

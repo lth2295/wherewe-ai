@@ -33,6 +33,7 @@ RESULTS = ROOT / "wherewe/eval/results/review_server_2"
 SETS = {"dev": ["A1", "A2", "A3", "A4", "A5", "A6", "B1"],
         "final": ["C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4"]}
 MODES = ["S0", "S1", "S1-before", "S1-board"]
+EXTRA_MODES = ["S1-a1fix"]   # ① 충돌 막힘 고친 뒤 다시 돌린 ① 기록 (docs/ASSISTANT_CONFLICT_RECHECK.md, 참고)
 KINDS = ["open_todo", "conflict", "weak", "carry_over"]
 
 
@@ -48,7 +49,7 @@ def minutes_doc(path):
     return doc
 
 
-def run_one(meeting, mode, llm):
+def run_one(meeting, mode, llm, sample=0):
     with open(SYN / f"{meeting}.script.jsonl", encoding="utf-8") as f:
         rows = [json.loads(line) for line in f if '"speaker"' in line]
     utt = [{"seq": i + 1, "text": r["text"]} for i, r in enumerate(rows)]
@@ -57,7 +58,7 @@ def run_one(meeting, mode, llm):
     tb = Toolbox(board, utt, search_fn=make_search_fn(meeting))
     if mode == "S0":
         return review(tb, llm, a1=None, prev_minutes=prev_minutes_path(meeting), merge=False)
-    a1 = load(DATA / f"a1/{meeting}.json")
+    a1 = load(DATA / (f"a1_recheck/{meeting}.s{sample}.json" if mode == "S1-a1fix" else f"a1/{meeting}.json"))
     a1 = None if a1["modelErrors"] else {"alerts": a1["alerts"], "held": a1["held"]}   # 서버와 같음: 모델 오류가 있으면 안 넘김
     pm = prev_meeting(meeting)
     if mode == "S1-board":
@@ -81,12 +82,13 @@ def main():
     ap.add_argument("set", choices=list(SETS))
     ap.add_argument("--samples", type=int, nargs="+", default=[0])
     ap.add_argument("--estimate", action="store_true")
+    ap.add_argument("--modes", nargs="+", default=MODES, choices=MODES + EXTRA_MODES)
     a = ap.parse_args()
     base = None
     if not a.estimate:
         from wherewe.team_api import make_llm
         base, _ = make_llm(RAG_LLM_PROVIDER="openai")
-    tag = f"{a.set}_s{''.join(map(str, a.samples))}"
+    tag = f"{a.set}_s{''.join(map(str, a.samples))}" + ("" if a.modes == MODES else "_" + "_".join(a.modes))
     if a.set == "final" and not a.estimate and (RESULTS / f"{tag}.json").exists():
         sys.exit(f"최종은 한 번만 돌린다: {RESULTS / f'{tag}.json'} 가 이미 있음 (기준 문서 8절)")
     total = {"calls": 0, "in": 0, "out": 0, "cached": 0}
@@ -94,8 +96,8 @@ def main():
     for s in a.samples:
         for m in SETS[a.set]:
             llm = CachedLLM(m, s, base, a.estimate)
-            for mode in MODES:
-                res = run_one(m, mode, llm)
+            for mode in a.modes:
+                res = run_one(m, mode, llm, s)
                 results.append({"sample": s, "meeting": m, "mode": mode, "items": res["items"],
                                 "modelErrors": res["modelErrors"], "score": score(m, res["items"])})
             for k, v in (("calls", llm.new_calls), ("in", llm.new_in), ("out", llm.new_out), ("cached", llm.cached)):
@@ -107,10 +109,10 @@ def main():
         return
     RESULTS.mkdir(parents=True, exist_ok=True)
     with open(RESULTS / f"{tag}.json", "w", encoding="utf-8") as f:
-        json.dump({"set": a.set, "samples": a.samples, "newCalls": total, "costUSD": round(cost, 5), "results": results},
+        json.dump({"set": a.set, "samples": a.samples, "modes": a.modes, "newCalls": total, "costUSD": round(cost, 5), "results": results},
                   f, ensure_ascii=False, indent=1)
     print(f"새 호출 {total['calls']}번 (입력 {total['in']} / 출력 {total['out']} 토큰, ${cost:.4f}), 캐시 {total['cached']}번")
-    for mode in MODES:
+    for mode in a.modes:
         for s in a.samples:
             rs = [r["score"] for r in results if r["mode"] == mode and r["sample"] == s]
             f, t, n = sum(r["found"] for r in rs), sum(r["total"] for r in rs), sum(r["listSize"] for r in rs)

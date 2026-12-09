@@ -262,9 +262,10 @@ def board_versions(conn, meeting_id):
 
 
 # ---- 실행 기록 ----
-def start_run(conn, kind, meeting_id=None, model=None):
-    return _one(conn, "INSERT INTO wherewe_agent_runs (kind, meeting_id, model) VALUES (%s, %s, %s) RETURNING id",
-                (kind, meeting_id, model))["id"]
+def start_run(conn, kind, meeting_id=None, model=None, started_at=None):
+    """started_at: 일을 먼저 하고 기록을 나중에 남기는 쪽(① live_assistant)이 실제 시작 시각을 넘긴다. 없으면 지금."""
+    return _one(conn, "INSERT INTO wherewe_agent_runs (kind, meeting_id, model, started_at) VALUES (%s, %s, %s, COALESCE(%s, now())) RETURNING id",
+                (kind, meeting_id, model, started_at))["id"]
 
 
 def log_tool_call(conn, run_id, step, tool, input=None, result=None, error=None):

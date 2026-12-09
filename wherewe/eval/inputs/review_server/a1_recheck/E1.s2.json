@@ -1,0 +1,291 @@
+{
+ "meeting": "E1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 11,
+ "llmCalls": 22,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12359,
+  "output_tokens": 7652,
+  "costUSD": 0.00506
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울 메뉴 판매의 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "판매 실행 내용은 있으나 담당자가 드러나지 않았고, 뒤 줄에도 담당 지정이 없습니다.",
+   "itemId": "todo@6",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 10
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "평일 마감 시간을 밤 10시에서 9시로 당기는 건 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "마감 시간 변경을 하겠다는 내용이지만 담당과 기한이 언급되지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 23
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "평일 마감 시간을 밤 10시에서 9시로 변경하는 일에 담당자와 기한이 없어 보여요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "발언에 담당자와 기한이 없고 보드에도 지정되어 있지 않아요.",
+   "itemId": "scan@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울용 컵홀더와 포장재를 주문하는 일은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    28,
+    29,
+    30
+   ],
+   "reason": "새 할 일이지만 발언에 담당자가 없어요.",
+   "itemId": "scan@28",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "보류",
+   "reason": "판매 시작일은 언급됐지만 담당자가 없어 뒤에 나올 수 있습니다.",
+   "key": "todo@6",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"evidence_seqs\":[6],\"reason\":\"판매 시작일은 언급됐지만 담당자가 없어 뒤에 나올 수 있습니다.\",\"missing\":[\"owner\"],\"recheck_after_seq\":7}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 메뉴 판매 일정을 정한 내용을 되풀이한 말로, 할 일 요청이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[6],\"reason\":\"겨울 메뉴 판매 일정을 정한 내용을 되풀이한 말로, 할 일 요청이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판매 실행 내용은 있으나 담당자가 드러나지 않았고, 뒤 줄에도 담당 지정이 없습니다.",
+   "key": "todo@6",
+   "atSeq": 10,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"겨울 메뉴 판매의 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[6],\"reason\":\"판매 실행 내용은 있으나 담당자가 드러나지 않았고, 뒤 줄에도 담당 지정이 없습니다.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 한정 음료 구성을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"겨울 한정 음료 구성을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 한정 음료 구성을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11,12],\"reason\":\"겨울 한정 음료 구성을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "가격을 정한 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"가격을 정한 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "평일 마감 시간을 정한 내용의 반복이며, 할 일로 보이지 않습니다.",
+   "key": "dp@41",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17,18],\"reason\":\"평일 마감 시간을 정한 내용의 반복이며, 할 일로 보이지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "가격을 한 잔에 6천 원으로 정한 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"가격을 한 잔에 6천 원으로 정한 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "마감 시간 변경을 하겠다는 내용이지만 담당과 기한이 언급되지 않았어요.",
+   "key": "todo@17",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"평일 마감 시간을 밤 10시에서 9시로 당기는 건 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[17],\"reason\":\"마감 시간 변경을 하겠다는 내용이지만 담당과 기한이 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"평일 마감 시간을 밤 10시에서 9시로 변경하는 일에 담당자와 기한이 없어 보여요.\",\"evidence_seqs\":[17],\"reason\":\"발언에 담당자와 기한이 없고 보드에도 지정되어 있지 않아요.\",\"item_id\":\"scan@17\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@24",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"기한은 아직 정해지지 않았어요.\",\"evidence_seqs\":[25,26],\"reason\":\"담당은 자원했지만 기한은 아직 모른다고 했고, 뒤에 정해질 언급은 없어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 있어 알림 대상이 아닙니다.",
+   "key": "todo@27",
+   "atSeq": 27,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[27],\"reason\":\"근거 줄에 담당자와 기한이 모두 있어 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"겨울용 컵홀더와 포장재를 주문하는 일은 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[28,29,30],\"reason\":\"새 할 일이지만 발언에 담당자가 없어요.\",\"item_id\":\"scan@28\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TE02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 26,
+    "timely": false
+   },
+   {
+    "item": "TE04",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 30,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "겨울 메뉴 판매의 담당자가 정해지지 않았어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 10
+   },
+   {
+    "text": "평일 마감 시간을 밤 10시에서 9시로 당기는 건 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     17
+    ],
+    "atSeq": 23
+   },
+   {
+    "text": "평일 마감 시간을 밤 10시에서 9시로 변경하는 일에 담당자와 기한이 없어 보여요.",
+    "evidenceSeqs": [
+     17
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

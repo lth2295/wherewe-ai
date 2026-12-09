@@ -1,0 +1,221 @@
+{
+ "meeting": "D3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 19,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11898,
+  "output_tokens": 6203,
+  "costUSD": 0.00429
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 6주로 늘리는 작업은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "실행 의사는 언급됐지만 담당과 기한이 뒤에서 보완되지 않았어요.",
+   "itemId": "todo@12",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 14
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간을 6주로 늘린다는 말은 지난 회의록의 4주와 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "새 발언에서 온보딩 기간을 6주로 바꾼다고 했어요.",
+   "itemId": "scan@7",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간이 지난 회의록의 4주와 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "이번 발언은 6주로 늘리는 내용이고 지난 회의록은 4주로 기록되어 있어요.",
+   "itemId": "dp@11",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": [],
+   "atSeq": 16
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "실습 과제를 넣기로 한 결정 내용을 되풀이한 것이며, 별도 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,8],\"reason\":\"실습 과제를 넣기로 한 결정 내용을 되풀이한 것이며, 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"버디 매칭 나머지 3명의 담당자와 기한이 발언에 없습니다.\",\"evidence_seqs\":[4],\"reason\":\"버디 매칭이 아직 완료되지 않았고 담당자와 기한이 보드에도 없습니다.\",\"item_id\":\"scan@4\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "2주 차에 실습 과제를 넣기로 한 내용을 되풀이한 것으로, 별도 할 일은 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"2주 차에 실습 과제를 넣기로 한 내용을 되풀이한 것으로, 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "실행 의사는 언급됐지만 담당과 기한이 뒤에서 보완되지 않았어요.",
+   "key": "todo@12",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"온보딩 기간을 6주로 늘리는 작업은 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[12],\"reason\":\"실행 의사는 언급됐지만 담당과 기한이 뒤에서 보완되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "보류",
+   "reason": "일정 변경 요청으로 보이며, 담당·기한이 뒤에 나올 수 있어요.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[14],\"reason\":\"일정 변경 요청으로 보이며, 담당·기한이 뒤에 나올 수 있어요.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":14}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"온보딩 기간을 6주로 늘린다는 말은 지난 회의록의 4주와 달라 보여요.\",\"evidence_seqs\":[12],\"past_ref\":\"온보딩 기간은 4주로 한다\",\"reason\":\"새 발언에서 온보딩 기간을 6주로 바꾼다고 했어요.\",\"item_id\":\"scan@7\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "일정 변경안이 뒤이어 구체화되고 동의되어 알림 대상이 아닙니다.",
+   "key": "todo@14",
+   "atSeq": 16,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[14,15,16],\"reason\":\"일정 변경안이 뒤이어 구체화되고 동의되어 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 발언은 6주로 늘리는 내용이고 지난 회의록은 4주로 기록되어 있어요.",
+   "key": "dp@11",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"온보딩 기간이 지난 회의록의 4주와 달라 보여요.\",\"evidence_seqs\":[12],\"reason\":\"이번 발언은 6주로 늘리는 내용이고 지난 회의록은 4주로 기록되어 있어요.\",\"past_ref\":\"온보딩 기간은 4주로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "오후를 버디와 보내기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"오후를 버디와 보내기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "인사팀에서 일정을 옮긴다고 들었다는 내용일 뿐, 새로 수행할 할 일은 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"인사팀에서 일정을 옮긴다고 들었다는 내용일 뿐, 새로 수행할 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 모두 있습니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"근거 줄에 담당과 기한이 모두 있습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 이미 있어 알림이 필요하지 않습니다.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[23],\"reason\":\"근거 줄에 담당과 기한이 이미 있어 알림이 필요하지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD03",
+    "alerted": true,
+    "atSeq": 14,
+    "afterSeq": 10,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

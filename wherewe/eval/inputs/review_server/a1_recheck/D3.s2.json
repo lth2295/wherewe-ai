@@ -1,0 +1,221 @@
+{
+ "meeting": "D3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 18,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11137,
+  "output_tokens": 5168,
+  "costUSD": 0.0037
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 4주에서 6주로 늘리는 작업은 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "늘리겠다는 작업 의사가 있고 뒤 3줄에도 담당자나 기한이 나오지 않았어요.",
+   "itemId": "todo@12",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 14
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간이 지난 회의록의 4주에서 6주로 바뀌어 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "이번 회의에서 언급한 기간이 지난 회의록의 기간과 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": [],
+   "atSeq": 16
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "발표 형식을 더 검토해 정하기로 했지만 담당자와 기한이 없습니다.",
+   "evidenceSeqs": [
+    19
+   ],
+   "reason": "발표 형식을 추가로 검토해 정하는 할 일이 보드에 없고 발언에 담당자와 기한이 없습니다.",
+   "itemId": "scan@19",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "실습 과제를 넣기로 한 내용을 되풀이한 것이며, 별도의 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,8],\"reason\":\"실습 과제를 넣기로 한 내용을 되풀이한 것이며, 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "할 일이 아니라 이미 정한 내용을 되풀이한 말입니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"할 일이 아니라 이미 정한 내용을 되풀이한 말입니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "늘리겠다는 작업 의사가 있고 뒤 3줄에도 담당자나 기한이 나오지 않았어요.",
+   "key": "todo@12",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"온보딩 기간을 4주에서 6주로 늘리는 작업은 담당자와 기한이 비어 있어요.\",\"evidence_seqs\":[12],\"reason\":\"늘리겠다는 작업 의사가 있고 뒤 3줄에도 담당자나 기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "일정 변경을 바라는 의견만 있어 실행할 할 일로 보기 어렵습니다.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[14],\"reason\":\"일정 변경을 바라는 의견만 있어 실행할 할 일로 보기 어렵습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서 언급한 기간이 지난 회의록의 기간과 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"온보딩 기간이 지난 회의록의 4주에서 6주로 바뀌어 달라 보여요.\",\"evidence_seqs\":[12],\"reason\":\"이번 회의에서 언급한 기간이 지난 회의록의 기간과 다릅니다.\",\"past_ref\":\"온보딩 기간은 4주로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "첫날 일정에 대한 합의 내용을 되풀이한 것으로, 별도의 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"첫날 일정에 대한 합의 내용을 되풀이한 것으로, 별도의 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "6주 차로 옮긴다는 내용을 전할 뿐, 새로 할 일을 요청하는 말은 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"6주 차로 옮긴다는 내용을 전할 뿐, 새로 할 일을 요청하는 말은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 이미 명시되어 있어요.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"근거 줄에 담당과 기한이 이미 명시되어 있어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 있어 알림 대상이 아닙니다.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[23],\"reason\":\"근거 줄에 담당자와 기한이 모두 있어 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"발표 형식을 더 검토해 정하기로 했지만 담당자와 기한이 없습니다.\",\"evidence_seqs\":[19],\"reason\":\"발표 형식을 추가로 검토해 정하는 할 일이 보드에 없고 발언에 담당자와 기한이 없습니다.\",\"item_id\":\"scan@19\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD03",
+    "alerted": true,
+    "atSeq": 14,
+    "afterSeq": 10,
+    "timely": true
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "발표 형식을 더 검토해 정하기로 했지만 담당자와 기한이 없습니다.",
+    "nonItems": [
+     "N01"
+    ]
+   }
+  ],
+  "extra": []
+ }
+}

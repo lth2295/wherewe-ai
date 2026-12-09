@@ -1,0 +1,234 @@
+{
+ "meeting": "D3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 18,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11133,
+  "output_tokens": 6218,
+  "costUSD": 0.00422
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 6주로 늘리는 작업의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "기간을 늘리겠다는 실행 의사가 있으나 담당과 기한이 제시되지 않았어요.",
+   "itemId": "todo@12",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 14
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "첫날 일정을 바꾸는 일이 남아 있어요. 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    14
+   ],
+   "reason": "첫날 일정 변경을 원한다는 요청이 있고 뒤에 담당·기한이 나오지 않았어요.",
+   "itemId": "todo@14",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 14
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간이 6주로 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "지난 회의록에는 온보딩 기간이 4주라고 되어 있어요.",
+   "itemId": "scan@12",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 4주와 달라 보여요: 온보딩 기간을 6주로 늘리는 내용입니다.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "지난 회의록에는 온보딩 기간이 4주로 기록되어 있습니다.",
+   "itemId": "dp@11",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": [],
+   "atSeq": 16
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "과제를 넣기로 한 내용을 되풀이한 것이며, 별도의 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,8],\"reason\":\"과제를 넣기로 한 내용을 되풀이한 것이며, 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"남은 버디 매칭 3명의 담당과 기한이 발언과 보드에 없습니다.\",\"evidence_seqs\":[4],\"reason\":\"미완료된 버디 매칭이 언급됐지만 담당자와 기한이 정해져 있지 않습니다.\",\"item_id\":\"scan@4\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 말이라 할 일이 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"이미 정한 내용을 되풀이한 말이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "기간을 늘리겠다는 실행 의사가 있으나 담당과 기한이 제시되지 않았어요.",
+   "key": "todo@12",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"온보딩 기간을 6주로 늘리는 작업의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[12],\"reason\":\"기간을 늘리겠다는 실행 의사가 있으나 담당과 기한이 제시되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "첫날 일정 변경을 원한다는 요청이 있고 뒤에 담당·기한이 나오지 않았어요.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"첫날 일정을 바꾸는 일이 남아 있어요. 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[14],\"reason\":\"첫날 일정 변경을 원한다는 요청이 있고 뒤에 담당·기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"온보딩 기간이 6주로 달라 보여요.\",\"evidence_seqs\":[12],\"past_ref\":\"온보딩 기간은 4주로 한다\",\"reason\":\"지난 회의록에는 온보딩 기간이 4주라고 되어 있어요.\",\"item_id\":\"scan@12\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "지난 회의록에는 온보딩 기간이 4주로 기록되어 있습니다.",
+   "key": "dp@11",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 4주와 달라 보여요: 온보딩 기간을 6주로 늘리는 내용입니다.\",\"evidence_seqs\":[12],\"reason\":\"지난 회의록에는 온보딩 기간이 4주로 기록되어 있습니다.\",\"past_ref\":\"온보딩 기간은 4주로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 말이라 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"이미 정한 내용을 되풀이한 말이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "수습 평가 시점을 6주 차로 옮긴다는 내용을 전달한 것으로, 새로 할 일은 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"수습 평가 시점을 6주 차로 옮긴다는 내용을 전달한 것으로, 새로 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 모두 있습니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[22],\"reason\":\"근거 줄에 담당과 기한이 모두 있습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 이미 명시되어 있어 알림 대상이 아닙니다.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[23],\"reason\":\"근거 줄에 담당자와 기한이 이미 명시되어 있어 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD03",
+    "alerted": true,
+    "atSeq": 14,
+    "afterSeq": 10,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "첫날 일정을 바꾸는 일이 남아 있어요. 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     14
+    ],
+    "atSeq": 14
+   }
+  ]
+ }
+}

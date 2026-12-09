@@ -1,0 +1,211 @@
+{
+ "meeting": "E3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 15,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9841,
+  "output_tokens": 5861,
+  "costUSD": 0.00391
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "디저트에 크로플을 새로 넣는 작업은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    21
+   ],
+   "reason": "실행할 일이지만 담당과 기한이 언급되지 않았고, 뒤에 정할 것이라는 말도 없습니다.",
+   "itemId": "todo@21",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 21
+  },
+  {
+   "kind": "conflict",
+   "text": "겨울 음료를 뱅쇼 하나만 하겠다는 내용이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "지난 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요.",
+   "itemId": "scan@15",
+   "pastRef": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플 메뉴 사진 촬영은 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    26,
+    27,
+    28
+   ],
+   "reason": "담당을 누가 맡을지 묻고 기계가 들어온 뒤 정하겠다고 했어요.",
+   "itemId": "todo@26",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 28
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 평일 마감 시간을 되풀이한 내용이라 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"이미 정한 평일 마감 시간을 되풀이한 내용이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "평일 마감을 9시로 유지한다는 내용을 되풀이한 것으로, 새 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"평일 마감을 9시로 유지한다는 내용을 되풀이한 것으로, 새 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "실행할 일이지만 담당과 기한이 언급되지 않았고, 뒤에 정할 것이라는 말도 없습니다.",
+   "key": "todo@21",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"디저트에 크로플을 새로 넣는 작업은 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[21],\"reason\":\"실행할 일이지만 담당과 기한이 언급되지 않았고, 뒤에 정할 것이라는 말도 없습니다.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "크로플을 디저트로 넣기로 한 결정 내용이며 담당자 지정이 필요한 할 일로 보이지 않아요.",
+   "key": "dp@21",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[20,21],\"reason\":\"크로플을 디저트로 넣기로 한 결정 내용이며 담당자 지정이 필요한 할 일로 보이지 않아요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('11월'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"겨울 메뉴 시작일을 다시 검토해야 해요.\",\"evidence_seqs\":[11,12],\"reason\":\"시작일 재검토 할 일에 담당과 기한이 없고 보드에도 없어요.\",\"item_id\":\"scan@11\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 4,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"겨울 음료를 뱅쇼 하나만 하겠다는 내용이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[17],\"past_ref\":\"겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다\",\"reason\":\"지난 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요.\",\"item_id\":\"scan@15\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "담당을 누가 맡을지 묻고 기계가 들어온 뒤 정하겠다고 했어요.",
+   "key": "todo@26",
+   "atSeq": 28,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"크로플 메뉴 사진 촬영은 담당이 아직 비어 있어요.\",\"evidence_seqs\":[26,27,28],\"reason\":\"담당을 누가 맡을지 묻고 기계가 들어온 뒤 정하겠다고 했어요.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CE03",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 7,
+    "timely": false
+   },
+   {
+    "item": "CE04",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 11,
+    "timely": false
+   },
+   {
+    "item": "CE05",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 15,
+    "timely": false
+   },
+   {
+    "item": "TE10",
+    "alerted": true,
+    "atSeq": 28,
+    "afterSeq": 28,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "디저트에 크로플을 새로 넣는 작업은 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     21
+    ],
+    "atSeq": 21
+   },
+   {
+    "text": "겨울 음료를 뱅쇼 하나만 하겠다는 내용이 지난 회의록과 달라 보여요.",
+    "evidenceSeqs": [
+     17
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

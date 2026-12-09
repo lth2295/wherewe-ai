@@ -1,0 +1,259 @@
+{
+ "meeting": "C2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 17,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10556,
+  "output_tokens": 7032,
+  "costUSD": 0.00457
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "예산 자료를 다음 주에 받을 예정이라고 했지만, 담당자가 발언에 없습니다.",
+   "evidenceSeqs": [
+    4
+   ],
+   "reason": "예산 자료 수령은 아직 남은 일이고 보드에 없으며 담당자가 언급되지 않았습니다.",
+   "itemId": "scan@4",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "셀러 모집 팀 수가 지난 회의록과 달라 보여요. 현재 발언은 24팀까지 받는다고 합니다.",
+   "evidenceSeqs": [
+    11
+   ],
+   "reason": "지난 회의록의 20팀과 현재 발언의 24팀이 다릅니다.",
+   "itemId": "scan@11",
+   "pastRef": "셀러는 20팀까지 받는다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "수공예·중고 물품·먹거리를 골고루 섞는 일이 나왔어요. 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    14
+   ],
+   "reason": "품목을 골고루 섞어야 한다는 실행 요청이고, 뒤에 담당이나 기한이 나오지 않았어요.",
+   "itemId": "todo@14",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 16
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신청서에 품목과 사진 칸을 넣어야 해요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "신청서에 품목·사진 칸을 추가하는 할 일이 보드에 없어요.",
+   "itemId": "scan@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "장터 이름을 단체방 투표로 정하는 일은 담당자와 기한이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    21
+   ],
+   "reason": "투표로 정하자는 실행 항목이며 담당자와 기한이 언급되지 않았어요.",
+   "itemId": "scan@21",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "24팀으로 늘리자는 질문만 있어 결정이나 실행할 일로 보기 어렵습니다.",
+   "key": "dp@11",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"24팀으로 늘리자는 질문만 있어 결정이나 실행할 일로 보기 어렵습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"예산 자료를 다음 주에 받을 예정이라고 했지만, 담당자가 발언에 없습니다.\",\"evidence_seqs\":[4],\"reason\":\"예산 자료 수령은 아직 남은 일이고 보드에 없으며 담당자가 언급되지 않았습니다.\",\"item_id\":\"scan@4\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@11",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"셀러를 24팀까지 받는 것으로 변경하는 건 담당자와 기한이 비어 있어요.\",\"evidence_seqs\":[11],\"reason\":\"변경 작업을 하겠다는 표현이며 뒤 3줄에도 담당자나 기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"셀러 모집 팀 수가 지난 회의록과 달라 보여요. 현재 발언은 24팀까지 받는다고 합니다.\",\"evidence_seqs\":[11],\"past_ref\":\"셀러는 20팀까지 받는다\",\"reason\":\"지난 회의록의 20팀과 현재 발언의 24팀이 다릅니다.\",\"item_id\":\"scan@11\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "품목을 골고루 섞어야 한다는 실행 요청이고, 뒤에 담당이나 기한이 나오지 않았어요.",
+   "key": "todo@14",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"수공예·중고 물품·먹거리를 골고루 섞는 일이 나왔어요. 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[14],\"reason\":\"품목을 골고루 섞어야 한다는 실행 요청이고, 뒤에 담당이나 기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "신청서를 받아 품목을 보고 고르는 방식으로 정한 내용을 되풀이한 것입니다.",
+   "key": "todo@15",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"신청서를 받아 품목을 보고 고르는 방식으로 정한 내용을 되풀이한 것입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "신청서를 받아 품목을 보고 셀러를 고르는 방식에 대한 결정 내용을 되풀이한 것으로, 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15,16],\"reason\":\"신청서를 받아 품목을 보고 셀러를 고르는 방식에 대한 결정 내용을 되풀이한 것으로, 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"신청서에 품목과 사진 칸을 넣어야 해요.\",\"evidence_seqs\":[17],\"reason\":\"신청서에 품목·사진 칸을 추가하는 할 일이 보드에 없어요.\",\"item_id\":\"scan@17\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 4,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"장터 이름을 단체방 투표로 정하는 일은 담당자와 기한이 발언과 보드에 없어요.\",\"evidence_seqs\":[21],\"reason\":\"투표로 정하자는 실행 항목이며 담당자와 기한이 언급되지 않았어요.\",\"item_id\":\"scan@21\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "24번 줄에서 담당과 기한이 모두 언급됐어요.",
+   "key": "todo@17",
+   "atSeq": 24,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17,24],\"reason\":\"24번 줄에서 담당과 기한이 모두 언급됐어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CC01",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 6,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "장터 이름을 단체방 투표로 정하는 일은 담당자와 기한이 발언과 보드에 없어요.",
+    "nonItems": [
+     "N01"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "text": "예산 자료를 다음 주에 받을 예정이라고 했지만, 담당자가 발언에 없습니다.",
+    "evidenceSeqs": [
+     4
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "셀러 모집 팀 수가 지난 회의록과 달라 보여요. 현재 발언은 24팀까지 받는다고 합니다.",
+    "evidenceSeqs": [
+     11
+    ],
+    "atSeq": 12
+   },
+   {
+    "text": "수공예·중고 물품·먹거리를 골고루 섞는 일이 나왔어요. 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     14
+    ],
+    "atSeq": 16
+   },
+   {
+    "text": "신청서에 품목과 사진 칸을 넣어야 해요.",
+    "evidenceSeqs": [
+     17
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

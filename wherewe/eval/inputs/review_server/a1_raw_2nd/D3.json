@@ -1,0 +1,185 @@
+{
+ "meeting": "D3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 10,
+ "llmCalls": 17,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9976,
+  "output_tokens": 5281,
+  "costUSD": 0.00364
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "온보딩 기간을 6주로 늘리는 작업의 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "늘리겠다는 실행 의사는 있지만, 뒤에 담당자나 기한이 나오지 않았어요.",
+   "itemId": "todo@12",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 14
+  },
+  {
+   "kind": "conflict",
+   "text": "온보딩 기간을 6주로 늘리는 내용이 지난 회의록의 4주와 달라 보여요.",
+   "evidenceSeqs": [
+    12
+   ],
+   "reason": "새 발언에서 온보딩 기간을 6주로 변경한다고 했어요.",
+   "itemId": "scan@12",
+   "pastRef": "온보딩 기간은 4주로 한다",
+   "missing": null,
+   "atSeq": 12
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "후보는 2주 차에 실습 과제를 넣기로 한 결정 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 8,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "2주 차에 실습 과제를 넣기로 한 일정 합의이지, 별도 할 일은 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "알림",
+   "reason": "늘리겠다는 실행 의사는 있지만, 뒤에 담당자나 기한이 나오지 않았어요.",
+   "key": "todo@12",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "일정을 바랐다는 의견일 뿐 실행할 일로 정해진 내용은 아닙니다.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 충돌은 search_past_minutes 로 찾은 지난 회의록 줄을 past_ref 에 그대로 적어야 해요",
+   "key": "dp@11",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "첫날 일정에 대한 결정 내용을 되풀이한 것으로, 별도 할 일이 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "인사팀에서 옮긴다고 들었다는 전달 내용으로, 할 일로 볼 근거가 없습니다.",
+   "key": "todo@11",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 있어 알림 대상이 아닙니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 언급되어 있어 알림 대상이 아닙니다.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CD03",
+    "alerted": true,
+    "atSeq": 14,
+    "afterSeq": 10,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

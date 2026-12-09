@@ -1,0 +1,326 @@
+{
+ "meeting": "C3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 12,
+ "llmCalls": 20,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12362,
+  "output_tokens": 9574,
+  "costUSD": 0.00602
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 장소인 근린공원 잔디광장과 달라 보여요. 주민센터 1층 강당으로 옮기는 내용입니다.",
+   "evidenceSeqs": [
+    10,
+    11,
+    12,
+    13
+   ],
+   "reason": "이번 회의에서 장소를 바꾸는 데 동의했지만 지난 회의록의 장소와 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "장소는 근린공원 잔디광장으로 한다",
+   "missing": [],
+   "atSeq": 13
+  },
+  {
+   "kind": "conflict",
+   "text": "장소를 주민센터 1층 강당으로 옮기는 내용이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    10,
+    11,
+    12
+   ],
+   "reason": "지난 회의록에는 장소가 근린공원 잔디광장으로 기록돼 있어요.",
+   "itemId": "scan@10",
+   "pastRef": "장소는 근린공원 잔디광장으로 한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "장소 변경 작업의 기한이 아직 언급되지 않았어요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "장소를 바꾸겠다는 실행 의사는 있지만 기한은 나오지 않았어요.",
+   "itemId": "todo@13",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 17
+  },
+  {
+   "kind": "conflict",
+   "text": "장소를 주민센터 강당으로 바꾸겠다는 발언이 지난 회의록의 장소와 달라 보여요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "지난 회의록에는 장소가 근린공원 잔디광장으로 기록되어 있어요.",
+   "itemId": "scan@13",
+   "pastRef": "장소는 근린공원 잔디광장으로 한다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸드트럭을 밖에 세울 수 있는지 따로 확인해야 해요.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "확인할 일이지만 담당과 기한이 발언에 없고 보드에도 없어요.",
+   "itemId": "scan@24",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "보증금 받을 계좌 마련 건은 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    32,
+    33,
+    34
+   ],
+   "reason": "담당을 나중에 정하자는 말이 있어 담당 누락을 알립니다.",
+   "itemId": "todo@32",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 34
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "계좌를 올리는 일의 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    34
+   ],
+   "reason": "계좌를 올리는 일이 언급됐지만 담당과 기한이 정해지지 않았어요.",
+   "itemId": "todo@34",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 37
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서 장소를 바꾸는 데 동의했지만 지난 회의록의 장소와 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 장소인 근린공원 잔디광장과 달라 보여요. 주민센터 1층 강당으로 옮기는 내용입니다.\",\"evidence_seqs\":[10,11,12,13],\"reason\":\"이번 회의에서 장소를 바꾸는 데 동의했지만 지난 회의록의 장소와 다릅니다.\",\"past_ref\":\"장소는 근린공원 잔디광장으로 한다\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소를 주민센터 1층 강당으로 옮기는 내용이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[10,11,12],\"past_ref\":\"장소는 근린공원 잔디광장으로 한다\",\"reason\":\"지난 회의록에는 장소가 근린공원 잔디광장으로 기록돼 있어요.\",\"item_id\":\"scan@10\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "장소를 바꾸겠다는 실행 의사는 있지만 기한은 나오지 않았어요.",
+   "key": "todo@13",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"장소 변경 작업의 기한이 아직 언급되지 않았어요.\",\"evidence_seqs\":[13],\"reason\":\"장소를 바꾸겠다는 실행 의사는 있지만 기한은 나오지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소를 주민센터 강당으로 바꾸겠다는 발언이 지난 회의록의 장소와 달라 보여요.\",\"evidence_seqs\":[13],\"past_ref\":\"장소는 근린공원 잔디광장으로 한다\",\"reason\":\"지난 회의록에는 장소가 근린공원 잔디광장으로 기록되어 있어요.\",\"item_id\":\"scan@13\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[21],\"reason\":\"이미 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비와 보증금 처리 방식을 정하는 내용이지 별도 할 일은 아닙니다.",
+   "key": "todo@21",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[21],\"reason\":\"참가비와 보증금 처리 방식을 정하는 내용이지 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@28",
+   "atSeq": 30,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"셀러분들에게 장소 변경을 알리는 일의 기한이 구체적으로 정해지지 않았어요.\",\"evidence_seqs\":[28,29,30],\"reason\":\"담당자는 언급됐지만 기한은 ‘연락처가 정리되는 대로’라고만 했어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"푸드트럭을 밖에 세울 수 있는지 따로 확인해야 해요.\",\"evidence_seqs\":[24],\"reason\":\"확인할 일이지만 담당과 기한이 발언에 없고 보드에도 없어요.\",\"item_id\":\"scan@24\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "담당을 나중에 정하자는 말이 있어 담당 누락을 알립니다.",
+   "key": "todo@32",
+   "atSeq": 34,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"보증금 받을 계좌 마련 건은 담당이 아직 비어 있어요.\",\"evidence_seqs\":[32,33,34],\"reason\":\"담당을 나중에 정하자는 말이 있어 담당 누락을 알립니다.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "보류",
+   "reason": "담당을 정하자는 뜻일 수 있어 뒤에서 정해지는지 더 확인합니다.",
+   "key": "todo@34",
+   "atSeq": 34,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[34],\"reason\":\"담당을 정하자는 뜻일 수 있어 뒤에서 정해지는지 더 확인합니다.\",\"recheck_after_seq\":34}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 36,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@37",
+   "atSeq": 37,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "계좌를 올리는 일이 언급됐지만 담당과 기한이 정해지지 않았어요.",
+   "key": "todo@34",
+   "atSeq": 37,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"계좌를 올리는 일의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[34],\"reason\":\"계좌를 올리는 일이 언급됐지만 담당과 기한이 정해지지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CC02",
+    "alerted": true,
+    "atSeq": 13,
+    "afterSeq": 7,
+    "timely": true
+   },
+   {
+    "item": "CC03",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 19,
+    "timely": false
+   },
+   {
+    "item": "TC11",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 30,
+    "timely": false
+   },
+   {
+    "item": "TC13",
+    "alerted": true,
+    "atSeq": 34,
+    "afterSeq": 34,
+    "timely": true
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "푸드트럭을 밖에 세울 수 있는지 따로 확인해야 해요.",
+    "nonItems": [
+     "N01"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "text": "장소 변경 작업의 기한이 아직 언급되지 않았어요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 17
+   },
+   {
+    "text": "장소를 주민센터 강당으로 바꾸겠다는 발언이 지난 회의록의 장소와 달라 보여요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

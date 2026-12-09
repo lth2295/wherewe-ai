@@ -1,0 +1,249 @@
+{
+ "meeting": "D1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 23,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 13200,
+  "output_tokens": 6422,
+  "costUSD": 0.00453
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "위키 온보딩 페이지 틀 작업에 기한이 없습니다.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "할 일로 언급됐지만 발언에 기한이 없고 보드에도 없습니다.",
+   "itemId": "scan@24",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "노트북·계정 발급 절차를 확인할 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    27,
+    28,
+    29
+   ],
+   "reason": "목요일까지 알아야 하는 확인 업무지만 발언에 담당자가 없고 보드에도 없어요.",
+   "itemId": "scan@27",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "근거 줄은 온보딩 기간을 4주로 정하는 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "todo@6",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[6],\"reason\":\"근거 줄은 온보딩 기간을 4주로 정하는 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "온보딩 기간을 4주로 하기로 한 내용을 되풀이한 것이며 할 일은 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[6],\"reason\":\"온보딩 기간을 4주로 하기로 한 내용을 되풀이한 것이며 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "11번에서 버디를 붙이는 내용으로 정리되어 있어, 후보는 결정 내용을 되풀이한 것입니다.",
+   "key": "todo@9",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9,11],\"reason\":\"11번에서 버디를 붙이는 내용으로 정리되어 있어, 후보는 결정 내용을 되풀이한 것입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "버디를 붙이는 방식을 정한 내용의 반복으로, 담당·기한이 필요한 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9,11,12],\"reason\":\"버디를 붙이는 방식을 정한 내용의 반복으로, 담당·기한이 필요한 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "대면 진행으로 정한 내용을 되풀이한 말이며 할 일은 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"대면 진행으로 정한 내용을 되풀이한 말이며 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 말로, 새 할 일이 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[16],\"reason\":\"이미 정한 내용을 되풀이한 말로, 새 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "대면 진행 방식에 대한 합의 내용이며 담당·기한이 필요한 할 일은 아닙니다.",
+   "key": "todo@13",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13],\"reason\":\"대면 진행 방식에 대한 합의 내용이며 담당·기한이 필요한 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "자료를 한 곳에 모으기로 한 결정 내용을 되풀이한 것으로, 할 일 후보가 아닙니다.",
+   "key": "todo@16",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[16],\"reason\":\"자료를 한 곳에 모으기로 한 결정 내용을 되풀이한 것으로, 할 일 후보가 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"위키 온보딩 페이지 틀 작업에 기한이 없습니다.\",\"evidence_seqs\":[24],\"reason\":\"할 일로 언급됐지만 발언에 기한이 없고 보드에도 없습니다.\",\"item_id\":\"scan@24\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "버디를 붙이기로 한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"버디를 붙이기로 한 결정 내용을 되풀이한 말이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당과 기한이 이미 명시되어 있어 추가 알림이 필요 없습니다.",
+   "key": "todo@23",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[23],\"reason\":\"근거 줄에 담당과 기한이 이미 명시되어 있어 추가 알림이 필요 없습니다.\"}"
+  },
+  {
+   "decision": "보류",
+   "reason": "기한을 지금 말하기 어렵다고 했으므로 이후에 나올 수 있어요.",
+   "key": "todo@24",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"evidence_seqs\":[25,26],\"reason\":\"기한을 지금 말하기 어렵다고 했으므로 이후에 나올 수 있어요.\",\"missing\":[\"due\"],\"recheck_after_seq\":26}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"노트북·계정 발급 절차를 확인할 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[27,28,29],\"reason\":\"목요일까지 알아야 하는 확인 업무지만 발언에 담당자가 없고 보드에도 없어요.\",\"item_id\":\"scan@27\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@31",
+   "atSeq": 31,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@24",
+   "atSeq": 31,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"위키 온보딩 페이지 틀 작업은 기한이 아직 정해지지 않아 보여요.\",\"evidence_seqs\":[24,25,26],\"reason\":\"담당자는 언급됐지만 기한을 지금 말하기 어렵다고 했어요.\",\"missing\":[\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TD03",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 26,
+    "timely": false
+   },
+   {
+    "item": "TD04",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 29,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}
