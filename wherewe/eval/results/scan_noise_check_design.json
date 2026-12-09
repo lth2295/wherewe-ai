@@ -1381,7 +1381,7 @@
    "meeting": 6,
    "itemId": "todo@7",
    "text": "장소를 2층 라운지로 바꾸는 기한이 비어 있어요.",
-   "blocked": "-"
+   "blocked": "#44"
   },
   {
    "run": "3차",
@@ -1437,7 +1437,7 @@
    "meeting": 8,
    "itemId": "todo@7",
    "text": "2층 라운지로 장소를 바꾸는 일의 기한이 비어 있어요.",
-   "blocked": "-"
+   "blocked": "#44"
   },
   {
    "run": "4차",
