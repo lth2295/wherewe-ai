@@ -20,6 +20,7 @@ assistant_real = os.environ.get("WHEREWE_ASSISTANT") == "real"   # ① 을 진�
 assistant_mode = os.environ.get("WHEREWE_ASSISTANT_MODE", "fixed")   # fixed(기본) | agent
 if assistant_mode not in ("fixed", "agent"):
     raise RuntimeError("WHEREWE_ASSISTANT_MODE 는 fixed 나 agent 여야 함")
+assistant_scan = os.environ.get("WHEREWE_ASSISTANT_SCAN", "1") != "0"   # ① 새 발언 읽기(팀 보드가 빠뜨린 할 일). 기본 켬, 0 이면 끔
 ask_mode = os.environ.get("WHEREWE_ASK_MODE", "fixed")      # 세 칸 답변 방식: fixed(기본) | agent(지난 회의록을 여러 번 찾음)
 if ask_mode not in ("fixed", "agent"):
     raise RuntimeError("WHEREWE_ASK_MODE 는 fixed 나 agent 여야 함")
@@ -40,7 +41,7 @@ live = None
 if assistant_real:
     from .real_ai import RagSearch, default_llm
     from .live_assistant import LiveAssistant
-    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode)
+    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode, scan=assistant_scan)
 # 확정 회의록을 팀 RAG 에 넣기: 팀 RAG 가 켜져 있을 때만 (server/main.py 와 같은 조건). 처리 결과 콜백은 BACKEND_BASE_URL 로 받는다
 indexer = None
 if os.environ.get("RAG_DATABASE_URL"):

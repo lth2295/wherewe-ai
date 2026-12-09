@@ -76,10 +76,10 @@ class Seen(HeuristicLLM):
     model = "heuristic"
 
 
-def make(llm, search=None, mode="fixed"):
+def make(llm, search=None, mode="fixed", scan=False):
     pool = make_pool(URL, max_size=4)
     POOLS.append(pool)
-    live = LiveAssistant(pool, lambda: (llm, 5.0), search=search, mode=mode)
+    live = LiveAssistant(pool, lambda: (llm, 5.0), search=search, mode=mode, scan=scan)
     notified = []
 
     def on_board(mid):
@@ -307,6 +307,61 @@ put(cl11, ma, board(1, 4, [T1])); put(cl11, mb, board(1, 4, [T2]))
 assert live11.wait_idle(20)
 assert [x["evidenceSeqs"] for x in alerts(cl11, ma)["alerts"]] == [[3]] and [x["evidenceSeqs"] for x in alerts(cl11, mb)["alerts"]] == [[4]]
 
+# ---- 12) 새 발언 읽기(scan): 보드가 읽은 줄까지 6줄씩, 끝나면 남은 줄. 보드에 없는 할 일을 알린다 (12-09) ----
+class ScanLLM:
+    """새 발언 읽기 지시문에만 답한다. 창 안에 '간식' 줄이 있으면 그 줄을 담당 없음으로 알린다. 후보 판단은 '안 함'."""
+    model = "scan-fake"
+
+    def __init__(self):
+        self.windows = []
+
+    def generate(self, system, user, timeout_s):
+        import re
+        seqs = [int(x) for x in re.findall(r"^\[(\d+)\] ", user.split("[보드]")[0], re.M)]
+        if system.startswith("아래 새 발언"):
+            self.windows.append(seqs)
+            hit = [q for q in seqs if f"[{q}] 간식" in user]
+            return Reply(json.dumps({"claims": [{"seq": q, "kind": "task"} for q in hit]}), input_tokens=50, output_tokens=10)
+        if system.startswith("새 발언(창)"):
+            hit = [q for q in seqs if f"[{q}] 간식" in user]
+            al = [{"kind": "missing_owner_or_due", "text": "간식 담당이 아직 안 나왔어요", "evidence_seqs": [q], "reason": "누가 할지 없음",
+                   "item_id": f"scan@{seqs[0]}", "missing": ["owner"]} for q in hit]
+            return Reply(json.dumps({"alerts": al}, ensure_ascii=False), input_tokens=50, output_tokens=10)
+        return Reply(json.dumps({"decision": "안 함", "reason": "후보는 시험 대상 아님"}, ensure_ascii=False), input_tokens=10, output_tokens=5)
+
+
+L12 = [f"이야기 {i}" for i in range(1, 13)] + ["간식 주문도 해야 해요"]          # 13줄, 마지막 줄이 보드에 없는 할 일
+llm12 = ScanLLM()
+cl12, pool12, live12, _ = make(llm12, scan=True)
+m12 = meeting(cl12, "새 발언 읽기", lines=L12)
+put(cl12, m12, board(1, 8, []))                                    # 8줄까지 읽은 보드 → 1~6 한 창만 (7~8 은 6줄이 안 참)
+assert live12.wait_idle(20)
+assert llm12.windows == [[1, 2, 3, 4, 5, 6]], llm12.windows
+put(cl12, m12, board(2, 13, []))                                   # 13줄까지 → 7~12 한 창. 13 은 아직
+assert live12.wait_idle(20)
+assert llm12.windows[1:] == [[7, 8, 9, 10, 11, 12]], llm12.windows
+assert alerts(cl12, m12)["alerts"] == []
+out12 = live12.finish(m12)                                         # 끝나면 남은 13 한 줄도 읽는다
+assert llm12.windows[2:] == [[13]] and out12["alerts"] == 1, (llm12.windows, out12)
+a12 = alerts(cl12, m12)["alerts"]
+assert len(a12) == 1 and a12[0]["itemId"] == "scan@13" and a12[0]["evidenceSeqs"] == [13] and a12[0]["kind"] == "missing_owner_or_due", a12
+d12 = cl12.get(f"/wherewe/meetings/{m12}/assistant-decisions").json()["decisions"]
+assert [d["itemType"] for d in d12] == ["scan", "scan", "scan"] and d12[-1]["decision"] == "알림" and d12[0]["raw"], d12
+assert [d["decision"] for d in d12[:2]] == ["안 함", "안 함"] and d12[0]["reason"] == "비교하거나 알릴 줄이 없음", d12
+with pool12.connection() as conn:                                  # ② 가 받는 ① 기록에 새 발언 읽기 알림도 들어간다
+    rec12 = store.assistant_record(conn, m12)
+assert rec12["why"] == "used" and [x["evidenceSeqs"] for x in rec12["a1"]["alerts"]] == [[13]], rec12
+assert len(runs(pool12, m12)) == 3, "보드 두 장 + 마무리, 각각 실행 기록 하나 (새 발언 읽기는 같은 실행 안)"
+
+# ---- 12-1) scan 을 끄면 (기본) 새 발언 읽기를 부르지 않는다 ----
+llm121 = ScanLLM()
+cl121, pool121, live121, _ = make(llm121)
+m121 = meeting(cl121, "끔", lines=L12)
+put(cl121, m121, board(1, 13, []))
+assert live121.wait_idle(20)
+live121.finish(m121)
+assert llm121.windows == [] and alerts(cl121, m121)["alerts"] == []
+
 for p in POOLS:
     p.close()
-print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리")
+print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리, 새 발언 읽기")

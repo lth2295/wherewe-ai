@@ -6,7 +6,9 @@
   3) 처리: 최신 보드·발언을 DB 에서 읽고 → agent1.step(board) → 새 알림은 wherewe_alerts, 새 보류는 wherewe_rechecks 에 저장
      후보마다 내린 판단(알림·보류·안 함과 이유)은 wherewe_assistant_decisions 에 저장 (화면 E1 용. ② 는 읽지 않는다)
      모델을 부르거나 알림·보류·판단이 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
-  4) 회의가 끝나면 finish(회의) 가 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
+     scan=True 면 같은 실행 안에서 새 발언 읽기(agent1.scan)도 한다: 보드가 이미 읽은 줄(basedOnSeq)까지 6줄씩.
+     팀 보드가 빠뜨린 할 일(회의 끝 "할 일 정리"처럼 팀 서버가 안건 없음으로 뺀 줄)을 ① 이 직접 읽는 길이다 (12-09)
+  4) 회의가 끝나면 finish(회의) 가 남은 발언을 읽고(scan=True 일 때, 6줄이 안 돼도) 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
      마무리는 늘 실행 기록을 하나 만들고, 마지막 도구 호출 자리에 'end_of_meeting'(끝까지 보류로 남은 후보, 모델 오류 수)을 적는다.
      ② 는 이 표시가 있어야 ① 의 기록(알림·보류)을 믿고 넘겨받는다 (store.assistant_record)
 
@@ -43,14 +45,19 @@ class _Session:
         self.saved_alerts = 0
         self.saved_rechecks = set()
         self.saved_log = 0                 # agent1.log 중 DB 에 옮겨 적은 판단 수
+        self.scanned_seq = 0               # 새 발언 읽기로 읽은 마지막 줄 번호
         self.lock = threading.Lock()
 
 
+SCAN_WINDOW = 6          # 새 발언 읽기 창 크기 (평가 실행기 run_agent1 --scan 과 같다)
+
+
 class LiveAssistant:
-    def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None):
-        """llm_factory() -> (llm, timeout_s). search(workspace_id, docs, query, k) -> hits (RagSearch 와 같은 모양)."""
+    def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None, scan=False):
+        """llm_factory() -> (llm, timeout_s). search(workspace_id, docs, query, k) -> hits (RagSearch 와 같은 모양).
+        scan: 새 발언 읽기도 할지. 서버(app.py)는 기본으로 켠다 (WHEREWE_ASSISTANT_SCAN=0 이면 끔)."""
         assert mode in ("agent", "fixed")
-        self.pool, self.llm_factory, self.search, self.mode = pool, llm_factory, search, mode
+        self.pool, self.llm_factory, self.search, self.mode, self.scan = pool, llm_factory, search, mode, scan
         self.agent_factory = agent_factory or Agent1
         self._sessions, self._pending = {}, []
         self._cv = threading.Condition()
@@ -131,7 +138,10 @@ class LiveAssistant:
                 board = b["payload"]
                 if b["version"] <= s.last_version:
                     return None
-                return self._run(conn, meeting_id, s, lambda: s.agent.step(board), b["version"])
+                def act():
+                    s.agent.step(board)
+                    self._scan(s, lines, board, board.get("basedOnSeq") or 0, final=False)
+                return self._run(conn, meeting_id, s, act, b["version"])
 
     def finish(self, meeting_id, wait_s=60.0):
         """회의가 끝났을 때. 처리 중인 보드를 먼저 기다린 뒤, 남은 보류를 알림 또는 안 함으로 마무리한다."""
@@ -143,9 +153,25 @@ class LiveAssistant:
                 return None
             s = self._session(conn, meeting_id, lines)
             with s.lock:
-                out = self._run(conn, meeting_id, s, lambda: s.agent.finish(b["payload"]), None, end=True)
+                def act():
+                    self._scan(s, lines, b["payload"], None, final=True)      # 더 들을 말이 없으니 남은 줄을 다 읽는다
+                    s.agent.finish(b["payload"])
+                out = self._run(conn, meeting_id, s, act, None, end=True)
             self._sessions.pop(meeting_id, None)
             return out
+
+    def _scan(self, s, lines, board, upto, final):
+        """아직 안 읽은 발언을 6줄 창으로 읽는다. 회의 중에는 보드가 읽은 줄(upto)까지 6줄이 찬 창만,
+        끝날 때(final)는 남은 줄을 모두 (마지막 창은 6줄이 안 될 수 있다)."""
+        if not self.scan:
+            return
+        while True:
+            new = [u for u in lines if u["seq"] > s.scanned_seq and (final or u["seq"] <= upto)]
+            if not new or (len(new) < SCAN_WINDOW and not final):
+                return
+            win = new[:SCAN_WINDOW]
+            s.scanned_seq = win[-1]["seq"]              # 먼저 올려 둔다: 창 하나가 터져도 같은 창을 되풀이하지 않는다
+            s.agent.scan(win, board)
 
     def _run(self, conn, meeting_id, s, action, version, end=False):
         calls0, trace0 = s.counter.calls, len(s.tb.trace)
