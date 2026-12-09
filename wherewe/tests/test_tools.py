@@ -97,7 +97,9 @@ assert not r["ok"] and "같은 지난 회의록 줄" in r["error"], "같은 지�
 tb.call("search_past_minutes", query="정원", k=2)
 assert c([3], "dp@9", "정원은 30명으로 한다")["ok"], "다른 지난 결정과의 충돌은 따로 알린다"
 assert m([6], "scan@1", "scan@1")["ok"]
-assert m([7], "scan@7", "scan@7")["ok"], "이웃 줄은 막지 않는다 (창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
+r = m([7], "scan@7", "scan@7")
+assert not r["ok"] and "앞 줄의 일을 가리켜요" in r["error"], "'그건'으로 시작하는 줄의 바로 앞 줄에 같은 종류 알림이 있으면 막는다 (SCAN_ALERT_NOISE.md 규칙 B)"
+assert m([8], "scan@7", "scan@7")["ok"], "'그건' 없이 이웃한 줄은 막지 않는다 (위치만 보는 창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
 print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말)")
 
