@@ -452,7 +452,7 @@ export function ask(meetingId: string, question: string, quote?: string) {
     }
     // 빈도를 물었고 이 회의에서도 정했으면 "회의에서는" 칸도 채운다 (세 칸 답변)
     if (/빈도/.test(q) && said(16)) {
-      qa.meeting = { text: '이번 회의에서는 주 3회는 피로도가 높다는 이야기가 나와서 주 2회로 정했어요', cites: [14, 15, 16], mainSeq: 15 }
+      qa.meeting = { text: '주 3회는 피로도가 높다는 이야기가 나와서 주 2회로 정했어요', cites: [14, 15, 16], mainSeq: 15 }
     }
   } else if (/리텐션/.test(q)) {
     qa.meeting = said(12)

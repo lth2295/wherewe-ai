@@ -117,7 +117,7 @@ function AllSoFar({ m }: { m: Meeting }) {
           const now = live.currentAgendaId === id && id !== MISC
           const misc = id === MISC
           const todos = live.todos.filter((t) => t.agendaId === id && t.owner)
-          const rows = [...ds.map((d) => d.text), ...todos.map((t) => `${t.task} — ${t.owner} · 할 일`)]
+          const rows = [...ds.map((d) => d.text), ...todos.map((t) => `${t.task} — ${t.owner}${t.due ? ` · ${t.due}까지` : ""} · 할 일`)]
           const badge: CSSProperties = misc
             ? { color: 'var(--sub)', border: '2px dashed var(--dash)', padding: '1px 10px' }
             : now ? { color: 'var(--accent-ink)', background: 'var(--white)', border: '2px solid var(--accent)', padding: '1px 10px' }

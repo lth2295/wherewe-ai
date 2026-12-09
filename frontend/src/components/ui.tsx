@@ -36,7 +36,7 @@ export function AgendaChips({ m, big = false }: { m: Meeting; big?: boolean }) {
       {agendaChips(m).map((c) => (
         <p key={c.id} className={chipClass(c.state) + ' static'}
           style={big ? { height: 'auto', fontSize: 22, padding: '10px 20px', borderWidth: 2, borderRadius: 12 } : undefined}>
-          {c.state === 'done' && '✓ '}{c.label}
+          {c.state === 'done' && <IconCheck size={big ? 20 : 14} />}{c.label}
         </p>
       ))}
     </div>
