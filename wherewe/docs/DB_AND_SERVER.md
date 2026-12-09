@@ -76,7 +76,8 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 켜기: 서버를 켜기 전에 `WHEREWE_ASK=real` (`.env`에 넣거나 `export`). 모델은 팀 설정 그대로 `RAG_LLM_PROVIDER`, `RAG_LLM_MODEL`, API 키를 써요.
 - 코드: `wherewe/api/real_ai.py`의 `RealAI.ask`. 순서는 고정이에요: 발언·보드 읽기 → 지난 회의록 검색 → 모델 한 번 호출 → `answer3`가 칸마다 근거 검사 → 기록.
 - 지난 회의록 검색 범위: 같은 작업공간·같은 모임(`series`)에서 이 회의보다 앞서고, 회의록 문서가 이어진(`minutes-doc`) 회의만. 모임(`series`)이 없으면 검색하지 않아요. 날짜가 둘 다 있고 다르면 날짜로, 같은 날이거나 날짜가 없으면 만든 순서로 앞뒤를 가려요.
-- 기록: 답변은 `wherewe_answers`, 실행 한 번은 `wherewe_agent_runs`(모델 호출 수, 토큰), 읽기·검색은 `wherewe_tool_calls`. 검색 기록에는 문서 번호와 점수만 남기고 본문은 안 남겨요.
+- 기록: 답변은 `wherewe_answers`, 실행 한 번은 `wherewe_agent_runs`(모델 호출 수, 토큰), 읽기·검색은 `wherewe_tool_calls`. 검색 기록에는 문서 번호와 점수만 남기고 본문은 안 남겨요. 마지막 `check_answer` 줄에 프롬프트 판, 남긴 칸, 버린 이유, 모델 답 원문(4000자까지)을 남겨요 (12-09).
+- 프롬프트: `agents/prompts/answer_3box_v2.md`(12-09부터). v1 과 달리 질문이 지난 회의를 물어도 이번 회의에서 같은 항목을 바꿨으면 회의 칸에 써요 (`ASK_CHANGED_DECISION.md`). 근거 검사는 글 안 [회N] 을 근거 번호로도 읽고, 다른 칸 표시([지N])로만 나온 번호는 빼고, 근거 표시만 있고 글이 없는 칸은 버려요.
 - 실패 처리: 모델 오류는 `status = failed`(답변과 실행 기록 모두 남음). 검색이 실패하면 회의 칸만으로 답하고 `notes`에 적어요. 근거 검사에서 칸이 버려진 것은 실패가 아니에요.
 - 방식 고르기: `WHEREWE_ASK_MODE=fixed`(기본) 또는 `agent`. `agent`면 모델이 지난 회의록을 **자기가 고른 말로 최대 3번**까지 찾아 보고 답해요(`agents/answer_agent.py`). 회의 발언·보드는 고정 방식처럼 처음부터 모두 줘요. 칸 검사는 고정 방식과 같은 코드(`answer3.check_answer`)예요. 실행 기록 종류는 둘 다 `answer`이고, 에이전트는 `search_past_minutes` 도구 호출이 여러 줄 남고 모델 호출 수가 늘어요. 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델을 한 번만 불러요. 어느 방식이 더 나은지는 아직 숫자가 없어요(아래 비교 참고).
 - 지난 회의 검색 고르기: `WHEREWE_PAST_SEARCH=team`(기본, 팀 RAG 회의록 조각) 또는 `meeting`(회의 RAG v5, `wherewe/meeting_rag/serve.py`). 세 칸 답변에만 써요. ①②는 팀 RAG 그대로예요.
