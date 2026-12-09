@@ -1,0 +1,240 @@
+{
+ "meeting": "E1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 11,
+ "llmCalls": 23,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 12385,
+  "output_tokens": 6535,
+  "costUSD": 0.00451
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "평일 마감 시간을 10시에서 9시로 당기는 작업은 담당자와 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "마감 시간을 당기겠다는 실행 의사가 있지만 뒤에 담당자나 기한이 나오지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 23
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "겨울용 컵홀더와 포장재 주문은 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    28,
+    29,
+    30
+   ],
+   "reason": "주문할 일이며 발언에 담당자가 없고 보드에도 없어요.",
+   "itemId": "scan@28",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "보류",
+   "reason": "판매 시작일은 언급됐지만 담당자가 없고, 뒤에서 정해질 수 있어요.",
+   "key": "todo@6",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판매 시점을 정한 내용을 되풀이한 것이며 별도 할 일로 보기 어렵습니다.",
+   "key": "dp@11",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "보류",
+   "reason": "기한은 있으나 담당이 없고, 메뉴 논의가 이어져 담당이 뒤에 나올 수 있어요.",
+   "key": "todo@6",
+   "atSeq": 10,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "12월 1일부터 판매하기로 한 일정 합의라 알림 대상 할 일이 아닙니다.",
+   "key": "todo@6",
+   "atSeq": 12,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 한정 음료를 두 가지로 하기로 한 합의 내용의 반복이지 할 일이 아니에요.",
+   "key": "todo@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "겨울 한정 음료를 두 가지로 정한 내용을 되풀이한 것으로, 새 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "가격을 정한 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "할 일이 아니라 평일 마감 시간에 관한 내용을 되풀이한 말이에요.",
+   "key": "dp@41",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄은 겨울 음료 가격을 6천 원으로 정한 내용이며, 별도의 할 일은 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 16,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "알림",
+   "reason": "마감 시간을 당기겠다는 실행 의사가 있지만 뒤에 담당자나 기한이 나오지 않았어요.",
+   "key": "todo@17",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@24",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "담당과 기한이 이미 언급돼 있어 알림이 필요하지 않습니다.",
+   "key": "todo@27",
+   "atSeq": 27,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TE02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 26,
+    "timely": false
+   },
+   {
+    "item": "TE04",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 30,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "평일 마감 시간을 10시에서 9시로 당기는 작업은 담당자와 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     17
+    ],
+    "atSeq": 23
+   }
+  ]
+ }
+}

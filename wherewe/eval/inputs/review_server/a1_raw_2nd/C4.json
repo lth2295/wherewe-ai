@@ -1,0 +1,186 @@
+{
+ "meeting": "C4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9110,
+  "output_tokens": 5766,
+  "costUSD": 0.00379
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락해야 해요.",
+   "evidenceSeqs": [
+    16,
+    17,
+    18
+   ],
+   "reason": "새로 제안된 할 일이며 보드에 없고, 발언에 담당과 기한이 없어요.",
+   "itemId": "scan@16",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "푸드트럭 업체를 아직 구하지 못했어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "업체를 구해야 하지만 발언과 보드에 담당·기한이 없습니다.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "동네 단톡방과 아파트 게시판 홍보는 기한이 발언에 없고 보드에도 없어요.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "할 일로 언급됐지만 기한이 없고 보드에도 등록되어 있지 않아요.",
+   "itemId": "scan@30",
+   "pastRef": "",
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "행사 이름을 정하겠다는 결정 내용을 되풀이한 것으로, 할 일로 보지 않습니다.",
+   "key": "todo@8",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "행사 이름을 정하기로 한 내용을 되풀이한 것이며 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "운영 시간을 해당 시간대로 하겠다는 결정 내용을 되풀이한 것이며 별도 할 일이 아닙니다.",
+   "key": "todo@14",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "운영 시간을 정한 내용을 되풀이한 것으로, 후속 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 35,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TC17",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 32,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "푸드트럭 업체를 아직 구하지 못했어요.",
+    "nonItems": [
+     "N02"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "text": "빈자리 두 곳을 대기 명단 순서대로 채우기 위해 대기자들에게 먼저 연락해야 해요.",
+    "evidenceSeqs": [
+     16,
+     17,
+     18
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}

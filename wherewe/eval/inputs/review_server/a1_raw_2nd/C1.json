@@ -1,0 +1,204 @@
+{
+ "meeting": "C1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 14,
+ "llmCalls": 21,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10854,
+  "output_tokens": 6390,
+  "costUSD": 0.00428
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "작년에 옆 동네에서 했던 장터 예산 자료를 구하는 일의 기한이 발언에 없고 보드에도 없습니다.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "담당은 발언에 있지만 기한은 발언과 보드 모두에 없습니다.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "천막이랑 테이블 빌릴 곳을 알아볼 담당자가 없어요.",
+   "evidenceSeqs": [
+    33,
+    34,
+    35
+   ],
+   "reason": "할 일과 기한은 언급됐지만 담당자는 정해지지 않았고 보드에도 없어요.",
+   "itemId": "scan@33",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 36
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "날짜를 정한 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "장소 합의 내용을 되풀이한 문장이라 할 일이 아니에요.",
+   "key": "dp@21",
+   "atSeq": 14,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "셀러를 스무 팀까지 받기로 한 결정 내용을 되풀이한 말입니다.",
+   "key": "dp@31",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "‘20팀까지 받는 걸로 할게요’는 할 일이 아니라 결정 내용을 되풀이한 표현이에요.",
+   "key": "todo@17",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄은 참가비를 정하는 할 일이 아니라 이미 정한 내용을 되풀이합니다.",
+   "key": "todo@22",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 정한 내용을 되풀이한 말로, 할 일은 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "28번 줄에서 담당자와 기한이 모두 제시됐어요.",
+   "key": "todo@27",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당자와 기한이 모두 있습니다.",
+   "key": "todo@29",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 36,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@37",
+   "atSeq": 40,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TC03",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 32,
+    "timely": false
+   },
+   {
+    "item": "TC04",
+    "alerted": true,
+    "atSeq": 36,
+    "afterSeq": 35,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

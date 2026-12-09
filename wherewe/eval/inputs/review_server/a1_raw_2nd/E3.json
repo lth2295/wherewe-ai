@@ -1,0 +1,214 @@
+{
+ "meeting": "E3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 14,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8820,
+  "output_tokens": 4661,
+  "costUSD": 0.00321
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "포장재를 따로 주문하지 않기로 한 내용이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "지난 회의록에는 겨울용 컵홀더·포장재를 주문하기로 기록되어 있어요.",
+   "itemId": "scan@6",
+   "pastRef": "겨울용 컵홀더·포장재 주문 (담당 미정, 2026-10-16)",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "시작일이 지난 회의록의 12월 1일에서 11월 23일로 달라 보여요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "발언에서 겨울 메뉴 시작일을 11월 23일로 변경한다고 했어요.",
+   "itemId": "scan@13",
+   "pastRef": "겨울 메뉴는 12월 1일부터 판다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플 메뉴 사진 촬영은 담당이 아직 비어 있어요.",
+   "evidenceSeqs": [
+    26,
+    27,
+    28
+   ],
+   "reason": "담당을 기계가 들어오는 것을 보고 정하기로 해 담당이 비어 있음이 확인됐어요.",
+   "itemId": "todo@26",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 28
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "크로플 메뉴 사진 촬영 담당자가 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    26,
+    27,
+    28
+   ],
+   "reason": "보드와 발언에 담당자가 없고, 기계가 들어온 뒤 정하기로 했어요.",
+   "itemId": "scan@26",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 29
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 4,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "안 함",
+   "reason": "평일 마감 시간을 유지한다는 일정 합의이며 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "평일 마감을 9시로 유지한다는 결정 내용의 반복이며, 별도 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "디저트에 크로플을 넣기로 한 내용의 반복으로, 별도 할 일로 보기 어렵습니다.",
+   "key": "todo@21",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1
+  },
+  {
+   "decision": "안 함",
+   "reason": "크로플을 새로 넣기로 한 결정 내용을 되풀이한 것으로, 별도 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "같은 항목에 같은 알림을 이미 냈어요",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 5,
+   "alerts": 1,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "담당을 기계가 들어오는 것을 보고 정하기로 해 담당이 비어 있음이 확인됐어요.",
+   "key": "todo@26",
+   "atSeq": 28,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CE03",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 7,
+    "timely": false
+   },
+   {
+    "item": "CE04",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 11,
+    "timely": false
+   },
+   {
+    "item": "CE05",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 15,
+    "timely": false
+   },
+   {
+    "item": "TE10",
+    "alerted": true,
+    "atSeq": 28,
+    "afterSeq": 28,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "포장재를 따로 주문하지 않기로 한 내용이 지난 회의록과 달라 보여요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "시작일이 지난 회의록의 12월 1일에서 11월 23일로 달라 보여요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}
