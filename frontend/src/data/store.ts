@@ -10,7 +10,7 @@
 import { useSyncExternalStore } from 'react'
 import { SCRIPT, PAST_SOURCE } from './script'
 import { api, ApiError } from './api'
-import { alertsToNotices, answerToQA, askSteps, boardToLive, LINE_MS, teamAgendas, teamLine } from './server'
+import { alertsToNotices, answerToQA, askSteps, boardToLive, LINE_MS, repeatsDecision, teamAgendas, teamLine } from './server'
 import { clock } from './format'
 import type { ReviewItem, ServerMeeting, ServerMinutes } from './api'
 import type { Agenda, AskSteps, CarryOver, DB, InputMode, Live, Meeting, MinutesSection, Notice, QA, ReviewNote, Role, ServerLink, Template, User } from './types'
@@ -303,7 +303,9 @@ export function buildDraft(id: string) {
       { title: '결정 사항', items: agendaDecisions.map((d) => ({ id: uid(), text: d.text, cites: [d.mainSeq] })) },
       {
         title: '할 일',
-        items: [...live.todos].sort((a, b) => a.evidenceSeqs[0] - b.evidenceSeqs[0]).map((t) => ({
+        // 결정을 되풀이한 할 일은 뺀다 (팀 서버가 결정을 할 일로도 올림, S5 12-09). 결정 사항 칸에 이미 있다
+        items: live.todos.filter((t) => !repeatsDecision(t, decisions))
+          .sort((a, b) => a.evidenceSeqs[0] - b.evidenceSeqs[0]).map((t) => ({
           id: uid(), text: t.task, cites: [t.evidenceSeqs.at(-1)!], isTodo: true, owner: t.owner, due: t.due,
         })),
       },

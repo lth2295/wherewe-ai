@@ -20,6 +20,12 @@ class HeuristicLLM:
         def __init__(self, t): self.text = t
 
     def generate(self, system, user, timeout_s):
+        if system.startswith("아래 새 발언"):                                          # 새 발언 읽기(고정): 고를 줄 없음
+            return self.R('{"claims": []}')
+        if system.startswith("새 발언(창)"):
+            return self.R('{"alerts": []}')
+        if "방금 들어온 발언(창)" in system:                                            # 새 발언 읽기(에이전트): 바로 끝
+            return self.R(json.dumps({"final": {"decision": "안 함", "reason": "연결 확인용"}}, ensure_ascii=False))
         if system.startswith("너는 회의 중에") and "[답하는 방식]" not in system:      # fixed
             both = "owner, due" in user
             ev = [int(x) for x in re.findall(r"근거 줄: \[([\d, ]+)\]", user)[0].split(",")] if "근거 줄:" in user else []
