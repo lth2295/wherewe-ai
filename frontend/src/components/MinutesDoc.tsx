@@ -1,6 +1,6 @@
 // 회의록 문서와 오른쪽 근거 패널. 작성(A8)과 열람(A12, B8)이 같이 쓴다.
 import { useState } from 'react'
-import { addManualItem, blankCount, editItem, removeItem, resendRag } from '../data/store'
+import { addManualItem, agendaDone, blankCount, editItem, removeItem, resendRag } from '../data/store'
 import type { Meeting, MinutesItem } from '../data/types'
 import { EvidenceLines } from './ui'
 import { around, atOf } from '../data/format'
@@ -11,7 +11,7 @@ export function AgendaResult({ m }: { m: Meeting }) {
   return (
     <div className="row wrap" style={{ gap: 8 }}>
       {m.agendas.map((a) => {
-        const done = m.live.done.includes(a.id)
+        const done = agendaDone(m.live, a.id)
         return (
           <p key={a.id} className="small" style={{
             fontWeight: done ? 700 : 500, padding: '6px 12px', borderRadius: 8,

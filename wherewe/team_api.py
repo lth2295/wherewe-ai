@@ -72,3 +72,22 @@ def submit_minutes(doc_id, version, workspace_id, title, minutes, callback_url, 
         return run(conn)
     with connect() as c:
         return run(c)
+
+
+def team_settled(registry, publisher, meeting_id):
+    """팀 서버가 이 회의의 종료 처리와 결과 전송을 다 끝냈나 (회의록 초안을 마지막 보드로 만들려고 화면이 묻는다).
+    팀 registry·publisher 의 상태를 읽기만 한다. 팀 /status 의 queued 는 qsize 라 처리 중인 일감을 세지 않아서,
+    종료 처리(요약·분류·보드 마무리, 30초 안팎)가 도는 동안에도 0 이 된다. 여기서는 처리 중인 것까지 센다:
+      - 종료 처리를 마친 시각(ended_at)이 있고, 두 대기열에 끝나지 않은 일감이 없고
+      - publisher 에 이 회의의 보낼 것이 없고, 지금 보내는 중이 아니면 끝난 것이다.
+    팀 서버가 모르는 회의(서버를 다시 켰거나 정리됨)는 기다릴 것이 없으므로 끝난 것으로 본다."""
+    m = registry.meetings.get(str(meeting_id))
+    if m is None:
+        return True
+    if m.ended_at is None or m.queue.unfinished_tasks or m.terms_queue.unfinished_tasks:
+        return False
+    if publisher is None:
+        return True
+    with publisher.cond:
+        pending = any(str(k[0]) == str(meeting_id) for k in list(publisher.pending))
+        return not pending and not publisher.busy

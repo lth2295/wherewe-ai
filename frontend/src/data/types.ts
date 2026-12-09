@@ -58,6 +58,7 @@ export interface Live {
   step: number // 대본을 어디까지 틀었는지
   currentAgendaId: string | null
   done: string[] // 진행자가 완료로 표시한 안건
+  decided?: string[] // 팀 서버 보드가 결정됨(DECIDED)으로 본 안건. 완료 표시를 안 눌러도 회의록에서 미완료로 쓰지 않는다
   decisions: Decision[]
   todos: Todo[]
   notices: Notice[]

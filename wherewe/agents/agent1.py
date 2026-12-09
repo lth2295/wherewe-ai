@@ -51,10 +51,10 @@ TOOL_HELP = {
 }
 
 FIXED_SYSTEM = """너는 회의 중에 조용히 옆에서 보는 도우미야. 아래 후보 하나에 대해 알릴지 판단해. 담당·기한은 절대 채우지 마. "확정/결정됐어요" 같은 말은 쓰지 마.
-답은 JSON 하나: {{"decision": "알림" | "보류" | "안 함", "kind": "missing_owner_or_due|conflict|carry_over|weak_evidence", "text": "알림 문장(알림일 때만)", "evidence_seqs": [줄 번호], "reason": "한 줄 이유", "missing": ["owner" 또는 "due" 또는 둘 다](missing_owner_or_due 일 때, 근거 줄에 이미 담당·기한이 있으면 코드가 막아), "recheck_after_seq": 숫자(보류일 때만)}}
+답은 JSON 하나: {{"decision": "알림" | "보류" | "안 함", "kind": "missing_owner_or_due|conflict|carry_over|weak_evidence", "text": "알림 문장(알림일 때만)", "evidence_seqs": [줄 번호], "reason": "한 줄 이유", "missing": ["owner" 또는 "due" 또는 둘 다](missing_owner_or_due 일 때, 근거 줄에 이미 담당·기한이 있으면 코드가 막아), "past_ref": "견준 지난 회의록 줄(conflict 일 때만, [지난 회의록 검색]의 text 를 그대로)", "recheck_after_seq": 숫자(보류일 때만)}}
 - 할 일인데 담당·기한이 비었고 뒤에 나올 것 같지 않으면 알림, 뒤에 나올 수 있으면 보류
 - 일정 합의, 회의 정리 공유, 약한 언급은 안 함
-- 지난 회의록과 달라 보이면 conflict ("달라 보여요" 로 쓰고 근거 줄 필수)
+- 지난 회의록과 달라 보이면 conflict ("달라 보여요" 로 쓰고 근거 줄 필수, 견준 지난 회의록 줄을 past_ref 에 그대로. 없으면 코드가 막아)
 - "담당은 나중에 정하자", "다음 회의에 다시 얘기하자"처럼 담당이 비어 있다고 서로 확인한 말이 나왔으면 보류하지 말고 알림
 - 후보가 사실 결정 내용을 되풀이한 것("~로 정하기", "~를 포함하기")이면 할 일이 아니니 안 함
 - "~해볼까요", "~할 수도 있어요", "확인해 보자"처럼 가능성만 말한 약한 언급은 할 일이 아니니 안 함
@@ -118,6 +118,7 @@ class Agent1:
         self.handled, self.log, self.llm_calls = set(), [], 0
         self.evals, self.held = {}, set()
         self.model_errors = 0                      # 모델 호출이 끝내 실패한 횟수 (방식 비교에 섞이지 않게 따로 센다)
+        self.last_raw = None                       # 마지막 모델 답 원문. 판단 기록에 같이 남겨 "안 함"의 이유를 나중에 가릴 수 있게 한다 (S5 12-09)
 
     def step(self, board):
         """보드 한 장이 새로 올 때마다 부른다. 이 안에서 후보마다 판단한다."""
@@ -141,7 +142,8 @@ class Agent1:
         for attempt in range(2):
             self.llm_calls += 1
             try:
-                return self.llm.generate(system, user, self.timeout_s).text
+                self.last_raw = self.llm.generate(system, user, self.timeout_s).text
+                return self.last_raw
             except RuntimeError:
                 raise                              # 총 호출 상한 같은 우리 쪽 중단은 그대로 멈춘다
             except Exception as e:                 # 공급자 오류(빈 응답, 시간 초과 등)
@@ -155,9 +157,10 @@ class Agent1:
             self.tb.calls[c.key] = 0                                # 깨어날 때마다 새로 센다
             self.evals[c.key] = self.evals.get(c.key, 0) + 1
             no_hold = final or self.evals[c.key] >= self.MAX_EVALS
+            self.last_raw = None
             res = self._agent(c, now, no_hold) if self.mode == "agent" else self._fixed(c, now, no_hold)
             res.update(key=c.key, atSeq=now, recheckDue=any(r["itemId"] == c.key for r in due), final=final,
-                       toolCalls=self.tb.calls.get(c.key, 0))
+                       toolCalls=self.tb.calls.get(c.key, 0), raw=self.last_raw)
             self.log.append(res)
             if res["decision"] in ("알림", "안 함"):
                 self.handled.add(c.key); self.held.discard(c.key)
@@ -214,13 +217,16 @@ class Agent1:
         raw = self._ask(system, user)
         if raw is None:
             return {"decision": "안 함", "reason": f"모델 오류로 판단하지 못함 ({self.last_error})", "modelError": True}
-        v = _parse(raw) or {}
+        v = _parse(raw)
+        if v is None:                              # JSON 으로 읽지 못함. 예전에는 이유 없이 "안 함"이 됐다 (S5 12-09)
+            return {"decision": "안 함", "reason": "모델 답을 JSON 으로 읽지 못함 → 알리지 않음", "parseError": True}
         d = v.get("decision", "안 함")
         if no_hold and d == "보류":
             d, v["reason"] = "안 함", "보류할 수 없는 때인데 보류로 답함 → 알리지 않음"
         if d == "알림":
             r = tb.call("emit_alert", kind=v.get("kind", "missing_owner_or_due"), text=v.get("text", ""),
-                        evidence_seqs=v.get("evidence_seqs") or c.evidence, reason=v.get("reason", ""), item_id=c.key, missing=v.get("missing") or c.missing)
+                        evidence_seqs=v.get("evidence_seqs") or c.evidence, reason=v.get("reason", ""), item_id=c.key, missing=v.get("missing") or c.missing,
+                        past_ref=v.get("past_ref"))   # 예전에는 넘기지 않아 고정 방식의 충돌 알림이 늘 막혔다 (S5 다시 실행 12-09)
             if not r.get("ok"):
                 return {"decision": "안 함", "reason": f"알림이 막힘: {r.get('error')}"}
         elif d == "보류":
@@ -293,11 +299,12 @@ def scan(self, lines, board):
     tb.caps.agent1_per_candidate = max(tb.caps.agent1_per_candidate, SCAN_MAX_CALLS)
     user = _window_text(lines, _board_brief(board))
     n0 = len(tb.alerts)
+    self.last_raw = None
     if self.mode == "agent":
         res = self._scan_agent(user)
     else:
         res = self._scan_fixed(user, lines)
-    res.update(key=key, atSeq=end, toolCalls=tb.calls.get(key, 0), alerts=len(tb.alerts) - n0, scan=True)
+    res.update(key=key, atSeq=end, toolCalls=tb.calls.get(key, 0), alerts=len(tb.alerts) - n0, scan=True, raw=self.last_raw)
     self.log.append(res)
 
 

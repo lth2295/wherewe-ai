@@ -335,20 +335,22 @@ def item_type_of(key):
 
 
 def add_decision(conn, meeting_id, run_id, d):
-    """d: agents/agent1 의 log 한 줄 (key, decision, reason, atSeq, final, toolCalls, modelError) + itemText."""
+    """d: agents/agent1 의 log 한 줄 (key, decision, reason, atSeq, final, toolCalls, modelError, raw) + itemText.
+    raw 는 그 판단의 마지막 모델 답 원문 (앞 4000자, 모델을 안 불렀으면 None)."""
     decision = d.get("decision") if d.get("decision") in ("알림", "보류", "안 함") else "안 함"
+    raw = d.get("raw")
     row = _one(conn, "INSERT INTO wherewe_assistant_decisions (meeting_id, run_id, item_key, item_type, item_text, decision, reason, "
-                     "at_seq, final, tool_calls, model_error) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
+                     "at_seq, final, tool_calls, model_error, raw) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id",
                (meeting_id, run_id, str(d.get("key") or ""), item_type_of(d.get("key")), d.get("itemText"), decision,
                 str(d.get("reason") or ""), d.get("atSeq"), bool(d.get("final")), int(d.get("toolCalls") or 0),
-                bool(d.get("modelError"))))
+                bool(d.get("modelError")), str(raw)[:4000] if raw is not None else None))
     return row["id"]
 
 
 def list_decisions(conn, meeting_id):
     return _all(conn, "SELECT id, run_id AS \"runId\", item_key AS \"itemKey\", item_type AS \"itemType\", item_text AS \"itemText\", "
                       "decision, reason, at_seq AS \"atSeq\", final, tool_calls AS \"toolCalls\", model_error AS \"modelError\", "
-                      "created_at AS \"createdAt\" FROM wherewe_assistant_decisions WHERE meeting_id = %s ORDER BY id", (meeting_id,))
+                      "raw, created_at AS \"createdAt\" FROM wherewe_assistant_decisions WHERE meeting_id = %s ORDER BY id", (meeting_id,))
 
 
 def list_runs(conn, meeting_id):

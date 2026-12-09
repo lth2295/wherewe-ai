@@ -64,3 +64,17 @@ if review_real or assistant_real:
 
     install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")),
             before_review=live.finish if live else None)
+
+
+# 팀 서버가 종료 처리와 결과 전송을 다 끝냈나. 화면은 이것이 true 가 된 뒤에 회의록 초안을 만든다 (마지막 보드를 넣으려고).
+from fastapi.responses import JSONResponse                   # noqa: E402
+from server.main import registry as _team_registry, publisher as _team_publisher   # noqa: E402
+from wherewe.team_api import team_settled                    # noqa: E402
+
+
+@app.get("/wherewe/meetings/{meeting_id}/settled", tags=["회의"])
+def get_settled(meeting_id: str):
+    """팀 서버의 종료 처리(요약·분류·보드 마무리)와 결과 전송이 끝났으면 settled=true. 팀 /status 의 queued 와 달리 처리 중인 일감도 센다."""
+    if not meeting_id.isdigit():
+        return JSONResponse(status_code=400, content={"error": "INVALID_INPUT", "detail": "meetingId 는 숫자여야 함"})
+    return {"settled": team_settled(_team_registry, _team_publisher, meeting_id)}

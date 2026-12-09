@@ -145,6 +145,7 @@ assert "get_utterances" in tools and "emit_alert" in tools, tools
 d1 = cl.get(f"/wherewe/meetings/{m1}/assistant-decisions").json()["decisions"]
 assert len(d1) == 1 and d1[0]["decision"] == "알림" and d1[0]["itemKey"] == "todo@3" and d1[0]["itemType"] == "todo", d1
 assert d1[0]["itemText"] == "포스터 제작" and d1[0]["runId"] == r1[0]["id"] and d1[0]["atSeq"] == 4 and d1[0]["reason"], d1
+assert d1[0]["raw"] and d1[0]["raw"].lstrip().startswith("{"), "판단의 마지막 모델 답 원문을 남긴다 (0011)"
 
 # ---- 2) 같은 보드를 다시 받거나 같은 항목이 다시 보여도 중복 알림·중복 실행이 없다 ----
 assert put(cl, m1, board(1, 4, [T1])) == "stored"           # 같은 version 은 다시 저장된다 → 깨우지만 이미 처리한 보드
