@@ -1,0 +1,159 @@
+{
+ "model": "gpt-6-luna",
+ "price_per_1M": {
+  "input": 0.1,
+  "output": 0.5
+ },
+ "team_server": {
+  "by_task": {
+   "agenda_classification": {
+    "calls": 5,
+    "input": 3181,
+    "output": 708
+   },
+   "agenda_status": {
+    "calls": 6,
+    "input": 7912,
+    "output": 1455
+   },
+   "agenda_summary": {
+    "calls": 6,
+    "input": 9548,
+    "output": 4610
+   },
+   "agenda_opinions": {
+    "calls": 6,
+    "input": 6082,
+    "output": 3650
+   },
+   "agenda_todos": {
+    "calls": 6,
+    "input": 7312,
+    "output": 1872
+   },
+   "live_summary": {
+    "calls": 3,
+    "input": 5349,
+    "output": 5762
+   }
+  },
+  "total": {
+   "calls": 32,
+   "input": 39384,
+   "output": 18057,
+   "usd": 0.01297
+  },
+  "source": "새로 띄운 서버 /metrics (0에서 시작)"
+ },
+ "wherewe": {
+  "by_kind": {
+   "answer": {
+    "runs": 4,
+    "calls": 4,
+    "input": 4385,
+    "output": 689
+   },
+   "assistant_fixed": {
+    "runs": 6,
+    "calls": 16,
+    "input": 8280,
+    "output": 5769
+   },
+   "review": {
+    "runs": 2,
+    "calls": 2,
+    "input": 833,
+    "output": 293
+   }
+  },
+  "total": {
+   "calls": 22,
+   "input": 13498,
+   "output": 6751,
+   "usd": 0.00473
+  },
+  "source": "개발 DB wherewe_agent_runs, 회의 7·8",
+  "scan_decisions_by_meeting": [
+   [
+    7,
+    4
+   ],
+   [
+    8,
+    3
+   ]
+  ]
+ },
+ "all": {
+  "calls": 54,
+  "usd": 0.0177
+ },
+ "run_seconds": {
+  "answer": [
+   {
+    "meeting": 7,
+    "calls": 1,
+    "sec": 2.57
+   },
+   {
+    "meeting": 7,
+    "calls": 1,
+    "sec": 2.09
+   },
+   {
+    "meeting": 8,
+    "calls": 1,
+    "sec": 2.27
+   },
+   {
+    "meeting": 8,
+    "calls": 1,
+    "sec": 2.17
+   }
+  ],
+  "assistant_fixed": [
+   {
+    "meeting": 7,
+    "calls": 2,
+    "sec": 6.03
+   },
+   {
+    "meeting": 7,
+    "calls": 3,
+    "sec": 8.31
+   },
+   {
+    "meeting": 7,
+    "calls": 3,
+    "sec": 7.24
+   },
+   {
+    "meeting": 7,
+    "calls": 1,
+    "sec": 3.11
+   },
+   {
+    "meeting": 8,
+    "calls": 4,
+    "sec": 22.87
+   },
+   {
+    "meeting": 8,
+    "calls": 3,
+    "sec": 6.14
+   }
+  ],
+  "review": [
+   {
+    "meeting": 7,
+    "calls": 0,
+    "sec": 0.02
+   },
+   {
+    "meeting": 8,
+    "calls": 2,
+    "sec": 3.49
+   }
+  ]
+ }
+}
