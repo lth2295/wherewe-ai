@@ -38,7 +38,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 | `wherewe_boards` | 팀 서버가 보낸 가장 최신 결과 (요약, 분류, 안건 보드). 회의·종류마다 1줄 |
 | `wherewe_agent_runs` / `wherewe_tool_calls` | ①② 질문 답변의 실행 기록과 도구 호출 (입력, 결과, 호출 수, 멈춘 이유) |
 | `wherewe_alerts` / `wherewe_rechecks` | ①이 낸 알림, 보류한 건 |
-| `wherewe_assistant_decisions` | ①이 후보마다 내린 판단(알림·보류·안 함)과 이유. '안 함'은 여기에만 남아요. 화면 "AI가 한 일 보기"용이고 ②는 읽지 않아요 (0008) |
+| `wherewe_assistant_decisions` | ①이 후보마다 내린 판단(알림·보류·안 함)과 이유. '안 함'은 여기에만 남아요. 화면 "AI가 한 일 보기"용이고 ②는 읽지 않아요 (0008). 판단마다 마지막 모델 답 원문(`raw`, 앞 4000자)도 남겨 이유가 빈 판단을 나중에 가려요. 화면에는 내지 않고 `assistant-decisions` API 로만 봐요 (0011) |
 | `wherewe_alert_feedback` | 회의 중 ① 알림 카드에 [도움 안 됨]을 누른 기록. 누른 사실·역할(host/guest)·브라우저마다 만든 viewer 만 남기고 이유·글은 받지 않아요. 같은 viewer 는 한 번만 세요 (0010) |
 | `wherewe_review_items` | ②의 확인 목록 (실행할 때마다 덮어씀) |
 | `wherewe_answers` | 세 칸 답변 (회의 / 지난 회의록 / 일반 설명) |
@@ -60,7 +60,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 ## API
 - 팀 서버가 PUT하는 곳: `PUT /internal/meetings/{id}/live-summary | agenda-classification | agenda-board`
   - `version`이 정수가 아니면 400, 모르는 회의면 404. 요약·보드는 version이 같거나 큰 것만 덮어쓰고, 분류는 줄 번호별로 합쳐요 (팀 publisher와 같은 규칙).
-- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`, 회의 준비의 앞 회의 할 일 `GET /wherewe/previous-todos?series=`(회의 만들 때 `carryOver: {meetingId, done}` 로 [끝남] 고른 것을 보냄 → ② 는 그 할 일을 빼고 받음, 0009), 확인 목록 한 줄 확인 표시 `PUT .../review-items/{itemId}` (`checked`, `resolution`), ① 알림 [도움 안 됨] `POST .../alerts/{alertId}/not-helpful` (`role`, `viewer`; `GET .../alerts` 의 `notHelpful` 이 누른 사람 수, 0010)
+- 화면용 (`/docs`에서 전체 확인): 회의 만들기·목록·상세, 발언 저장, 보드 읽기, ① `assistant/run`·`alerts`·`assistant-decisions`, ② `review/run`·`review-items`, `POST /wherewe/ask`, `answers/{id}`, 회의별 실행 목록 `meetings/{id}/runs`, `runs/{id}`, 회의 준비의 앞 회의 할 일 `GET /wherewe/previous-todos?series=`(회의 만들 때 `carryOver: {meetingId, done}` 로 [끝남] 고른 것을 보냄 → ② 는 그 할 일을 빼고 받음, 0009), 확인 목록 한 줄 확인 표시 `PUT .../review-items/{itemId}` (`checked`, `resolution`), ① 알림 [도움 안 됨] `POST .../alerts/{alertId}/not-helpful` (`role`, `viewer`; `GET .../alerts` 의 `notHelpful` 이 누른 사람 수, 0010), 팀 서버 종료 처리가 끝났나 `GET .../settled` (`{settled}`. 팀 `/status` 의 `queued` 는 처리 중인 일감을 세지 않아 화면은 이것을 보고 초안을 만든다)
 - 발언 읽기: `GET /wherewe/meetings/{id}/utterances?after=0` (줄 번호 순 최대 2000줄, 더 있으면 `more: true`)
 - 회의록: `GET /wherewe/meetings/{id}/minutes`, `PUT /wherewe/meetings/{id}/minutes` (본문 `{"doc", "status": "draft"|"confirmed", "templateName", "baseVersion"}`)
   - `baseVersion`은 마지막으로 읽거나 저장한 `version` (처음이면 `null`). 그사이 다른 곳에서 고쳤으면 409 `VERSION_CONFLICT`, 이미 확정이면 409 `MINUTES_CONFIRMED`. 둘 다 `current`에 서버 쪽 회의록을 같이 줘요.

@@ -118,6 +118,7 @@ class Agent1:
         self.handled, self.log, self.llm_calls = set(), [], 0
         self.evals, self.held = {}, set()
         self.model_errors = 0                      # 모델 호출이 끝내 실패한 횟수 (방식 비교에 섞이지 않게 따로 센다)
+        self.last_raw = None                       # 마지막 모델 답 원문. 판단 기록에 같이 남겨 "안 함"의 이유를 나중에 가릴 수 있게 한다 (S5 12-09)
 
     def step(self, board):
         """보드 한 장이 새로 올 때마다 부른다. 이 안에서 후보마다 판단한다."""
@@ -141,7 +142,8 @@ class Agent1:
         for attempt in range(2):
             self.llm_calls += 1
             try:
-                return self.llm.generate(system, user, self.timeout_s).text
+                self.last_raw = self.llm.generate(system, user, self.timeout_s).text
+                return self.last_raw
             except RuntimeError:
                 raise                              # 총 호출 상한 같은 우리 쪽 중단은 그대로 멈춘다
             except Exception as e:                 # 공급자 오류(빈 응답, 시간 초과 등)
@@ -155,9 +157,10 @@ class Agent1:
             self.tb.calls[c.key] = 0                                # 깨어날 때마다 새로 센다
             self.evals[c.key] = self.evals.get(c.key, 0) + 1
             no_hold = final or self.evals[c.key] >= self.MAX_EVALS
+            self.last_raw = None
             res = self._agent(c, now, no_hold) if self.mode == "agent" else self._fixed(c, now, no_hold)
             res.update(key=c.key, atSeq=now, recheckDue=any(r["itemId"] == c.key for r in due), final=final,
-                       toolCalls=self.tb.calls.get(c.key, 0))
+                       toolCalls=self.tb.calls.get(c.key, 0), raw=self.last_raw)
             self.log.append(res)
             if res["decision"] in ("알림", "안 함"):
                 self.handled.add(c.key); self.held.discard(c.key)
@@ -214,7 +217,9 @@ class Agent1:
         raw = self._ask(system, user)
         if raw is None:
             return {"decision": "안 함", "reason": f"모델 오류로 판단하지 못함 ({self.last_error})", "modelError": True}
-        v = _parse(raw) or {}
+        v = _parse(raw)
+        if v is None:                              # JSON 으로 읽지 못함. 예전에는 이유 없이 "안 함"이 됐다 (S5 12-09)
+            return {"decision": "안 함", "reason": "모델 답을 JSON 으로 읽지 못함 → 알리지 않음", "parseError": True}
         d = v.get("decision", "안 함")
         if no_hold and d == "보류":
             d, v["reason"] = "안 함", "보류할 수 없는 때인데 보류로 답함 → 알리지 않음"
@@ -293,11 +298,12 @@ def scan(self, lines, board):
     tb.caps.agent1_per_candidate = max(tb.caps.agent1_per_candidate, SCAN_MAX_CALLS)
     user = _window_text(lines, _board_brief(board))
     n0 = len(tb.alerts)
+    self.last_raw = None
     if self.mode == "agent":
         res = self._scan_agent(user)
     else:
         res = self._scan_fixed(user, lines)
-    res.update(key=key, atSeq=end, toolCalls=tb.calls.get(key, 0), alerts=len(tb.alerts) - n0, scan=True)
+    res.update(key=key, atSeq=end, toolCalls=tb.calls.get(key, 0), alerts=len(tb.alerts) - n0, scan=True, raw=self.last_raw)
     self.log.append(res)
 
 

@@ -121,4 +121,15 @@ ag = Agent1(llm, Toolbox({}, utt)); ag.step(board(8, [todo(1, [5])]))
 assert ag.log[0]["decision"] == "보류" and ag.tb.rechecks[0]["afterSeq"] == 13 and "todo@5" in ag.held
 ag.step(board(14, [todo(1, [5])]))
 assert ag.log[-1]["decision"] == "알림"
-print("① 시험 통과 (후보 키, 알림, 미래 줄 차단, 거짓 종료 차단, 보류·재판단, 고정 순서)")
+# 8) 모델 답 원문을 판단 기록에 남긴다. JSON 으로 못 읽으면 이유에 그렇게 적는다 (S5 12-09: 이유가 빈칸인 "안 함")
+raw_ok = '{"decision":"안 함","reason":"결정을 되풀이함"}'
+ag = Agent1(Seq([raw_ok]), Toolbox({}, utt), mode="fixed"); ag.step(board(8, [todo(1, [5])]))
+assert ag.log[0]["raw"] == raw_ok and ag.log[0]["reason"] == "결정을 되풀이함"
+ag = Agent1(Seq(["알리지 않아도 될 것 같아요"]), Toolbox({}, utt), mode="fixed"); ag.step(board(8, [todo(1, [5])]))
+assert ag.log[0]["decision"] == "안 함" and "JSON" in ag.log[0]["reason"] and ag.log[0]["raw"] == "알리지 않아도 될 것 같아요", ag.log
+ag = Agent1(Seq(['{"final":{"decision":"안 함","reason":"r"}}']), Toolbox({}, utt)); ag.step(board(8, [todo(1, [5])]))
+assert ag.log[0]["raw"] == '{"final":{"decision":"안 함","reason":"r"}}', "에이전트 방식은 마지막 답"
+ag = Agent1(Seq([raw_ok, raw_ok]), Toolbox({}, utt), mode="fixed")
+ag.step(board(8, [todo(1, [5]), {**todo(2, [7]), "task": "포스터"}]))
+assert [x["raw"] for x in ag.log] == [raw_ok, raw_ok]
+print("① 시험 통과 (후보 키, 알림, 미래 줄 차단, 거짓 종료 차단, 보류·재판단, 고정 순서, 모델 답 원문)")
