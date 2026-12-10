@@ -1,0 +1,49 @@
+{
+ "judged_by": "lth2295(검토·확정)",
+ "judged_at": "2026-12-10",
+ "rule": "LLM 판정이 false 인 답만, 같은 글은 한 번 (ASK_QUALITY_3.md 3절)",
+ "items": [
+  {
+   "run": "final|v2|s0",
+   "id": "N13",
+   "human_same": true,
+   "why": "정답의 세 가지(잔디광장 → 강당 → 대관 승인)가 다 있고 바꾼 회의 날짜만 빠짐"
+  },
+  {
+   "run": "final|v2|s2",
+   "id": "N06",
+   "human_same": true,
+   "why": "지난번 담당 미정 → 이번에 맡겠다는 사람, 다음 주 목요일까지. 정답과 같은 내용"
+  },
+  {
+   "run": "final|v3b|s0",
+   "id": "N38",
+   "human_same": true,
+   "why": "12월 1일 → 11월 23일. 정답과 같은 내용"
+  },
+  {
+   "run": "final|v3b|s2",
+   "id": "N42",
+   "human_same": true,
+   "why": "정답의 이유(단골 부담)가 있고 맞는 이유(원가 남음, E4-u010)를 더함"
+  },
+  {
+   "run": "final|v2|s1",
+   "id": "N38",
+   "human_same": false,
+   "why": "회의 칸의 계산한 숫자 '8일'로 근거 검사가 회의 칸을 버려 11월 23일이 빠짐"
+  },
+  {
+   "run": "final|v2|s2",
+   "id": "N28",
+   "human_same": false,
+   "why": "회의 칸에 '지난 회의의 6주'를 [지N] 없이 써서 근거 검사가 회의 칸을 버림. 5주가 빠짐"
+  },
+  {
+   "run": "final|v3b|s1",
+   "id": "N28",
+   "human_same": false,
+   "why": "위와 같음"
+  }
+ ]
+}
