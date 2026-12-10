@@ -1,0 +1,49 @@
+[
+ {
+  "run": 75,
+  "meeting": 13,
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"심사는 참가자 투표 50%, 심사위원 50%로 하기로 했어요.[회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 77,
+  "meeting": 13,
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"심사 방식은 참가자 투표 50%, 심사위원 50%로 하기로 했어요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"해커톤에서는 보통 아이디어의 창의성, 구현 완성도, 기술적 난이도, 실현 가능성, 사용자·사회적 가치, 발표력을 심사 기준으로 삼습니다.\"}}",
+   "kept": [
+    "meeting",
+    "general"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 83,
+  "meeting": 14,
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"장소는 「2층 라운지」로 바꾼다고 했어요 [회7].\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에서는 장소를 「3층 대회의실」로 정했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting",
+    "past"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 84,
+  "meeting": 14,
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"담당자는 이번 회의에서 나오지 않았어요. [회3]\",\"cites\":[3]},\"past\":{\"text\":\"상품 예산 알아보기 담당은 준호였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting",
+    "past"
+   ],
+   "dropped": []
+  }
+ }
+]
