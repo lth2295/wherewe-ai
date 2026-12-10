@@ -1,0 +1,74 @@
+{
+ "c751ae6cec5df2b37200cbc5": {
+  "meeting": "C1",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"reason\",\"question\":\"셀러를 스무 팀까지만 받기로 한 건 왜야?\",\"gold_answer\":\"처음이라 셀러가 너무 많으면 관리하기 힘들 것 같아서야.\",\"gold_items\":[\"DC03\"],\"gold_lines\":[\"C1-u016\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"다음 회의는 언제야?\",\"gold_answer\":\"2026년 11월 12일 목요일 저녁 8시야.\",\"gold_items\":[\"N03\"],\"gold_lines\":[\"C1-u038\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"value\",\"question\":\"셀러 신청은 어디로 받기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 2757,
+  "out": 1235
+ },
+ "4e8c31656be8cd601749e045": {
+  "meeting": "C2",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"list\",\"question\":\"신청서에 어떤 항목 두 개 넣기로 했어?\",\"gold_answer\":\"품목이랑 사진 칸을 넣기로 했어.\",\"gold_items\":[],\"gold_lines\":[\"C2-u017\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"value\",\"question\":\"첫 회의에서 참가비는 사람마다 내는 거였어, 팀마다 내는 거였어?\",\"gold_answer\":\"팀당으로 정했어 (2026-11-05).\",\"gold_items\":[\"DC04\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"owner_due\",\"question\":\"지난번엔 담당이 정해지지 않았던 천막 대여 견적, 이번엔 누가 언제까지 받기로 했어?\",\"gold_answer\":\"은비가 11월 19일까지 받기로 했어.\",\"gold_items\":[\"TC04\",\"TC07\"],\"gold_lines\":[\"C2-u005\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"}]}",
+  "in": 3674,
+  "out": 2129
+ },
+ "b6901c53954035c651ecae15": {
+  "meeting": "C3",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"reason\",\"question\":\"강당으로 옮기자는 쪽은 왜 괜찮다고 본 거야?\",\"gold_answer\":\"12월 중순 공원은 저녁에 춥고 비나 눈이 오면 취소해야 할 수 있었어. 강당은 무료고 24팀도 들어간다고 했어.\",\"gold_items\":[\"DC07\"],\"gold_lines\":[\"C3-u007\",\"C3-u008\",\"C3-u009\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"allowed\"},\"not_found\":false,\"note\":\"앞선 회의록에도 장소 결정이 나와 있어(C1 결정 DC02: 근린공원 잔디광장). 다만 강당을 고려한 사정은 이번 회의에서만 나와.\"},{\"type\":\"past_minutes\",\"shape\":\"owner_due\",\"question\":\"주차 안내 정리는 누가 언제까지 맡기로 했었지?\",\"gold_answer\":\"현우가 11월 17일까지 맡기로 했어. (2026-11-12)\",\"gold_items\":[\"TC09\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"참가비는 지난번 결정이랑 비교하면 이번에 어떻게 바뀐 거야?\",\"gold_answer\":\"지난 회의엔 팀당 만 원 참가비였는데, 이번엔 참가비를 없애고 만 원 보증금을 당일 돌려주는 걸로 바뀌었어. (2026-11-05)\",\"gold_items\":[\"DC04\",\"DC08\"],\"gold_lines\":[\"C3-u021\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"list\",\"question\":\"현장 안내판이랑 쓰레기 정리는 누가 맡기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 4797,
+  "out": 2130
+ },
+ "2d1fb7e47230a17718ce4857": {
+  "meeting": "C4",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"이름 투표에서 두 후보 표가 각각 몇 표였어?\",\"gold_answer\":\"온기마켓이 12표, 골목장터가 7표였어.\",\"gold_items\":[\"DC10\"],\"gold_lines\":[\"C4-u007\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"owner_due\",\"question\":\"천막·테이블 대여 견적은 누가 언제까지 받기로 했었어?\",\"gold_answer\":\"은비가 11월 19일까지 받기로 했어. (2026-11-12)\",\"gold_items\":[\"TC07\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"list\",\"question\":\"처음 장소랑 바뀐 장소, 이번 대관 결과까지 정리해줄래?\",\"gold_answer\":\"처음엔 근린공원 잔디광장이었고, 11월 19일 회의에서 주민센터 1층 강당으로 바꿨어. 이번 회의에서 강당 대관 승인이 났어. (2026-11-05, 2026-11-19)\",\"gold_items\":[\"DC02\",\"DC07\",\"TC10\"],\"gold_lines\":[\"C4-u002\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"reason\",\"question\":\"강당 전기 사용 제한은 어떤 이유로 확인했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 5644,
+  "out": 1984
+ },
+ "4f7d7087e7927bd713fd98d2": {
+  "meeting": "D1",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"reason\",\"question\":\"버디를 한 명씩 붙이자는 건 어떤 문제를 해결하려고 나온 거야?\",\"gold_answer\":\"신입이 바로 물어볼 사람이 없다는 문제 때문이야. 지난 기수 퇴사 면담에서도 물어볼 사람이 없었다는 얘기가 나왔어.\",\"gold_items\":[\"DD02\"],\"gold_lines\":[\"D1-u009\",\"D1-u010\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"노트북이랑 계정 발급 절차는 언제까지 알아야 했어?\",\"gold_answer\":\"목요일까지, 2026년 11월 5일까지 알아야 했어.\",\"gold_items\":[\"TD04\"],\"gold_lines\":[\"D1-u027\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"owner_due\",\"question\":\"수습 평가 체크리스트는 누가 만들고 언제까지 넘기기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 2666,
+  "out": 1992
+ },
+ "a67cfd718b46b2fab1215656": {
+  "meeting": "D2",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"reason\",\"question\":\"팀장들한테 버디 시간 인정 공지 날짜를 아직 못 정한 건 무슨 사정이야?\",\"gold_answer\":\"인사팀이랑 문구를 맞춰야 해서 확답을 못 했어.\",\"gold_items\":[\"TD07\"],\"gold_lines\":[\"D2-u027\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"owner_due\",\"question\":\"버디 후보 명단은 원래 언제까지 만들기로 했어?\",\"gold_answer\":\"2026년 11월 6일까지였어. (2026-11-03)\",\"gold_items\":[\"TD02\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"allowed\",\"past\":\"required\"},\"not_found\":false,\"note\":\"이번 회의 D2-u004에서 후보 명단을 뽑아 둔 상태라고 했지만, 원래 기한은 앞선 회의 기록에만 있어.\"},{\"type\":\"both\",\"shape\":\"list\",\"question\":\"위키 페이지 틀 기한은 지난번엔 어떻게 돼 있었고, 이번엔 언제까지 마저 하기로 했어?\",\"gold_answer\":\"지난 회의 때는 기한 미정이었고, 이번 회의에서는 이번 주 안에 마저 하기로 했어. (2026-11-03)\",\"gold_items\":[\"TD03\"],\"gold_lines\":[\"D2-u005\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"계정 발급 절차 확인 담당은 지난 회의 때랑 비교해서 어떻게 됐어?\",\"gold_answer\":\"지난 회의 때는 담당 미정이었고, 이번에는 담당자가 정해졌어. (2026-11-03)\",\"gold_items\":[\"TD04\"],\"gold_lines\":[\"D2-u006\",\"D2-u007\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"}]}",
+  "in": 3551,
+  "out": 3319
+ },
+ "6b8310024d9e917ee789a7cc": {
+  "meeting": "D3",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"owner_due\",\"question\":\"6주 일정표는 누가 언제까지 다시 짜기로 했어?\",\"gold_answer\":\"예린이 2026-11-23까지 다시 짜기로 했어.\",\"gold_items\":[\"TD09\"],\"gold_lines\":[\"D3-u022\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"value\",\"question\":\"지난 기수 신입 설문 정리는 끝났어?\",\"gold_answer\":\"응, 완료 처리됐어. (2026-11-10)\",\"gold_items\":[\"TD01\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"이번에 바꾼 온보딩 기간은 지난번 결정이랑 어떻게 달라졌어?\",\"gold_answer\":\"지난번엔 4주였고(2026-11-03), 이번에 6주로 늘렸어.\",\"gold_items\":[\"DD01\",\"DD07\"],\"gold_lines\":[\"D3-u012\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"value\",\"question\":\"실습 과제 채점 기준은 뭐로 정했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 4325,
+  "out": 3085
+ },
+ "377c387422987c5314b912f6": {
+  "meeting": "D4",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"다음 기수 버디 신청은 언제 열기로 했어?\",\"gold_answer\":\"이번 기수 버디들 얘기를 들은 뒤에 열기로 했어.\",\"gold_items\":[\"TD12\"],\"gold_lines\":[\"D4-u022\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"owner_due\",\"question\":\"버디 시간 인정 공지는 누가 하기로 했고, 기한은 언제였어?\",\"gold_answer\":\"수빈이 맡기로 했고, 기한은 정하지 않았어. (2026-11-10)\",\"gold_items\":[\"TD07\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"지난번에 6주로 늘린 온보딩 기간은 이번엔 어떻게 조정됐어?\",\"gold_answer\":\"6주에서 5주로 줄였어. (2026-11-17)\",\"gold_items\":[\"DD07\",\"DD11\"],\"gold_lines\":[\"D4-u011\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"}]}",
+  "in": 5297,
+  "out": 1551
+ },
+ "7fa393f4f0b2921e47df0598": {
+  "meeting": "E1",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"list\",\"question\":\"겨울 한정 음료로 뭐 두 가지 하기로 했어?\",\"gold_answer\":\"뱅쇼와 유자차 두 가지야.\",\"gold_items\":[\"DE02\"],\"gold_lines\":[\"E1-u009\",\"E1-u011\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"겨울용 컵홀더랑 포장재 주문 담당은 정해졌어?\",\"gold_answer\":\"아직 정하지 않았고, 나중에 정하기로 했어.\",\"gold_items\":[\"TE04\"],\"gold_lines\":[\"E1-u028\",\"E1-u029\",\"E1-u030\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"value\",\"question\":\"유자청은 어느 지역산으로 쓰기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 2695,
+  "out": 1171
+ },
+ "1b580eac3e08f47de1d73df1": {
+  "meeting": "E2",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"reason\",\"question\":\"메뉴판에 겨울 음료 넣는 날짜는 왜 아직 못 정했대?\",\"gold_answer\":\"가격이 또 바뀔 수도 있어서 날짜를 정하지 않았어요.\",\"gold_items\":[\"TE06\"],\"gold_lines\":[\"E2-u029\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"list\",\"question\":\"첫 회의에서 겨울 한정 음료로 정한 두 가지 뭐였어?\",\"gold_answer\":\"뱅쇼와 유자차였어요. (2026-10-05)\",\"gold_items\":[\"DE02\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"처음엔 6천 원이었는데 이번엔 얼마로 바꿨어?\",\"gold_answer\":\"처음엔 한 잔에 6천 원이었고, 이번 회의에서 6천5백 원으로 바꿨어요. (2026-10-05)\",\"gold_items\":[\"DE03\",\"DE06\"],\"gold_lines\":[\"E2-u014\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"value\",\"question\":\"도장 카드에 유효기간도 넣기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 3875,
+  "out": 2402
+ },
+ "28e617420f461b29dac99bfe": {
+  "meeting": "E3",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"value\",\"question\":\"무알코올 뱅쇼 한 잔 원가 얼마쯤 나왔어?\",\"gold_answer\":\"한 잔에 약 2천1백 원이야.\",\"gold_items\":[\"TE07\"],\"gold_lines\":[\"E3-u005\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"allowed\"},\"not_found\":false,\"note\":\"앞선 회의에도 원가 계산 할 일로 나와 있어 (E2 TE07).\"},{\"type\":\"past_minutes\",\"shape\":\"owner_due\",\"question\":\"겨울 음료를 메뉴판에 넣는 일, 지난 회의록에 담당이랑 기한이 어떻게 적혀 있어?\",\"gold_answer\":\"소연이 맡았고 기한은 정해지지 않았어 (2026-10-12).\",\"gold_items\":[\"TE06\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"겨울 메뉴 시작일은 지난번에 정한 날짜에서 이번에 며칠로 바뀌었어?\",\"gold_answer\":\"12월 1일에서 11월 23일로 앞당겼어 (2026-10-05).\",\"gold_items\":[\"DE01\",\"DE09\"],\"gold_lines\":[\"E3-u013\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"value\",\"question\":\"이번에 말한 유자차 6천5백 원은 지난번 겨울 음료 가격 결정과 비교하면 달라진 거야, 그대로야?\",\"gold_answer\":\"그대로야. 이번에 언급한 유자차 가격도 6천5백 원이고, 지난 회의에서 정한 겨울 음료 가격도 6천5백 원이었어 (2026-10-12).\",\"gold_items\":[\"DE06\"],\"gold_lines\":[\"E3-u015\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"}]}",
+  "in": 4933,
+  "out": 3762
+ },
+ "1d754d8945e72a2ee5e5e31e": {
+  "meeting": "E4",
+  "text": "{\"questions\":[{\"type\":\"in_meeting\",\"shape\":\"owner_due\",\"question\":\"크로플 생지 첫 발주는 누가 언제까지 하기로 했어?\",\"gold_answer\":\"가람이 2026년 10월 29일까지 넣기로 했어.\",\"gold_items\":[\"TE12\"],\"gold_lines\":[\"E4-u022\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"forbidden\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"past_minutes\",\"shape\":\"value\",\"question\":\"첫 회의 때 겨울용 컵홀더·포장재는 언제까지 주문하기로 했어?\",\"gold_answer\":\"2026년 10월 16일까지였어. (2026-10-05)\",\"gold_items\":[\"TE04\"],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"both\",\"shape\":\"reason\",\"question\":\"전에 6천5백 원으로 올렸는데 이번엔 왜 다시 6천 원으로 내리기로 했어?\",\"gold_answer\":\"도장도 찍어 주는데 가격까지 올리면 단골들이 부담스러워할 거란 의견이 나와서 6천 원으로 되돌렸어. 전에 6천5백 원으로 바꿨었어. (2026-10-12)\",\"gold_items\":[\"DE13\",\"DE06\"],\"gold_lines\":[\"E4-u011\",\"E4-u012\"],\"boxes\":{\"meeting\":\"required\",\"past\":\"required\"},\"not_found\":false,\"note\":\"\"},{\"type\":\"none\",\"shape\":\"list\",\"question\":\"크리스마스 이벤트에 넣을 할인이나 증정품은 뭐뭐 하기로 했어?\",\"gold_answer\":\"회의에서 나오지 않았어요\",\"gold_items\":[],\"gold_lines\":[],\"boxes\":{\"meeting\":\"forbidden\",\"past\":\"forbidden\"},\"not_found\":true,\"note\":\"\"}]}",
+  "in": 5644,
+  "out": 3456
+ }
+}
