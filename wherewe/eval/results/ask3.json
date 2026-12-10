@@ -4436,5 +4436,3776 @@
    "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
    "boxOk": true
   }
+ },
+ "final|v2|s0": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이라 너무 많으면 관리가 힘들다고 해서 스무 팀 정도로 제안했고, 셀러는 20팀까지 받기로 했어요. [회16] [회17]",
+    "cites": [
+     16,
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이라 너무 많으면 관리가 힘들다고 해서 스무 팀 정도로 제안했고, 셀러는 20팀까지 받기로 했어요. [회16] [회17]\",\"cites\":[16,17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 「품목이랑 사진 칸」을 넣기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 「품목이랑 사진 칸」을 넣기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "팀당 만 원이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"팀당 만 원이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 천막 업체를 맡겠다고 했고, 다음 주 목요일까지 견적을 받아오겠다고 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 천막·테이블 대여처 알아보기의 담당이 미정으로 적혀 있고, 기한은 2026-11-12로 적힌 내용도 있어요. 이번 회의와 달라 보여요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 천막 업체를 맡겠다고 했고, 다음 주 목요일까지 견적을 받아오겠다고 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난 회의록에는 천막·테이블 대여처 알아보기의 담당이 미정으로 적혀 있고, 기한은 2026-11-12로 적힌 내용도 있어요. 이번 회의와 달라 보여요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 점이 걱정됐어요. [회7][회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며, 안전하다는 의견도 있었어요. [회9][회11][회12]",
+    "cites": [
+     7,
+     8,
+     9,
+     11,
+     12
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 점이 걱정됐어요. [회7][회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며, 안전하다는 의견도 있었어요. [회9][회11][회12]\",\"cites\":[7,8,9,11,12]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "셀러 공지용 주차 안내 정리는 현우님이 2026-11-17까지 맡기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"셀러 공지용 주차 안내 정리는 현우님이 2026-11-17까지 맡기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 참가비는 없애고 보증금 만 원을 받았다가 당일에 돌려주는 걸로 할게요. 지난번과 달라 보여요 [회21]",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "지난번에는 셀러 참가비를 팀당 만 원으로 하기로 했어요 [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 참가비는 없애고 보증금 만 원을 받았다가 당일에 돌려주는 걸로 할게요. 지난번과 달라 보여요 [회21]\",\"cites\":[21]},\"past\":{\"text\":\"지난번에는 셀러 참가비를 팀당 만 원으로 하기로 했어요 [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "견적은 은비가 2026-11-19까지 받기로 적혀 있었어요 [지1]. 이후 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"견적은 은비가 2026-11-19까지 받기로 적혀 있었어요 [지1]. 이후 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서 강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있다고 했습니다. [회2]",
+    "cites": [
+     2
+    ]
+   },
+   "past": {
+    "text": "처음 장소는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했습니다. [지5] [지1]",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서 강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있다고 했습니다. [회2]\",\"cites\":[2]},\"past\":{\"text\":\"처음 장소는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했습니다. [지5] [지1]\",\"cites\":[5,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": false
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나와서, 신입이 바로 물어볼 수 있도록 버디를 붙이자는 얘기가 나왔어요. [회9][회10]",
+    "cites": [
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나와서, 신입이 바로 물어볼 수 있도록 버디를 붙이자는 얘기가 나왔어요. [회9][회10]\",\"cites\":[9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "“목요일까지는 알아야 하고요”라고 했어요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"“목요일까지는 알아야 하고요”라고 했어요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "팀장님들께 버디 시간 인정 공지를 하기로 했지만 [회25], 인사팀과 문구를 맞춰야 해서 언제 나갈지 확답하지 못했어요 [회26][회27].",
+    "cites": [
+     25,
+     26,
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"팀장님들께 버디 시간 인정 공지를 하기로 했지만 [회25], 인사팀과 문구를 맞춰야 해서 언제 나갈지 확답하지 못했어요 [회26][회27].\",\"cites\":[25,26,27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": {
+    "text": "버디 후보 명단은 열두 명 뽑아 놨어요. [회4]",
+    "cites": [
+     4
+    ]
+   },
+   "past": {
+    "text": "원래 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"버디 후보 명단은 열두 명 뽑아 놨어요. [회4]\",\"cites\":[4]},\"past\":{\"text\":\"원래 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번엔 이번 주 안에 마저 하기로 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번에는 기한 미정이었어요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번엔 이번 주 안에 마저 하기로 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난번에는 기한 미정이었어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 담당이 없었는지 확인한 뒤 참석자가 맡겠다고 했습니다. 이름은 발언에 나오지 않아 지난 회의와 달라 보여요. [회6] [회7]",
+    "cites": [
+     6,
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 계정 발급 절차 확인 담당이 미정이라고 적혀 있습니다. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 담당이 없었는지 확인한 뒤 참석자가 맡겠다고 했습니다. 이름은 발언에 나오지 않아 지난 회의와 달라 보여요. [회6] [회7]\",\"cites\":[6,7]},\"past\":{\"text\":\"지난 회의록에는 계정 발급 절차 확인 담당이 미정이라고 적혀 있습니다. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 기수 신입 설문 결과 정리는 예린님이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 기수 신입 설문 결과 정리는 예린님이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 결정과 달라 보여요 [회12].",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 온보딩 기간은 4주로 한다고 적혀 있어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 결정과 달라 보여요 [회12].\",\"cites\":[12]},\"past\":{\"text\":\"지난 회의록에는 온보딩 기간은 4주로 한다고 적혀 있어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈이 하기로 했고, 기한은 미정이었어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈이 하기로 했고, 기한은 미정이었어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": {
+    "text": "온보딩 기간은 「5주」로 줄일게요. 달라 보여요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": {
+    "text": "가장 최근 지난 회의에서는 온보딩 기간을 4주에서 6주로 늘린다고 했어요. [지1] 이전에는 4주로 하기로 했어요. [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온보딩 기간은 「5주」로 줄일게요. 달라 보여요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"가장 최근 지난 회의에서는 온보딩 기간을 4주에서 6주로 늘린다고 했어요. [지1] 이전에는 4주로 하기로 했어요. [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "담당은 아직 정해지지 않았고, 나중에 정하기로 했어요. [회29][회30]",
+    "cites": [
+     29,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"담당은 아직 정해지지 않았고, 나중에 정하기로 했어요. [회29][회30]\",\"cites\":[29,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고요[회29].",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고요[회29].\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "뱅쇼와 유자차였어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"뱅쇼와 유자차였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꾸기로 했어요. 이전 기록과 달라 보여요. [회14][지1]",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "겨울 음료는 한 잔에 6천 원으로 한다. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꾸기로 했어요. 이전 기록과 달라 보여요. [회14][지1]\",\"cites\":[14,1]},\"past\":{\"text\":\"겨울 음료는 한 잔에 6천 원으로 한다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나와요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나와요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "담당은 소연, 기한은 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 소연, 기한은 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": {
+    "text": "달라 보여요. 이번 회의에서는 시작일을 12월 1일에서 11월 23일로 당기기로 했어요 [회13].",
+    "cites": [
+     13
+    ]
+   },
+   "past": null,
+   "notes": [
+    "past 칸을 버림: 근거 글에 없는 말 ['11월', '23일', '8일']"
+   ],
+   "raw": "{\"meeting\":{\"text\":\"달라 보여요. 이번 회의에서는 시작일을 12월 1일에서 11월 23일로 당기기로 했어요 [회13].\",\"cites\":[13]},\"past\":{\"text\":\"지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 되어 있어요 [지1]. 11월 23일은 12월 1일보다 8일 앞선 날짜예요.\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "same": true
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 「유자차는 빼고 겨울 음료는 뱅쇼 하나만 할게요」라고 했어요. 첫 회의 내용과 달라 보여요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 「유자차는 빼고 겨울 음료는 뱅쇼 하나만 할게요」라고 했어요. 첫 회의 내용과 달라 보여요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의에서는 겨울용 컵홀더·포장재를 2026-10-16까지 주문하기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의에서는 겨울용 컵홀더·포장재를 2026-10-16까지 주문하기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 겨울 음료 가격을 다시 「6천 원」으로 돌리기로 했어요. 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워할 것 같다는 의견이 나왔어요. 이전 가격과 달라 보여요.",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격을 「6천5백 원」으로 바꾼다고 적혀 있어요.",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 겨울 음료 가격을 다시 「6천 원」으로 돌리기로 했어요. 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워할 것 같다는 의견이 나왔어요. 이전 가격과 달라 보여요.\",\"cites\":[10,11,12]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격을 「6천5백 원」으로 바꾼다고 적혀 있어요.\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
+ },
+ "final|v2|s1": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이라 너무 많으면 관리가 힘들어서 스무 팀 정도로 하기로 했어요 [회16][회17].",
+    "cites": [
+     16,
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이라 너무 많으면 관리가 힘들어서 스무 팀 정도로 하기로 했어요 [회16][회17].\",\"cites\":[16,17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 「품목」이랑 「사진」 칸을 넣기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 「품목」이랑 「사진」 칸을 넣기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "셀러 참가비는 팀당 만 원이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"셀러 참가비는 팀당 만 원이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "발언자가 천막 업체를 맡겠다고 했고, 견적은 다음 주 목요일까지 받아 오겠다고 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 담당 미정으로 적혀 있어 이번 회의와 달라 보여요. [지1][회5]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"발언자가 천막 업체를 맡겠다고 했고, 견적은 다음 주 목요일까지 받아 오겠다고 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난 회의록에는 담당 미정으로 적혀 있어 이번 회의와 달라 보여요. [지1][회5]\",\"cites\":[1,5]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁 추위와 바람, 비나 눈이 오면 취소해야 하는 점이 걱정됐어요. [회7][회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며 안전하다는 의견이 있었어요. [회9][회11]",
+    "cites": [
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁 추위와 바람, 비나 눈이 오면 취소해야 하는 점이 걱정됐어요. [회7][회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며 안전하다는 의견이 있었어요. [회9][회11]\",\"cites\":[7,8,9,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "주차 안내 정리는 현우가 2026-11-17까지 맡기로 했었어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"주차 안내 정리는 현우가 2026-11-17까지 맡기로 했었어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했어요 [회21].",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 셀러 참가비는 팀당 만 원으로 한다고 되어 있어 이번 내용과 달라 보여요 [지1][회21].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했어요 [회21].\",\"cites\":[21]},\"past\":{\"text\":\"지난 회의록에는 셀러 참가비는 팀당 만 원으로 한다고 되어 있어 이번 내용과 달라 보여요 [지1][회21].\",\"cites\":[1,21]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "이전에는 은비가 2026-11-19까지 견적을 받기로 했어요 [지1]. 가장 최근 회의록에는 천막은 빌리지 않는다고 되어 있어 달라 보여요 [지4].",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"이전에는 은비가 2026-11-19까지 견적을 받기로 했어요 [지1]. 가장 최근 회의록에는 천막은 빌리지 않는다고 되어 있어 달라 보여요 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서 강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있다고 했어요 [회2]. 셀러들에게 장소가 바뀐 점을 알렸다고 했어요 [회3].",
+    "cites": [
+     2,
+     3
+    ]
+   },
+   "past": {
+    "text": "처음에는 근린공원 잔디광장을 장소로 했고 [지5], 이후 주민센터 1층 강당으로 바꾸기로 했어요 [지1].",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서 강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있다고 했어요 [회2]. 셀러들에게 장소가 바뀐 점을 알렸다고 했어요 [회3].\",\"cites\":[2,3]},\"past\":{\"text\":\"처음에는 근린공원 잔디광장을 장소로 했고 [지5], 이후 주민센터 1층 강당으로 바꾸기로 했어요 [지1].\",\"cites\":[5,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "신입이 물어볼 사람이 없고 질문이 한꺼번에 쏟아지는 문제를 해결하려는 취지였어요. 같은 팀 선배를 버디로 붙이면 옆자리에서 바로 물어볼 수 있다고 했어요. [회4][회9][회10]",
+    "cites": [
+     4,
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신입이 물어볼 사람이 없고 질문이 한꺼번에 쏟아지는 문제를 해결하려는 취지였어요. 같은 팀 선배를 버디로 붙이면 옆자리에서 바로 물어볼 수 있다고 했어요. [회4][회9][회10]\",\"cites\":[4,9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "노트북이랑 계정 발급 절차는 목요일까지는 알아야 하고요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"노트북이랑 계정 발급 절차는 목요일까지는 알아야 하고요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠어요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠어요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 이번 주 안에 마저 하기로 했어요 [회5].",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번에는 기한 미정이었어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 이번 주 안에 마저 하기로 했어요 [회5].\",\"cites\":[5]},\"past\":{\"text\":\"지난번에는 기한 미정이었어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 담당을 맡겠다는 발언이 있어 지난 회의와 달라 보여요. “그건 제가 맡을게요. IT팀에 물어보면 금방이에요.” [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에는 노트북·계정 발급 절차 확인 담당이 미정이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 담당을 맡겠다는 발언이 있어 지난 회의와 달라 보여요. “그건 제가 맡을게요. IT팀에 물어보면 금방이에요.” [회7]\",\"cites\":[7]},\"past\":{\"text\":\"지난 회의에는 노트북·계정 발급 절차 확인 담당이 미정이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "예린이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"예린이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의의 「4주」와 달라 보여요. 이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. [회12]",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "온보딩 기간은 4주로 한다고 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의의 「4주」와 달라 보여요. 이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. [회12]\",\"cites\":[12]},\"past\":{\"text\":\"온보딩 기간은 4주로 한다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했고, 구체적인 날짜는 나오지 않았어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했고, 구체적인 날짜는 나오지 않았어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈이 하기로 했고, 기한은 미정이었어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈이 하기로 했고, 기한은 미정이었어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 온보딩 기간을 5주로 줄이기로 했어요 [회11].",
+    "cites": [
+     11
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 온보딩 기간을 6주로 늘린다고 적혀 있어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 온보딩 기간을 5주로 줄이기로 했어요 [회11].\",\"cites\":[11]},\"past\":{\"text\":\"지난 회의록에는 온보딩 기간을 6주로 늘린다고 적혀 있어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 하기로 했어요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 하기로 했어요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "담당은 나중에 정하기로 해서 아직 정해지지 않았어요. [회29][회30]",
+    "cites": [
+     29,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"담당은 나중에 정하기로 해서 아직 정해지지 않았어요. [회29][회30]\",\"cites\":[29,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "뱅쇼와 유자차 두 가지였어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"뱅쇼와 유자차 두 가지였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격은 「6천 원」에서 「6천5백 원」으로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회14][지1]",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료가 한 잔에 6천 원이라고 되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격은 「6천 원」에서 「6천5백 원」으로 바꾸기로 했어요. 지난 회의와 달라 보여요. [회14][지1]\",\"cites\":[14,1]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료가 한 잔에 6천 원이라고 되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나왔어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나왔어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의록에는 담당이 소연이고, 기한은 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의록에는 담당이 소연이고, 기한은 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 적혀 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [
+    "meeting 칸을 버림: 근거 글에 없는 말 ['8일']"
+   ],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 시작일을 12월 1일에서 11월 23일로 당겼어요. [회13] 8일 앞당겨졌어요. [회13]\",\"cites\":[13]},\"past\":{\"text\":\"지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 적혀 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "same": false
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요 [회17].",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요 [지3]. 달라 보여요.",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요 [회17].\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요 [지3]. 달라 보여요.\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의 때 겨울용 컵홀더·포장재는 2026-10-16까지 주문하기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의 때 겨울용 컵홀더·포장재는 2026-10-16까지 주문하기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이라 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워하실 것 같다고 했어요 [회10] [회11]. 그래서 겨울 음료 가격을 다시 6천 원으로 돌리겠다고 했어요 [회12].",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어 이번 내용과 달라 보여요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이라 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워하실 것 같다고 했어요 [회10] [회11]. 그래서 겨울 음료 가격을 다시 6천 원으로 돌리겠다고 했어요 [회12].\",\"cites\":[10,11,12]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어 이번 내용과 달라 보여요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
+ },
+ "final|v2|s2": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이니까 너무 많으면 관리가 힘들어요. 스무 팀 정도요. [회16]",
+    "cites": [
+     16
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이니까 너무 많으면 관리가 힘들어요. 스무 팀 정도요. [회16]\",\"cites\":[16]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 「품목」이랑 「사진」 칸을 넣기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 「품목」이랑 「사진」 칸을 넣기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "팀당 만 원이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"팀당 만 원이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의록에는 담당이 미정이었고, 이번에는 “그건 제가 맡을게요”라고 했어요. 달라 보여요. 견적은 다음 주 목요일까지 받아 오겠다고 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "천막·테이블 대여처 알아보기의 담당은 미정이고, 기한은 2026-11-12로 적혀 있어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의록에는 담당이 미정이었고, 이번에는 “그건 제가 맡을게요”라고 했어요. 달라 보여요. 견적은 다음 주 목요일까지 받아 오겠다고 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"천막·테이블 대여처 알아보기의 담당은 미정이고, 기한은 2026-11-12로 적혀 있어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": false
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 문제가 있었어요. [회7] [회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어간다고 했어요. [회9] 안전하다는 의견도 나왔어요. [회11]",
+    "cites": [
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 문제가 있었어요. [회7] [회8] 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어간다고 했어요. [회9] 안전하다는 의견도 나왔어요. [회11]\",\"cites\":[7,8,9,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "현우가 2026-11-17까지 맡기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"현우가 2026-11-17까지 맡기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주는 걸로 했어요. 지난번 결정과 달라 보여요. [회21]",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "지난번에는 셀러 참가비를 팀당 만 원으로 한다고 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주는 걸로 했어요. 지난번 결정과 달라 보여요. [회21]\",\"cites\":[21]},\"past\":{\"text\":\"지난번에는 셀러 참가비를 팀당 만 원으로 한다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "천막·테이블 대여 견적은 은비가 2026-11-19까지 받기로 했었어요 [지1]. 이후 최근 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"천막·테이블 대여 견적은 은비가 2026-11-19까지 받기로 했었어요 [지1]. 이후 최근 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]",
+    "cites": [
+     2
+    ]
+   },
+   "past": {
+    "text": "처음 장소는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했어요. [지5][지1]",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]\",\"cites\":[2]},\"past\":{\"text\":\"처음 장소는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했어요. [지5][지1]\",\"cites\":[5,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "신입이 질문할 사람이 없어 어려움을 겪는 문제를 해결하려는 취지였어요. 지난 기수 퇴사 면담에서도 「물어볼 사람이 없었다」는 얘기가 나왔고, 같은 팀 선배라면 옆자리에서 바로 물어볼 수 있다고 했어요. [회9][회10]",
+    "cites": [
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신입이 질문할 사람이 없어 어려움을 겪는 문제를 해결하려는 취지였어요. 지난 기수 퇴사 면담에서도 「물어볼 사람이 없었다」는 얘기가 나왔고, 같은 팀 선배라면 옆자리에서 바로 물어볼 수 있다고 했어요. [회9][회10]\",\"cites\":[9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "목요일까지는 알아야 해요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"목요일까지는 알아야 해요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "팀장님들께 버디 시간 인정 공지를 하기로 했지만, 인사팀과 문구를 맞춰야 해서 날짜는 확답하지 못했어요. [회25] [회26] [회27]",
+    "cites": [
+     25,
+     26,
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"팀장님들께 버디 시간 인정 공지를 하기로 했지만, 인사팀과 문구를 맞춰야 해서 날짜는 확답하지 못했어요. [회25] [회26] [회27]\",\"cites\":[25,26,27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": {
+    "text": "버디 후보 명단은 열두 명 뽑아 놨어요. [회4]",
+    "cites": [
+     4
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 버디 후보 명단을 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"버디 후보 명단은 열두 명 뽑아 놨어요. [회4]\",\"cites\":[4]},\"past\":{\"text\":\"지난 회의에서는 버디 후보 명단을 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 주 안에 마저 하기로 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번에는 기한 미정이었어요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 주 안에 마저 하기로 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난번에는 기한 미정이었어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의의 담당 미정과 달라 보여요. 이번 회의에서는 발언자가 계정 발급 확인을 맡겠다고 했지만, 이름은 나오지 않았어요. [회6][회7]",
+    "cites": [
+     6,
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 노트북·계정 발급 절차 확인 담당이 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의의 담당 미정과 달라 보여요. 이번 회의에서는 발언자가 계정 발급 확인을 맡겠다고 했지만, 이름은 나오지 않았어요. [회6][회7]\",\"cites\":[6,7]},\"past\":{\"text\":\"지난 회의록에는 노트북·계정 발급 절차 확인 담당이 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "예린님이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"예린님이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요 [회12]. 지난번 결정과 달라 보여요 [회12][지1].",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 온보딩 기간을 「4주」로 한다고 되어 있어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요 [회12]. 지난번 결정과 달라 보여요 [회12][지1].\",\"cites\":[12,1]},\"past\":{\"text\":\"지난 회의록에는 온보딩 기간을 「4주」로 한다고 되어 있어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. 구체적인 날짜는 나오지 않았어요.",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. 구체적인 날짜는 나오지 않았어요.\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈이 하기로 했고, 기한은 미정이었어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈이 하기로 했고, 기한은 미정이었어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "가장 최근 지난 회의록에서는 온보딩 기간을 4주에서 6주로 늘린다고 했고, 이전에는 4주로 한다고 했어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [
+    "meeting 칸을 버림: 근거 글에 없는 말 ['6주']"
+   ],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의의 6주와 달라 보여요. 이번에는 온보딩 기간을 5주로 줄이기로 했어요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"가장 최근 지난 회의록에서는 온보딩 기간을 4주에서 6주로 늘린다고 했고, 이전에는 4주로 한다고 했어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "same": false
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "담당은 나중에 정해요. [회29][회30]",
+    "cites": [
+     29,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"담당은 나중에 정해요. [회29][회30]\",\"cites\":[29,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고요. [회29]",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고요. [회29]\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울 한정 음료는 뱅쇼와 유자차 두 가지로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿨어요 [회14].",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격이 「6천 원」으로 적혀 있어요 [지1]. 이번 회의와 달라 보여요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿨어요 [회14].\",\"cites\":[14]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격이 「6천 원」으로 적혀 있어요 [지1]. 이번 회의와 달라 보여요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나와요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나와요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "담당은 소연, 기한은 미정으로 적혀 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 소연, 기한은 미정으로 적혀 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의의 12월 1일에서 11월 23일로 바뀌어 달라 보여요. [회13]",
+    "cites": [
+     13
+    ]
+   },
+   "past": {
+    "text": "겨울 메뉴는 12월 1일부터 판다. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의의 12월 1일에서 11월 23일로 바뀌어 달라 보여요. [회13]\",\"cites\":[13]},\"past\":{\"text\":\"겨울 메뉴는 12월 1일부터 판다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. 이번 회의 내용과 달라 보여요. [지3]",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. 이번 회의 내용과 달라 보여요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 「목요일까지」 넣기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 「목요일까지」 넣기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의에서 겨울용 컵홀더·포장재 주문 기한은 2026-10-16이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의에서 겨울용 컵홀더·포장재 주문 기한은 2026-10-16이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이라 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워할 것 같다고 했어요. 그래서 겨울 음료 가격을 다시 6천 원으로 돌리겠다고 했어요. [회10] [회11] [회12]",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격을 6천5백 원으로 바꾼다고 되어 있어요. 이번 회의 내용과 달라 보여요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이라 6천 원에 팔아도 충분히 남고, 도장도 찍어 드리는데 가격까지 올리면 단골분들이 부담스러워할 것 같다고 했어요. 그래서 겨울 음료 가격을 다시 6천 원으로 돌리겠다고 했어요. [회10] [회11] [회12]\",\"cites\":[10,11,12]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격을 6천5백 원으로 바꾼다고 되어 있어요. 이번 회의 내용과 달라 보여요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
+ },
+ "final|v3b|s0": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이니까 너무 많으면 관리가 힘들어요. 스무 팀 정도요. 셀러는 20팀까지 받기로 했어요. [회16] [회17]",
+    "cites": [
+     16,
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이니까 너무 많으면 관리가 힘들어요. 스무 팀 정도요. 셀러는 20팀까지 받기로 했어요. [회16] [회17]\",\"cites\":[16,17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 품목이랑 사진 칸을 넣기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 품목이랑 사진 칸을 넣기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "팀당 만 원이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"팀당 만 원이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "“천막 업체는 제가 맡을게요. 다음 주 목요일까지 견적 받아 올게요.”라고 했습니다. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 천막·테이블 대여처 알아보기의 담당이 미정으로 적혀 있어 달라 보여요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"“천막 업체는 제가 맡을게요. 다음 주 목요일까지 견적 받아 올게요.”라고 했습니다. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난 회의록에는 천막·테이블 대여처 알아보기의 담당이 미정으로 적혀 있어 달라 보여요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁엔 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 점이 걱정이었어요 [회7][회8]. 주민센터 1층 강당은 주민 행사면 무료이고, 스물네 팀은 좀 빠듯하지만 들어간다고 했어요 [회9]. 안전하다는 의견도 있었어요 [회11].",
+    "cites": [
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁엔 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 점이 걱정이었어요 [회7][회8]. 주민센터 1층 강당은 주민 행사면 무료이고, 스물네 팀은 좀 빠듯하지만 들어간다고 했어요 [회9]. 안전하다는 의견도 있었어요 [회11].\",\"cites\":[7,8,9,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "셀러 공지용 주차 안내 정리는 현우가 2026-11-17까지 맡기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"셀러 공지용 주차 안내 정리는 현우가 2026-11-17까지 맡기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했어요 [회21]. 지난번 결정과 달라 보여요 [회21][지1].",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "지난번에는 셀러 참가비를 팀당 만 원으로 하기로 했어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 참가비를 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했어요 [회21]. 지난번 결정과 달라 보여요 [회21][지1].\",\"cites\":[21,1]},\"past\":{\"text\":\"지난번에는 셀러 참가비를 팀당 만 원으로 하기로 했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표였어요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표였어요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "이전에는 은비가 2026-11-19까지 천막·테이블 대여 견적을 받기로 했었어요 [지1]. 이후에는 천막은 빌리지 않기로 했어요 [지4].",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"이전에는 은비가 2026-11-19까지 천막·테이블 대여 견적을 받기로 했었어요 [지1]. 이후에는 천막은 빌리지 않기로 했어요 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요 [회2]. 셀러들에게 장소가 바뀐 것도 알렸어요 [회3].",
+    "cites": [
+     2,
+     3
+    ]
+   },
+   "past": {
+    "text": "처음 장소는 근린공원 잔디광장이었고 [지5], 이후 주민센터 1층 강당으로 바꾸기로 했어요 [지1].",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요 [회2]. 셀러들에게 장소가 바뀐 것도 알렸어요 [회3].\",\"cites\":[2,3]},\"past\":{\"text\":\"처음 장소는 근린공원 잔디광장이었고 [지5], 이후 주민센터 1층 강당으로 바꾸기로 했어요 [지1].\",\"cites\":[1,5]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "옆자리라 바로 물어볼 수 있고, 지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나와서예요. [회9] [회10]",
+    "cites": [
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"옆자리라 바로 물어볼 수 있고, 지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나와서예요. [회9] [회10]\",\"cites\":[9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "노트북이랑 계정 발급 절차는 목요일까지는 알아야 합니다. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"노트북이랑 계정 발급 절차는 목요일까지는 알아야 합니다. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠다고 했어요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"인사팀이랑 문구를 맞춰야 해서 확답은 못 하겠다고 했어요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": {
+    "text": "버디 후보 명단은 열두 명 뽑아 놨어요. [회4]",
+    "cites": [
+     4
+    ]
+   },
+   "past": {
+    "text": "버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"버디 후보 명단은 열두 명 뽑아 놨어요. [회4]\",\"cites\":[4]},\"past\":{\"text\":\"버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 주 안에 마저 하겠다고 했습니다[회5]. 지난번 기한 미정과 달라 보여요[회5][지1][지2].",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번에는 기한 미정이었습니다[지1][지2].",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 주 안에 마저 하겠다고 했습니다[회5]. 지난번 기한 미정과 달라 보여요[회5][지1][지2].\",\"cites\":[5,1,2]},\"past\":{\"text\":\"지난번에는 기한 미정이었습니다[지1][지2].\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 담당이 없었냐고 확인한 뒤 “제가 맡을게요”라고 했어요. 담당이 없던 상태에서 달라 보여요. [회6][회7]",
+    "cites": [
+     6,
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 담당 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 담당이 없었냐고 확인한 뒤 “제가 맡을게요”라고 했어요. 담당이 없던 상태에서 달라 보여요. [회6][회7]\",\"cites\":[6,7]},\"past\":{\"text\":\"지난 회의록에는 담당 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "예린이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"예린이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 「4주」 결정과 달라 보여요 [회12][지1].",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 온보딩 기간을 4주로 하기로 했어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 「4주」 결정과 달라 보여요 [회12][지1].\",\"cites\":[12,1]},\"past\":{\"text\":\"지난 회의에서는 온보딩 기간을 4주로 하기로 했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. 구체적인 날짜는 나오지 않았어요. [회21] [회22]",
+    "cites": [
+     21,
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. 구체적인 날짜는 나오지 않았어요. [회21] [회22]\",\"cites\":[21,22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈이 하기로 했고, 기한은 미정이었어요. [지2]",
+    "cites": [
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈이 하기로 했고, 기한은 미정이었어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 온보딩 기간을 5주로 줄이기로 했어요 [회11][회12].",
+    "cites": [
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 온보딩 기간을 4주에서 6주로 늘린다고 되어 있어, 이번 내용과 달라 보여요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 온보딩 기간을 5주로 줄이기로 했어요 [회11][회12].\",\"cites\":[11,12]},\"past\":{\"text\":\"지난 회의록에는 온보딩 기간을 4주에서 6주로 늘린다고 되어 있어, 이번 내용과 달라 보여요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 하기로 했어요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 하기로 했어요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울용 컵홀더랑 포장재는 다음 주 금요일까지 들어와야 하지만, 담당은 나중에 정하기로 했어요. [회28] [회30]",
+    "cites": [
+     28,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울용 컵홀더랑 포장재는 다음 주 금요일까지 들어와야 하지만, 담당은 나중에 정하기로 했어요. [회28] [회30]\",\"cites\":[28,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울 한정 음료는 뱅쇼와 유자차 두 가지로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격은 6천 원에서 6천5백 원으로 바꿨어요. 달라 보여요. [회14]",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "겨울 음료는 한 잔에 6천 원으로 한다고 기록되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격은 6천 원에서 6천5백 원으로 바꿨어요. 달라 보여요. [회14]\",\"cites\":[14]},\"past\":{\"text\":\"겨울 음료는 한 잔에 6천 원으로 한다고 기록되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "한 잔에 2천1백 원 정도 나와요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"한 잔에 2천1백 원 정도 나와요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "담당은 소연이고, 기한은 미정으로 적혀 있어요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 소연이고, 기한은 미정으로 적혀 있어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서 겨울 메뉴 시작일을 12월 1일에서 11월 23일로 당기기로 했어요. [회13] 지난 회의록의 12월 1일과 달라 보여요. [회13][지1]",
+    "cites": [
+     13
+    ]
+   },
+   "past": {
+    "text": "겨울 메뉴는 12월 1일부터 판다고 되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서 겨울 메뉴 시작일을 12월 1일에서 11월 23일로 당기기로 했어요. [회13] 지난 회의록의 12월 1일과 달라 보여요. [회13][지1]\",\"cites\":[13,1]},\"past\":{\"text\":\"겨울 메뉴는 12월 1일부터 판다고 되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": false
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 유자차를 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. 첫 회의와 달라 보여요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 유자차를 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. 첫 회의와 달라 보여요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의 때 겨울용 컵홀더·포장재는 2026-10-16까지 주문하기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의 때 겨울용 컵홀더·포장재는 2026-10-16까지 주문하기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "유자차가 빠지고 뱅쇼만 하니까 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격까지 올리면 단골분들이 부담스러워하실 것 같아 겨울 음료 가격을 다시 6천 원으로 돌리기로 했어요.[회10][회11][회12]",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어요.[지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"유자차가 빠지고 뱅쇼만 하니까 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격까지 올리면 단골분들이 부담스러워하실 것 같아 겨울 음료 가격을 다시 6천 원으로 돌리기로 했어요.[회10][회11][회12]\",\"cites\":[10,11,12]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어요.[지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
+ },
+ "final|v3b|s1": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이라 너무 많으면 관리가 힘들어서 스무 팀까지 받기로 했습니다. [회16][회17]",
+    "cites": [
+     16,
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이라 너무 많으면 관리가 힘들어서 스무 팀까지 받기로 했습니다. [회16][회17]\",\"cites\":[16,17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 품목이랑 사진 칸을 넣기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 품목이랑 사진 칸을 넣기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "팀당 만 원이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"팀당 만 원이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "천막 업체 견적은 제가 맡겠다고 했고, 다음 주 목요일까지 받겠다고 했어요. 지난 회의록의 담당 미정과 달라 보여요. [회5][지1][지2]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "천막·테이블 대여처 알아보기 담당은 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"천막 업체 견적은 제가 맡겠다고 했고, 다음 주 목요일까지 받겠다고 했어요. 지난 회의록의 담당 미정과 달라 보여요. [회5][지1][지2]\",\"cites\":[5,1,2]},\"past\":{\"text\":\"천막·테이블 대여처 알아보기 담당은 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 문제가 있었어요 [회7] [회8]. 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어간다고 했으며 안전하다는 의견이 있었어요 [회9] [회11].",
+    "cites": [
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁에는 영하이고 바람이 불면 손님이 금방 가며, 비나 눈이 오면 취소해야 하는 문제가 있었어요 [회7] [회8]. 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어간다고 했으며 안전하다는 의견이 있었어요 [회9] [회11].\",\"cites\":[7,8,9,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "셀러 공지용 주차 안내 정리는 현우가 2026-11-17까지 맡기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"셀러 공지용 주차 안내 정리는 현우가 2026-11-17까지 맡기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "참가비는 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했습니다. 이전 회의록과 달라 보여요 [회21][지1].",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "이전 회의록에는 셀러 참가비는 팀당 만 원으로 한다고 되어 있습니다 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"참가비는 없애고 보증금 만 원을 받았다가 당일에 돌려주기로 했습니다. 이전 회의록과 달라 보여요 [회21][지1].\",\"cites\":[21,1]},\"past\":{\"text\":\"이전 회의록에는 셀러 참가비는 팀당 만 원으로 한다고 되어 있습니다 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "이전 C2 회의록에서는 은비님이 2026-11-19까지 견적을 받기로 했어요 [지1]. 이후 C3 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"이전 C2 회의록에서는 은비님이 2026-11-19까지 견적을 받기로 했어요 [지1]. 이후 C3 회의록에는 천막은 빌리지 않는다고 적혀 있어요 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]",
+    "cites": [
+     2
+    ]
+   },
+   "past": {
+    "text": "이전에는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했어요. [지5] [지1]",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]\",\"cites\":[2]},\"past\":{\"text\":\"이전에는 근린공원 잔디광장이었고, 이후 주민센터 1층 강당으로 바꾸기로 했어요. [지5] [지1]\",\"cites\":[5,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나왔고, 신입이 바로 물어볼 수 있도록 버디를 붙이자는 제안이 나왔습니다. [회9][회10]",
+    "cites": [
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 기수 퇴사 면담에서 물어볼 사람이 없었다는 얘기가 나왔고, 신입이 바로 물어볼 수 있도록 버디를 붙이자는 제안이 나왔습니다. [회9][회10]\",\"cites\":[9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "목요일까지는 알아야 하고요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"목요일까지는 알아야 하고요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "인사팀과 공지 문구를 맞춰야 해서 확답을 못 했어요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"인사팀과 공지 문구를 맞춰야 해서 확답을 못 했어요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 주 안에 마저 하기로 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번 기한은 미정이었어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 주 안에 마저 하기로 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난번 기한은 미정이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난 회의에는 담당이 없었지만, 이번 회의에서는 누군가 맡겠다고 했어요. 다만 발언에 이름은 나오지 않아 담당자가 누구인지는 알 수 없습니다. 달라 보여요. [회6][회7]",
+    "cites": [
+     6,
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의에는 계정 발급 절차 확인 담당이 미정이었어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난 회의에는 담당이 없었지만, 이번 회의에서는 누군가 맡겠다고 했어요. 다만 발언에 이름은 나오지 않아 담당자가 누구인지는 알 수 없습니다. 달라 보여요. [회6][회7]\",\"cites\":[6,7]},\"past\":{\"text\":\"지난 회의에는 계정 발급 절차 확인 담당이 미정이었어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"6주 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "예린이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"예린이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요 [회12].",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "지난번에는 온보딩 기간을 4주로 하기로 했어요 [지1]. 두 기록은 달라 보여요.",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요 [회12].\",\"cites\":[12]},\"past\":{\"text\":\"지난번에는 온보딩 기간을 4주로 하기로 했어요 [지1]. 두 기록은 달라 보여요.\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했고, 날짜는 정하지 않았습니다. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했고, 날짜는 정하지 않았습니다. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈님이 하기로 했고, 기한은 미정이었어요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈님이 하기로 했고, 기한은 미정이었어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "이전에는 온보딩 기간을 4주에서 6주로 늘린다고 했어요. 이번 회의 내용과 달라 보여요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [
+    "meeting 칸을 버림: 근거 글에 없는 말 ['6주']"
+   ],
+   "raw": "{\"meeting\":{\"text\":\"온보딩 기간은 「5주」로 줄이기로 했어요. 지난 회의록의 6주와 달라 보여요. [회11] [회12]\",\"cites\":[11,12]},\"past\":{\"text\":\"이전에는 온보딩 기간을 4주에서 6주로 늘린다고 했어요. 이번 회의 내용과 달라 보여요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": false,
+   "same": false
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]",
+    "cites": [
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울용 컵홀더랑 포장재 주문 담당은 나중에 정하기로 했어요. 다음 주 금요일까지는 들어와야 해요. [회28][회30]",
+    "cites": [
+     28,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울용 컵홀더랑 포장재 주문 담당은 나중에 정하기로 했어요. 다음 주 금요일까지는 들어와야 해요. [회28][회30]\",\"cites\":[28,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고요. [회29]",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고요. [회29]\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다고 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾸기로 했어요. 이전 회의록과 달라 보여요. [회14][지1]",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "이전 회의록에는 겨울 음료를 한 잔에 6천 원으로 한다고 되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾸기로 했어요. 이전 회의록과 달라 보여요. [회14][지1]\",\"cites\":[14,1]},\"past\":{\"text\":\"이전 회의록에는 겨울 음료를 한 잔에 6천 원으로 한다고 되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "한 잔에 2천1백 원 정도 나와요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"한 잔에 2천1백 원 정도 나와요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "담당은 소연이고, 기한은 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 소연이고, 기한은 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 메뉴 시작일을 12월 1일에서 11월 23일로 당기기로 했어요. [회13] 달라 보여요.",
+    "cites": [
+     13
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 메뉴 시작일을 12월 1일에서 11월 23일로 당기기로 했어요. [회13] 달라 보여요.\",\"cites\":[13]},\"past\":{\"text\":\"지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. 이번 내용과 달라 보여요. [지3]",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 유자차는 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. 이번 내용과 달라 보여요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 제가 목요일까지 넣을게요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 제가 목요일까지 넣을게요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의록에는 겨울용 컵홀더·포장재 주문 기한이 2026-10-16으로 적혀 있습니다 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의록에는 겨울용 컵홀더·포장재 주문 기한이 2026-10-16으로 적혀 있습니다 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "유자차가 빠지고 뱅쇼만 하니까 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격까지 올리면 단골분들이 부담스러워하실 것 같다고 했어요. 그래서 겨울 음료 가격은 다시 6천 원으로 돌리기로 했어요. [회10] [회11] [회12]",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어 이번 회의 내용과 달라 보여요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"유자차가 빠지고 뱅쇼만 하니까 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격까지 올리면 단골분들이 부담스러워하실 것 같다고 했어요. 그래서 겨울 음료 가격은 다시 6천 원으로 돌리기로 했어요. [회10] [회11] [회12]\",\"cites\":[10,11,12]},\"past\":{\"text\":\"지난 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있어 이번 회의 내용과 달라 보여요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
+ },
+ "final|v3b|s2": {
+  "N01": {
+   "status": "answered",
+   "meeting": {
+    "text": "처음이라 너무 많으면 관리가 힘들어서 스무 팀 정도로 하자고 했어요 [회16]. 그래서 셀러는 20팀까지 받기로 했어요 [회17].",
+    "cites": [
+     16,
+     17
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"처음이라 너무 많으면 관리가 힘들어서 스무 팀 정도로 하자고 했어요 [회16]. 그래서 셀러는 20팀까지 받기로 했어요 [회17].\",\"cites\":[16,17]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N02": {
+   "status": "answered",
+   "meeting": {
+    "text": "다음 회의는 다음 주 목요일 저녁 8시예요. [회38]",
+    "cites": [
+     38
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"다음 회의는 다음 주 목요일 저녁 8시예요. [회38]\",\"cites\":[38]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N03": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N04": {
+   "status": "answered",
+   "meeting": {
+    "text": "신청서에 품목과 사진 칸을 넣기로 했고, 양식은 이번 주 일요일까지 만들기로 했어요. [회17] [회24]",
+    "cites": [
+     17,
+     24
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신청서에 품목과 사진 칸을 넣기로 했고, 양식은 이번 주 일요일까지 만들기로 했어요. [회17] [회24]\",\"cites\":[17,24]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N05": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "셀러 참가비는 팀당 만 원으로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"셀러 참가비는 팀당 만 원으로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N06": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 「제가 맡을게요」라고 했고, 「다음 주 목요일까지」 견적을 받기로 했어요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "이전 회의록에는 담당 미정으로 적혀 있고 [지1], 기한은 2026-11-12로 적혀 있어요. [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 「제가 맡을게요」라고 했고, 「다음 주 목요일까지」 견적을 받기로 했어요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"이전 회의록에는 담당 미정으로 적혀 있고 [지1], 기한은 2026-11-12로 적혀 있어요. [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N07": {
+   "status": "answered",
+   "meeting": {
+    "text": "12월 중순 저녁은 영하이고, 비나 눈이 오면 행사를 취소해야 할 수 있다는 걱정이 있었어요 [회7][회8]. 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며, 안전하다고 봤어요 [회9][회11].",
+    "cites": [
+     7,
+     8,
+     9,
+     11
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"12월 중순 저녁은 영하이고, 비나 눈이 오면 행사를 취소해야 할 수 있다는 걱정이 있었어요 [회7][회8]. 주민센터 1층 강당은 주민 행사면 무료로 빌릴 수 있고, 스물네 팀은 빠듯하지만 들어가며, 안전하다고 봤어요 [회9][회11].\",\"cites\":[7,8,9,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N08": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "현우가 셀러 공지용 주차 안내 정리를 2026-11-17까지 맡기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"현우가 셀러 공지용 주차 안내 정리를 2026-11-17까지 맡기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N09": {
+   "status": "answered",
+   "meeting": {
+    "text": "참가비는 없애고 보증금 만 원을 받아 당일에 돌려주기로 했어요 [회21].",
+    "cites": [
+     21
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 셀러 참가비를 팀당 만 원으로 한다고 되어 있어 이번 회의와 달라 보여요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"참가비는 없애고 보증금 만 원을 받아 당일에 돌려주기로 했어요 [회21].\",\"cites\":[21]},\"past\":{\"text\":\"지난 회의록에는 셀러 참가비를 팀당 만 원으로 한다고 되어 있어 이번 회의와 달라 보여요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N10": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N11": {
+   "status": "answered",
+   "meeting": {
+    "text": "온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]",
+    "cites": [
+     7
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온기마켓이 열두 표, 골목장터가 일곱 표예요. [회7]\",\"cites\":[7]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N12": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "이전에는 은비님이 2026-11-19까지 천막·테이블 대여 견적을 받기로 했어요. 이후 회의에서는 천막은 빌리지 않기로 했어요. [지1][지4]",
+    "cites": [
+     1,
+     4
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"이전에는 은비님이 2026-11-19까지 천막·테이블 대여 견적을 받기로 했어요. 이후 회의에서는 천막은 빌리지 않기로 했어요. [지1][지4]\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N13": {
+   "status": "answered",
+   "meeting": {
+    "text": "강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]",
+    "cites": [
+     2
+    ]
+   },
+   "past": {
+    "text": "처음 장소는 근린공원 잔디광장이었어요. [지5] 이후 주민센터 1층 강당으로 바꿨어요. [지1]",
+    "cites": [
+     1,
+     5
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"강당 대관 승인이 났고, 오전 10시부터 오후 5시까지 쓸 수 있어요. [회2]\",\"cites\":[2]},\"past\":{\"text\":\"처음 장소는 근린공원 잔디광장이었어요. [지5] 이후 주민센터 1층 강당으로 바꿨어요. [지1]\",\"cites\":[5,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N14": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N15": {
+   "status": "answered",
+   "meeting": {
+    "text": "신입이 물어볼 사람이 없어 질문이 한꺼번에 쏟아지는 문제를 해결하려고 나온 제안입니다 [회4][회10]. 같은 팀 선배를 버디로 붙이면 옆자리에서 바로 물어볼 수 있다는 취지입니다 [회9].",
+    "cites": [
+     4,
+     9,
+     10
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"신입이 물어볼 사람이 없어 질문이 한꺼번에 쏟아지는 문제를 해결하려고 나온 제안입니다 [회4][회10]. 같은 팀 선배를 버디로 붙이면 옆자리에서 바로 물어볼 수 있다는 취지입니다 [회9].\",\"cites\":[4,9,10]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N16": {
+   "status": "answered",
+   "meeting": {
+    "text": "목요일까지는 알아야 해요. [회27]",
+    "cites": [
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"목요일까지는 알아야 해요. [회27]\",\"cites\":[27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N17": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N18": {
+   "status": "answered",
+   "meeting": {
+    "text": "팀장님들께 버디 시간 인정 공지를 하기로 했지만, 인사팀과 문구를 맞춰야 해서 언제 나갈지는 확답하지 못했어요. [회25] [회27]",
+    "cites": [
+     25,
+     27
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"팀장님들께 버디 시간 인정 공지를 하기로 했지만, 인사팀과 문구를 맞춰야 해서 언제 나갈지는 확답하지 못했어요. [회25] [회27]\",\"cites\":[25,27]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N19": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"버디 후보 명단은 2026-11-06까지 만들기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N20": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번에는 이번 주 안에 마저 하기로 했어요. 지난번과 달라 보여요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": {
+    "text": "지난번에는 위키 온보딩 페이지 틀 기한이 미정이었어요. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번에는 이번 주 안에 마저 하기로 했어요. 지난번과 달라 보여요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"지난번에는 위키 온보딩 페이지 틀 기한이 미정이었어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N21": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 발언자가 계정 발급 확인을 맡겠다고 했고, IT팀에 물어보겠다고 했어요. 지난 회의 때와 달라 보여요. [회6][회7]",
+    "cites": [
+     6,
+     7
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에는 노트북·계정 발급 절차 확인 담당이 미정으로 적혀 있어요. [지1][지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 발언자가 계정 발급 확인을 맡겠다고 했고, IT팀에 물어보겠다고 했어요. 지난 회의 때와 달라 보여요. [회6][회7]\",\"cites\":[6,7]},\"past\":{\"text\":\"지난 회의록에는 노트북·계정 발급 절차 확인 담당이 미정으로 적혀 있어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N22": {
+   "status": "answered",
+   "meeting": {
+    "text": "「6주」 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"「6주」 일정표는 다음 주 월요일까지 다시 짜기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N23": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 기수 신입 설문 결과 정리는 예린이 2026-11-09까지 맡았어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 기수 신입 설문 결과 정리는 예린이 2026-11-09까지 맡았어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N24": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 결정과 달라 보여요. [회12]",
+    "cites": [
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의록에서는 온보딩 기간은 4주로 한다고 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 온보딩 기간을 「4주」에서 「6주」로 늘리기로 했어요. 지난번 결정과 달라 보여요. [회12]\",\"cites\":[12]},\"past\":{\"text\":\"지난 회의록에서는 온보딩 기간은 4주로 한다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N25": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N26": {
+   "status": "answered",
+   "meeting": {
+    "text": "이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"이번 기수 버디들 얘기를 좀 듣고 나서 열고 싶다고 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N27": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "수빈이 하기로 했고, 기한은 미정이었어요. [지2] [지1]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"수빈이 하기로 했고, 기한은 미정이었어요. [지2] [지1]\",\"cites\":[2,1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N28": {
+   "status": "answered",
+   "meeting": {
+    "text": "온보딩 기간은 「5주」로 줄이기로 했어요. [회11][회12]",
+    "cites": [
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "지난 회의에서는 온보딩 기간을 4주에서 6주로 늘리기로 했어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"온보딩 기간은 「5주」로 줄이기로 했어요. [회11][회12]\",\"cites\":[11,12]},\"past\":{\"text\":\"지난 회의에서는 온보딩 기간을 4주에서 6주로 늘리기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N29": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11][회12]",
+    "cites": [
+     11,
+     12
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 한정 음료는 뱅쇼랑 유자차 두 가지로 해요. [회11][회12]\",\"cites\":[11,12]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N30": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울용 컵홀더랑 포장재 주문 담당은 나중에 정하기로 했어요. [회29][회30]",
+    "cites": [
+     29,
+     30
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울용 컵홀더랑 포장재 주문 담당은 나중에 정하기로 했어요. [회29][회30]\",\"cites\":[29,30]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N31": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N32": {
+   "status": "answered",
+   "meeting": {
+    "text": "가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]",
+    "cites": [
+     29
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"가격이 또 바뀔 수도 있어서 날짜는 좀 보고 있다고 했어요. [회29]\",\"cites\":[29]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N33": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울 한정 음료는 뱅쇼와 유자차 두 가지로 한다 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N34": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿨어요. 이전 회의록의 「6천 원」과 달라 보여요 [회14][지1].",
+    "cites": [
+     14
+    ]
+   },
+   "past": {
+    "text": "겨울 음료는 한 잔에 6천 원이라고 되어 있어요 [지1].",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격을 「6천 원」에서 「6천5백 원」으로 바꿨어요. 이전 회의록의 「6천 원」과 달라 보여요 [회14][지1].\",\"cites\":[14,1]},\"past\":{\"text\":\"겨울 음료는 한 잔에 6천 원이라고 되어 있어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N35": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  },
+  "N36": {
+   "status": "answered",
+   "meeting": {
+    "text": "한 잔에 2천1백 원 정도 나와요. [회5]",
+    "cites": [
+     5
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"한 잔에 2천1백 원 정도 나와요. [회5]\",\"cites\":[5]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N37": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "지난 회의록에는 소연 담당으로 적혀 있고, 기한은 미정입니다. [지1] [지2]",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의록에는 소연 담당으로 적혀 있고, 기한은 미정입니다. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N38": {
+   "status": "answered",
+   "meeting": {
+    "text": "지난번 12월 1일에서 이번에 11월 23일로 바뀌어 달라 보여요. [회13]",
+    "cites": [
+     13
+    ]
+   },
+   "past": {
+    "text": "겨울 메뉴는 12월 1일부터 판다고 되어 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"지난번 12월 1일에서 이번에 11월 23일로 바뀌어 달라 보여요. [회13]\",\"cites\":[13]},\"past\":{\"text\":\"겨울 메뉴는 12월 1일부터 판다고 되어 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N39": {
+   "status": "answered",
+   "meeting": {
+    "text": "달라 보여요. 이번 회의에서는 유자차를 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]",
+    "cites": [
+     17
+    ]
+   },
+   "past": {
+    "text": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]",
+    "cites": [
+     3
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"달라 보여요. 이번 회의에서는 유자차를 빼고 겨울 음료는 뱅쇼 하나만 하기로 했어요. [회17]\",\"cites\":[17]},\"past\":{\"text\":\"첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 하기로 했어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N40": {
+   "status": "answered",
+   "meeting": {
+    "text": "크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]",
+    "cites": [
+     22
+    ]
+   },
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"크로플 생지 첫 발주는 목요일까지 넣기로 했어요. [회22]\",\"cites\":[22]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N41": {
+   "status": "answered",
+   "meeting": null,
+   "past": {
+    "text": "첫 회의록에는 겨울용 컵홀더·포장재 주문 기한이 2026-10-16으로 적혀 있어요. [지1]",
+    "cites": [
+     1
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"첫 회의록에는 겨울용 컵홀더·포장재 주문 기한이 2026-10-16으로 적혀 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": true
+  },
+  "N42": {
+   "status": "answered",
+   "meeting": {
+    "text": "겨울 음료 가격은 다시 6천 원으로 돌리기로 했고, 유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격을 올리면 단골분들이 부담스러워할 것 같다는 이유입니다 [회10][회11][회12]. 지난 회의록의 6천5백 원과 달라 보여요 [회12][지1].",
+    "cites": [
+     10,
+     11,
+     12
+    ]
+   },
+   "past": {
+    "text": "가장 최근 E2 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있고, 이전 E1 회의록에는 한 잔에 6천 원으로 한다고 적혀 있습니다 [지1][지2].",
+    "cites": [
+     1,
+     2
+    ]
+   },
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"겨울 음료 가격은 다시 6천 원으로 돌리기로 했고, 유자차가 빠지고 뱅쇼만 하며 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남고, 가격을 올리면 단골분들이 부담스러워할 것 같다는 이유입니다 [회10][회11][회12]. 지난 회의록의 6천5백 원과 달라 보여요 [회12][지1].\",\"cites\":[10,11,12,1]},\"past\":{\"text\":\"가장 최근 E2 회의록에는 겨울 음료 가격을 6천 원에서 6천5백 원으로 바꾼다고 적혀 있고, 이전 E1 회의록에는 한 잔에 6천 원으로 한다고 적혀 있습니다 [지1][지2].\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true,
+   "same": false
+  },
+  "N43": {
+   "status": "not_found",
+   "meeting": null,
+   "past": null,
+   "notes": [],
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "boxOk": true
+  }
  }
 }
