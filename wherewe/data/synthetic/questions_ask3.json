@@ -1,7 +1,7 @@
 {
- "status": "draft_unconfirmed",
- "confirmed_by": null,
- "confirmed_at": null,
+ "status": "confirmed",
+ "confirmed_by": "lth2295(검토·승인)",
+ "confirmed_at": "2026-12-10",
  "note": "LLM 초안 → 사람 검토·확정. 기준 wherewe/docs/ASK_QUALITY_3.md. 질문 시점은 회의 마지막 줄 뒤. 검토 전 제안(precheck)을 반영한 문항은 draft 에 초안 원문을 남김",
  "counts": {
   "in_meeting": 15,
@@ -1008,16 +1008,18 @@
    "asked_after": "E3-u029",
    "type": "both",
    "shape": "value",
-   "question": "이번에 말한 유자차 6천5백 원은 지난번 겨울 음료 가격 결정과 비교하면 달라진 거야, 그대로야?",
-   "gold_answer": "그대로야. 이번에 언급한 유자차 가격도 6천5백 원이고, 지난 회의에서 정한 겨울 음료 가격도 6천5백 원이었어 (2026-10-12).",
+   "question": "유자차를 빼기로 한 건 첫 회의 결정이랑 어떻게 달라?",
+   "gold_answer": "첫 회의에서는 겨울 한정 음료를 뱅쇼와 유자차 두 가지로 정했는데(2026-10-05), 이번 회의에서 유자차를 빼고 뱅쇼 하나만 하기로 했어.",
    "gold_items": [
-    "DE06"
+    "DE02",
+    "DE11"
    ],
    "gold_evidence": [
-    "E3-u015",
-    "E2-u013",
-    "E2-u014",
-    "E2-u015"
+    "E3-u017",
+    "E3-u018",
+    "E1-u009",
+    "E1-u011",
+    "E1-u012"
    ],
    "boxes": {
     "meeting": "required",
@@ -1026,7 +1028,15 @@
    "not_found": false,
    "note": "",
    "check": [],
-   "precheck": ""
+   "precheck": "사용자 검토(12-10): 초안은 E3 에서 유자차를 빼기로 했는데 유자차 가격이 그대로인지 묻는 억지 질문이라 바꿈 (검토표 (나))",
+   "draft": {
+    "question": "이번에 말한 유자차 6천5백 원은 지난번 겨울 음료 가격 결정과 비교하면 달라진 거야, 그대로야?",
+    "gold_answer": "그대로야. 이번에 언급한 유자차 가격도 6천5백 원이고, 지난 회의에서 정한 겨울 음료 가격도 6천5백 원이었어 (2026-10-12).",
+    "gold_items": [
+     "DE06"
+    ],
+    "shape": "value"
+   }
   },
   {
    "id": "N40",
