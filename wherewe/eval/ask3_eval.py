@@ -3,7 +3,8 @@
   # 개발용: 처음 세 칸 답변 평가의 질문 50개 (입력은 12-09 에 만든 inputs/ask_changed/eval.json 그대로)
   python -m wherewe.eval.ask3_eval --run --set dev --versions v2,v3 --samples 0,1
   # 최종용 입력 만들기 (모델 안 부름. 질문 시점 발언·보드와 지난 회의록 검색 결과를 파일로 고정)
-  set -a && . ./.env && set +a && export HF_HUB_OFFLINE=1
+  # C~E 회의록은 시험 DB 에만 있다 (개발 DB 로 만들면 검색 결과가 모두 빈다, 12-10)
+  set -a && . ./.env && set +a && export RAG_DATABASE_URL="$RAG_TEST_DATABASE_URL" HF_HUB_OFFLINE=1
   python -m wherewe.eval.ask3_eval --build-final
   # 최종: 확정 질문 43개, 한 번만
   python -m wherewe.eval.ask3_eval --run --set final --versions v2,v3 --samples 0,1,2
