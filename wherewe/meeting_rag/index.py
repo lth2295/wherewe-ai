@@ -56,6 +56,8 @@ class Config:
     embed_topic: str = "all"     # (색인) 임베딩 머리말의 회의 주제: "all" 모든 단위, "notodo" 할 일만 빼고, "talk" 발언만, "none" 안 붙임
     read_topics: bool = False    # (평가기) 질문 읽기에 회의 목록(날짜·주제)을 같이 준다 (qr3). 검색 자체는 쓰지 않는다
     read_meeting: bool = False   # (qr3) 질문 읽기가 고른 회의 번호를 회의 순서 조건으로 쓴다 (규칙이 읽은 회의·날짜가 없을 때만)
+    # ── v6 ──
+    aliases: bool = False        # (색인) 결정·할 일 임베딩 글에 LLM 이 읽은 다른 이름을 붙인다 (links.AliasReader, docs/SERIES_F_EVAL.md)
     reason_top: bool = False     # 이유 질문이면 이유 발언을 결정 바로 앞이 아니라 결과 맨 위에 둔다
                                  # (이유 질문에서는 결정에 가산이 없어 결정 자체가 6~9위라, 그 앞에 둬도 5위 안에 못 든다. v4 final)
 

@@ -178,6 +178,28 @@ assert _todo_key(a) == _todo_key(b) == "예산 자료 구하기"
 r = _dedupe([a, b, unit(3, "decision", .7)])
 assert [f.id for f in r] == [1, 3, 2], "같은 할 일은 한 자리만, 나머지는 뒤로"
 
+# ── v6: 다른 이름 ──
+from wherewe.meeting_rag.links import AliasReader, clean_aliases        # noqa: E402
+from wherewe.meeting_rag.units import add_aliases, alias_items          # noqa: E402
+us6 = meeting_units(MINUTES, UTTS, D)
+items = alias_items(us6)
+assert [t for _, t in items] == ["회원가입은 첫 화면에 둔다", "디자인 컬러는 토큰으로 관리한다", "컬러 토큰 정리", "첫 화면 시안",
+                                  "가입 이탈 지표 정의", "표에 없는 일: 담당 미정"], items
+assert clean_aliases(["  색상 규칙 ", "디자인 컬러", "아주아주아주아주아주아주긴다른말이에요", 3, "색상 규칙", "「팔레트」", "a", "b"],
+                     "디자인 컬러는 토큰으로 관리한다") == ["색상 규칙", "팔레트", "a"], "항목 글에 있는 말·긴 말·겹침은 빼고 3개까지"
+with tempfile.TemporaryDirectory() as tmp:
+    al = AliasReader(FakeLLM('{"aliases": [{"item": "i2", "names": ["색상 규칙", "디자인 컬러"]}, {"item": "i9", "names": ["x"]},'
+                             ' {"item": "i4", "names": []}]}'), 5, os.path.join(tmp, "a.json"))
+    got = al(items, UTTS)
+    assert got == {items[1][0]: ["색상 규칙"]}, got
+    assert al(items, UTTS) == got and al.calls == 1, "같은 입력은 캐시"
+    assert al([], UTTS) == {} and al.calls == 1, "항목이 없으면 부르지 않는다"
+    before = [u.text for u in us6]
+    add_aliases(us6, got)
+    k = int(items[1][0])
+    assert us6[k].embed_text.endswith("(다른 말: 색상 규칙)") and [u.text for u in us6] == before, "임베딩 글에만 붙인다"
+    assert AliasReader(FakeLLM("깨진 답"), 5, None)(items, UTTS) == {}, "깨진 답이면 붙이지 않는다"
+
 print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
       " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
-      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정, 회의 목록 질문 읽기 검증·캐시)")
+      " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정, 회의 목록 질문 읽기 검증·캐시, v6: 다른 이름 항목·정리·캐시·임베딩 글에만)")

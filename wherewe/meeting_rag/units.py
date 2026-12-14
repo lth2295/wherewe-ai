@@ -152,3 +152,24 @@ def meeting_units(minutes: dict | None, utterances: list[dict], day: date, topic
     topic = topic if topic is not None else (topic_of(minutes) if minutes else "")
     return ((minutes_units(minutes, day, topic, todo_meta, embed_topic in ("all", "notodo"), embed_topic != "notodo") if minutes else [])
             + talk_units(utterances, day, topic, embed_topic != "none"))
+
+
+def alias_items(units: list[Unit]) -> list[tuple[str, str]]:
+    """(v6) 다른 이름을 받을 항목: 회의록의 결정·할 일 단위. [(단위 순번, 항목 글)]"""
+    out = []
+    for i, u in enumerate(units):
+        if u.kind == DECISION and "결정: " in u.text:
+            out.append((str(i), u.text.split("결정: ", 1)[1]))
+        elif u.kind == TODO:
+            body = u.text.split("] ", 1)[1] if "] " in u.text else u.text
+            body = re.sub(r"^(할 일|미완료): ", "", body)
+            out.append((str(i), re.sub(r"\s*\(담당 .*$", "", body)))
+    return out
+
+
+def add_aliases(units: list[Unit], aliases: dict[str, list[str]]) -> list[Unit]:
+    """(v6) 다른 이름을 임베딩 글 끝에만 붙인다. 보이는 글(text)은 그대로다."""
+    for key, names in aliases.items():
+        u = units[int(key)]
+        u.embed_text += f" (다른 말: {', '.join(names)})"
+    return units
