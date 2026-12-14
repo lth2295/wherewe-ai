@@ -6,6 +6,7 @@
   - cites 가 비었어도 글 안에 [회N]/[지N] 을 적었으면 그 번호를 근거로 읽는다 (같은 검사를 받는다, docs/ASK_CHANGED_DECISION.md)
   - 글에 다른 칸 표시([지1])로만 나온 번호는 이 칸의 cites 에서 뺀다
   - 글에 다른 칸 표시를 적었으면 (범위 안일 때) 그 글도 숫자·「」 검사 근거로 본다. cites 는 그대로 (R6, 같은 문서 7절)
+  - 숫자·「」 검사에 걸리면 칸을 버리기 전에 문장 단위로 다시 보고, 걸린 문장만 뺀다. 남는 글이 없으면 버린다 (R7, docs/ASK_QUALITY_3.md 8절)
 팀 폴더(rag/prompts)는 가장 큰 번호를 자동으로 고르므로 이 프롬프트는 wherewe/ 에 따로 둔다.
 """
 import json
@@ -78,9 +79,35 @@ def _check(box, valid, blob_of, prefix, inline_cites=True, other_valid=(), other
         if cross:
             blob += " " + other_blob(cross)
     _, missing = unsupported_tokens(_INLINE.sub("", text), blob)     # [회1] 같은 근거 표시는 발언 글이 아니다
-    if missing:
+    if not missing:
+        return {"text": text, "cites": sorted(set(cites))}, None
+    if not inline_cites:                                    # 고치기 전 검사(예전 숫자를 다시 내는 용도)에서는 R7 도 끈다
         return None, f"근거 글에 없는 말 {missing}"
-    return {"text": text, "cites": sorted(set(cites))}, None
+    # R7: 칸을 통째로 버리지 않고 근거 글에 없는 말이 든 문장만 뺀다 (docs/ASK_QUALITY_3.md 8절).
+    # "11월 23일로 당겼어요. 8일 앞당겨졌어요." 의 계산한 '8일' 처럼 한 문장 때문에 맞는 답까지 버리던 것
+    kept, cut = [], []
+    for s in split_sentences(text):
+        _, miss = unsupported_tokens(_INLINE.sub("", s), blob)
+        (cut if miss else kept).append((s, miss))
+    rest = " ".join(s for s, _ in kept)
+    if not re.sub(r"[\s.,·!?]", "", _INLINE.sub("", rest)):
+        return None, f"근거 글에 없는 말 {missing}"
+    words = [w for _, miss in cut for w in miss]
+    return {"text": rest, "cites": sorted(set(cites))}, f"문장 {len(cut)}개를 뺌: 근거 글에 없는 말 {words}"
+
+
+_SENT_END = re.compile(r"[.!?](?=\s|$|\[)((?:\s*\[(?:회|지)\d+\])*)")
+
+
+def split_sentences(text):
+    """마침표·물음표·느낌표 뒤(빈칸·글 끝·근거 표시 앞)에서 자른다. 문장 뒤 근거 표시는 그 문장에 붙인다. '2.5' 는 자르지 않는다."""
+    out, start = [], 0
+    for m in _SENT_END.finditer(text):
+        out.append(text[start:m.end()].strip())
+        start = m.end()
+    if text[start:].strip():
+        out.append(text[start:].strip())
+    return [s for s in out if s]
 
 
 def answer3(llm, question, board_brief, lines, past_hits, timeout_s=40.0):
@@ -107,7 +134,7 @@ def check_answer(raw, lines, past_hits, inline_cites=True):
     past, n2 = _check(obj.get("past"), past_valid, past_blob, "지", inline_cites, meeting_valid, meeting_blob)
     g = (obj.get("general") or {}).get("text", "").strip()
     general = {"text": g, "mark": GENERAL_MARK} if g else None
-    notes = [f"{k} 칸을 버림: {n}" for k, n in (("meeting", n1), ("past", n2)) if n]
+    notes = [f"{k} 칸에서 {n}" if box else f"{k} 칸을 버림: {n}" for k, box, n in (("meeting", meeting, n1), ("past", past, n2)) if n]
     status = "answered" if (meeting or past) else "not_found"
     return {"status": status, "meeting": meeting, "past": past, "general": general, "notes": notes,
             "message": None if status == "answered" else NOT_FOUND_TEXT, "raw": raw}

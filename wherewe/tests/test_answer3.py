@@ -84,11 +84,23 @@ r = check_answer(json.dumps(cross), lines, hits)
 assert r["meeting"] and r["meeting"]["cites"] == [1] and not r["notes"], r
 assert check_answer(json.dumps(cross), lines, hits, inline_cites=False)["meeting"] is None, "고치기 전 검사(비교용)에서는 R6 도 끈다"
 r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의는 20명 [회1]", "cites": [1]}}), lines, hits)
-assert r["meeting"] is None, "[지1] 을 적지 않았으면 지난 회의록 글은 근거가 아니다"
+assert r["meeting"]["text"] == "30명이에요." and "20명" in r["notes"][0], "[지1] 을 적지 않았으면 지난 회의록 글은 근거가 아니다 (R7: 그 문장만 뺀다)"
 r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의와 달리 40명 [회1][지1]", "cites": [1]}}), lines, hits)
-assert r["meeting"] is None and "40명" in r["notes"][0], "양쪽 글 어디에도 없는 말은 여전히 버린다"
+assert r["meeting"]["text"] == "30명이에요." and "40명" in r["notes"][0], "양쪽 글 어디에도 없는 말은 여전히 빠진다"
 r = check_answer(json.dumps({"meeting": {"text": "30명이에요. 지난 회의는 20명 [회1][지9]", "cites": [1]}}), lines, hits)
-assert r["meeting"] is None, "범위 밖 다른 칸 번호는 근거로 보지 않는다"
+assert r["meeting"]["text"] == "30명이에요." and "20명" in r["notes"][0], "범위 밖 다른 칸 번호는 근거로 보지 않는다"
 r = check_answer(json.dumps({"past": {"text": "지난 회의록에는 20명, 이번 회의에서 30명 제안 [지1][회1]", "cites": [1]}}), lines, hits)
 assert r["past"] and r["past"]["cites"] == [1], "지난 회의록 칸의 [회N] 도 같다"
-print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기)")
+# R7: 칸을 통째로 버리지 않고 근거 글에 없는 말이 든 문장만 뺀다 (ASK_QUALITY_3 8절, 최종 N38 꼴)
+from wherewe.agents.answer3 import split_sentences
+assert split_sentences("30명이에요. [회1] 지난 회의는 20명 [회1][지9]") == ["30명이에요. [회1]", "지난 회의는 20명 [회1][지9]"]
+assert split_sentences("2.5만 원이에요. 금요일까지요! 맞나요? [회2]") == ["2.5만 원이에요.", "금요일까지요!", "맞나요? [회2]"], "소수점은 자르지 않는다"
+r = check_answer(json.dumps({"meeting": {"text": "30명으로 하자고 했어요. [회1] 10명 늘었어요. [회1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] == {"text": "30명으로 하자고 했어요. [회1]", "cites": [1]} and r["notes"] == ["meeting 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['10명']"], r
+r = check_answer(json.dumps({"meeting": {"text": "40명이에요. 50명도 돼요. [회1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None and r["notes"][0].startswith("meeting 칸을 버림: 근거 글에 없는 말"), "모든 문장이 빠지면 지금처럼 칸을 버린다"
+r = check_answer(json.dumps({"meeting": {"text": "40명이에요. [회1] [회1]", "cites": [1]}}), lines, hits)
+assert r["meeting"] is None, "근거 표시만 남으면 버린다"
+r = check_answer(json.dumps({"meeting": {"text": "30명으로 하자고 했어요. 10명 늘었어요. [회1]", "cites": [1]}}), lines, hits, inline_cites=False)
+assert r["meeting"] is None, "고치기 전 검사(비교용)에서는 R7 도 끈다"
+print("세 칸 답변 시험 통과 (칸별 검사, 나오지 않았어요, 일반 설명 표시, 지시문 차단, 날짜 표기, 문장 단위 빼기)")

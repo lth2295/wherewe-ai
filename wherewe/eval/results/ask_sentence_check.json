@@ -1,0 +1,133 @@
+{
+ "changed": [
+  {
+   "file": "ask3",
+   "key": "dev|v3|s0",
+   "id": "Q33",
+   "question": "푸시를 주 2회로 줄이기로 한 건 이전 알림 결정이랑 어떻게 연결돼?",
+   "gold": "모임 알림은 하루 전·1시간 전으로 정해져 있어요. 이번에 줄이는 푸시가 모임 알림까지 포함하는지는 회의에서 말하지 않았어요",
+   "box": "meeting",
+   "whyBefore": "meeting 칸을 버림: 근거 글에 없는 말 ['29', '1']",
+   "original": "이번 회의에서는 푸시를 「주 2회」로 줄여 반응을 보기로 했습니다 [회29]. 이전 알림 결정과는 달라 보여요 [회29, 지1].",
+   "kept": "이번 회의에서는 푸시를 「주 2회」로 줄여 반응을 보기로 했습니다 [회29].",
+   "noteAfter": [
+    "meeting 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['29', '1']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "dev|v3|s1",
+   "id": "Q33",
+   "question": "푸시를 주 2회로 줄이기로 한 건 이전 알림 결정이랑 어떻게 연결돼?",
+   "gold": "모임 알림은 하루 전·1시간 전으로 정해져 있어요. 이번에 줄이는 푸시가 모임 알림까지 포함하는지는 회의에서 말하지 않았어요",
+   "box": "past",
+   "whyBefore": "past 칸을 버림: 근거 글에 없는 말 ['주 2회']",
+   "original": "이전 회의록에는 모임 알림을 하루 전과 1시간 전에 보내고, 모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 한다고 적혀 있습니다.[지1][지2] 두 결정과 이번 「주 2회」 푸시의 연결 관계는 자료에 나오지 않습니다.",
+   "kept": "이전 회의록에는 모임 알림을 하루 전과 1시간 전에 보내고, 모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 한다고 적혀 있습니다.[지1][지2]",
+   "noteAfter": [
+    "past 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['주 2회']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "dev|v3b|s1",
+   "id": "Q33",
+   "question": "푸시를 주 2회로 줄이기로 한 건 이전 알림 결정이랑 어떻게 연결돼?",
+   "gold": "모임 알림은 하루 전·1시간 전으로 정해져 있어요. 이번에 줄이는 푸시가 모임 알림까지 포함하는지는 회의에서 말하지 않았어요",
+   "box": "past",
+   "whyBefore": "past 칸을 버림: 근거 글에 없는 말 ['2회']",
+   "original": "이전에는 모임 알림을 모임 하루 전과 1시간 전에 두 번 보내기로 했고 [지1], 모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 하기로 했어요 [지2]. 이전 기준은 이번 회의의 주 2회와 달라 보여요 [지1][지2].",
+   "kept": "이전에는 모임 알림을 모임 하루 전과 1시간 전에 두 번 보내기로 했고 [지1], 모임 알림 외 공지 푸시는 오전 8시와 오후 6시 시간대로 하기로 했어요 [지2].",
+   "noteAfter": [
+    "past 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['2회']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "final|v2|s0",
+   "id": "N38",
+   "question": "겨울 메뉴 시작일은 지난번에 정한 날짜에서 이번에 며칠로 바뀌었어?",
+   "gold": "12월 1일에서 11월 23일로 앞당겼어 (2026-10-05).",
+   "box": "past",
+   "whyBefore": "past 칸을 버림: 근거 글에 없는 말 ['11월', '23일', '8일']",
+   "original": "지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 되어 있어요 [지1]. 11월 23일은 12월 1일보다 8일 앞선 날짜예요.",
+   "kept": "지난 회의록에는 겨울 메뉴를 12월 1일부터 판다고 되어 있어요 [지1].",
+   "noteAfter": [
+    "past 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['11월', '23일', '8일']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "final|v2|s1",
+   "id": "N38",
+   "question": "겨울 메뉴 시작일은 지난번에 정한 날짜에서 이번에 며칠로 바뀌었어?",
+   "gold": "12월 1일에서 11월 23일로 앞당겼어 (2026-10-05).",
+   "box": "meeting",
+   "whyBefore": "meeting 칸을 버림: 근거 글에 없는 말 ['8일']",
+   "original": "이번 회의에서는 시작일을 12월 1일에서 11월 23일로 당겼어요. [회13] 8일 앞당겨졌어요. [회13]",
+   "kept": "이번 회의에서는 시작일을 12월 1일에서 11월 23일로 당겼어요. [회13]",
+   "noteAfter": [
+    "meeting 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['8일']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "final|v2|s2",
+   "id": "N28",
+   "question": "지난번에 6주로 늘린 온보딩 기간은 이번엔 어떻게 조정됐어?",
+   "gold": "6주에서 5주로 줄였어. (2026-11-17)",
+   "box": "meeting",
+   "whyBefore": "meeting 칸을 버림: 근거 글에 없는 말 ['6주']",
+   "original": "지난 회의의 6주와 달라 보여요. 이번에는 온보딩 기간을 5주로 줄이기로 했어요. [회11]",
+   "kept": "이번에는 온보딩 기간을 5주로 줄이기로 했어요. [회11]",
+   "noteAfter": [
+    "meeting 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['6주']"
+   ],
+   "unsupportedLeft": []
+  },
+  {
+   "file": "ask3",
+   "key": "final|v3b|s1",
+   "id": "N28",
+   "question": "지난번에 6주로 늘린 온보딩 기간은 이번엔 어떻게 조정됐어?",
+   "gold": "6주에서 5주로 줄였어. (2026-11-17)",
+   "box": "meeting",
+   "whyBefore": "meeting 칸을 버림: 근거 글에 없는 말 ['6주']",
+   "original": "온보딩 기간은 「5주」로 줄이기로 했어요. 지난 회의록의 6주와 달라 보여요. [회11] [회12]",
+   "kept": "온보딩 기간은 「5주」로 줄이기로 했어요.",
+   "noteAfter": [
+    "meeting 칸에서 문장 1개를 뺌: 근거 글에 없는 말 ['6주']"
+   ],
+   "unsupportedLeft": []
+  }
+ ],
+ "answers": 706,
+ "countOnly": {
+  "e2e_real": {
+   "e2e_real_6": 1,
+   "e2e_real_7": 0
+  },
+  "answer_rag (out/, 저장소 밖)": {
+   "out/answer_rag/meeting/s0-echo.json": 0,
+   "out/answer_rag/meeting/s0.json": 1,
+   "out/answer_rag/meeting/s1-echo.json": 0,
+   "out/answer_rag/meeting/s1.json": 0,
+   "out/answer_rag/meeting/s2.json": 0,
+   "out/answer_rag/recheck/meeting/s0.json": 1,
+   "out/answer_rag/recheck/meeting/s1.json": 0,
+   "out/answer_rag/recheck/meeting/s2.json": 0,
+   "out/answer_rag/recheck/team/s0.json": 1,
+   "out/answer_rag/recheck/team/s1.json": 0,
+   "out/answer_rag/recheck/team/s2.json": 1,
+   "out/answer_rag/team/s0-echo.json": 0,
+   "out/answer_rag/team/s0.json": 19,
+   "out/answer_rag/team/s1.json": 15,
+   "out/answer_rag/team/s2.json": 16
+  }
+ }
+}
