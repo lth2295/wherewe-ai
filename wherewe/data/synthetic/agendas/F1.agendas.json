@@ -1,0 +1,79 @@
+{
+  "meetingId": 601,
+  "status": "confirmed",
+  "note": "회의 전에 등록한 안건 (시리즈 F, docs/SERIES_F_EVAL.md). E 와 같은 규칙: 결정 내용은 쓰지 않고 질문 형태로만, 회의 제목과 여는 말에 나온 주제만 등록하고 회의 중에 새로 나온 주제(챌린지, 상호대차 등)는 등록하지 않았다. LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14).",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-14",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "정희"
+    },
+    {
+      "userId": 2,
+      "name": "태오"
+    },
+    {
+      "userId": 3,
+      "name": "나연"
+    },
+    {
+      "userId": 4,
+      "name": "규민"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "프로그램 시작일",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "겨울방학 프로그램을 언제 시작할지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "참가 대상",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "참가 대상 학년을 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 3,
+      "position": 3,
+      "title": "스토리텔링 클래스",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 31,
+          "position": 1,
+          "text": "스토리텔링 클래스를 언제 열지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 4,
+      "position": 4,
+      "title": "참가비",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 41,
+          "position": 1,
+          "text": "참가비를 받을지 정한다"
+        }
+      ]
+    }
+  ]
+}

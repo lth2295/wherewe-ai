@@ -19,11 +19,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe/data/synthetic"
 SERIES = {"A": ["A1", "A2", "A3", "A4", "A5", "A6"], "B": ["B1", "B2", "B3", "B4"]}
-for _s in ("C", "D", "E"):                            # C·D·E: v3·v4·v5 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
+for _s in ("C", "D", "E", "F"):                       # C·D·E: v3·v4·v5 최종용, F: v6 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
     if (SYN / f"{_s}1.labels.json").exists():
         SERIES[_s] = sorted(p.name.split(".")[0] for p in SYN.glob(f"{_s}*.labels.json"))
 QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json",
-                 "v5": "questions_retrieval_v5.json"}
+                 "v5": "questions_retrieval_v5.json",
+                 "v6": "questions_retrieval_v6.json"}
 WS = 1
 KMAX = 10
 
@@ -160,7 +161,7 @@ class TeamRetriever:
 
 # ── 검색기: 내 회의 RAG (wherewe/meeting_rag) ──
 
-OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104, "E": 105}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
+OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104, "E": 105, "F": 106}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
 
 
 REWRITE_CACHE = ROOT / "wherewe/eval/cache/query_rewrite.json"     # 저장소에 올린다 (다시 돌려도 돈이 안 들고 결과가 같게)

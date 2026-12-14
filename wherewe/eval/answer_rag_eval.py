@@ -367,7 +367,11 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--recheck", action="store_true", help="받아 둔 답을 지금 근거 검사로 다시 보기 (새 호출 0, out/answer_rag/recheck/)")
     ap.add_argument("--judge-new", action="store_true", help="--recheck 에서 판정 캐시에 없는 답만 새로 판정 (요금 발생)")
+    ap.add_argument("--set", default="cde", choices=["cde", "f"], help="f: 시리즈 F (docs/SERIES_F_EVAL.md, 정답 answers_rag_gold_f.json, 결과 out/answer_rag_f)")
     a = ap.parse_args()
+    if a.set == "f":
+        global SERIES, GOLD, OUT
+        SERIES, GOLD, OUT = ("F",), SYN / "answers_rag_gold_f.json", ROOT / "out/answer_rag_f"
     if a.report:
         return report()
     if not a.method:
