@@ -80,7 +80,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 프롬프트: `agents/prompts/answer_3box_v2.md`(12-09부터). v1 과 달리 질문이 지난 회의를 물어도 이번 회의에서 같은 항목을 바꿨으면 회의 칸에 써요 (`ASK_CHANGED_DECISION.md`). 근거 검사는 글 안 [회N] 을 근거 번호로도 읽고, 다른 칸 표시([지N])로만 나온 번호는 빼고, 근거 표시만 있고 글이 없는 칸은 버려요. 글에 다른 칸 표시를 적었으면 그 글도 숫자·「」 검사 근거로 봐요 ("지난 회의의 3층과 달라 보여요 [회7][지1]", cites 는 그대로, 같은 문서 7절).
 - 실패 처리: 모델 오류는 `status = failed`(답변과 실행 기록 모두 남음). 검색이 실패하면 회의 칸만으로 답하고 `notes`에 적어요. 근거 검사에서 칸이 버려진 것은 실패가 아니에요.
 - 방식 고르기: `WHEREWE_ASK_MODE=fixed`(기본) 또는 `agent`. `agent`면 모델이 지난 회의록을 **자기가 고른 말로 최대 3번**까지 찾아 보고 답해요(`agents/answer_agent.py`). 회의 발언·보드는 고정 방식처럼 처음부터 모두 줘요. 칸 검사는 고정 방식과 같은 코드(`answer3.check_answer`)예요. 실행 기록 종류는 둘 다 `answer`이고, 에이전트는 `search_past_minutes` 도구 호출이 여러 줄 남고 모델 호출 수가 늘어요. 지난 회의록이 이어진 회의가 없으면 찾지 않고 모델을 한 번만 불러요. 어느 방식이 더 나은지는 아직 숫자가 없어요(아래 비교 참고).
-- 지난 회의 검색 고르기: `WHEREWE_PAST_SEARCH=team`(기본, 팀 RAG 회의록 조각) 또는 `meeting`(회의 RAG v5, `wherewe/meeting_rag/serve.py`). 세 칸 답변에만 써요. ①②는 팀 RAG 그대로예요.
+- 지난 회의 검색 고르기: `WHEREWE_PAST_SEARCH=meeting`(기본, 회의 RAG v6, `wherewe/meeting_rag/serve.py`. 12-14 시리즈 F 답변 평가로 바꿈) 또는 `team`(팀 RAG 회의록 조각). 세 칸 답변에만 써요. ①②는 팀 RAG 그대로예요.
   - `meeting`이면 검색 직전에, 검색 범위의 회의 중 아직 색인하지 않았거나 바뀐 회의(회의록 버전·발언 수·만드는 법)만 색인해요. 회의록 글은 팀 `rag_chunks`를 칸별로 다시 모으고(팀 RAG에서 `ready`인 회의록만), 발언은 `wherewe_utterances`예요. 색인 기록은 `wherewe_rag_index_state`(마이그레이션 `0005`).
   - 색인에 LLM을 써요: 새로 색인하는 회의마다 회의 읽기 1번, 그 회의부터 뒤 회의마다 보고 잇기·바뀜 잇기 1번씩. 같은 입력은 서버가 떠 있는 동안 다시 부르지 않아요. 질문마다 질문 읽기 1번이 더 들어요. 이 호출·토큰도 실행 기록(`wherewe_agent_runs`)에 더하고, 검색 도구 기록에 `via`(meeting/team)·새로 색인한 회의 수·LLM 호출 수를 남겨요.
   - 색인·검색이 실패하면 팀 RAG로 찾아요(`via: team`, `fallbackFrom`). 질문 읽기만 실패하면 규칙으로 읽고 회의 RAG로 찾아요(`readError`).

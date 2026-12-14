@@ -1,0 +1,340 @@
+{
+ "retrieval": {
+  "byCategory": {
+   "team": [
+    {
+     "P": 6,
+     "O": 6,
+     "W": 0,
+     "M": 2,
+     "V": 5,
+     "P_hit1": 2,
+     "W_hit1": 0
+    }
+   ],
+   "own-v5": [
+    {
+     "P": 6,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 4,
+     "W_hit1": 7
+    },
+    {
+     "P": 7,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 6,
+     "W_hit1": 7
+    },
+    {
+     "P": 7,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 4,
+     "W_hit1": 7
+    }
+   ],
+   "own-v6": [
+    {
+     "P": 8,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 6,
+     "W_hit1": 6
+    },
+    {
+     "P": 8,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 7,
+     "W_hit1": 6
+    },
+    {
+     "P": 7,
+     "O": 6,
+     "W": 10,
+     "M": 4,
+     "V": 9,
+     "P_hit1": 6,
+     "W_hit1": 6
+    }
+   ]
+  },
+  "alias": {
+   "team": [
+    {
+     "aliasP_hit5": 3,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['TF11'], 'text': '책갈피 세트 주문 (태오, 2026-11-26)', 'score': 0.4}",
+      "V6N02": "{'refs': ['DF15'], 'text': '신청은 12월 1일부터 온라인으로만 받는다', 'score': 0.406}"
+     }
+    }
+   ],
+   "own-v5": [
+    {
+     "aliasP_hit5": 3,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['DF09'], 'text': '[11월 9일 회의] 결정: 챌린지 완주 기준은 방학 동안 책 10권으로 한",
+      "V6N02": "{'refs': ['F1-u016'], 'text': '[11월 2일 회의] 규민: 겨울 독서 마라톤 같은 거요? 다른 도서관"
+     }
+    },
+    {
+     "aliasP_hit5": 4,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['F3-u017'], 'text': '[11월 16일 회의] 정희: 네, 어린이실 입구에 북큐레이션 코너를 ",
+      "V6N02": "{'refs': ['F1-u016'], 'text': '[11월 2일 회의] 규민: 겨울 독서 마라톤 같은 거요? 다른 도서관"
+     }
+    },
+    {
+     "aliasP_hit5": 4,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['DF09'], 'text': '[11월 9일 회의] 결정: 챌린지 완주 기준은 방학 동안 책 10권으로 한",
+      "V6N02": "{'refs': ['DF15'], 'text': '[11월 23일 회의] 결정: 신청은 12월 1일부터 온라인으로만 받는다',"
+     }
+    }
+   ],
+   "own-v6": [
+    {
+     "aliasP_hit5": 5,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['DF08'], 'text': '[11월 9일 회의] 결정: 프로그램 기간에는 상호대차를 한 사람당 5권까지",
+      "V6N02": "{'refs': ['F1-u016'], 'text': '[11월 2일 회의] 규민: 겨울 독서 마라톤 같은 거요? 다른 도서관"
+     }
+    },
+    {
+     "aliasP_hit5": 5,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['TF03'], 'text': '[11월 2일 회의] 할 일: 북스타트 꾸러미 남은 수량 세기 (담당 규민,",
+      "V6N02": "{'refs': ['F1-u016'], 'text': '[11월 2일 회의] 규민: 겨울 독서 마라톤 같은 거요? 다른 도서관"
+     }
+    },
+    {
+     "aliasP_hit5": 4,
+     "trapN_top1": {
+      "V6N01": "{'refs': ['DF08'], 'text': '[11월 9일 회의] 결정: 프로그램 기간에는 상호대차를 한 사람당 5권까지",
+      "V6N02": "{'refs': ['DF15'], 'text': '[11월 23일 회의] 결정: 신청은 12월 1일부터 온라인으로만 받는다',"
+     }
+    }
+   ]
+  }
+ },
+ "answers": {
+  "team": [
+   {
+    "correct": 16,
+    "none": 3,
+    "evidence": 20,
+    "recall5": 19,
+    "cause_search": 19,
+    "cause_answer": 3,
+    "P": 6,
+    "O": 5,
+    "M": 1,
+    "V": 4,
+    "W": 0,
+    "usd": 0.009
+   },
+   {
+    "correct": 17,
+    "none": 3,
+    "evidence": 20,
+    "recall5": 19,
+    "cause_search": 19,
+    "cause_answer": 2,
+    "P": 6,
+    "O": 5,
+    "M": 1,
+    "V": 5,
+    "W": 0,
+    "usd": 0.009
+   },
+   {
+    "correct": 16,
+    "none": 3,
+    "evidence": 20,
+    "recall5": 19,
+    "cause_search": 19,
+    "cause_answer": 3,
+    "P": 6,
+    "O": 4,
+    "M": 1,
+    "V": 5,
+    "W": 0,
+    "usd": 0.0088
+   }
+  ],
+  "meeting": [
+   {
+    "correct": 27,
+    "none": 3,
+    "evidence": 37,
+    "recall5": 36,
+    "cause_search": 2,
+    "cause_answer": 9,
+    "P": 6,
+    "O": 3,
+    "M": 2,
+    "V": 8,
+    "W": 8,
+    "usd": 0.0094
+   },
+   {
+    "correct": 27,
+    "none": 3,
+    "evidence": 36,
+    "recall5": 37,
+    "cause_search": 1,
+    "cause_answer": 10,
+    "P": 5,
+    "O": 4,
+    "M": 2,
+    "V": 8,
+    "W": 8,
+    "usd": 0.0092
+   },
+   {
+    "correct": 28,
+    "none": 3,
+    "evidence": 35,
+    "recall5": 35,
+    "cause_search": 3,
+    "cause_answer": 7,
+    "P": 5,
+    "O": 5,
+    "M": 2,
+    "V": 8,
+    "W": 8,
+    "usd": 0.0094
+   }
+  ],
+  "criterion": {
+   "meanDiff": {
+    "correct": 11.0,
+    "none": 0.0,
+    "P": -0.67,
+    "O": -0.67,
+    "M": 1.0,
+    "V": 3.33,
+    "W": 8.0
+   },
+   "lowerBy1OrMore": [],
+   "switchDefault": true
+  }
+ },
+ "assistant": [
+  {
+   "expected": 11,
+   "alerted": 4,
+   "timely": 3,
+   "silentViolations": 2,
+   "extra": 7,
+   "alerts": 13,
+   "usd": 0.01545,
+   "byType": {
+    "conflict": [
+     1,
+     5
+    ],
+    "missing_owner_or_due": [
+     3,
+     6
+    ]
+   },
+   "ref_alerted": 0,
+   "ref_conflict": [
+    4,
+    5
+   ]
+  },
+  {
+   "expected": 11,
+   "alerted": 4,
+   "timely": 3,
+   "silentViolations": 1,
+   "extra": 7,
+   "alerts": 12,
+   "usd": 0.0139,
+   "byType": {
+    "conflict": [
+     1,
+     5
+    ],
+    "missing_owner_or_due": [
+     3,
+     6
+    ]
+   },
+   "ref_alerted": 0,
+   "ref_conflict": [
+    4,
+    5
+   ]
+  },
+  {
+   "expected": 11,
+   "alerted": 4,
+   "timely": 3,
+   "silentViolations": 1,
+   "extra": 6,
+   "alerts": 11,
+   "usd": 0.01383,
+   "byType": {
+    "conflict": [
+     1,
+     5
+    ],
+    "missing_owner_or_due": [
+     3,
+     6
+    ]
+   },
+   "ref_alerted": 0,
+   "ref_conflict": [
+    4,
+    5
+   ]
+  }
+ ],
+ "review": [
+  {
+   "sample": 0,
+   "found": 6,
+   "total": 13,
+   "list": 15,
+   "correctStrict": 6,
+   "duplicates": 0,
+   "wrongCarry": 0,
+   "usdFile": 0.00109
+  },
+  {
+   "sample": 1,
+   "found": 6,
+   "total": 13,
+   "list": 14,
+   "correctStrict": 6,
+   "duplicates": 0,
+   "wrongCarry": 0
+  },
+  {
+   "sample": 2,
+   "found": 6,
+   "total": 13,
+   "list": 13,
+   "correctStrict": 6,
+   "duplicates": 0,
+   "wrongCarry": 0,
+   "usdFile": 0.00192
+  }
+ ]
+}

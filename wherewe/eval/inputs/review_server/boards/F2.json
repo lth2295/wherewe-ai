@@ -1,0 +1,547 @@
+{
+ "version": 1797251027701,
+ "basedOnSeq": 25,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8sh161a-2",
+     "text": "4학년 부모님들의 문의가 여러 건 왔고, 작년에도 4학년이 형제와 같이 오고 싶다고 했다는 말과 자리가 넉넉한지 질문이 나옴. 한 반은 「스무 명」(20명으로 읽힘)이고 「다섯 명」(5명으로 읽힘) 정도 더 받을 수 있다는 설명에 이어, 참가 대상을 초등 4학년까지 넓힌다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8sh1621-o1",
+     "text": "참가 대상을 다시 논의하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o2",
+     "text": "「4학년」 부모님들의 문의가 여러 건 왔고, 작년에도 「4학년」 학생들이 형제와 같이 오고 싶어 했다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o3",
+     "text": "참가 대상을 초등 「4학년」까지 넓히자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o4",
+     "text": "한 반이 「스무 명」이고 「다섯 명」 정도 더 받을 수 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8sh16d3-t1",
+     "task": "참가 대상을 초등 「4학년」까지 넓혀야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     12
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "참가 대상을 초등 4학년까지 넓히기로 했어요.",
+     "evidenceSeqs": [
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8sh161a-6",
+     "text": "작년에는 아무것도 주지 않아 중간에 많이 그만뒀고, 도서관 로고 에코백이 아이들에게 인기 있다는 말과 함께 완주 선물로 에코백을 하자는 제안이 나옴. 에코백 견적을 「금요일까지」 받아 달라는 말이 나옴.",
+     "evidenceSeqs": [
+      13,
+      14,
+      15,
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh161a-7",
+     "text": "「6주」에 「열 권」(10권으로 읽힘)이면 저학년도 할 만하다는 말이 나왔고, 완주 기준으로 방학 동안 「열 권」(10권으로 읽힘)이라는 말이 나옴.",
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8sh1621-o12",
+     "text": "챌린지를 끝까지 한 아이들에게 뭔가 주자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o13",
+     "text": "작년에는 아무것도 주지 않아 중간에 많이 그만뒀다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o14",
+     "text": "도서관 로고가 들어간 에코백이 아이들에게 인기 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o15",
+     "text": "챌린지 완주 선물로 에코백을 주자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o16",
+     "text": "완주 기준을 6주에 열 권으로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o17",
+     "text": "6주에 열 권이면 저학년도 할 만하다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8sh1621-o18",
+     "text": "완주 기준을 방학 동안 책 열 권으로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8sh16d3-t4",
+     "task": "챌린지 완주 선물로 에코백을 줘야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8sh16d3-t5",
+     "task": "방학 동안 책 「열 권」을 완주 기준으로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8sh16d3-t6",
+     "task": "에코백 견적을 받아오기로 했어요.",
+     "assigneeName": "규민",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     13,
+     15
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "챌린지를 끝까지 완주한 아이들에게 에코백을 주기로 했어요.",
+     "evidenceSeqs": [
+      13,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "참가 대상을 초등 4학년까지 넓히기로 했어요.",
+      "evidenceSeqs": [
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8sh161a-2",
+      "text": "4학년 부모님들의 문의가 여러 건 왔고, 작년에도 4학년이 형제와 같이 오고 싶다고 했다는 말과 자리가 넉넉한지 질문이 나옴. 한 반은 「스무 명」(20명으로 읽힘)이고 「다섯 명」(5명으로 읽힘) 정도 더 받을 수 있다는 설명에 이어, 참가 대상을 초등 4학년까지 넓힌다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8sh1621-o1",
+      "text": "참가 대상을 다시 논의하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o2",
+      "text": "「4학년」 부모님들의 문의가 여러 건 왔고, 작년에도 「4학년」 학생들이 형제와 같이 오고 싶어 했다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o3",
+      "text": "참가 대상을 초등 「4학년」까지 넓히자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o4",
+      "text": "한 반이 「스무 명」이고 「다섯 명」 정도 더 받을 수 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8sh16d3-t1",
+      "task": "참가 대상을 초등 「4학년」까지 넓혀야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      13,
+      15
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "챌린지를 끝까지 완주한 아이들에게 에코백을 주기로 했어요.",
+      "evidenceSeqs": [
+       13,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8sh161a-6",
+      "text": "작년에는 아무것도 주지 않아 중간에 많이 그만뒀고, 도서관 로고 에코백이 아이들에게 인기 있다는 말과 함께 완주 선물로 에코백을 하자는 제안이 나옴. 에코백 견적을 「금요일까지」 받아 달라는 말이 나옴.",
+      "evidenceSeqs": [
+       13,
+       14,
+       15,
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh161a-7",
+      "text": "「6주」에 「열 권」(10권으로 읽힘)이면 저학년도 할 만하다는 말이 나왔고, 완주 기준으로 방학 동안 「열 권」(10권으로 읽힘)이라는 말이 나옴.",
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8sh1621-o12",
+      "text": "챌린지를 끝까지 한 아이들에게 뭔가 주자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o13",
+      "text": "작년에는 아무것도 주지 않아 중간에 많이 그만뒀다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o14",
+      "text": "도서관 로고가 들어간 에코백이 아이들에게 인기 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o15",
+      "text": "챌린지 완주 선물로 에코백을 주자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o16",
+      "text": "완주 기준을 6주에 열 권으로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o17",
+      "text": "6주에 열 권이면 저학년도 할 만하다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8sh1621-o18",
+      "text": "완주 기준을 방학 동안 책 열 권으로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8sh16d3-t4",
+      "task": "챌린지 완주 선물로 에코백을 줘야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8sh16d3-t5",
+      "task": "방학 동안 책 「열 권」을 완주 기준으로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8sh16d3-t6",
+      "task": "에코백 견적을 받아오기로 했어요.",
+      "assigneeName": "규민",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

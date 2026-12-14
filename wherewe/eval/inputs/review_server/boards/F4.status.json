@@ -1,0 +1,10 @@
+{
+ "meeting": "F4",
+ "usage": {
+  "calls": 26,
+  "input_tokens": 34592,
+  "output_tokens": 24731,
+  "costUSD": 0.01582
+ },
+ "errors": 0
+}

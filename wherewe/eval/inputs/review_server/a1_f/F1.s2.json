@@ -1,0 +1,223 @@
+{
+ "meeting": "F1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 13,
+ "llmCalls": 19,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10409,
+  "output_tokens": 4547,
+  "costUSD": 0.00331
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "윈터 리딩 챌린지 운영과 읽은 권수 기록에 담당과 기한이 없어요.",
+   "evidenceSeqs": [
+    15,
+    17,
+    18
+   ],
+   "reason": "챌린지 진행과 독서량 기록에 동의했지만 보드에 없고 발언에도 담당·기한이 없어요.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "챌린지 기록장 만들기에 기한이 없습니다.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "새 할 일이며 보드에 없고 발언에 기한이 없습니다.",
+   "itemId": "scan@24",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "홍보 포스터를 만들어야 하지만 담당자가 없습니다.",
+   "evidenceSeqs": [
+    28,
+    29,
+    30
+   ],
+   "reason": "포스터 제작은 해야 할 일이고 기한은 다음 주 금요일이지만 담당자는 정해지지 않았으며 보드에도 없습니다.",
+   "itemId": "scan@28",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "프로그램 시작일을 말한 일정 합의라 알림 대상이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 3,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[3],\"reason\":\"프로그램 시작일을 말한 일정 합의라 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가 대상을 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[6,7],\"reason\":\"참가 대상을 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "프로그램 시작일에 대한 일정 합의라 알림 대상이 아닙니다.",
+   "key": "todo@3",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[3],\"reason\":\"프로그램 시작일에 대한 일정 합의라 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가 대상을 정하는 내용의 되풀이로, 할 일이 아니에요.",
+   "key": "todo@7",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"참가 대상을 정하는 내용의 되풀이로, 할 일이 아니에요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 화요일 오후 2시에 열자는 일정 합의입니다.",
+   "key": "dp@31",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11,12],\"reason\":\"매주 화요일 오후 2시에 열자는 일정 합의입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 받지 않기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"참가비를 받지 않기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 화요일 오후 2시에 여는 일정에 대한 합의이며 별도 할 일은 아닙니다.",
+   "key": "todo@9",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9,11],\"reason\":\"매주 화요일 오후 2시에 여는 일정에 대한 합의이며 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"윈터 리딩 챌린지 운영과 읽은 권수 기록에 담당과 기한이 없어요.\",\"evidence_seqs\":[15,17,18],\"reason\":\"챌린지 진행과 독서량 기록에 동의했지만 보드에 없고 발언에도 담당·기한이 없어요.\",\"item_id\":\"scan@15\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"챌린지 기록장 만들기에 기한이 없습니다.\",\"evidence_seqs\":[24],\"reason\":\"새 할 일이며 보드에 없고 발언에 기한이 없습니다.\",\"item_id\":\"scan@24\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"홍보 포스터를 만들어야 하지만 담당자가 없습니다.\",\"evidence_seqs\":[28,29,30],\"reason\":\"포스터 제작은 해야 할 일이고 기한은 다음 주 금요일이지만 담당자는 정해지지 않았으며 보드에도 없습니다.\",\"item_id\":\"scan@28\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TF02",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 26,
+    "timely": false
+   },
+   {
+    "item": "TF04",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 30,
+    "timely": true
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "윈터 리딩 챌린지 운영과 읽은 권수 기록에 담당과 기한이 없어요.",
+    "nonItems": [
+     "XF01"
+    ]
+   }
+  ],
+  "extra": []
+ }
+}

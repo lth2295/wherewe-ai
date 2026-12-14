@@ -1,0 +1,185 @@
+{
+ "meeting": "F2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 7,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10051,
+  "output_tokens": 5176,
+  "costUSD": 0.00359
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 참가 대상과 달라 보여요. 이번에는 초등 4학년까지 넓히는 내용입니다.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "reason": "이번 발언의 참가 범위가 지난 회의록의 범위와 달라 보여요.",
+   "itemId": "dp@11",
+   "pastRef": "참가 대상은 초등 1~3학년으로 한다",
+   "missing": [],
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신청 폼을 만들고 다음 주 월요일까지 열어야 해요.",
+   "evidenceSeqs": [
+    27
+   ],
+   "reason": "담당자가 발언에 없고 보드에도 없어요.",
+   "itemId": "scan@27",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 28
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"참가 대상을 초등 4학년까지 넓히는 일의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[11],\"reason\":\"실행하겠다는 말이 있지만 뒤에 담당·기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 발언의 참가 범위가 지난 회의록의 범위와 달라 보여요.",
+   "key": "dp@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 참가 대상과 달라 보여요. 이번에는 초등 4학년까지 넓히는 내용입니다.\",\"evidence_seqs\":[11,12],\"reason\":\"이번 발언의 참가 범위가 지난 회의록의 범위와 달라 보여요.\",\"past_ref\":\"참가 대상은 초등 1~3학년으로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"참가 대상이 지난 회의록의 초등 1~3학년과 달라 보여요.\",\"evidence_seqs\":[11,12],\"past_ref\":\"참가 대상은 초등 1~3학년으로 한다\",\"reason\":\"새 발언에서 참가 대상을 초등 4학년까지 넓히기로 했어요.\",\"item_id\":\"scan@11\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "에코백으로 하자는 선물 내용을 정리한 말이며 별도 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,15],\"reason\":\"에코백으로 하자는 선물 내용을 정리한 말이며 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "에코백을 완주 선물로 하기로 한 내용을 되풀이한 것이며, 새 할 일은 아닙니다.",
+   "key": "todo@13",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"에코백을 완주 선물로 하기로 한 내용을 되풀이한 것이며, 새 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "완주 기준을 책 열 권으로 하자는 내용으로, 별도의 할 일을 요청하지 않습니다.",
+   "key": "todo@18",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[18],\"reason\":\"완주 기준을 책 열 권으로 하자는 내용으로, 별도의 할 일을 요청하지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "에코백으로 하자는 결정 내용이지 별도의 할 일은 아닙니다.",
+   "key": "todo@15",
+   "atSeq": 25,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15],\"reason\":\"에코백으로 하자는 결정 내용이지 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 28,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"신청 폼을 만들고 다음 주 월요일까지 열어야 해요.\",\"evidence_seqs\":[27],\"reason\":\"담당자가 발언에 없고 보드에도 없어요.\",\"item_id\":\"scan@27\",\"missing\":[\"owner\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CF01",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 7,
+    "timely": false
+   },
+   {
+    "item": "TF07",
+    "alerted": true,
+    "atSeq": 28,
+    "afterSeq": 27,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "지난 회의록의 참가 대상과 달라 보여요. 이번에는 초등 4학년까지 넓히는 내용입니다.",
+    "evidenceSeqs": [
+     11,
+     12
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

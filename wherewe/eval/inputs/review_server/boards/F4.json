@@ -1,0 +1,609 @@
+{
+ "version": 1797251300367,
+ "basedOnSeq": 19,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "UNDECIDED",
+   "summary": [
+    {
+     "id": "mxn8wwns66-12",
+     "text": "신청을 열기 전 마지막 점검에서 북큐레이션 코너 책은 절반쯤 골랐고 나머지는 이번 주에 고르며, 학교 공문이 나와 시작일 변경 공지를 수요일에 올렸다는 말이 나옴.",
+     "evidenceSeqs": [
+      1,
+      2,
+      3
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwns66-13",
+     "text": "에코백은 주문 전 다시 견적을 보니 단가가 올라 예산을 넘고, 책갈피 세트는 반값이고 아이들도 좋아해 완주 선물에서 에코백을 빼고 바꾸자는 말이 나옴.",
+     "evidenceSeqs": [
+      4,
+      5,
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwns66-14",
+     "text": "스토리텔링 클래스는 강사 한 분이 화요일보다 목요일을 더 편하게 여기지만 목요일엔 어린이실의 다른 수업과 방이 겹쳐 다시 여쭤보자는 말이 나옴. 책갈피 세트 주문은 목요일까지 요청됐고, 신청은 「12월 1일부터」 온라인으로만 받으며 신청 페이지는 「12월 1일 아침」 열 예정이나 담당자는 정하지 않고 넘어갔다는 말과, 다음 회의는 신청을 연 「한 주 뒤」에 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11,
+      15,
+      17,
+      18,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8wwnsab-o13",
+     "text": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o14",
+     "text": "에코백은 견적 단가가 올라 예산을 넘고, 책갈피 세트는 반값이며 아이들도 좋아한다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o15",
+     "text": "스토리텔링 클래스는 화요일보다 목요일이 더 편하다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o16",
+     "text": "목요일에는 어린이실에서 다른 수업이 있어 방이 겹친다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o17",
+     "text": "요일은 강사님께 다시 여쭤본 뒤 정하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o18",
+     "text": "신청은 「12월 1일」부터 온라인으로만 받고, 신청 페이지는 그날 아침에 열자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      11,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o19",
+     "text": "신청 페이지를 누가 열어야 하느냐는 질문이 있었어요.",
+     "kind": "QUESTION",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8wwnsab-o20",
+     "text": "신청을 연 뒤 한 주가 지나 다음 회의를 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8wwns74-t7",
+     "task": "나머지 책을 이번 주에 골라야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "이번 주에",
+     "evidenceSeqs": [
+      2
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t8",
+     "task": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t11",
+     "task": "강사님께 요일을 다시 물어보고 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t9",
+     "task": "신청을 「12월 1일」부터 온라인으로만 받아야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "12월 1일부터",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t10",
+     "task": "책갈피 세트를 주문하기로 했어요.",
+     "assigneeName": "태오",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": "목요일까지",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t12",
+     "task": "요일에 대한 답을 받으면 알려야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "답 받는 대로",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8wwns74-t13",
+     "task": "신청을 연 뒤 「한 주」 뒤에 다음 회의를 해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "신청 열고 한 주 뒤에",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+    "evidenceSeqs": [
+     19
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "UNDECIDED",
+     "decisionText": "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가 목요일까지 하기로 했어요. 다만 클래스 요일과 신청 페이지 담당자는 아직 정해지지 않았어요.",
+     "evidenceSeqs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "UNDECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "UNDECIDED",
+      "decisionText": "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가 목요일까지 하기로 했어요. 다만 클래스 요일과 신청 페이지 담당자는 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       2,
+       4,
+       5,
+       6,
+       7,
+       11,
+       12,
+       15,
+       16,
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8wwns66-12",
+      "text": "신청을 열기 전 마지막 점검에서 북큐레이션 코너 책은 절반쯤 골랐고 나머지는 이번 주에 고르며, 학교 공문이 나와 시작일 변경 공지를 수요일에 올렸다는 말이 나옴.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwns66-13",
+      "text": "에코백은 주문 전 다시 견적을 보니 단가가 올라 예산을 넘고, 책갈피 세트는 반값이고 아이들도 좋아해 완주 선물에서 에코백을 빼고 바꾸자는 말이 나옴.",
+      "evidenceSeqs": [
+       4,
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwns66-14",
+      "text": "스토리텔링 클래스는 강사 한 분이 화요일보다 목요일을 더 편하게 여기지만 목요일엔 어린이실의 다른 수업과 방이 겹쳐 다시 여쭤보자는 말이 나옴. 책갈피 세트 주문은 목요일까지 요청됐고, 신청은 「12월 1일부터」 온라인으로만 받으며 신청 페이지는 「12월 1일 아침」 열 예정이나 담당자는 정하지 않고 넘어갔다는 말과, 다음 회의는 신청을 연 「한 주 뒤」에 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       15,
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ]
+   }
+  ]
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "UNDECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      19
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "UNDECIDED",
+      "decisionText": "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가 목요일까지 하기로 했어요. 다만 클래스 요일과 신청 페이지 담당자는 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       2,
+       4,
+       5,
+       6,
+       7,
+       11,
+       12,
+       15,
+       16,
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8wwns66-12",
+      "text": "신청을 열기 전 마지막 점검에서 북큐레이션 코너 책은 절반쯤 골랐고 나머지는 이번 주에 고르며, 학교 공문이 나와 시작일 변경 공지를 수요일에 올렸다는 말이 나옴.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwns66-13",
+      "text": "에코백은 주문 전 다시 견적을 보니 단가가 올라 예산을 넘고, 책갈피 세트는 반값이고 아이들도 좋아해 완주 선물에서 에코백을 빼고 바꾸자는 말이 나옴.",
+      "evidenceSeqs": [
+       4,
+       5,
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwns66-14",
+      "text": "스토리텔링 클래스는 강사 한 분이 화요일보다 목요일을 더 편하게 여기지만 목요일엔 어린이실의 다른 수업과 방이 겹쳐 다시 여쭤보자는 말이 나옴. 책갈피 세트 주문은 목요일까지 요청됐고, 신청은 「12월 1일부터」 온라인으로만 받으며 신청 페이지는 「12월 1일 아침」 열 예정이나 담당자는 정하지 않고 넘어갔다는 말과, 다음 회의는 신청을 연 「한 주 뒤」에 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       15,
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8wwnsab-o13",
+      "text": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o14",
+      "text": "에코백은 견적 단가가 올라 예산을 넘고, 책갈피 세트는 반값이며 아이들도 좋아한다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o15",
+      "text": "스토리텔링 클래스는 화요일보다 목요일이 더 편하다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o16",
+      "text": "목요일에는 어린이실에서 다른 수업이 있어 방이 겹친다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o17",
+      "text": "요일은 강사님께 다시 여쭤본 뒤 정하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o18",
+      "text": "신청은 「12월 1일」부터 온라인으로만 받고, 신청 페이지는 그날 아침에 열자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       11,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o19",
+      "text": "신청 페이지를 누가 열어야 하느냐는 질문이 있었어요.",
+      "kind": "QUESTION",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8wwnsab-o20",
+      "text": "신청을 연 뒤 한 주가 지나 다음 회의를 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8wwns74-t7",
+      "task": "나머지 책을 이번 주에 골라야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "이번 주에",
+      "evidenceSeqs": [
+       2
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t8",
+      "task": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t11",
+      "task": "강사님께 요일을 다시 물어보고 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t9",
+      "task": "신청을 「12월 1일」부터 온라인으로만 받아야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "12월 1일부터",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t10",
+      "task": "책갈피 세트를 주문하기로 했어요.",
+      "assigneeName": "태오",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": "목요일까지",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t12",
+      "task": "요일에 대한 답을 받으면 알려야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "답 받는 대로",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8wwns74-t13",
+      "task": "신청을 연 뒤 「한 주」 뒤에 다음 회의를 해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "신청 열고 한 주 뒤에",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}
