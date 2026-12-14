@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { createMeeting, saveAgendas, seriesNames, startMeeting, useDB, useServerOn } from '../data/store'
-import { api } from '../data/api'
+import { api, STATIC_DEMO } from '../data/api'
 import type { CarryOver, Meeting, InputMode } from '../data/types'
 import { IconClose, IconMic } from '../components/ui'
 
@@ -73,10 +73,10 @@ export function Prepare({ m }: { m?: Meeting }) {
   const known = seriesNames(meetings)
   const [agendas, setAgendas] = useState(m?.agendas.map((a) => ({ ...a })) ?? [{ id: 'n0', title: '' }])
   const [err, setErr] = useState('')
-  const [input, setInput] = useState<InputMode>(m?.input ?? 'live')
+  const [input, setInput] = useState<InputMode>(m?.input ?? (STATIC_DEMO ? 'script' : 'live')) // 정적 시연판은 방문자가 바로 볼 수 있게 데모 대본
   const mic = useMicLevel()
   const serverOn = useServerOn()
-  const prev = usePreviousTodos(series, serverOn)
+  const prev = usePreviousTodos(series, serverOn || STATIC_DEMO)
   const [done, setDone] = useState<string[]>(m?.carry?.done ?? []) // [끝남]으로 고른 할 일. 고르지 않으면 이어서
   const carry: CarryOver | undefined = prev ? { ...prev, done: done.filter((d) => prev.todos.includes(d)) } : undefined
   // 할 일 글(담당·기한 포함)이 같은 줄은 한 줄로 묶는다. 서버도 [끝남]을 글로 맞춰 빼므로(store.carry_todos) 따로 고를 수 없다

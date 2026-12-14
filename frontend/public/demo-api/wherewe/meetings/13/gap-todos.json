@@ -1,0 +1,25 @@
+{
+ "status": "done",
+ "runId": 79,
+ "todos": [
+  {
+   "task": "참가 신청 폼 만들기",
+   "owner": "민지",
+   "due": "수요일",
+   "evidenceSeqs": [
+    13,
+    14
+   ]
+  },
+  {
+   "task": "상품 예산 알아보기",
+   "owner": "준호",
+   "due": "",
+   "evidenceSeqs": [
+    15,
+    16,
+    17
+   ]
+  }
+ ]
+}

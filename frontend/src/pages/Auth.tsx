@@ -2,6 +2,7 @@
 import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { login } from '../data/store'
+import { STATIC_DEMO } from '../data/api'
 
 function Layout({ children }: { children: ReactNode }) {
   return (
@@ -25,6 +26,24 @@ function useAfterLogin() {
   return () => nav(from && from !== '/login' ? from : '/', { replace: true })
 }
 
+// 정적 시연판(GitHub Pages)에는 계정이 없다. 이메일·비밀번호 칸을 두지 않고 바로 들어간다.
+function StaticDemoIntro({ onEnter }: { onEnter: () => void }) {
+  return (
+    <div className="col" style={{ gap: 16 }}>
+      <h1 style={{ fontSize: 26, fontWeight: 900 }}>정적 시연판</h1>
+      <p style={{ lineHeight: 1.7 }}>
+        서버와 모델 없이 브라우저에서만 돌아요. 계정도 없어서 로그인 없이 들어가요.
+      </p>
+      <ul className="col small" style={{ gap: 8, lineHeight: 1.6, paddingLeft: 18 }}>
+        <li><b>해커톤 준비 1차·2차</b>는 진짜 모델로 처음부터 끝까지 돌린 실행(12-10)의 기록이에요. 회의록, 확인 목록, AI가 한 일을 읽기만 할 수 있어요.</li>
+        <li>새 회의 준비에서 모임 이름에 <b>사내 해커톤 준비 (일곱째)</b>를 넣으면 2차 회의에서 안 끝난 일을 [끝남]/[이어서]로 고를 수 있어요.</li>
+        <li>새로 만든 회의는 가짜 대본과 가짜 AI 답으로 돌아요. 고친 것은 이 브라우저에만 남아요.</li>
+      </ul>
+      <button className="btn primary xl" onClick={onEnter}>바로 둘러보기</button>
+    </div>
+  )
+}
+
 export function Login() {
   const [email, setEmail] = useState('')
   const [pw, setPw] = useState('')
@@ -36,6 +55,7 @@ export function Login() {
     login({ name: email.split('@')[0], email: email.trim() })
     done()
   }
+  if (STATIC_DEMO) return <Layout><StaticDemoIntro onEnter={() => { login({ name: '방문자', email: 'visitor@demo' }); done() }} /></Layout>
   return (
     <Layout>
       <form className="col" style={{ gap: 18 }} onSubmit={submit}>

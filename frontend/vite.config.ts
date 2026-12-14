@@ -6,6 +6,8 @@ import { defineConfig } from 'vite'
 const target = process.env.WHEREWE_API ?? 'http://127.0.0.1:8000'
 
 export default defineConfig({
+  // 정적 시연판은 GitHub Pages 의 하위 경로(/wherewe-ai/)에서 돈다 (.github/workflows/pages.yml 이 BASE_PATH 를 준다)
+  base: process.env.BASE_PATH ?? '/',
   plugins: [react()],
   server: {
     proxy: {
