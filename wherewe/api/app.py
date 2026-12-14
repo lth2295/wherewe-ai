@@ -24,7 +24,7 @@ assistant_scan = os.environ.get("WHEREWE_ASSISTANT_SCAN", "1") != "0"   # ① �
 ask_mode = os.environ.get("WHEREWE_ASK_MODE", "fixed")      # 세 칸 답변 방식: fixed(기본) | agent(지난 회의록을 여러 번 찾음)
 if ask_mode not in ("fixed", "agent"):
     raise RuntimeError("WHEREWE_ASK_MODE 는 fixed 나 agent 여야 함")
-past_search = os.environ.get("WHEREWE_PAST_SEARCH", "team")   # 세 칸 답변의 지난 회의 검색: team(기본, 팀 RAG) | meeting(회의 RAG v5)
+past_search = os.environ.get("WHEREWE_PAST_SEARCH", "meeting")   # 세 칸 답변의 지난 회의 검색: meeting(기본, 회의 RAG v6) | team(팀 RAG). 시리즈 F 답변 평가로 바꿈 (docs/SERIES_F_EVAL.md 11-1)
 if past_search not in ("team", "meeting"):
     raise RuntimeError("WHEREWE_PAST_SEARCH 는 team 이나 meeting 이어야 함")
 gap_real = os.environ.get("WHEREWE_GAP_TODOS") == "real"   # 회의 끝에 보드에 없는 할 일 찾기 (팀 보드 빈틈 메우기 2단계, docs/GAP_TODOS.md)

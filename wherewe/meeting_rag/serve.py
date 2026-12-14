@@ -15,12 +15,14 @@ import threading
 from datetime import date
 
 from .index import Config, index_meeting, link_reasons, link_reports, link_supersede, search
-from .units import DECISION, kdate, meeting_units, topic_of, topic_units
+from .units import DECISION, add_aliases, alias_items, kdate, meeting_units, topic_of, topic_units
 
 log = logging.getLogger("wherewe.meeting_rag")
 
 # v5 본 설정. 평가기의 own-v5 와 같다 (eval/retrieval_eval.py, 시험이 같은지 확인한다)
 V5 = Config(reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True, reason_top=True)
+V6 = Config(reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True, reason_top=True,
+            aliases=True)                # v5 + 색인 때 다른 이름 (docs/SERIES_F_EVAL.md 3-2, 개발에서 채택)
 UNITS_VERSION = "u5"            # 단위 만드는 법(units.py)을 바꾸면 올린다 → 서버가 다음 검색 때 다시 색인한다
 EDGE_HEADINGS = ("머리글", "바닥글")
 SEARCH_K = 10                   # 검색 평가처럼 10개를 받아 앞 k 개를 쓴다. search 안의 보고·바뀜 잇기가 상위 k 안에서 고르므로
@@ -37,9 +39,10 @@ class Hits(list):
         self.info = info
 
 
-def recipe(emb) -> str:
-    from .links import PROMPT_ID, SUPERSEDE_PROMPT_ID
-    return f"{emb.model_id}|{UNITS_VERSION}|{PROMPT_ID}|{SUPERSEDE_PROMPT_ID}"
+def recipe(emb, cfg: Config | None = None) -> str:
+    from .links import ALIAS_PROMPT_ID, PROMPT_ID, SUPERSEDE_PROMPT_ID
+    alias = f"|{ALIAS_PROMPT_ID}" if cfg is not None and cfg.aliases else ""     # 다른 이름을 켜고 끄면 다시 색인한다
+    return f"{emb.model_id}|{UNITS_VERSION}|{PROMPT_ID}|{SUPERSEDE_PROMPT_ID}{alias}"
 
 
 def minutes_from_chunks(conn, workspace_id: int, doc_id: int):
@@ -73,10 +76,11 @@ def _day(conn, meeting: dict, started: date | None) -> date:
     return conn.execute("SELECT created_at::date FROM wherewe_meetings WHERE id = %s", (meeting["id"],)).fetchone()[0]
 
 
-def ensure_indexed(conn, emb, llms, workspace_id: int, meetings: list[dict]) -> tuple[list[int], int]:
+def ensure_indexed(conn, emb, llms, workspace_id: int, meetings: list[dict], cfg: Config | None = None) -> tuple[list[int], int]:
     """meetings: store.earlier_minutes 결과 (회의 순서대로, id·docId·meetingDate). 색인이 있는 회의 번호 목록과 새로 색인한 회의 수.
-    llms: {"reader": MeetingReader, "reports": ReportLinker, "supersede": DecisionLinker} (부를 때 만든다)"""
-    rcp = recipe(emb)
+    llms: {"reader": MeetingReader, "reports": ReportLinker, "supersede": DecisionLinker, "aliases": AliasReader} (부를 때 만든다)
+    cfg.aliases 면 결정·할 일 임베딩 글에 다른 이름을 붙인다 (v6)"""
+    rcp = recipe(emb, cfg)
     state = {r[0]: r[1:] for r in conn.execute(
         "SELECT meeting_id, doc_id, doc_version, utterances, recipe FROM wherewe_rag_index_state WHERE meeting_id = ANY(%s)",
         ([m["id"] for m in meetings],)).fetchall()}
@@ -93,6 +97,8 @@ def ensure_indexed(conn, emb, llms, workspace_id: int, meetings: list[dict]) -> 
         day = _day(conn, m, started)
         topic = topic_of(minutes) or m.get("title") or ""
         units = meeting_units(minutes, utts, day, topic)
+        if cfg is not None and cfg.aliases:
+            add_aliases(units, llms["aliases"]()(alias_items(units), utts))
         decs = [(str(i), u.text.split("결정: ", 1)[1]) for i, u in enumerate(x for x in units if x.kind == DECISION)]
         reasons, topics = llms["reader"]()(decs, utts)
         units += topic_units(topics, day, topic)
@@ -118,11 +124,11 @@ class MeetingRagSearch:
     한 프로세스 안에서는 검색을 하나씩 한다 (연결 하나를 같이 쓰므로).
     caches: {"reader", "reports", "supersede", "query"} → LLM 답 캐시 파일 (평가에서 검색 평가의 캐시를 그대로 쓸 때). 서버는 없음(메모리만)"""
 
-    def __init__(self, url=None, conn=None, emb=None, llm=None, timeout_s=None, fallback=None, cfg: Config = V5, caches=None):
+    def __init__(self, url=None, conn=None, emb=None, llm=None, timeout_s=None, fallback=None, cfg: Config = V6, caches=None):
         self.url, self.conn, self.emb, self.llm, self.timeout_s = url, conn, emb, llm, timeout_s
         self.fallback, self.cfg, self.caches = fallback, cfg, caches or {}
         self._lock = threading.Lock()
-        self._reader = self._qreader = self._reports = self._supersede = None
+        self._reader = self._qreader = self._reports = self._supersede = self._aliases = None
 
     def _model(self):
         if self.llm is None:
@@ -132,7 +138,7 @@ class MeetingRagSearch:
         return self.llm, self.timeout_s or 40.0
 
     def _llms(self):
-        from .links import DecisionLinker, MeetingReader, ReportLinker
+        from .links import AliasReader, DecisionLinker, MeetingReader, ReportLinker
 
         def make(attr, cls):
             def get():
@@ -141,10 +147,10 @@ class MeetingRagSearch:
                 return getattr(self, attr)
             return get
         return {"reader": make("_reader", MeetingReader), "reports": make("_reports", ReportLinker),
-                "supersede": make("_supersede", DecisionLinker)}
+                "supersede": make("_supersede", DecisionLinker), "aliases": make("_aliases", AliasReader)}
 
     def _usage(self):
-        objs = [o for o in (self._reader, self._qreader, self._reports, self._supersede) if o is not None]
+        objs = [o for o in (self._reader, self._qreader, self._reports, self._supersede, self._aliases) if o is not None]
         return (sum(o.calls for o in objs), sum(o.input_tokens for o in objs), sum(o.output_tokens for o in objs))
 
     def _connect(self):
@@ -173,7 +179,7 @@ class MeetingRagSearch:
         before = self._usage()
         conn.execute("SELECT pg_advisory_lock(%s, %s)", (LOCK_KEY, workspace_id))
         try:
-            ids, fresh = ensure_indexed(conn, self.emb, self._llms(), workspace_id, docs)
+            ids, fresh = ensure_indexed(conn, self.emb, self._llms(), workspace_id, docs, self.cfg)
         finally:
             conn.execute("SELECT pg_advisory_unlock(%s, %s)", (LOCK_KEY, workspace_id))
         rewrites, flags, read_error = (), None, None

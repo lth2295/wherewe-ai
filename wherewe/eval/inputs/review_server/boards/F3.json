@@ -1,0 +1,499 @@
+{
+ "version": 1797251121280,
+ "basedOnSeq": 26,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8uwgrf9-5",
+     "text": "근처 초등학교 방학식이 「1월 9일」(1월 9일로 읽힘)로 늦어져 아이들이 아직 학교에 있을 수 있다는 말이 나왔고, 프로그램 시작일을 「1월 6일」(1월 6일로 읽힘)에서 「1월 13일」(1월 13일로 읽힘)로 미룬다는 말이 나옴. 바뀐 시작일 공지는 학교 공문이 나오면 바로 올리겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8uwgr86-o4",
+     "text": "시작일을 다시 논의해야 한다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgr86-o5",
+     "text": "근처 초등학교 방학식이 「1월 9일」로 늦어졌다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgr86-o6",
+     "text": "「1월 6일」에 시작하면 아이들이 아직 학교에 있을 거라는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgr86-o7",
+     "text": "프로그램 시작일을 「1월 6일」에서 「1월 13일」로 미루자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8uwgr09-t4",
+     "task": "프로그램 시작일을 「1월 6일」에서 「1월 13일」로 미뤄야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8uwgr09-t5",
+     "task": "학교 공문이 나오면 시작일 변경 공지를 올려야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      26
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     9,
+     10
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "프로그램 시작일을 1월 6일에서 1월 13일로 미루기로 했어요.",
+     "evidenceSeqs": [
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8uwgrf9-6",
+     "text": "어린이실 입구에 주제를 정해 책을 모아 두는 북큐레이션 코너를 만들자는 말이 나왔고, 첫 주제로 겨울 동물을 제안하고 그 주제로 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17,
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgrf9-7",
+     "text": "북큐레이션 코너 책을 「금요일까지」 골라 달라는 말이 나옴.",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8uwgr86-o8",
+     "text": "어린이실 입구에 주제를 정해 책을 모아 두는 북큐레이션 코너를 만들자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      15,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgr86-o9",
+     "text": "추천 책 진열대가 있으면 부모님들이 책을 고르기 쉽다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      16
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8uwgr86-o10",
+     "text": "북큐레이션의 첫 주제를 겨울 동물로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8uwgr09-t6",
+     "task": "어린이실 입구에 「북큐레이션」 코너를 만들어야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8uwgr09-t7",
+     "task": "첫 주제를 「겨울 동물」로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxn8uwgr09-t8",
+     "task": "「북큐레이션」 코너에 둘 책을 골라 주기로 했어요.",
+     "assigneeName": "나연",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16,
+     17
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "어린이실 입구에 북큐레이션 코너를 만들기로 했어요.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      9,
+      10
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "프로그램 시작일을 1월 6일에서 1월 13일로 미루기로 했어요.",
+      "evidenceSeqs": [
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8uwgrf9-5",
+      "text": "근처 초등학교 방학식이 「1월 9일」(1월 9일로 읽힘)로 늦어져 아이들이 아직 학교에 있을 수 있다는 말이 나왔고, 프로그램 시작일을 「1월 6일」(1월 6일로 읽힘)에서 「1월 13일」(1월 13일로 읽힘)로 미룬다는 말이 나옴. 바뀐 시작일 공지는 학교 공문이 나오면 바로 올리겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8uwgr86-o4",
+      "text": "시작일을 다시 논의해야 한다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgr86-o5",
+      "text": "근처 초등학교 방학식이 「1월 9일」로 늦어졌다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgr86-o6",
+      "text": "「1월 6일」에 시작하면 아이들이 아직 학교에 있을 거라는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgr86-o7",
+      "text": "프로그램 시작일을 「1월 6일」에서 「1월 13일」로 미루자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8uwgr09-t4",
+      "task": "프로그램 시작일을 「1월 6일」에서 「1월 13일」로 미뤄야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8uwgr09-t5",
+      "task": "학교 공문이 나오면 시작일 변경 공지를 올려야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       26
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "어린이실 입구에 북큐레이션 코너를 만들기로 했어요.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8uwgrf9-6",
+      "text": "어린이실 입구에 주제를 정해 책을 모아 두는 북큐레이션 코너를 만들자는 말이 나왔고, 첫 주제로 겨울 동물을 제안하고 그 주제로 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17,
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgrf9-7",
+      "text": "북큐레이션 코너 책을 「금요일까지」 골라 달라는 말이 나옴.",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8uwgr86-o8",
+      "text": "어린이실 입구에 주제를 정해 책을 모아 두는 북큐레이션 코너를 만들자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       15,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgr86-o9",
+      "text": "추천 책 진열대가 있으면 부모님들이 책을 고르기 쉽다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       16
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8uwgr86-o10",
+      "text": "북큐레이션의 첫 주제를 겨울 동물로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8uwgr09-t6",
+      "task": "어린이실 입구에 「북큐레이션」 코너를 만들어야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8uwgr09-t7",
+      "task": "첫 주제를 「겨울 동물」로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxn8uwgr09-t8",
+      "task": "「북큐레이션」 코너에 둘 책을 골라 주기로 했어요.",
+      "assigneeName": "나연",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

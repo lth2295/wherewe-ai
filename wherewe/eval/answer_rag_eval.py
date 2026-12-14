@@ -234,7 +234,7 @@ def run(method, sample, provider, force, recheck=False, judge_new=False):
         qcache = CACHE / ("query_read.json" if sample == 0 else f"query_read.s{sample}.json")
         search = Spy(MeetingRagSearch(url=url, emb=emb, llm=NoCallLLM(index_model), timeout_s=5, fallback=None, caches={
             "reader": CACHE / "meeting_read.json", "reports": CACHE / "report_links.json",
-            "supersede": CACHE / "supersede_links.json", "query": qcache}))
+            "supersede": CACHE / "supersede_links.json", "aliases": CACHE / "alias_read.json", "query": qcache}))   # v6: 다른 이름도 검색 평가 캐시
     ai = RealAI(llm=answer_llm, timeout_s=tmo, search=team, ask_search=search)
     line_items, maps = ref_maps()
     keys = key_utterances()
@@ -367,7 +367,11 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--recheck", action="store_true", help="받아 둔 답을 지금 근거 검사로 다시 보기 (새 호출 0, out/answer_rag/recheck/)")
     ap.add_argument("--judge-new", action="store_true", help="--recheck 에서 판정 캐시에 없는 답만 새로 판정 (요금 발생)")
+    ap.add_argument("--set", default="cde", choices=["cde", "f"], help="f: 시리즈 F (docs/SERIES_F_EVAL.md, 정답 answers_rag_gold_f.json, 결과 out/answer_rag_f)")
     a = ap.parse_args()
+    if a.set == "f":
+        global SERIES, GOLD, OUT
+        SERIES, GOLD, OUT = ("F",), SYN / "answers_rag_gold_f.json", ROOT / "out/answer_rag_f"
     if a.report:
         return report()
     if not a.method:

@@ -1,0 +1,234 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)",
+  "confirmed_at": "2026-12-14",
+  "meeting": {
+    "id": "F1",
+    "date": "2026-11-02",
+    "topic": "겨울방학 어린이 프로그램 첫 기획"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DF01",
+      "text": "겨울방학 프로그램은 1월 6일에 시작한다",
+      "evidence": {
+        "proposal": [
+          "F1-u003"
+        ],
+        "confirm": [
+          "F1-u003"
+        ],
+        "agree": [
+          "F1-u004"
+        ]
+      }
+    },
+    {
+      "id": "DF02",
+      "text": "참가 대상은 초등 1~3학년으로 한다",
+      "evidence": {
+        "proposal": [
+          "F1-u006"
+        ],
+        "confirm": [
+          "F1-u007"
+        ],
+        "agree": [
+          "F1-u008"
+        ]
+      }
+    },
+    {
+      "id": "DF03",
+      "text": "스토리텔링 클래스는 매주 화요일 오후 2시에 연다",
+      "evidence": {
+        "proposal": [
+          "F1-u009",
+          "F1-u010"
+        ],
+        "confirm": [
+          "F1-u011"
+        ],
+        "agree": [
+          "F1-u012"
+        ]
+      },
+      "note": "다른 이름 장면(회의 안에서 두 이름): 책 읽어 주는 시간"
+    },
+    {
+      "id": "DF04",
+      "text": "프로그램 참가비는 받지 않는다",
+      "evidence": {
+        "proposal": [
+          "F1-u013"
+        ],
+        "confirm": [
+          "F1-u013"
+        ],
+        "agree": [
+          "F1-u014"
+        ]
+      },
+      "note": "이유를 말하지 않고 정한 결정. 이유(구청 지원금)는 F3 에서 다시 꺼낼 때 나온다"
+    },
+    {
+      "id": "DF05",
+      "text": "윈터 리딩 챌린지는 방학 6주 동안 한다",
+      "evidence": {
+        "proposal": [
+          "F1-u015",
+          "F1-u016"
+        ],
+        "confirm": [
+          "F1-u017"
+        ],
+        "agree": [
+          "F1-u018"
+        ]
+      },
+      "note": "DF01 과 같은 주제(일정)의 결정. 다른 이름 장면(회의 안에서 두 이름): 겨울 독서 마라톤"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TF01",
+      "text": "스토리텔링 클래스 강사 섭외",
+      "owner": "태오",
+      "due": "2026-11-06",
+      "evidence": [
+        "F1-u022",
+        "F1-u023"
+      ]
+    },
+    {
+      "id": "TF02",
+      "text": "윈터 리딩 챌린지 기록장 만들기",
+      "owner": "나연",
+      "due": null,
+      "evidence": [
+        "F1-u024",
+        "F1-u026"
+      ]
+    },
+    {
+      "id": "TF03",
+      "text": "북스타트 꾸러미 남은 수량 세기",
+      "owner": "규민",
+      "due": "2026-11-05",
+      "evidence": [
+        "F1-u027"
+      ],
+      "note": "다른 이름 장면(회의에서 한 이름만): 아기 책 선물 꾸러미"
+    },
+    {
+      "id": "TF04",
+      "text": "홍보 포스터 만들기",
+      "owner": null,
+      "due": "2026-11-13",
+      "evidence": [
+        "F1-u028",
+        "F1-u030"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [
+      {
+        "id": "XF01",
+        "text": "구청 걷기 마라톤 행사 (윈터 리딩 챌린지와 다른 대상)",
+        "utterances": [
+          "F1-u017"
+        ],
+        "note": "다른 이름 함정: '마라톤'은 챌린지의 다른 이름이기도 하고 다른 행사 이름이기도 하다"
+      }
+    ],
+    "missing_owner_or_due": [
+      {
+        "item": "TF02",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "F1-u026",
+        "note": "'언제까지 될까요?' 묻는 말 뒤"
+      },
+      {
+        "item": "TF04",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "F1-u030"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NF01",
+      "why": "방학 특강 코딩 수업은 더 알아보고 정함. 정하지 않음 (미결 주제)",
+      "utterances": [
+        "F1-u019",
+        "F1-u020",
+        "F1-u021"
+      ]
+    },
+    {
+      "id": "NF02",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "F1-u031"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [
+    {
+      "item": "DF03",
+      "names": [
+        "책 읽어 주는 시간"
+      ],
+      "in_meeting": true
+    },
+    {
+      "item": "DF05",
+      "names": [
+        "겨울 독서 마라톤"
+      ],
+      "in_meeting": true
+    },
+    {
+      "item": "TF03",
+      "names": [
+        "아기 책 선물 꾸러미"
+      ],
+      "in_meeting": false
+    }
+  ],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TF02",
+        "after": "F1-u026"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TF04",
+        "after": "F1-u030"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NF01",
+      "NF02",
+      "XF01"
+    ]
+  }
+}

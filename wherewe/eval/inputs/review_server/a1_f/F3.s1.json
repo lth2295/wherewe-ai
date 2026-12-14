@@ -1,0 +1,197 @@
+{
+ "meeting": "F3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9738,
+  "output_tokens": 5723,
+  "costUSD": 0.00384
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 시작일(1월 6일)과 달라 보여요: 이번에는 1월 13일로 미루는 내용입니다.",
+   "evidenceSeqs": [
+    9
+   ],
+   "reason": "이번 발언의 시작일이 지난 회의록에 적힌 날짜와 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "겨울방학 프로그램은 1월 6일에 시작한다",
+   "missing": [],
+   "atSeq": 9
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "에코백 주문은 다음 주 금요일까지 넣는다고 했지만 담당자가 없어요.",
+   "evidenceSeqs": [
+    27
+   ],
+   "reason": "새 할 일이며 보드에 없고 담당자가 발언에 없습니다.",
+   "itemId": "scan@27",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 28
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "이번 발언의 시작일이 지난 회의록에 적힌 날짜와 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 시작일(1월 6일)과 달라 보여요: 이번에는 1월 13일로 미루는 내용입니다.\",\"evidence_seqs\":[9],\"reason\":\"이번 발언의 시작일이 지난 회의록에 적힌 날짜와 다릅니다.\",\"past_ref\":\"겨울방학 프로그램은 1월 6일에 시작한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('다음 주'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"에코백 주문은 기한이 발언과 보드에 없습니다.\",\"evidence_seqs\":[4,5],\"reason\":\"주문을 이어받겠다는 할 일에 기한이 없고 보드에도 없습니다.\",\"item_id\":\"scan@4\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "시작일을 미루기로 한 일정 합의 내용입니다.",
+   "key": "todo@9",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9],\"reason\":\"시작일을 미루기로 한 일정 합의 내용입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "코너를 만들기로 한 내용을 되풀이한 것으로, 별도의 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15,16,17],\"reason\":\"코너를 만들기로 한 내용을 되풀이한 것으로, 별도의 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 결정을 되풀이한 할 일이에요(팀 보드가 결정을 할 일로 한 번 더 적음). 빈 담당·기한을 알리지 않아요",
+   "key": "todo@17",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"어린이실 입구에 북큐레이션 코너를 만드는 일의 담당과 기한이 아직 언급되지 않았어요.\",\"evidence_seqs\":[17],\"reason\":\"코너를 만들자는 할 일이 나왔지만 담당과 기한이 없고, 뒤 줄에도 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거는 첫 주제를 겨울 동물로 하자는 결정 내용의 반복이지, 별도 할 일이 아닙니다.",
+   "key": "todo@20",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[20],\"reason\":\"근거는 첫 주제를 겨울 동물로 하자는 결정 내용의 반복이지, 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('오늘'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"가족 영화 상영 저작권을 확인해야 하는데 담당자와 기한이 발언에 없어요.\",\"evidence_seqs\":[23],\"reason\":\"저작권 확인이 필요하다고 했지만 보드에 해당 할 일이 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "담당자가 명시되어 있고 공문이 나오면 바로 올리기로 했습니다.",
+   "key": "todo@26",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[26],\"reason\":\"담당자가 명시되어 있고 공문이 나오면 바로 올리기로 했습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 28,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"에코백 주문은 다음 주 금요일까지 넣는다고 했지만 담당자가 없어요.\",\"evidence_seqs\":[27],\"reason\":\"새 할 일이며 보드에 없고 담당자가 발언에 없습니다.\",\"item_id\":\"scan@27\",\"missing\":[\"owner\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CF02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 7,
+    "timely": false
+   },
+   {
+    "item": "CF03",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 11,
+    "timely": false
+   },
+   {
+    "item": "TF09",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 26,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "지난 회의록의 시작일(1월 6일)과 달라 보여요: 이번에는 1월 13일로 미루는 내용입니다.",
+    "evidenceSeqs": [
+     9
+    ],
+    "atSeq": 9
+   },
+   {
+    "text": "에코백 주문은 다음 주 금요일까지 넣는다고 했지만 담당자가 없어요.",
+    "evidenceSeqs": [
+     27
+    ],
+    "atSeq": 28
+   }
+  ]
+ }
+}

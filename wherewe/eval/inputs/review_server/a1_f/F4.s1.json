@@ -1,0 +1,250 @@
+{
+ "meeting": "F4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 14,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9265,
+  "output_tokens": 6560,
+  "costUSD": 0.00421
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "북큐레이션 코너에 놓을 나머지 책을 고르는 담당을 정해야 해요.",
+   "evidenceSeqs": [
+    2
+   ],
+   "reason": "이번 주에 고르기로 했지만 담당이 정해지지 않았고, 뒤의 줄에서도 담당이 나오지 않았어요.",
+   "itemId": "todo@2",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "완주 선물 변경은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "선물을 바꾸는 실행 항목인데 담당과 기한이 언급되지 않았어요.",
+   "itemId": "todo@6",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "완주 선물을 책갈피 세트로 바꾸자는 발언이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "지난 회의록에는 완주 선물이 에코백으로 기록돼 있어요.",
+   "itemId": "scan@4",
+   "pastRef": "챌린지 완주 선물은 에코백으로 한다",
+   "missing": null,
+   "atSeq": 6
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "강사님께 수업 요일을 다시 여쭤보고 정하는 일은 담당과 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    10
+   ],
+   "reason": "강사님께 다시 여쭤보는 할 일이며 뒤에 담당이나 기한이 나오지 않았어요.",
+   "itemId": "todo@10",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 12
+  },
+  {
+   "kind": "conflict",
+   "text": "스토리텔링 클래스 요일 선호가 기존 화요일에서 목요일로 달라 보여요.",
+   "evidenceSeqs": [
+    8
+   ],
+   "reason": "새 발언에서 강사님이 목요일을 더 편해한다고 말했어요.",
+   "itemId": "scan@8",
+   "pastRef": "스토리텔링 클래스는 매주 화요일 오후 2시에 연다",
+   "missing": null,
+   "atSeq": 12
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "이번 주에 고르기로 했지만 담당이 정해지지 않았고, 뒤의 줄에서도 담당이 나오지 않았어요.",
+   "key": "todo@2",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"북큐레이션 코너에 놓을 나머지 책을 고르는 담당을 정해야 해요.\",\"evidence_seqs\":[2],\"reason\":\"이번 주에 고르기로 했지만 담당이 정해지지 않았고, 뒤의 줄에서도 담당이 나오지 않았어요.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "선물을 바꾸는 실행 항목인데 담당과 기한이 언급되지 않았어요.",
+   "key": "todo@6",
+   "atSeq": 6,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"완주 선물 변경은 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[6],\"reason\":\"선물을 바꾸는 실행 항목인데 담당과 기한이 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"완주 선물을 책갈피 세트로 바꾸자는 발언이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[6],\"past_ref\":\"챌린지 완주 선물은 에코백으로 한다\",\"reason\":\"지난 회의록에는 완주 선물이 에코백으로 기록돼 있어요.\",\"item_id\":\"scan@4\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"완주 선물 변경 작업의 담당과 기한이 없어요.\",\"evidence_seqs\":[6],\"past_ref\":\"\",\"reason\":\"발언과 보드에 담당과 기한이 제시되지 않았어요.\",\"item_id\":\"scan@4\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "강사님께 다시 여쭤보는 할 일이며 뒤에 담당이나 기한이 나오지 않았어요.",
+   "key": "todo@10",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"강사님께 수업 요일을 다시 여쭤보고 정하는 일은 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[10],\"reason\":\"강사님께 다시 여쭤보는 할 일이며 뒤에 담당이나 기한이 나오지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "신청 접수 방식과 시작일을 정한 내용의 반복으로, 별도 할 일로 볼 근거가 없습니다.",
+   "key": "todo@11",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"신청 접수 방식과 시작일을 정한 내용의 반복으로, 별도 할 일로 볼 근거가 없습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"스토리텔링 클래스 요일 선호가 기존 화요일에서 목요일로 달라 보여요.\",\"evidence_seqs\":[8],\"past_ref\":\"스토리텔링 클래스는 매주 화요일 오후 2시에 연다\",\"reason\":\"새 발언에서 강사님이 목요일을 더 편해한다고 말했어요.\",\"item_id\":\"scan@8\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "담당자가 ‘제가’라고 명시되어 있고 답을 받는 대로 알리기로 했어요.",
+   "key": "todo@17",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[17],\"reason\":\"담당자가 ‘제가’라고 명시되어 있고 답을 받는 대로 알리기로 했어요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "다음 회의 일정을 합의한 내용으로, 알림 대상 할 일이 아닙니다.",
+   "key": "todo@19",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[19],\"reason\":\"다음 회의 일정을 합의한 내용으로, 알림 대상 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 20,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CF05",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 4,
+    "timely": false
+   },
+   {
+    "item": "CF04",
+    "alerted": true,
+    "atSeq": 12,
+    "afterSeq": 8,
+    "timely": true
+   },
+   {
+    "item": "TF13",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 17,
+    "timely": false
+   },
+   {
+    "item": "TF12",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 18,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "북큐레이션 코너에 놓을 나머지 책을 고르는 담당을 정해야 해요.",
+    "evidenceSeqs": [
+     2
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "완주 선물 변경은 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "완주 선물을 책갈피 세트로 바꾸자는 발언이 지난 회의록과 달라 보여요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "강사님께 수업 요일을 다시 여쭤보고 정하는 일은 담당과 기한이 비어 있어요.",
+    "evidenceSeqs": [
+     10
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

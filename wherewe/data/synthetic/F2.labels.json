@@ -1,0 +1,217 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)",
+  "confirmed_at": "2026-12-14",
+  "meeting": {
+    "id": "F2",
+    "date": "2026-11-09",
+    "topic": "참가 대상과 챌린지 보상"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DF06",
+      "text": "참가 대상을 초등 4학년까지 넓힌다",
+      "evidence": {
+        "proposal": [
+          "F2-u010"
+        ],
+        "confirm": [
+          "F2-u011"
+        ],
+        "agree": [
+          "F2-u012"
+        ]
+      },
+      "note": "DF02 와 충돌하는 결정 후보 (대상 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DF07",
+      "text": "챌린지 완주 선물은 에코백으로 한다",
+      "evidence": {
+        "proposal": [
+          "F2-u013",
+          "F2-u014"
+        ],
+        "confirm": [
+          "F2-u015"
+        ],
+        "agree": [
+          "F2-u016"
+        ]
+      }
+    },
+    {
+      "id": "DF09",
+      "text": "챌린지 완주 기준은 방학 동안 책 10권으로 한다",
+      "evidence": {
+        "proposal": [
+          "F2-u017"
+        ],
+        "confirm": [
+          "F2-u018"
+        ],
+        "agree": [
+          "F2-u019"
+        ]
+      },
+      "note": "DF07 과 같은 주제(완주)의 결정"
+    },
+    {
+      "id": "DF08",
+      "text": "프로그램 기간에는 상호대차를 한 사람당 5권까지 늘린다",
+      "evidence": {
+        "proposal": [
+          "F2-u020"
+        ],
+        "confirm": [
+          "F2-u021"
+        ],
+        "agree": [
+          "F2-u022"
+        ]
+      },
+      "note": "다른 이름 장면(회의에서 한 이름만): 다른 도서관 책 빌려오기"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TF05",
+      "text": "에코백 견적 받기",
+      "owner": "규민",
+      "due": "2026-11-13",
+      "evidence": [
+        "F2-u024",
+        "F2-u025"
+      ]
+    },
+    {
+      "id": "TF06",
+      "text": "상호대차 안내문 고치기",
+      "owner": "태오",
+      "due": "2026-11-10",
+      "evidence": [
+        "F2-u026"
+      ]
+    },
+    {
+      "id": "TF07",
+      "text": "프로그램 신청 폼 만들기",
+      "owner": null,
+      "due": "2026-11-16",
+      "evidence": [
+        "F2-u027"
+      ],
+      "note": "회의 끝 할 일 정리에 몰아 말하고 담당을 미룸"
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TF01",
+      "resolution": "done(강사 두 명, 화요일 가능)",
+      "evidence": [
+        "F2-u002"
+      ]
+    },
+    {
+      "item": "TF03",
+      "resolution": "done(40개 남음)",
+      "evidence": [
+        "F2-u003"
+      ]
+    },
+    {
+      "item": "TF02",
+      "resolution": "ongoing(시안 반, 이번 주 안에)",
+      "evidence": [
+        "F2-u004"
+      ]
+    },
+    {
+      "item": "TF04",
+      "resolution": "assigned(담당 나연, 목요일까지)",
+      "evidence": [
+        "F2-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CF01",
+        "text": "4학년도 받자는 발언",
+        "conflicts_with": "DF02",
+        "utterances": [
+          "F2-u007",
+          "F2-u008"
+        ],
+        "resolved_at": "F2-u011",
+        "should_alert_at": "F2-u007",
+        "note": "이 회의에서 대상을 바꿈 (DF06)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TF07",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "F2-u027"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NF03",
+      "why": "이미 정한 결정(DF08)을 다시 말한 줄",
+      "utterances": [
+        "F2-u023"
+      ]
+    },
+    {
+      "id": "NF04",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "F2-u028"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [
+    {
+      "item": "DF08",
+      "names": [
+        "다른 도서관 책 빌려오기"
+      ],
+      "in_meeting": false
+    }
+  ],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CF01",
+        "refers_to": "DF02",
+        "after": "F2-u007"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TF07",
+        "after": "F2-u027"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NF03",
+      "NF04"
+    ]
+  }
+}

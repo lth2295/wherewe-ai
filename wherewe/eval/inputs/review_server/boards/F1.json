@@ -1,0 +1,483 @@
+{
+ "version": 1797250914462,
+ "basedOnSeq": 23,
+ "currentAgendaId": 3,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8q57b26-4",
+     "text": "작년에는 방학 시작 후 「2주」(2주로 읽힘) 지나 열었더니 신청이 적었고, 이번에는 일찍 시작하려고 하며 프로그램을 「1월 6일」(1월 6일로 읽힘)에 시작한다는 말이 나옴.",
+     "evidenceSeqs": [
+      2,
+      3
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxn8q57bf8-t1",
+     "task": "프로그램을 「1월 6일」에 시작해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "1월 6일",
+     "evidenceSeqs": [
+      3
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     3
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "1월 6일에 시작하기로 했어요.",
+     "evidenceSeqs": [
+      3
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8q57b26-2",
+     "text": "참가 대상을 어떻게 할지 질문이 나왔고, 「작년에 제일 많이 온 게 저학년이었어요」라며 「초등 1학년부터 3학년까지」로 하면 될 것 같다는 의견이 나옴.",
+     "evidenceSeqs": [
+      5,
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxn8q57bf8-t2",
+     "task": "참가 대상을 초등 「1~3학년」으로 정해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     6,
+     7
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "참가 대상은 「초등 1~3학년」으로 정했어요.",
+     "evidenceSeqs": [
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxn8q57b26-6",
+     "text": "강사가 동화를 들려주고 아이들이 이어서 이야기를 만드는 책 읽어 주는 시간이며, 아이들이 제일 좋아했다는 말이 나옴. 매주 화요일 오후 「2시」에 열림 (오후 2시로 읽힘).",
+     "evidenceSeqs": [
+      9,
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8q57b26-7",
+     "text": "강사 섭외는 금요일까지 하라는 말이 나왔고, 작년 강사님께 먼저 연락해 보겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxn8q57be1-o1",
+     "text": "스토리텔링 클래스를 이번에도 열자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8q57be1-o2",
+     "text": "아이들이 책 읽어 주는 시간을 제일 좋아했다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxn8q57be1-o3",
+     "text": "매주 화요일 오후 「2시」에 여는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxn8q57bf8-t4",
+     "task": "「스토리텔링 클래스」 강사 섭외를 위해 작년 강사님께 먼저 연락하기로 했어요.",
+     "assigneeName": "태오",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     12
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "매주 화요일 오후 2시에 열기로 했어요.",
+     "evidenceSeqs": [
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 4,
+   "status": "DECIDED",
+   "summary": [],
+   "opinions": [],
+   "todos": [],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     13,
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 41,
+     "status": "DECIDED",
+     "decisionText": "참가비를 받지 않기로 했어요.",
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      3
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "1월 6일에 시작하기로 했어요.",
+      "evidenceSeqs": [
+       3
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8q57b26-4",
+      "text": "작년에는 방학 시작 후 「2주」(2주로 읽힘) 지나 열었더니 신청이 적었고, 이번에는 일찍 시작하려고 하며 프로그램을 「1월 6일」(1월 6일로 읽힘)에 시작한다는 말이 나옴.",
+      "evidenceSeqs": [
+       2,
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxn8q57bf8-t1",
+      "task": "프로그램을 「1월 6일」에 시작해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "1월 6일",
+      "evidenceSeqs": [
+       3
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      6,
+      7
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "참가 대상은 「초등 1~3학년」으로 정했어요.",
+      "evidenceSeqs": [
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8q57b26-2",
+      "text": "참가 대상을 어떻게 할지 질문이 나왔고, 「작년에 제일 많이 온 게 저학년이었어요」라며 「초등 1학년부터 3학년까지」로 하면 될 것 같다는 의견이 나옴.",
+      "evidenceSeqs": [
+       5,
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxn8q57bf8-t2",
+      "task": "참가 대상을 초등 「1~3학년」으로 정해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "매주 화요일 오후 2시에 열기로 했어요.",
+      "evidenceSeqs": [
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxn8q57b26-6",
+      "text": "강사가 동화를 들려주고 아이들이 이어서 이야기를 만드는 책 읽어 주는 시간이며, 아이들이 제일 좋아했다는 말이 나옴. 매주 화요일 오후 「2시」에 열림 (오후 2시로 읽힘).",
+      "evidenceSeqs": [
+       9,
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8q57b26-7",
+      "text": "강사 섭외는 금요일까지 하라는 말이 나왔고, 작년 강사님께 먼저 연락해 보겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       22,
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxn8q57be1-o1",
+      "text": "스토리텔링 클래스를 이번에도 열자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8q57be1-o2",
+      "text": "아이들이 책 읽어 주는 시간을 제일 좋아했다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxn8q57be1-o3",
+      "text": "매주 화요일 오후 「2시」에 여는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxn8q57bf8-t4",
+      "task": "「스토리텔링 클래스」 강사 섭외를 위해 작년 강사님께 먼저 연락하기로 했어요.",
+      "assigneeName": "태오",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       22,
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 4,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      13,
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 41,
+      "status": "DECIDED",
+      "decisionText": "참가비를 받지 않기로 했어요.",
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [],
+    "opinions": [],
+    "todos": []
+   }
+  ]
+ }
+}

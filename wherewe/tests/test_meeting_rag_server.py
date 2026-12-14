@@ -75,7 +75,7 @@ class RoleLLM:
 
     def generate(self, system, user, timeout_s):
         role = {links.READ_SYSTEM: "reader", links.REPORT_SYSTEM: "reports", links.SUPERSEDE_SYSTEM: "supersede",
-                rewrite.READ_SYSTEM: "query"}.get(system, "answer")
+                links.ALIAS_SYSTEM: "aliases", rewrite.READ_SYSTEM: "query"}.get(system, "answer")
         self.seen.append(role)
         if role in self.boom:
             raise TimeoutError("가짜 시간 초과")
@@ -139,10 +139,12 @@ assert mins["sections"][1]["content"] == "겨울 음료는 한 잔에 6천 원�
 assert minutes_from_chunks(conn, WS, DOC0 + 2) is None, "ready 가 아니면 쓰지 않음"
 assert minutes_from_chunks(conn, WS, 123456789) is None
 
-# 평가기의 own-v5 와 같은 설정
+# 평가기의 own-v5·own-v6 와 같은 설정 (서버 기본은 v6, docs/SERIES_F_EVAL.md 3-2)
 from wherewe.eval.retrieval_eval import RETRIEVERS                                     # noqa: E402
 from wherewe.meeting_rag.index import Config                                         # noqa: E402
+from wherewe.meeting_rag.serve import V6                                             # noqa: E402
 assert Config(**RETRIEVERS["own-v5"].cfg_kwargs) == V5 and RETRIEVERS["own-v5"].rewrite
+assert Config(**RETRIEVERS["own-v6"].cfg_kwargs) == V6 and RETRIEVERS["own-v6"].rewrite
 
 
 def answers():
@@ -154,7 +156,10 @@ def answers():
 
     def supersede(user):                                # 이번 d1(6천5백 원)이 지난 p1(6천 원)을 바꿈
         return {"replaces": [{"new": "d1", "old": "p1"}]}
-    return {"reader": reader, "reports": reports, "supersede": supersede,
+    def aliases(user):                                  # (v6) 둘째 회의 결정(6천5백 원)에만 다른 이름 하나.
+        # 가짜 임베딩은 글자 두 개 묶음을 해시로 담아, "시즌 음료 값"은 아래 이유 질문과 칸이 우연히 겹쳐 순위를 바꾼다. 겹치지 않는 말을 쓴다
+        return {"aliases": [{"item": "i1", "names": ["핫음료 단가"]}] if "6천5백" in user else []}
+    return {"reader": reader, "reports": reports, "supersede": supersede, "aliases": aliases,
             "query": {"type": "progress", "past": False, "rewrites": ["겨울 음료 값"]}}
 
 
@@ -173,12 +178,16 @@ assert [d["id"] for d in docs] == [m1, m2, m_proc]
 
 hits = s(WS, docs, "겨울 음료 가격은 결국 얼마로 됐어?", 5)
 assert hits.info["via"] == "meeting" and hits.info["meetings"] == 2 and hits.info["indexed"] == 2, hits.info
-assert sorted(llm.seen) == ["query", "reader", "reader", "reports", "supersede"], llm.seen
-assert hits.info["llmCalls"] == 5 and hits.info["inputTokens"] == 500 and hits.info["outputTokens"] == 50
+assert sorted(llm.seen) == ["aliases", "aliases", "query", "reader", "reader", "reports", "supersede"], llm.seen
+assert hits.info["llmCalls"] == 7 and hits.info["inputTokens"] == 700 and hits.info["outputTokens"] == 70
+emb_texts = [r[0] for r in conn.execute("SELECT embed_text FROM wherewe_rag_units WHERE workspace_id = %s AND kind = 'decision' "
+                                         "AND embed_text LIKE '%%(다른 말: 핫음료 단가)'", (WS,)).fetchall()]
+shown = conn.execute("SELECT count(*) FROM wherewe_rag_units WHERE workspace_id = %s AND text LIKE '%%다른 말%%'", (WS,)).fetchone()[0]
+assert len(emb_texts) == 1 and "6천5백" in emb_texts[0] and shown == 0, ("다른 이름은 받은 결정의 임베딩 글에만", emb_texts, shown)
 assert all(h["doc"] in (DOC0, DOC0 + 1) for h in hits), "처리 중인 회의록은 찾지 않음"
 texts = [h["text"] for h in hits]                   # 가짜 임베딩이라 순위 자체는 보지 않고, 바뀜 연결이 만든 앞뒤만 본다
 new_i, old_i = texts.index("[10월 12일 회의] 결정: 겨울 음료 가격은 6천5백 원으로 바꾼다"), texts.index("[10월 5일 회의] 결정: 겨울 음료는 한 잔에 6천 원으로 한다")
-assert new_i == old_i - 1, texts
+assert new_i < old_i, texts                         # 바꾼 결정은 옛 결정 앞 (바로 앞에 두되 이미 더 높으면 그대로, index._put_before)
 assert hits[new_i]["title"] == "뱅쇼 시음 (10월 12일)" and hits[new_i]["doc"] == DOC0 + 1
 n_links = dict(conn.execute("SELECT kind, count(*) FROM wherewe_rag_links WHERE workspace_id = %s GROUP BY kind", (WS,)).fetchall())
 assert n_links == {"reason": 2, "report": 1, "supersede": 1}, n_links
@@ -197,7 +206,7 @@ store.add_utterances(conn, m2, [{"seq": 4, "text": "근처 카페들도 6천5백
                                  "startMs": None, "endMs": None}])
 llm.seen.clear()
 hits = s(WS, docs, "가격 바꾼 이유", 5)
-assert hits.info["indexed"] == 1 and sorted(llm.seen) == ["query", "reader", "reports"], llm.seen   # 결정이 그대로라 바뀜 잇기는 같은 입력 → 메모리 캐시
+assert hits.info["indexed"] == 1 and sorted(llm.seen) == ["aliases", "query", "reader", "reports"], llm.seen   # 결정이 그대로라 바뀜 잇기는 같은 입력 → 메모리 캐시. 다른 이름은 발언이 입력이라 다시
 n_links = dict(conn.execute("SELECT kind, count(*) FROM wherewe_rag_links WHERE workspace_id = %s GROUP BY kind", (WS,)).fetchall())
 assert n_links == {"reason": 2, "report": 1, "supersede": 1}, n_links
 assert conn.execute("SELECT utterances FROM wherewe_rag_index_state WHERE meeting_id = %s", (m2,)).fetchone()[0] == 4

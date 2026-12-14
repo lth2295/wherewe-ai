@@ -19,11 +19,12 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe/data/synthetic"
 SERIES = {"A": ["A1", "A2", "A3", "A4", "A5", "A6"], "B": ["B1", "B2", "B3", "B4"]}
-for _s in ("C", "D", "E"):                            # C·D·E: v3·v4·v5 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
+for _s in ("C", "D", "E", "F"):                       # C·D·E: v3·v4·v5 최종용, F: v6 최종용 (각 버전 규칙을 고정한 뒤에 만든 회의)
     if (SYN / f"{_s}1.labels.json").exists():
         SERIES[_s] = sorted(p.name.split(".")[0] for p in SYN.glob(f"{_s}*.labels.json"))
 QUESTION_SETS = {"v2": "questions_retrieval.json", "v3": "questions_retrieval_v3.json", "v4": "questions_retrieval_v4.json",
-                 "v5": "questions_retrieval_v5.json"}
+                 "v5": "questions_retrieval_v5.json",
+                 "v6": "questions_retrieval_v6.json"}
 WS = 1
 KMAX = 10
 
@@ -160,11 +161,12 @@ class TeamRetriever:
 
 # ── 검색기: 내 회의 RAG (wherewe/meeting_rag) ──
 
-OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104, "E": 105}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
+OWN_WS = {"A": 101, "B": 102, "C": 103, "D": 104, "E": 105, "F": 106}        # 시리즈마다 워크스페이스 하나 (팀 기준점의 WS 와 따로)
 
 
 REWRITE_CACHE = ROOT / "wherewe/eval/cache/query_rewrite.json"     # 저장소에 올린다 (다시 돌려도 돈이 안 들고 결과가 같게)
 LINK_CACHE = ROOT / "wherewe/eval/cache/report_links.json"         # 할 일 ↔ 보고 발언 잇기 (LLM) 결과. 저장소에 올린다
+ALIAS_CACHE = ROOT / "wherewe/eval/cache/alias_read.json"           # (v6) 결정·할 일의 다른 이름 (LLM). 저장소에 올린다
 READ_CACHE = ROOT / "wherewe/eval/cache/meeting_read.json"          # 결정 이유·미결 주제 뽑기 (LLM) 결과. 저장소에 올린다
 QREAD_CACHE = ROOT / "wherewe/eval/cache/query_read.json"           # (v4) 질문 다시 쓰기 + 질문 종류 (LLM). 저장소에 올린다
 SUPERSEDE_CACHE = ROOT / "wherewe/eval/cache/supersede_links.json"  # (v4) 결정 ↔ 바꾼 결정 (LLM). 저장소에 올린다
@@ -194,7 +196,7 @@ class OwnRetriever:
             base, cls = (QREAD_CACHE, QueryReader) if self.cfg.read else (REWRITE_CACHE, QueryRewriter)
             cache = base if not REWRITE_SAMPLE else base.with_suffix(f".s{REWRITE_SAMPLE}.json")
             self.rewriter = cls(llm, tmo, cache)
-        self.meetings, self.maps, self.linker, self.reader, self.superseder = {}, {}, None, None, None
+        self.meetings, self.maps, self.linker, self.reader, self.superseder, self.aliaser = {}, {}, None, None, None, None
         self.topics = {}                    # (qr3) 시리즈별 [(날짜 글, 회의 주제)]
         from wherewe.meeting_rag.units import DECISION, topic_units
         from wherewe.meeting_rag.index import link_reasons
@@ -210,6 +212,9 @@ class OwnRetriever:
                 self.topics.setdefault(s, []).append((kdate(day), topic_of(mins)))
                 self.maps[mid] = mp["lines"]
                 units = meeting_units(mins, utts, day, todo_meta=self.cfg.todo_meta, embed_topic=self.cfg.embed_topic)
+                if self.cfg.aliases:                    # (v6) 회의록 결정·할 일 임베딩 글에 다른 이름
+                    from wherewe.meeting_rag.units import add_aliases, alias_items
+                    add_aliases(units, self._aliaser()(alias_items(units), utts))
                 reasons = []
                 if self.cfg.topics or self.cfg.reasons:
                     from wherewe.meeting_rag.units import topic_of
@@ -235,6 +240,12 @@ class OwnRetriever:
     def _llm(self):
         from wherewe.team_api import make_llm
         return make_llm()
+
+    def _aliaser(self):
+        if self.aliaser is None:
+            from wherewe.meeting_rag.links import AliasReader
+            self.aliaser = AliasReader(*self._llm(), ALIAS_CACHE)
+        return self.aliaser
 
     def _reader(self):
         if self.reader is None:
@@ -327,7 +338,9 @@ RETRIEVERS = {
     "own-v4": _own("own-v4", rewrite=True, reports="status", reasons=2, topics=True, read="or", dedupe=True,
                    record_todo=False, supersede=True),                                                          # v4 본 설정
     # ── v5 (개발용 = v2 + v3 + v4 질문 전체). own-v4 에 하나씩 더한다 ──
-    "own-v5": _own("own-v5", **V4, reason_top=True),            # v5 본 설정 (= own-v5-rtop): v4 + 이유 발언 맨 위
+    "own-v5": _own("own-v5", **V4, reason_top=True),
+    # ── v6 (개발용 = v2·v3·v4·v5 질문 전체, docs/SERIES_F_EVAL.md 3절). own-v5 에 다른 이름 하나만 더한다 ──
+    "own-v6": _own("own-v6", **V4, reason_top=True, aliases=True),            # v5 본 설정 (= own-v5-rtop): v4 + 이유 발언 맨 위
     "own-v5-meta": _own("own-v5-meta", **V4, todo_meta=False),                                   # + 할 일 임베딩 글에서 담당·기한 빼기
     "own-v5-tr": _own("own-v5-tr", **V4, todo_record_only=True),                                  # + 할 일 질문이면 기록 가산은 할 일에만
     "own-v5-r3": _own("own-v5-r3", **{**V4, "reasons": 3}),                                       # + 이유를 붙일 결정 3개
@@ -379,7 +392,8 @@ def main():
         cost = {"calls": rw.calls, "input_tokens": rw.input_tokens, "output_tokens": rw.output_tokens,
                 "usd": round((rw.input_tokens * PRICE_IN + rw.output_tokens * PRICE_OUT) / 1e6, 6),
                 "note": "이번 실행에서 새로 부른 것만. 캐시에서 꺼낸 질문은 0"}
-    idx = [x for x in (getattr(retr, "linker", None), getattr(retr, "reader", None), getattr(retr, "superseder", None)) if x is not None]
+    idx = [x for x in (getattr(retr, "linker", None), getattr(retr, "reader", None), getattr(retr, "superseder", None),
+                       getattr(retr, "aliaser", None)) if x is not None]
     index_cost = None
     if idx:
         ti, to = sum(x.input_tokens for x in idx), sum(x.output_tokens for x in idx)

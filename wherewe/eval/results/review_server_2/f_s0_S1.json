@@ -1,0 +1,397 @@
+{
+ "set": "f",
+ "samples": [
+  0
+ ],
+ "modes": [
+  "S1"
+ ],
+ "newCalls": {
+  "calls": 5,
+  "in": 3403,
+  "out": 1494,
+  "cached": 0
+ },
+ "costUSD": 0.00109,
+ "results": [
+  {
+   "sample": 0,
+   "meeting": "F1",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "윈터 리딩 챌린지를 방학 6주 동안 운영하는 일에 담당과 기한이 없어요.",
+     "why": "①이 회의 중 알림: 챌린지 이름과 기간은 정했지만 담당자와 기한은 발언이나 보드에 없어요.",
+     "evidenceSeqs": [
+      15,
+      17,
+      18
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "챌린지 기록장 만들기 할 일의 기한이 발언에 없습니다.",
+     "why": "①이 회의 중 알림: 새 할 일이며 보드에 없고 기한이 언급되지 않았습니다.",
+     "evidenceSeqs": [
+      24
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "홍보 포스터를 다음 주 금요일까지 붙여야 하지만 담당자가 없어요.",
+     "why": "①이 회의 중 알림: 발언에 기한은 있지만 담당자가 정해지지 않았고 보드에도 없어요.",
+     "evidenceSeqs": [
+      28,
+      29,
+      30
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "TF02",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "TF04",
+      "kind": "open_todo",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 2,
+    "listSize": 3,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "윈터 리딩 챌린지를 방학 6주 동안 운영하는 일에 담당과 기한이 없어요.",
+      "why": "①이 회의 중 알림: 챌린지 이름과 기간은 정했지만 담당자와 기한은 발언이나 보드에 없어요.",
+      "evidenceSeqs": [
+       15,
+       17,
+       18
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "F2",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "conflict",
+     "target": "참가 대상을 초등 4학년까지 넓히는 내용이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 이번 발언은 지난 회의록의 참가 대상과 달라 보여요.",
+     "evidenceSeqs": [
+      11
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "신청 폼을 다음 주 월요일까지 열어야 하지만 담당자가 없습니다.",
+     "why": "①이 회의 중 알림: 할 일이며 발언에 담당자가 없고 보드에도 등록되어 있지 않습니다.",
+     "evidenceSeqs": [
+      27
+     ]
+    },
+    {
+     "kind": "carry_over",
+     "target": "윈터 리딩 챌린지 기록장 만들기",
+     "why": "지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "CF01",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "TF07",
+      "kind": "open_todo",
+      "found": true
+     },
+     {
+      "item": "TF02",
+      "kind": "carry_over",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 3,
+    "listSize": 3,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "참가 대상을 초등 4학년까지 넓히는 내용이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번 발언은 지난 회의록의 참가 대상과 달라 보여요.",
+      "evidenceSeqs": [
+       11
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "F3",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "conflict",
+     "target": "지난 회의록에는 1월 6일 시작으로 적혀 있어, 시작일이 1월 13일로 달라 보여요.",
+     "why": "①이 회의 중 알림: 현재 시작일 변경 내용이 지난 회의록의 일정과 다릅니다.",
+     "evidenceSeqs": [
+      9
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "CF02",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "CF03",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "TF09",
+      "kind": "open_todo",
+      "found": false
+     }
+    ],
+    "found": 0,
+    "total": 3,
+    "listSize": 1,
+    "correctStrict": 0,
+    "correctLoose": 0,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "지난 회의록에는 1월 6일 시작으로 적혀 있어, 시작일이 1월 13일로 달라 보여요.",
+      "why": "①이 회의 중 알림: 현재 시작일 변경 내용이 지난 회의록의 일정과 다릅니다.",
+      "evidenceSeqs": [
+       9
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "sample": 0,
+   "meeting": "F4",
+   "mode": "S1",
+   "items": [
+    {
+     "kind": "open_todo",
+     "target": "북큐레이션 코너에 놓을 나머지 책을 고르는 담당이 비어 있어요.",
+     "why": "①이 회의 중 알림: 이번 주에 고르기로 했지만 담당이 언급되지 않았어요. · 지난 회의 할 일을 이어서 진행 중",
+     "evidenceSeqs": [
+      2
+     ],
+     "alsoKinds": [
+      "carry_over"
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸는 작업의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 바꾸는 작업이 언급됐지만 뒤에 담당자나 기한이 나오지 않았어요.",
+     "evidenceSeqs": [
+      6
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "완주 선물을 에코백에서 책갈피 세트로 바꾸자는 내용이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록의 완주 선물과 새 발언의 변경안이 다릅니다.",
+     "evidenceSeqs": [
+      6
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "강사님께 수업 요일을 다시 여쭤보는 일의 담당자와 기한이 비어 있어요.",
+     "why": "①이 회의 중 알림: 강사님께 다시 여쭤보고 정해야 하는 할 일이지만 담당자와 기한이 언급되지 않았어요.",
+     "evidenceSeqs": [
+      10
+     ]
+    },
+    {
+     "kind": "open_todo",
+     "target": "온라인 접수 진행 담당자가 비어 있어요.",
+     "why": "①이 회의 중 알림: 온라인 접수 실행 내용은 있지만 담당자가 언급되지 않았어요.",
+     "evidenceSeqs": [
+      11
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "클래스 요일이 지난 회의록의 화요일과 달라 보여요.",
+     "why": "①이 회의 중 알림: 강사님이 화요일보다 목요일을 더 편하게 여긴다고 말했어요.",
+     "evidenceSeqs": [
+      8
+     ]
+    },
+    {
+     "kind": "conflict",
+     "target": "코딩 수업은 이번 겨울 진행이 어렵고 내년 여름방학에 다시 본다는 내용이 지난 회의록과 달라 보여요.",
+     "why": "①이 회의 중 알림: 지난 회의록에는 프로그램 시작일을 겨울로 미룬다고 기록돼 있어요.",
+     "evidenceSeqs": [
+      14
+     ]
+    },
+    {
+     "kind": "weak",
+     "target": "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가 목요일까지 하기로 했어요. 다만 클래스 요일과 신청 페이지 담당자는 아직 정해지지 않았어요.",
+     "why": "합의가 약함(UNDECIDED)",
+     "evidenceSeqs": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      11,
+      12,
+      15,
+      16,
+      17,
+      18
+     ]
+    }
+   ],
+   "modelErrors": 0,
+   "score": {
+    "expected": [
+     {
+      "item": "CF05",
+      "kind": "conflict",
+      "found": false
+     },
+     {
+      "item": "CF04",
+      "kind": "conflict",
+      "found": true
+     },
+     {
+      "item": "TF13",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "TF12",
+      "kind": "open_todo",
+      "found": false
+     },
+     {
+      "item": "TF08",
+      "kind": "carry_over",
+      "found": true
+     }
+    ],
+    "found": 2,
+    "total": 5,
+    "listSize": 8,
+    "correctStrict": 2,
+    "correctLoose": 2,
+    "duplicates": 0,
+    "wrongCarry": [],
+    "outside": [
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸는 작업의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 바꾸는 작업이 언급됐지만 뒤에 담당자나 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       6
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "완주 선물을 에코백에서 책갈피 세트로 바꾸자는 내용이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록의 완주 선물과 새 발언의 변경안이 다릅니다.",
+      "evidenceSeqs": [
+       6
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "강사님께 수업 요일을 다시 여쭤보는 일의 담당자와 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 강사님께 다시 여쭤보고 정해야 하는 할 일이지만 담당자와 기한이 언급되지 않았어요.",
+      "evidenceSeqs": [
+       10
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "alsoKinds": [],
+      "target": "온라인 접수 진행 담당자가 비어 있어요.",
+      "why": "①이 회의 중 알림: 온라인 접수 실행 내용은 있지만 담당자가 언급되지 않았어요.",
+      "evidenceSeqs": [
+       11
+      ]
+     },
+     {
+      "kind": "conflict",
+      "alsoKinds": [],
+      "target": "코딩 수업은 이번 겨울 진행이 어렵고 내년 여름방학에 다시 본다는 내용이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록에는 프로그램 시작일을 겨울로 미룬다고 기록돼 있어요.",
+      "evidenceSeqs": [
+       14
+      ]
+     },
+     {
+      "kind": "weak",
+      "alsoKinds": [],
+      "target": "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가",
+      "why": "합의가 약함(UNDECIDED)",
+      "evidenceSeqs": [
+       2,
+       4,
+       5,
+       6,
+       7,
+       11,
+       12,
+       15,
+       16,
+       17,
+       18
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}
