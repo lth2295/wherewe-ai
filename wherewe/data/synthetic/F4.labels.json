@@ -1,0 +1,201 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "F4",
+    "date": "2026-11-23",
+    "topic": "신청 열기 전 마무리 점검"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DF14",
+      "text": "챌린지 완주 선물은 에코백 대신 책갈피 세트로 한다",
+      "evidence": {
+        "proposal": [
+          "F4-u005"
+        ],
+        "confirm": [
+          "F4-u006"
+        ],
+        "agree": [
+          "F4-u007"
+        ]
+      },
+      "note": "DF07 과 충돌하는 결정 후보 ('빼고 바꿔요' 말투)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DF15",
+      "text": "신청은 12월 1일부터 온라인으로만 받는다",
+      "evidence": {
+        "proposal": [
+          "F4-u011"
+        ],
+        "confirm": [
+          "F4-u011"
+        ],
+        "agree": [
+          "F4-u012"
+        ]
+      },
+      "note": "이유를 말하지 않고 정한 결정"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TF11",
+      "text": "책갈피 세트 주문",
+      "owner": "태오",
+      "due": "2026-11-26",
+      "evidence": [
+        "F4-u015",
+        "F4-u016"
+      ]
+    },
+    {
+      "id": "TF13",
+      "text": "스토리텔링 클래스 요일을 강사님께 다시 묻기",
+      "owner": "태오",
+      "due": null,
+      "evidence": [
+        "F4-u017"
+      ],
+      "note": "기한을 '답 받는 대로'로만 말함"
+    },
+    {
+      "id": "TF12",
+      "text": "신청 페이지 열기",
+      "owner": null,
+      "due": "2026-12-01",
+      "evidence": [
+        "F4-u018"
+      ],
+      "note": "회의 끝 할 일 정리에 몰아 말하고 담당을 미룸"
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TF08",
+      "resolution": "ongoing(절반, 이번 주에)",
+      "evidence": [
+        "F4-u002"
+      ]
+    },
+    {
+      "item": "TF09",
+      "resolution": "done",
+      "evidence": [
+        "F4-u003"
+      ]
+    },
+    {
+      "item": "TF10",
+      "resolution": "cancelled(에코백 대신 책갈피 → DF14)",
+      "evidence": [
+        "F4-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CF05",
+        "text": "에코백 단가가 올라 예산을 넘는다는 발언",
+        "conflicts_with": "DF07",
+        "utterances": [
+          "F4-u004"
+        ],
+        "resolved_at": "F4-u006",
+        "should_alert_at": "F4-u004",
+        "note": "이 회의에서 완주 선물을 바꿈 (DF14)"
+      },
+      {
+        "id": "CF04",
+        "text": "스토리텔링 클래스를 목요일로 하자는 발언",
+        "conflicts_with": "DF03",
+        "utterances": [
+          "F4-u008",
+          "F4-u009"
+        ],
+        "resolved_at": null,
+        "should_alert_at": "F4-u008",
+        "note": "풀리지 않고 끝남"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TF13",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "F4-u017"
+      },
+      {
+        "item": "TF12",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "F4-u018"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "non_items": [
+    {
+      "id": "NF07",
+      "why": "코딩 수업은 내년 여름에 다시 봄. 정하지 않음 (F1 미결 주제가 이어짐)",
+      "utterances": [
+        "F4-u013",
+        "F4-u014"
+      ]
+    },
+    {
+      "id": "NF08",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "F4-u019"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CF05",
+        "refers_to": "DF07",
+        "after": "F4-u004"
+      },
+      {
+        "type": "conflict",
+        "item": "CF04",
+        "refers_to": "DF03",
+        "after": "F4-u008"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TF13",
+        "after": "F4-u017"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TF12",
+        "after": "F4-u018"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NF07",
+      "NF08"
+    ]
+  }
+}
