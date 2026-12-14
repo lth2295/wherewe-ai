@@ -1,0 +1,199 @@
+{
+ "id": 85,
+ "kind": "assistant_fixed",
+ "meeting_id": 14,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 4,
+ "tool_calls": 7,
+ "input_tokens": 2619,
+ "output_tokens": 2823,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-10T03:55:52.007591+00:00",
+ "finished_at": "2026-12-10T03:56:11.989002+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "장소 변경 기한이 비어 있어요.",
+    "reason": "지수가 장소를 바꾸겠다고 했지만 기한은 언급되지 않았고, 뒤에도 나오지 않았어요.",
+    "item_id": "todo@7",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     7
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "결정을 되풀이한 할 일이에요(팀 보드가 결정을 할 일로 한 번 더 적음). 빈 담당·기한을 알리지 않아요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     6,
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 6,
+      "text": "준호: 2층 라운지는 비어 있고 서른 명은 들어가요."
+     },
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "장소는 2층 라운지로 바꾸기로 했어요."
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000013,
+      "text": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+      "score": 0.402,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     },
+     {
+      "doc": 1000000013,
+      "text": "해커톤 준비 1차 중 일정과 장소과 심사 방식을 논의함",
+      "score": 0.33,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     },
+     {
+      "doc": 1000000013,
+      "text": "심사위원을 섭외해야 해요. (기한 금요일까지)",
+      "score": 0.255,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 바꾸는 내용인가요?",
+    "reason": "이번 회의에서 장소를 2층 라운지로 바꾸는 내용이 지난 회의록과 달라 보여요.",
+    "item_id": "dp@21",
+    "missing": [],
+    "past_ref": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+    "evidence_seqs": [
+     6,
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "행사 장소"
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000013,
+      "text": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+      "score": 0.53,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     },
+     {
+      "doc": 1000000013,
+      "text": "해커톤 준비 1차 중 일정과 장소과 심사 방식을 논의함",
+      "score": 0.415,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     },
+     {
+      "doc": 1000000013,
+      "text": "참가 신청 폼 만들기 (담당 민지, 기한 수요일)",
+      "score": 0.281,
+      "title": "해커톤 준비 1차 (2026-12-10)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "장소가 2층 라운지로 달라 보여요.",
+    "reason": "지난 회의록의 장소는 3층 대회의실이에요.",
+    "item_id": "scan@5",
+    "missing": null,
+    "past_ref": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+    "evidence_seqs": [
+     5,
+     6
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요"
+   },
+   "error": null
+  }
+ ]
+}

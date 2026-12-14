@@ -9,7 +9,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { SCRIPT, PAST_SOURCE } from './script'
-import { api, ApiError } from './api'
+import { api, ApiError, STATIC_DEMO } from './api'
 import { alertsToNotices, answerToQA, askSteps, boardToLive, LINE_MS, repeatsDecision, teamAgendas, teamLine } from './server'
 import { clock } from './format'
 import type { ReviewItem, ServerMeeting, ServerMinutes } from './api'
@@ -133,6 +133,7 @@ export function resetDemo(empty = false) {
   next.user = keepUser
   localStorage.removeItem(DRIVER_KEY)
   save(next)
+  if (STATIC_DEMO) { staticPulled = false; void checkServer() } // 담아 둔 진짜 모델 회의는 다시 들여온다
 }
 
 // ---------- 회의 ----------
@@ -555,6 +556,7 @@ export function retryAsk(meetingId: string, qaId: string) {
 // ---------- 서버와 주고받기 ----------
 // 대본을 트는 탭(driver) 하나만 서버와 주고받는다. 어디까지 보냈는지는 회의 안(server)에 두어 탭이 바뀌어도 이어진다.
 let serverOn = false
+let staticPulled = false
 let syncing = false
 const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수 (/settled 가 없는 예전 서버일 때만 씀)
 const SETTLE_LIMIT_MS = 150_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다 (서버가 ② 전에 기다리는 120초보다 길게)
@@ -564,6 +566,14 @@ const PULL_MS = 30_000 // 서버 회의 목록·회의록을 다시 받아 오�
 export const useServerOn = () => useSyncExternalStore(subscribe, () => serverOn)
 
 async function checkServer() {
+  if (STATIC_DEMO) {
+    // 정적 시연판: 담아 둔 회의를 읽기 전용으로 들여오고, 서버 연결로는 보지 않는다 (새 회의는 가짜 데이터로 돈다)
+    if (!staticPulled) {
+      staticPulled = true
+      try { void pullMeetings((await api.listMeetings()).meetings) } catch { /* 담아 둔 기록이 없으면 가짜 데이터만 */ }
+    }
+    return
+  }
   try {
     const { meetings } = await api.listMeetings()
     if (!serverOn) { serverOn = true; emit() }

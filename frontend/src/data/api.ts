@@ -14,7 +14,25 @@ export class ApiError extends Error {
   }
 }
 
+// 정적 시연판 (GitHub Pages, VITE_STATIC_DEMO=1): 서버 대신 미리 뽑아 둔 응답 파일(public/demo-api)을 읽는다.
+// 파일은 진짜 모델로 돌린 E2E 실행의 회의 두 개다 (wherewe/eval/export_demo_api.py). 쓰기는 하지 않는다.
+export const STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === '1'
+
+// export_demo_api.static_path 와 같은 규칙: % 인코딩을 풀고, 앞 / 를 떼고, ? 는 / 로, 영문·숫자·/_.- 밖의 글자는 _ + 코드포인트 16진수로
+export function staticPath(path: string): string {
+  const p = decodeURIComponent(path).replace(/^\/+/, '').replace('?', '/')
+  return [...p].map((c) => (/[A-Za-z0-9/_.-]/.test(c) ? c : `_${c.codePointAt(0)!.toString(16)}`)).join('') + '.json'
+}
+
+async function staticCall<T>(method: string, path: string): Promise<T> {
+  if (method !== 'GET') throw new ApiError(403, 'STATIC_DEMO', '정적 시연판은 서버에 저장하지 않아요')
+  const res = await fetch(`${import.meta.env.BASE_URL}demo-api/${staticPath(path)}`)
+  if (!res.ok) throw new ApiError(404, 'NOT_RECORDED', '이 시연판에 담지 않은 기록이에요')
+  return (await res.json()) as T
+}
+
 async function call<T>(method: string, path: string, body?: unknown, timeoutMs = 15000): Promise<T> {
+  if (STATIC_DEMO) return staticCall<T>(method, path)
   const ctrl = new AbortController()
   const t = setTimeout(() => ctrl.abort(), timeoutMs)
   try {
