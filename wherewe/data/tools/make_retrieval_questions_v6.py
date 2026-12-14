@@ -105,7 +105,7 @@ def main(confirm=False):
     doc = {
         "version": "retrieval-v6",
         "status": "confirmed" if confirm else "draft",
-        "confirmed_by": "lth2295 (LLM 초안 검토·승인)" if confirm else None,
+        "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)" if confirm else None,
         "confirmed_at": date.today().isoformat() if confirm else None,
         "note": "전부 가상 데이터. 기준은 wherewe/docs/SERIES_F_EVAL.md. 시리즈 F 가 끝난 뒤 묻고, 범위는 시리즈 F 회의 전체",
         "categories": {"P": "말바꿈", "O": "담당·기한", "M": "묶기", "V": "바뀐 것·최신", "W": "이유·논의", "N": "없음"},

@@ -1,8 +1,8 @@
 {
   "version": "retrieval-v6",
-  "status": "draft",
-  "confirmed_by": null,
-  "confirmed_at": null,
+  "status": "confirmed",
+  "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)",
+  "confirmed_at": "2026-12-14",
   "note": "전부 가상 데이터. 기준은 wherewe/docs/SERIES_F_EVAL.md. 시리즈 F 가 끝난 뒤 묻고, 범위는 시리즈 F 회의 전체",
   "categories": {"P": "말바꿈", "O": "담당·기한", "M": "묶기", "V": "바뀐 것·최신", "W": "이유·논의", "N": "없음"},
   "questions": [

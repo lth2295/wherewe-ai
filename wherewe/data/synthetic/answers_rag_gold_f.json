@@ -1,8 +1,8 @@
 {
   "version": "answer-rag-f1",
-  "status": "draft",
-  "confirmed_by": null,
-  "confirmed_at": null,
+  "status": "confirmed",
+  "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)",
+  "confirmed_at": "2026-12-14",
   "note": "전부 가상 데이터. 기준은 wherewe/docs/SERIES_F_EVAL.md. 질문·정답 근거는 questions_retrieval_v6.json 그대로, 정답 요약만 붙임",
   "questions": [
     {"id": "V6P01", "series": "F", "category": "P", "question": "책 읽어 주는 시간은 무슨 요일에 해?", "gold": ["DF03"], "latest": null, "expect": "answer", "gold_answer": "스토리텔링 클래스(책 읽어 주는 시간)는 매주 화요일 오후 2시에 한다. (마지막 회의에서 목요일로 바꾸자는 말이 나왔지만 정하지 않음)"},
@@ -18,8 +18,8 @@
     {"id": "V6O03", "series": "F", "category": "O", "question": "북큐레이션 코너 책은 누가 언제까지 골라?", "gold": ["TF08"], "latest": null, "expect": "answer", "gold_answer": "나연이 11월 20일(금)까지."},
     {"id": "V6O04", "series": "F", "category": "O", "question": "책갈피 세트 주문은 언제까지야?", "gold": ["TF11"], "latest": null, "expect": "answer", "gold_answer": "11월 26일(목)까지 (태오)."},
     {"id": "V6O05", "series": "F", "category": "O", "question": "신청 페이지 여는 건 누가 해?", "gold": ["TF12"], "latest": null, "expect": "answer", "gold_answer": "담당을 정하지 않았다 (12월 1일 아침에 열어야 함)."},
-    {"id": "V6O06", "series": "F", "category": "O", "question": "담당 안 정하고 넘어간 일 있어?", "gold": ["TF04", "TF07", "TF12"], "latest": null, "expect": "answer", "gold_answer": "있다: 홍보 포스터 만들기, 프로그램 신청 폼 만들기, 신청 페이지 열기."},
-    {"id": "V6M01", "series": "F", "category": "M", "question": "태오가 맡은 일 전부 알려줘", "gold": ["TF01", "TF06", "TF09", "TF11", "TF13"], "latest": null, "expect": "answer", "gold_answer": "스토리텔링 클래스 강사 섭외, 상호대차 안내문 고치기, 시작일 변경 공지 올리기, 책갈피 세트 주문, 스토리텔링 클래스 요일을 강사님께 다시 묻기."},
+    {"id": "V6O06", "series": "F", "category": "O", "question": "담당 안 정하고 넘어간 일 있어?", "gold": ["TF04", "TF07", "TF12"], "latest": null, "expect": "answer", "gold_answer": "있다: 신청 페이지 열기는 지금도 담당이 없다. (홍보 포스터는 다음 회의에서 나연이 맡았고, 신청 폼은 담당 없이 넘어갔다가 태오가 만들었다)"},
+    {"id": "V6M01", "series": "F", "category": "M", "question": "태오가 맡은 일 전부 알려줘", "gold": ["TF01", "TF06", "TF09", "TF11", "TF13"], "latest": null, "expect": "answer", "gold_answer": "스토리텔링 클래스 강사 섭외, 상호대차 안내문 고치기, 시작일 변경 공지 올리기, 책갈피 세트 주문, 스토리텔링 클래스 요일을 강사님께 다시 묻기. (담당 없이 넘어갔던 신청 폼도 태오가 만들었다)"},
     {"id": "V6M02", "series": "F", "category": "M", "question": "세 번째 회의에서 정한 할 일 목록 보여줘", "gold": ["TF08", "TF09", "TF10"], "latest": null, "expect": "answer", "gold_answer": "북큐레이션 코너 책 고르기(나연), 시작일 변경 공지 올리기(태오), 에코백 주문(나연)."},
     {"id": "V6M03", "series": "F", "category": "M", "question": "챌린지 완주 관련해서 정한 거 다 알려줘", "gold": ["DF07", "DF09", "DF14"], "latest": null, "expect": "answer", "gold_answer": "완주 선물은 에코백으로 했다가 책갈피 세트로 바꿨고, 완주 기준은 방학 동안 책 10권."},
     {"id": "V6M04", "series": "F", "category": "M", "question": "나연이 맡은 일 전부 알려줘", "gold": ["TF02", "F2-u006", "TF08", "TF10"], "latest": null, "expect": "answer", "gold_answer": "윈터 리딩 챌린지 기록장 만들기, 홍보 포스터 붙이기, 북큐레이션 코너 책 고르기, 에코백 주문."},

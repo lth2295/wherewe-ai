@@ -1,7 +1,7 @@
 {
-  "status": "draft_unconfirmed",
-  "confirmed_by": null,
-  "confirmed_at": null,
+  "status": "confirmed",
+  "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)",
+  "confirmed_at": "2026-12-14",
   "meeting": {
     "id": "F3",
     "date": "2026-11-16",

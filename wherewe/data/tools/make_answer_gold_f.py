@@ -31,9 +31,9 @@ GOLD = {
     "V6O03": "나연이 11월 20일(금)까지.",
     "V6O04": "11월 26일(목)까지 (태오).",
     "V6O05": "담당을 정하지 않았다 (12월 1일 아침에 열어야 함).",
-    "V6O06": "있다: 홍보 포스터 만들기, 프로그램 신청 폼 만들기, 신청 페이지 열기.",
+    "V6O06": "있다: 신청 페이지 열기는 지금도 담당이 없다. (홍보 포스터는 다음 회의에서 나연이 맡았고, 신청 폼은 담당 없이 넘어갔다가 태오가 만들었다)",
     # ── M ──
-    "V6M01": "스토리텔링 클래스 강사 섭외, 상호대차 안내문 고치기, 시작일 변경 공지 올리기, 책갈피 세트 주문, 스토리텔링 클래스 요일을 강사님께 다시 묻기.",
+    "V6M01": "스토리텔링 클래스 강사 섭외, 상호대차 안내문 고치기, 시작일 변경 공지 올리기, 책갈피 세트 주문, 스토리텔링 클래스 요일을 강사님께 다시 묻기. (담당 없이 넘어갔던 신청 폼도 태오가 만들었다)",
     "V6M02": "북큐레이션 코너 책 고르기(나연), 시작일 변경 공지 올리기(태오), 에코백 주문(나연).",
     "V6M03": "완주 선물은 에코백으로 했다가 책갈피 세트로 바꿨고, 완주 기준은 방학 동안 책 10권.",
     "V6M04": "윈터 리딩 챌린지 기록장 만들기, 홍보 포스터 붙이기, 북큐레이션 코너 책 고르기, 에코백 주문.",
@@ -73,7 +73,7 @@ def main(confirm=False):
         out.append({"id": q["id"], "series": q["series"], "category": q["category"], "question": q["question"], "gold": q["gold"],
                     "latest": q["latest"], "expect": "not_found" if n else "answer", "gold_answer": None if n else GOLD[q["id"]]})
     doc = {"version": "answer-rag-f1", "status": "confirmed" if confirm else "draft",
-           "confirmed_by": "lth2295 (LLM 초안 검토·승인)" if confirm else None,
+           "confirmed_by": "LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-14)" if confirm else None,
            "confirmed_at": date.today().isoformat() if confirm else None,
            "note": "전부 가상 데이터. 기준은 wherewe/docs/SERIES_F_EVAL.md. 질문·정답 근거는 questions_retrieval_v6.json 그대로, 정답 요약만 붙임",
            "questions": out}
