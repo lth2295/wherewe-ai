@@ -1,0 +1,7 @@
+# WhereWe 시험(wherewe/tests)에 필요한 것. 모델·임베딩(torch)은 부르지 않는다. CI(.github/workflows/test.yml)가 쓴다.
+# 설치: pip install -r wherewe/requirements-test.txt
+-r ../requirements.txt
+psycopg[binary]==3.3.6
+psycopg-pool==3.3.3
+pgvector==0.5.1
+numpy==2.4.6

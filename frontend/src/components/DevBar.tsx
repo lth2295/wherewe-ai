@@ -2,6 +2,7 @@
 // 화면을 가리지 않게 평소에는 작은 버튼으로 접어 둔다.
 import { useState } from 'react'
 import { useLocation } from 'react-router-dom'
+import { STATIC_DEMO } from '../data/api'
 import { resetDemo, setRole, startMeeting, useDB, useRole, useServerOn } from '../data/store'
 
 export function DevBar() {
@@ -25,7 +26,7 @@ export function DevBar() {
   return (
     <div className="devbar" aria-label="데모 도구">
       <div className="row between center" style={{ gap: 8 }}>
-        <p style={{ fontWeight: 700, color: 'var(--sub)' }}>{serverOn ? '서버 연결됨 · 새 회의는 서버로' : '데모 · 가짜 데이터 (서버 꺼짐)'}</p>
+        <p style={{ fontWeight: 700, color: 'var(--sub)' }}>{serverOn ? '서버 연결됨 · 새 회의는 서버로' : STATIC_DEMO ? '정적 시연판 · 새 회의는 가짜 데이터' : '데모 · 가짜 데이터 (서버 꺼짐)'}</p>
         <button onClick={() => setOpen(false)} aria-expanded="true">접기</button>
       </div>
       <div className="row" style={{ gap: 4 }}>
@@ -33,7 +34,7 @@ export function DevBar() {
         <button aria-pressed={role === 'guest'} onClick={() => setRole('guest')}>참석자로 보기</button>
       </div>
       <div className="row" style={{ gap: 4 }}>
-        <button onClick={() => window.open('/board', '_blank')}>공용 보드 새 탭</button>
+        <button onClick={() => window.open(`${import.meta.env.BASE_URL}board`, '_blank')}>공용 보드 새 탭</button>
         <button onClick={() => resetDemo()}>처음으로</button>
         <button onClick={() => resetDemo(true)}>빈 목록</button>
       </div>

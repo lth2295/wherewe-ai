@@ -1,0 +1,84 @@
+{
+ "id": 84,
+ "kind": "answer",
+ "meeting_id": 14,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 4,
+ "input_tokens": 1272,
+ "output_tokens": 349,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-10T03:55:46.158367+00:00",
+ "finished_at": "2026-12-10T03:55:49.033394+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1796874895796
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 13,
+    "pastDocs": 1
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 5,
+    "query": "상품 예산은 누가 알아보고 있어?",
+    "docIds": [
+     1000000013
+    ]
+   },
+   "result": {
+    "docs": [
+     1000000013,
+     1000000013,
+     1000000013,
+     1000000013,
+     1000000013
+    ],
+    "count": 5,
+    "scores": [
+     0.564,
+     0.143,
+     0.14,
+     0.136,
+     0.118
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"담당자는 이번 회의에서 나오지 않았어요. [회3]\",\"cites\":[3]},\"past\":{\"text\":\"상품 예산 알아보기 담당은 준호였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting",
+     "past"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

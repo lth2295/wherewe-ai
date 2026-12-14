@@ -1,5 +1,9 @@
 # WhereWe
 
+[![test](https://github.com/lth2295/wherewe-ai/actions/workflows/test.yml/badge.svg)](https://github.com/lth2295/wherewe-ai/actions/workflows/test.yml)
+
+**정적 시연판: https://lth2295.github.io/wherewe-ai/** — 서버·모델 없이 브라우저에서만 돈다. 진짜 모델로 처음부터 끝까지 돌린 회의 두 개(E2E 7차)의 회의록·AI가 한 일 보기·다음 회의 준비의 지난 할 일을 읽기 전용으로 담았고, 새로 만든 회의는 가짜 대본으로 돈다.
+
 회의 중에는 놓치기 쉬운 것을 먼저 알려주고, 회의가 끝나면 확인할 항목을 정리하고, 질문하면 "회의에서는 / 일반 설명 / 지난 회의록에서는"으로 나눠 답하는 **회의 AI 어시스턴트**.
 
 팀 프로젝트(nineOuting)의 회의 AI 서버 위에, 팀에 없던 AI 기술을 혼자 덧붙인 개인 프로젝트다. 회의 사이를 이어주는 에이전트, 회의에 맞춘 검색(회의 RAG), 그리고 그것들을 숫자로 재는 평가 하네스다.
@@ -281,8 +285,13 @@ v4 최종에서 이유 질문을 놓친 까닭은 연결이 아니라 자리였�
 
 환경: conda 환경 `genai` 기준. 지난 회의록 검색에는 Postgres + pgvector가 필요하다(설정은 `.env.example` 주석을 따른다).
 
+시험은 PR 과 `main` 에 올릴 때마다 GitHub Actions 가 시험 DB(pgvector)를 띄워 전부 돌린다 (`.github/workflows/test.yml`, 모델 호출 없음). 시험에는 torch·임베딩 모델이 필요 없다 (`pip install -r wherewe/requirements-test.txt`).
+
 ```bash
-# 시험 (비용 없음, DB 불필요)
+# 시험 전체 (비용 없음. 시험 DB 주소 WHEREWE_TEST_DATABASE_URL 이 없으면 DB 부분은 건너뜀)
+for f in wherewe/tests/test_*.py; do python "$f" || break; done
+
+# 시험 하나씩 (비용 없음, DB 불필요)
 python wherewe/tests/test_tools.py
 python wherewe/tests/test_agent1.py
 python wherewe/tests/test_agent2.py

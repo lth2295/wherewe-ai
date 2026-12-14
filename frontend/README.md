@@ -19,6 +19,19 @@ npm run dev   # http://localhost:5173
     소리가 브라우저 회사(Chrome 은 Google) 서버로 가기 때문에 처음 켤 때 알리고 동의를 받는다 (동의는 그 브라우저에 기억).
   - **데모 대본**: 가짜 대본(`src/data/script.ts`)이 2.5초에 한 줄씩 나오고, 줄에 붙은 결정·알림·요약이 같이 뜬다.
 
+## 정적 시연판 (GitHub Pages)
+
+`main` 에 화면이 바뀌어 올라가면 `.github/workflows/pages.yml` 이 https://lth2295.github.io/wherewe-ai/ 로 올린다. 서버·모델 없이 돈다.
+
+- `VITE_STATIC_DEMO=1` 로 빌드하면 화면은 서버 대신 `public/demo-api/` 의 응답 파일을 읽는다 (`src/data/api.ts` 의 `staticPath`). 쓰기(POST·PUT)는 하지 않는다.
+- 응답 파일은 진짜 모델로 돌린 E2E 7차의 회의 두 개를 개발 DB 에서 읽기만 해서 뽑은 것이다: `python -m wherewe.eval.export_demo_api` (0원). 이 회의는 읽기 전용으로 목록에 들어오고, 새로 만든 회의는 가짜 데이터로 돈다.
+- 로그인 화면 대신 안내와 [바로 둘러보기]만 보인다 (계정이 없다). 진행 방식 기본값은 데모 대본이다.
+- 하위 경로(`/wherewe-ai/`)에서 돌도록 `BASE_PATH` 를 주고, 주소를 바로 열어도 뜨게 `404.html` 을 `index.html` 과 같게 둔다.
+
+```bash
+BASE_PATH=/wherewe-ai/ VITE_STATIC_DEMO=1 npm run build
+```
+
 ## 서버에 붙여 쓰기
 
 개발 서버는 `/wherewe`, `/internal` 요청을 WhereWe 서버로 넘긴다 (`vite.config.ts`, 기본 `http://127.0.0.1:8000`, 바꾸려면 `WHEREWE_API`).

@@ -1,0 +1,54 @@
+{
+ "id": 75,
+ "kind": "answer",
+ "meeting_id": 13,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 1030,
+ "output_tokens": 118,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-10T03:52:28.599883+00:00",
+ "finished_at": "2026-12-10T03:52:30.197742+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1796874701517
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 12,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"심사는 참가자 투표 50%, 심사위원 50%로 하기로 했어요.[회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

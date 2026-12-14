@@ -1,0 +1,106 @@
+{
+ "id": 80,
+ "kind": "assistant_fixed",
+ "meeting_id": 13,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 3,
+ "tool_calls": 4,
+ "input_tokens": 1744,
+ "output_tokens": 1351,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-10T03:54:32.651991+00:00",
+ "finished_at": "2026-12-10T03:54:41.973475+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     18,
+     19,
+     20
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 18,
+      "text": "지수: 심사위원 섭외도 금요일까지는 해야 해요."
+     },
+     {
+      "seq": 19,
+      "text": "민지: 그건 누가 하죠?"
+     },
+     {
+      "seq": 20,
+      "text": "지수: 일단 올려 두고 담당은 다음에 정해요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "심사위원 섭외 담당이 아직 비어 있어요.",
+    "reason": "담당을 다음에 정하자고 해 담당 미정이 확인됐어요.",
+    "item_id": "todo@18",
+    "missing": [
+     "owner"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     18,
+     19,
+     20
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "참가 신청 폼은 언제까지 만들기로 했나요?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "상품 예산을 알아보는 일은 담당자가 있지만 기한이 없어요.",
+    "reason": "할 일 발언에 기한이 없고 보드에도 없어요.",
+    "item_id": "scan@15",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     15,
+     17
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  }
+ ]
+}
