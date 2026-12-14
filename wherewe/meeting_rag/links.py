@@ -45,8 +45,10 @@ JSON 만 답한다. 형식: {"replaces": [{"new": "d번호", "old": "p번호"}]}
 
 ALIAS_SYSTEM = """너는 회의 기록 검색을 돕는다. 한 회의에서 정한 결정·할 일 목록과 그 회의 발언을 받는다.
 항목마다, 사람들이 그 대상을 다르게 부를 수 있는 말을 찾는다. 나중에 다른 말로 물어도 이 항목을 찾게 하려는 것이다.
-- 넣는 것: 같은 대상을 가리키는 일상 말, 줄임말, 풀어 쓴 말(외래어·업무 용어·프로그램 이름을 쉬운 말로), 회의 발언에서 그 대상을 다르게 부른 말.
-- 넣지 않는 것: 넓은 범주 말(음료, 행사, 준비 같은 말), 좋다·싸다 같은 평가 말, 다른 대상, 항목 글에 이미 있는 말.
+- 넣는 것: 같은 대상을 가리키는 일상 말, 줄임말, 회의 발언에서 그 대상을 다르게 부른 말.
+- 이름이 외래어·영어·업무 용어·상품 이름이면, 사람들이 흔히 쓰는 우리말 이름을 꼭 하나 넣는다 (예: 키오스크 → 무인 주문기).
+- 그 대상이 무엇인지 모르는 사람이 부를 법한, 짧게 풀어 쓴 말도 넣는다 (예: 키오스크 → 가게 입구 주문 기계).
+- 넣지 않는 것: 넓은 범주 말(음료, 행사, 준비 같은 말 하나만), 좋다·싸다 같은 평가 말, 다른 대상, 항목 글에 이미 있는 말.
 - 항목마다 최대 3개, 하나에 15자 안쪽. 다르게 부를 말이 없으면 그 항목은 넣지 않는다.
 - 받은 번호만 쓴다.
 JSON 만 답한다. 형식: {"aliases": [{"item": "i번호", "names": ["다른 말"]}]}
@@ -54,7 +56,7 @@ JSON 만 답한다. 형식: {"aliases": [{"item": "i번호", "names": ["다른 �
 
 REPORT_PROMPT_ID = "ln1-" + hashlib.sha1(REPORT_SYSTEM.encode("utf-8")).hexdigest()[:8]
 READ_PROMPT_ID = "rd1-" + hashlib.sha1(READ_SYSTEM.encode("utf-8")).hexdigest()[:8]
-ALIAS_PROMPT_ID = "al1-" + hashlib.sha1(ALIAS_SYSTEM.encode("utf-8")).hexdigest()[:8]
+ALIAS_PROMPT_ID = "al2-" + hashlib.sha1(ALIAS_SYSTEM.encode("utf-8")).hexdigest()[:8]
 SUPERSEDE_PROMPT_ID = "sp1-" + hashlib.sha1(SUPERSEDE_SYSTEM.encode("utf-8")).hexdigest()[:8]
 PROMPT_ID = REPORT_PROMPT_ID + "+" + READ_PROMPT_ID       # 연결 표에 남기는 값 (v3)
 STATUSES = ("done", "ongoing", "assigned", "cancelled")
