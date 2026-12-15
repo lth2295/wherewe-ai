@@ -1,58 +1,58 @@
 {
  "meetings": [
   {
-   "id": 16,
+   "id": 20,
    "workspace_id": 1,
-   "series": "사내 해커톤 준비 (여덟째)",
+   "series": "사내 해커톤 준비 (열째)",
    "title": "해커톤 준비 2차",
    "meeting_date": "2026-12-15",
    "status": "ended",
    "host": "demo",
    "agendas": [
     {
-     "id": "a-g08dogl6",
+     "id": "a-rbz7ddxt",
      "title": "지난 일 점검"
     },
     {
-     "id": "a-lktpsfpp",
+     "id": "a-b5902m0a",
      "title": "장소 다시 보기"
     }
    ],
-   "minutes_doc_id": 1000000016,
+   "minutes_doc_id": 1000000020,
    "started_at": null,
-   "ended_at": "2026-12-15T00:36:52.621133+00:00",
-   "created_at": "2026-12-15T00:34:53.914393+00:00",
+   "ended_at": "2026-12-15T05:41:52.518412+00:00",
+   "created_at": "2026-12-15T05:39:43.814169+00:00",
    "carryOver": {
     "done": [
      "참가 신청 폼 만들기 (담당 민지, 기한 수요일)"
     ],
-    "meetingId": 15
+    "meetingId": 19
    },
    "minutes_status": "confirmed",
    "minutes_version": 2
   },
   {
-   "id": 15,
+   "id": 19,
    "workspace_id": 1,
-   "series": "사내 해커톤 준비 (여덟째)",
+   "series": "사내 해커톤 준비 (열째)",
    "title": "해커톤 준비 1차",
    "meeting_date": "2026-12-15",
    "status": "ended",
    "host": "demo",
    "agendas": [
     {
-     "id": "a-0febk0u9",
+     "id": "a-aywks1k6",
      "title": "일정과 장소"
     },
     {
-     "id": "a-d3kx8g9w",
+     "id": "a-4hv65led",
      "title": "심사 방식"
     }
    ],
-   "minutes_doc_id": 1000000015,
+   "minutes_doc_id": 1000000019,
    "started_at": null,
-   "ended_at": "2026-12-15T00:34:17.217971+00:00",
-   "created_at": "2026-12-15T00:31:57.214221+00:00",
+   "ended_at": "2026-12-15T05:38:46.609578+00:00",
+   "created_at": "2026-12-15T05:36:26.610717+00:00",
    "carryOver": null,
    "minutes_status": "confirmed",
    "minutes_version": 2

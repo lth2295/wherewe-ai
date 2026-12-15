@@ -1,0 +1,67 @@
+{
+ "id": 116,
+ "kind": "assistant_fixed",
+ "meeting_id": 19,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 3,
+ "tool_calls": 3,
+ "input_tokens": 1562,
+ "output_tokens": 852,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T05:37:19.783220+00:00",
+ "finished_at": "2026-12-15T05:37:28.340265+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     6,
+     7
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 6,
+      "text": "지수: 그럼 장소는 3층 대회의실로 할게요."
+     },
+     {
+      "seq": 7,
+      "text": "준호: 네."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "해커톤 일정은 언제로 정했나요?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "해커톤 장소는 어디로 정했나요?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  }
+ ]
+}
