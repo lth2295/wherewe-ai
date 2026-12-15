@@ -43,7 +43,9 @@ if assistant_real:
     from .real_ai import RagSearch, default_llm
     from .live_assistant import LiveAssistant
     scan_wait = float(os.environ.get("WHEREWE_SCAN_WAIT_S", "45"))   # 보드가 안 따라와도 이만큼 지난 줄은 읽음. 0 이면 보드만 기다림 (docs/LIVE_SCAN_WAIT.md)
-    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode, scan=assistant_scan, scan_wait_s=scan_wait)
+    workers = int(os.environ.get("WHEREWE_ASSISTANT_WORKERS", "4"))   # ① 일꾼 수. 한 회의는 한 번에 한 일꾼 (docs/LOAD_CHECK.md 6절)
+    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode, scan=assistant_scan, scan_wait_s=scan_wait,
+                         workers=workers)
 # 확정 회의록을 팀 RAG 에 넣기: 팀 RAG 가 켜져 있을 때만 (server/main.py 와 같은 조건). 처리 결과 콜백은 BACKEND_BASE_URL 로 받는다
 indexer = None
 if os.environ.get("RAG_DATABASE_URL"):

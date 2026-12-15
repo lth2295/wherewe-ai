@@ -100,7 +100,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 실패하면 실행 기록만 `failed`로 남고 이전 확인 목록은 그대로예요. 지난 회의록 검색만 실패하면 충돌 확인만 빠지고 나머지는 진행돼요.
 
 ### ① 회의 중 도우미 (자동 동작)
-- 켜기: `WHEREWE_ASSISTANT=real`. 방식은 `WHEREWE_ASSISTANT_MODE=fixed`(기본) 또는 `agent`. 다른 것과 따로 켜요. 모델·검색은 팀 설정 그대로예요.
+- 켜기: `WHEREWE_ASSISTANT=real`. 방식은 `WHEREWE_ASSISTANT_MODE=fixed`(기본) 또는 `agent`. 다른 것과 따로 켜요. 일꾼 수는 `WHEREWE_ASSISTANT_WORKERS`(기본 4, 한 회의는 한 번에 한 일꾼, 12-15 `LOAD_CHECK.md`). 모델·검색은 팀 설정 그대로예요.
 - 흐름 (`wherewe/api/live_assistant.py`): 팀 서버가 안건 보드를 PUT해서 새로 저장되면(`stored`) → 라우터가 `on_board`로 깨우고(응답은 안 기다려요) → 일꾼 스레드 하나가 그 회의의 **가장 최신 보드 하나**만 처리해요(처리 중에 여러 장이 와도 한 번으로 합쳐요) → DB의 최신 보드·발언으로 `agent1.step(board)` → 새 알림은 `wherewe_alerts`, 새 보류는 `wherewe_rechecks`, 후보마다 내린 판단(안 함 포함)은 `wherewe_assistant_decisions`.
 - 이미 처리한 보드(version이 같거나 작음)는 건너뛰고, 낡은 보드(`stale`)는 깨우지도 않아요.
 - 기록: 모델을 부르거나 알림·보류가 생긴 때만 실행 기록(`assistant_fixed`/`assistant_agent`)과 도구 호출을 남겨요. 판단할 후보가 없으면 아무것도 안 남겨요. 모델 호출 수·토큰은 이번 처리분만 세요.

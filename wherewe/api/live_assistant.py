@@ -2,7 +2,8 @@
 
 흐름:
   1) 팀 AI 서버가 보드를 PUT → 라우터가 DB 에 저장('stored')한 뒤 notify(회의) 를 부른다 (응답은 기다리지 않는다)
-  2) 일꾼 스레드 하나가 회의별로 '가장 최신 보드 하나'만 처리한다 (처리 중에 보드가 여러 번 와도 한 번으로 합친다)
+  2) 일꾼 스레드가 회의별로 '가장 최신 보드 하나'만 처리한다 (처리 중에 보드가 여러 번 와도 한 번으로 합친다).
+     (12-15) 일꾼은 최대 workers 개, 한 회의는 한 번에 한 일꾼만 (docs/LOAD_CHECK.md 6절)
   3) 처리: 최신 보드·발언을 DB 에서 읽고 → agent1.step(board) → 새 알림은 wherewe_alerts, 새 보류는 wherewe_rechecks 에 저장
      후보마다 내린 판단(알림·보류·안 함과 이유)은 wherewe_assistant_decisions 에 저장 (화면 E1 용. ② 는 읽지 않는다)
      모델을 부르거나 알림·보류·판단이 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
@@ -59,7 +60,7 @@ SCAN_WAIT_S = 45.0       # 보드가 안 따라와도 이만큼 지난 줄은 �
 
 class LiveAssistant:
     def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None, scan=False, scan_wait_s=SCAN_WAIT_S,
-                 clock=time.monotonic):
+                 clock=time.monotonic, workers=4):
         """llm_factory() -> (llm, timeout_s). search(workspace_id, docs, query, k) -> hits (RagSearch 와 같은 모양).
         scan: 새 발언 읽기도 할지. 서버(app.py)는 기본으로 켠다 (WHEREWE_ASSISTANT_SCAN=0 이면 끔).
         scan_wait_s: 보드가 읽지 않은 줄도 들어온 지 이만큼 지나면 읽는다. 0 이면 보드만 기다린다 (12-09 방식)."""
@@ -72,17 +73,21 @@ class LiveAssistant:
         self._heard_lock = threading.Lock()
         self._done = set()                             # 마무리(finish)한 회의
         self._cv = threading.Condition()
-        self._busy = False
-        self._thread = None
+        # (12-15) 일꾼 여러 개: 한 회의는 한 번에 한 일꾼만 (docs/LOAD_CHECK.md 6절). 예전에는 하나라 회의가 많으면 줄을 섰다
+        self.workers = max(1, int(workers))
+        self._active, self._threads = set(), []
+        self._search_lock = threading.Lock()           # 지난 회의록 검색은 연결 하나를 같이 쓴다
 
     # ---------- 깨우기 ----------
     def notify(self, meeting_id):
         with self._cv:
             if meeting_id not in self._pending:
                 self._pending.append(meeting_id)
-            if self._thread is None or not self._thread.is_alive():
-                self._thread = threading.Thread(target=self._loop, name="wherewe-live-assistant", daemon=True)
-                self._thread.start()
+            self._threads = [t for t in self._threads if t.is_alive()]
+            if len(self._threads) < self.workers:
+                t = threading.Thread(target=self._loop, name=f"wherewe-live-assistant-{len(self._threads)}", daemon=True)
+                self._threads.append(t)
+                t.start()
             self._cv.notify_all()
 
     def heard(self, meeting_id, seqs):
@@ -124,25 +129,31 @@ class LiveAssistant:
         if t is not None:
             t.cancel()
 
-    def wait_idle(self, timeout=60.0):
+    def wait_idle(self, timeout=60.0, meeting_id=None):
+        """처리할 것이 없을 때까지 기다린다. meeting_id 를 주면 그 회의만 (다른 회의 처리는 기다리지 않는다)."""
         with self._cv:
-            return self._cv.wait_for(lambda: not self._pending and not self._busy, timeout)
+            if meeting_id is None:
+                return self._cv.wait_for(lambda: not self._pending and not self._active, timeout)
+            return self._cv.wait_for(lambda: meeting_id not in self._pending and meeting_id not in self._active, timeout)
+
+    def _next(self):
+        return next((m for m in self._pending if m not in self._active), None)
 
     def _loop(self):
         while True:
             with self._cv:
-                if not self._cv.wait_for(lambda: self._pending, timeout=30.0):
-                    self._thread = None
-                    return                                   # 30초 동안 일이 없으면 스레드를 접는다
-                mid = self._pending.pop(0)
-                self._busy = True
+                if not self._cv.wait_for(lambda: self._next() is not None, timeout=30.0):
+                    return                                   # 30초 동안 일이 없으면 이 일꾼을 접는다
+                mid = self._next()
+                self._pending.remove(mid)
+                self._active.add(mid)
             try:
                 self.process(mid)
             except Exception as e:
                 log.error("① 처리 실패 meeting=%s error=%s", mid, type(e).__name__)
             finally:
                 with self._cv:
-                    self._busy = False
+                    self._active.discard(mid)
                     self._cv.notify_all()
 
     # ---------- 처리 ----------
@@ -158,7 +169,8 @@ class LiveAssistant:
             if docs and self.search is not None:
                 def search_fn(query, k, _docs=docs, _ws=ws):
                     try:
-                        return self.search(_ws, _docs, query, k)
+                        with self._search_lock:
+                            return self.search(_ws, _docs, query, k)
                     except Exception as e:                    # 검색이 안 되면 지난 회의록 근거 없이 계속한다
                         log.error("① 지난 회의록 검색 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
                         return []
@@ -221,7 +233,7 @@ class LiveAssistant:
 
     def finish(self, meeting_id, wait_s=60.0):
         """회의가 끝났을 때. 처리 중인 보드를 먼저 기다린 뒤, 남은 보류를 알림 또는 안 함으로 마무리한다."""
-        self.wait_idle(wait_s)
+        self.wait_idle(wait_s, meeting_id)              # 그 회의의 처리만 기다린다 (다른 회의는 다른 일꾼이 계속)
         self._done.add(meeting_id)                       # 이 뒤로는 보드·타이머가 와도 다시 처리하지 않는다
         self._forget(meeting_id)
         with self.pool.connection() as conn:

@@ -397,6 +397,33 @@ put(cl123, m123, board(1, 8, []))
 assert live123.wait_idle(20); _t.sleep(0.5); assert live123.wait_idle(20)
 assert llm123.windows == [[1, 2, 3, 4, 5, 6]] and alerts(cl123, m123)["alerts"] == [], llm123.windows
 
+# ---- 12-4) 일꾼 여러 개 (12-15, docs/LOAD_CHECK.md 6절): 회의 둘을 동시에, 한 회의 안은 차례로 ----
+class SlowNo:
+    model = "slow"
+    def __init__(self):
+        self.lock, self.now, self.most = threading.Lock(), 0, 0
+    def generate(self, system, user, timeout_s):
+        with self.lock:
+            self.now += 1; self.most = max(self.most, self.now)
+        _t.sleep(0.6)
+        with self.lock:
+            self.now -= 1
+        return Reply(json.dumps({"decision": "안 함", "reason": "시험"}, ensure_ascii=False), input_tokens=1, output_tokens=1)
+
+
+import threading
+for workers, want in ((1, 1), (2, 2)):
+    slow = SlowNo()
+    pool124 = make_pool(URL, max_size=4); POOLS.append(pool124)
+    live124 = LiveAssistant(pool124, lambda: (slow, 5.0), workers=workers)
+    app124 = FastAPI(); app124.include_router(make_router(pool124, on_board=live124.notify)); cl124 = TestClient(app124)
+    m1, m2 = meeting(cl124, f"일꾼{workers}-가"), meeting(cl124, f"일꾼{workers}-나")
+    put(cl124, m1, board(1, 4, [T1])); put(cl124, m2, board(1, 4, [T2]))
+    assert live124.wait_idle(20)
+    assert slow.most == want, (workers, slow.most)
+    assert live124.wait_idle(5, m1) and live124.wait_idle(5, m2)
+print("일꾼 여러 개 시험 통과 (일꾼 1 이면 차례로, 2 면 두 회의를 동시에)")
+
 # ---- 13) 실행 기록의 시작 시각은 판단을 시작한 때다 (기록은 판단 뒤에 남겨도 걸린 시간이 맞아야 운영 지표로 쓴다) ----
 import time
 
