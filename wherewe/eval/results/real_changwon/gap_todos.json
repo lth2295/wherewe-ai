@@ -1,0 +1,20 @@
+{
+ "meeting_21": {
+  "run": 145,
+  "status": "done",
+  "raw": "{\"todos\": [{\"task\": \"PDF 제공 방식 확인 및 원본 파일 제출 방안 보고\", \"owner\": \"정책기획관\", \"due\": \"\", \"evidence_seqs\": [33, 34, 35]}]}",
+  "todos": [
+   {
+    "due": "",
+    "task": "PDF 제공 방식 확인 및 원본 파일 제출 방안 보고",
+    "owner": "정책기획관",
+    "evidenceSeqs": [
+     33,
+     34,
+     35
+    ]
+   }
+  ],
+  "dropped": []
+ }
+}
