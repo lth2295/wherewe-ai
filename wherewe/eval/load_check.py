@@ -78,7 +78,8 @@ def one_meeting(base, tag, gap, out):
         batch, n = [], 0
         asker = None
         for i, row in enumerate(rows, 1):
-            ln = {"seq": i, "startMs": i * gap * 1000, "endMs": i * gap * 1000 + 1500, "text": f"{row['speaker']}: {row['text']}"}
+            ms = int(i * gap * 1000)                               # 서버는 정수 ms 만 받는다
+            ln = {"seq": i, "startMs": ms, "endMs": ms + 1500, "text": f"{row['speaker']}: {row['text']}"}
             _, dt = call("POST", f"/wherewe/meetings/{mid}/utterances", json={"lines": [ln]})
             rec["postMs"].append(round(dt * 1000, 1))
             rec["arrived"][i] = time.time()
@@ -102,7 +103,7 @@ def one_meeting(base, tag, gap, out):
             n += 1
             call("POST", f"/internal/meetings/{mid}/batches", json={"meetingId": mid, "batch": n, "lines": batch, "edits": []})
         t_end = time.time()
-        call("POST", f"/internal/meetings/{mid}/events", json={"meetingId": mid, "event": "end", "atMs": (LINES + 1) * gap * 1000, "wall": "2026-12-15T19:30:00.000+09:00"})
+        call("POST", f"/internal/meetings/{mid}/events", json={"meetingId": mid, "event": "end", "atMs": int((LINES + 1) * gap * 1000), "wall": "2026-12-15T19:30:00.000+09:00"})
         for _ in range(900):
             runs = cl.get(f"{base}/wherewe/meetings/{mid}/runs").json().get("runs", [])
             rv = [x for x in runs if x["kind"] == "review" and x.get("status") in ("done", "failed")]
@@ -168,7 +169,7 @@ def main():
                "endToReviewS": [r.get("endToReviewS") for r in recs],
                "errors": [e for r in recs for e in r["errors"]], "failedRuns": [f for r in recs for f in r.get("failedRuns", [])]}
         result["runs"].append(row)
-        print(json.dumps(row, ensure_ascii=False))
+        print(json.dumps(row, ensure_ascii=False), flush=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print("→", OUT.relative_to(ROOT))
 

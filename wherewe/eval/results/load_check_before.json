@@ -1,0 +1,91 @@
+{
+ "delayS": 3.0,
+ "gapS": 2.0,
+ "lines": 24,
+ "runs": [
+  {
+   "meetings": 1,
+   "askS": [
+    3.01
+   ],
+   "postMsP50": 4.7,
+   "postMsP95": 5.6,
+   "scanLagS": {
+    "n": 3,
+    "median": 26.1,
+    "max": 38.1
+   },
+   "scanWindowsAtEnd": 1,
+   "endToReviewS": [
+    18.1
+   ],
+   "errors": [],
+   "failedRuns": [
+    "gap_todos"
+   ]
+  },
+  {
+   "meetings": 3,
+   "askS": [
+    3.01,
+    3.01,
+    3.01
+   ],
+   "postMsP50": 4.7,
+   "postMsP95": 5.4,
+   "scanLagS": {
+    "n": 12,
+    "median": 45.3,
+    "max": 67.5
+   },
+   "scanWindowsAtEnd": 0,
+   "endToReviewS": [
+    53.9,
+    54.4,
+    53.8
+   ],
+   "errors": [],
+   "failedRuns": [
+    "gap_todos",
+    "gap_todos",
+    "gap_todos"
+   ]
+  },
+  {
+   "meetings": 6,
+   "askS": [
+    3.01,
+    3.01,
+    3.01,
+    3.01,
+    3.01,
+    3.01
+   ],
+   "postMsP50": 4.5,
+   "postMsP95": 6.6,
+   "scanLagS": {
+    "n": 17,
+    "median": 56.3,
+    "max": 101.0
+   },
+   "scanWindowsAtEnd": 7,
+   "endToReviewS": [
+    63.1,
+    66.2,
+    66.2,
+    66.2,
+    76.3,
+    81.0
+   ],
+   "errors": [],
+   "failedRuns": [
+    "gap_todos",
+    "gap_todos",
+    "gap_todos",
+    "gap_todos",
+    "gap_todos",
+    "gap_todos"
+   ]
+  }
+ ]
+}
