@@ -1,6 +1,7 @@
 // S5 진짜 모델로 처음부터 끝까지 (wherewe/docs/E2E_REAL.md 의 대본·순서).
 // 준비: 아무 폴더에서 npm i playwright-core@1.49.1 뒤 그 폴더로 이 파일을 복사해 돌린다 (Chrome 을 그대로 씀).
 // 사용: WEB=http://localhost:5175 API=http://127.0.0.1:8002 GAP_MS=4000 node e2e_real.mjs <결과 폴더> <모임 이름>
+// Chrome 경로: CHROME (없으면 macOS 기본 위치). Linux 는 playwright 가 받은 chromium 의 chrome-linux64/chrome 도 된다
 // 캡처용(9절): VW=1440 VH=900 FRAMES=1 을 더하면 보이는 부분 캡처와 진행자 탭 2초 간격 그림(frames_m<n>/)을 남긴다
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
@@ -42,7 +43,7 @@ const M2 = {
   asks: { 8: '지난 회의에서 장소 어디로 정했었지?', 13: '상품 예산은 누가 알아보고 있어?' },
 }
 
-const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
+const browser = await chromium.launch({ executablePath: process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true })
 const ctx = await browser.newContext({ viewport: { width: Number(process.env.VW ?? 1280), height: Number(process.env.VH ?? 900) } })
 const FRAMES = process.env.FRAMES === '1'
 // 진행자 탭을 2초마다 찍는다 (GIF 재료). 진행 순서·시간은 바꾸지 않는다
