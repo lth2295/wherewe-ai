@@ -23,7 +23,7 @@ log = logging.getLogger("wherewe.meeting_rag")
 V5 = Config(reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True, reason_top=True)
 V6 = Config(reports="status", reasons=2, topics=True, read="or", dedupe=True, record_todo=False, supersede=True, reason_top=True,
             aliases=True)                # v5 + 색인 때 다른 이름 (docs/SERIES_F_EVAL.md 3-2, 개발에서 채택)
-UNITS_VERSION = "u5"            # 단위 만드는 법(units.py)을 바꾸면 올린다 → 서버가 다음 검색 때 다시 색인한다
+UNITS_VERSION = "u6"            # 단위 만드는 법(units.py)을 바꾸면 올린다 → 서버가 다음 검색 때 다시 색인한다. u6: 글 앞 "이름: "을 화자로 뗌 (12-15)
 EDGE_HEADINGS = ("머리글", "바닥글")
 SEARCH_K = 10                   # 검색 평가처럼 10개를 받아 앞 k 개를 쓴다. search 안의 보고·바뀜 잇기가 상위 k 안에서 고르므로
                                 # k 가 다르면 순위가 달라질 수 있다 (평가에서 잰 순위와 같게)
@@ -64,8 +64,15 @@ def minutes_from_chunks(conn, workspace_id: int, doc_id: int):
 
 
 def _utterances(conn, meeting_id: int) -> list[dict]:
+    """화면에서 적은 발언은 화자 칸이 비고 글이 "이름: 말"이다. 글 앞 이름을 화자로 떼야 짧은 답("그렇습니다.")이
+    맞장구로 걸러지고 화자도 제대로 붙는다 (실제 회의 기록 12-15, docs/REAL_MEETING.md 8-5 의 1번)."""
+    from ..agents.tools import speaker_and_text
     rows = conn.execute("SELECT seq, speaker, text FROM wherewe_utterances WHERE meeting_id = %s ORDER BY seq", (meeting_id,)).fetchall()
-    return [{"id": str(seq), "speaker": speaker or "참석자", "text": text} for seq, speaker, text in rows]
+    out = []
+    for seq, speaker, text in rows:
+        who, said = speaker_and_text({"speaker": speaker, "text": text})
+        out.append({"id": str(seq), "speaker": who or "참석자", "text": said})
+    return out
 
 
 def _day(conn, meeting: dict, started: date | None) -> date:

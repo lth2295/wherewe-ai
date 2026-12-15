@@ -203,3 +203,25 @@ with tempfile.TemporaryDirectory() as tmp:
 print("회의 RAG 시험 통과 (회의록 단위, 미완료 합치기, 맞장구 빼기, 앞뒤 문맥, 회의 순서·날짜·사람·종류 읽기, 발언 합치기, 다시 쓴 질문 정리,"
       " v3: 빈 섹션 거르기, 빈칸 질문, 미결 주제 단위, 보고·이유 뽑기 검증·캐시, 섞기, 앞에 두기,"
       " v4: 질문 종류 읽기 검증·캐시, 바뀐 결정 잇기 검증, 같은 할 일 한 자리, v5: 머리말 주제·담당 틀 설정, 회의 목록 질문 읽기 검증·캐시, v6: 다른 이름 항목·정리·캐시·임베딩 글에만)")
+
+# ---- (12-15) 서버: 화면에서 적은 "이름: 말" 발언은 이름을 화자로 뗀다 → 짧은 답이 맞장구로 걸러진다 (docs/REAL_MEETING.md 8-5) ----
+from datetime import date as _date
+from wherewe.meeting_rag.serve import _utterances
+from wherewe.meeting_rag.units import talk_units
+
+
+class _Rows:
+    def __init__(self, rows): self.rows = rows
+    def execute(self, *a): return self
+    def fetchall(self): return self.rows
+
+
+_u = _utterances(_Rows([(1, None, "가 위원: 상호대차 택배 서비스, 그것 지금 단가 계약하죠?"), (2, None, "성산도서관과장: 그렇습니다."),
+                        (3, None, "가 위원: 얼마합니까, 건당?"), (4, None, "성산도서관과장: 저희가 건당 2,800원입니다."),
+                        (5, "준호", "좋아요."), (6, None, "이름 없는 줄입니다만 길게 말했어요")]), 1)
+assert [(x["speaker"], x["text"]) for x in _u[:2]] == [("가 위원", "상호대차 택배 서비스, 그것 지금 단가 계약하죠?"), ("성산도서관과장", "그렇습니다.")]
+assert _u[4]["speaker"] == "준호" and _u[5]["speaker"] == "참석자"
+_talk = [t.text for t in talk_units(_u, _date(2026, 12, 15), "감사")]
+assert not any("그렇습니다" in t for t in _talk), "짧은 답은 맞장구로 걸러진다 (예전에는 화자 이름 글자까지 세어 남았다)"
+assert any("성산도서관과장: 저희가 건당 2,800원입니다." in t for t in _talk) and any("얼마합니까, 건당?" in t for t in _talk)
+print("서버 발언 화자 떼기 시험 통과 (이름: 말 → 화자, 짧은 답 거르기)")
