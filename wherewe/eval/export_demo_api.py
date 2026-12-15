@@ -1,11 +1,11 @@
 """정적 시연판(GitHub Pages)에 담을 서버 응답을 JSON 파일로 뽑는다. 모델은 부르지 않는다 (0원, 읽기만).
 
-진짜 모델로 돌린 E2E 실행(기본: 7차, results/e2e_real_7/ids.json)의 회의 두 개를 개발 DB 에서 읽어,
+진짜 모델로 돌린 E2E 실행(기본: 8차, results/e2e_real_8/ids.json. 12-15 에 7차 → 8차로 바꿈)의 회의 두 개를 개발 DB 에서 읽어,
 화면이 부르는 GET 응답을 frontend/public/demo-api/ 아래에 그대로 저장한다.
 정적 시연판(VITE_STATIC_DEMO=1)은 서버 대신 이 파일을 읽는다 (frontend/src/data/api.ts 의 staticPath 와 파일 이름 규칙이 같다).
 
 실행: python -m wherewe.eval.export_demo_api            (RAG_DATABASE_URL = 개발 DB)
-      python -m wherewe.eval.export_demo_api --run e2e_real_7
+      python -m wherewe.eval.export_demo_api --run e2e_real_8
 """
 import argparse
 import json
@@ -37,7 +37,7 @@ def static_path(path: str) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", default="e2e_real_7", help="results 아래 E2E 실행 폴더 (ids.json 이 있어야 함)")
+    ap.add_argument("--run", default="e2e_real_8", help="results 아래 E2E 실행 폴더 (ids.json 이 있어야 함)")
     args = ap.parse_args(argv)
     ids = json.loads((ROOT / "wherewe" / "eval" / "results" / args.run / "ids.json").read_text())
     meetings = [ids["m1"], ids["m2"]]

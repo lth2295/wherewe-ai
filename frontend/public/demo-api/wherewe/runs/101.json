@@ -1,0 +1,105 @@
+{
+ "id": 101,
+ "kind": "review",
+ "meeting_id": 16,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 7,
+ "input_tokens": 841,
+ "output_tokens": 377,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:37:35.163434+00:00",
+ "finished_at": "2026-12-15T00:37:40.399916+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797295042712
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 13
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "get_assistant_record",
+   "input": {},
+   "result": {
+    "why": "used",
+    "held": 0,
+    "used": true,
+    "alerts": 2
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "get_previous_todos",
+   "input": {},
+   "result": {
+    "count": 2,
+    "source": "minutes",
+    "skipped": 1,
+    "meetingId": 15
+   },
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "verify_citation",
+   "input": {
+    "sentences": 10
+   },
+   "result": {
+    "weak": [],
+    "supported": 10
+   },
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "search_past_minutes",
+   "input": {
+    "calls": 1
+   },
+   "result": {
+    "errors": 0,
+    "hitCounts": [
+     3
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "save_review_list",
+   "input": {
+    "items": 4
+   },
+   "result": {
+    "count": 4,
+    "kinds": {
+     "weak": 1,
+     "conflict": 1,
+     "open_todo": 1,
+     "carry_over": 1
+    }
+   },
+   "error": null
+  }
+ ]
+}

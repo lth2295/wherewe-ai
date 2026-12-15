@@ -1,0 +1,41 @@
+{
+ "alerts": [
+  {
+   "id": 33,
+   "runId": 98,
+   "kind": "conflict",
+   "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 변경된 내용인지 확인해 주세요.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "reason": "이번 발언의 장소가 지난 회의록에 기록된 장소와 다릅니다.",
+   "itemId": "dp@21",
+   "pastRef": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+   "missing": [],
+   "atSeq": 8,
+   "createdAt": "2026-12-15T00:36:08.857893+00:00",
+   "notHelpful": 0
+  },
+  {
+   "id": 34,
+   "runId": 100,
+   "kind": "missing_owner_or_due",
+   "text": "간식 주문 담당자가 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "reason": "행사 전날까지 도착해야 하는 간식 주문을 해야 하지만 담당자가 없어요.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 12,
+   "createdAt": "2026-12-15T00:37:35.157793+00:00",
+   "notHelpful": 0
+  }
+ ],
+ "rechecks": []
+}

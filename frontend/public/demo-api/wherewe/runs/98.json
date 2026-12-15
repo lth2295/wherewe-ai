@@ -1,0 +1,118 @@
+{
+ "id": 98,
+ "kind": "assistant_fixed",
+ "meeting_id": 16,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 3,
+ "tool_calls": 4,
+ "input_tokens": 1768,
+ "output_tokens": 1661,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:35:54.937147+00:00",
+ "finished_at": "2026-12-15T00:36:08.872221+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "장소는 2층 라운지로 바꾸기로 했어요."
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000015,
+      "text": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+      "score": 0.39,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     },
+     {
+      "doc": 1000000015,
+      "text": "해커톤 준비 1차 중 일정과 장소과 심사 방식을 논의함",
+      "score": 0.33,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     },
+     {
+      "doc": 1000000015,
+      "text": "참가자 투표와 심사위원 점수를 반반 섞기로 했어요.",
+      "score": 0.281,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 변경된 내용인지 확인해 주세요.",
+    "reason": "이번 발언의 장소가 지난 회의록에 기록된 장소와 다릅니다.",
+    "item_id": "dp@21",
+    "missing": [],
+    "past_ref": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+    "evidence_seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  }
+ ]
+}

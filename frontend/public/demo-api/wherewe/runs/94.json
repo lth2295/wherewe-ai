@@ -1,0 +1,97 @@
+{
+ "id": 94,
+ "kind": "assistant_fixed",
+ "meeting_id": 15,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 4,
+ "tool_calls": 3,
+ "input_tokens": 1984,
+ "output_tokens": 1100,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:34:30.631768+00:00",
+ "finished_at": "2026-12-15T00:34:41.294222+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "상품 예산을 알아보는 일은 기한이 발언에 없고 보드에도 없습니다.",
+    "reason": "담당자는 말했지만 기한이 정해지지 않았습니다.",
+    "item_id": "scan@15",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     15,
+     16,
+     17
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "심사위원 섭외는 담당자가 발언에 없고 보드에도 없습니다.",
+    "reason": "기한은 언급됐지만 담당자가 없습니다.",
+    "item_id": "scan@18",
+    "missing": [
+     "owner"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     18
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "올려 두는 일은 담당과 기한이 발언에 없어 확인이 필요해요.",
+    "reason": "새로 하겠다고 한 일이며 보드에 없고 담당과 기한이 발언에 없습니다.",
+    "item_id": "scan@19",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     19,
+     20
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "첫 근거 줄이 앞 줄의 일을 가리켜요('그건' 등). 바로 앞 줄에 같은 종류 알림을 이미 냈어요 (알림 1)"
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "end_of_meeting",
+   "input": {},
+   "result": {
+    "held": [],
+    "modelErrors": 0
+   },
+   "error": null
+  }
+ ]
+}

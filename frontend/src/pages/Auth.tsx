@@ -36,7 +36,7 @@ function StaticDemoIntro({ onEnter }: { onEnter: () => void }) {
       </p>
       <ul className="col small" style={{ gap: 8, lineHeight: 1.6, paddingLeft: 18 }}>
         <li><b>해커톤 준비 1차·2차</b>는 진짜 모델로 처음부터 끝까지 돌린 실행(12-10)의 기록이에요. 회의록, 확인 목록, AI가 한 일을 읽기만 할 수 있어요.</li>
-        <li>새 회의 준비에서 모임 이름에 <b>사내 해커톤 준비 (일곱째)</b>를 넣으면 2차 회의에서 안 끝난 일을 [끝남]/[이어서]로 고를 수 있어요.</li>
+        <li>새 회의 준비에서 모임 이름에 <b>사내 해커톤 준비 (여덟째)</b>를 넣으면 2차 회의에서 안 끝난 일을 [끝남]/[이어서]로 고를 수 있어요.</li>
         <li>새로 만든 회의는 가짜 대본과 가짜 AI 답으로 돌아요. 고친 것은 이 브라우저에만 남아요.</li>
       </ul>
       <button className="btn primary xl" onClick={onEnter}>바로 둘러보기</button>

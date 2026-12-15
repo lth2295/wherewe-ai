@@ -1,0 +1,54 @@
+{
+ "id": 91,
+ "kind": "answer",
+ "meeting_id": 15,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 1284,
+ "output_tokens": 143,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:33:16.817820+00:00",
+ "finished_at": "2026-12-15T00:33:18.570341+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797294763699
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 20,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"해커톤 심사 기준으로는 문제 해결력, 창의성, 기술적 완성도, 발표·시연의 명확성 등을 흔히 봅니다. 주제에 따라 기준과 배점은 달라질 수 있습니다.\"}}",
+    "kept": [
+     "general"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

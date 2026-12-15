@@ -1,0 +1,43 @@
+{
+ "alerts": [
+  {
+   "id": 31,
+   "runId": 94,
+   "kind": "missing_owner_or_due",
+   "text": "상품 예산을 알아보는 일은 기한이 발언에 없고 보드에도 없습니다.",
+   "evidenceSeqs": [
+    15,
+    16,
+    17
+   ],
+   "reason": "담당자는 말했지만 기한이 정해지지 않았습니다.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-15T00:34:41.287487+00:00",
+   "notHelpful": 0
+  },
+  {
+   "id": 32,
+   "runId": 94,
+   "kind": "missing_owner_or_due",
+   "text": "심사위원 섭외는 담당자가 발언에 없고 보드에도 없습니다.",
+   "evidenceSeqs": [
+    18
+   ],
+   "reason": "기한은 언급됐지만 담당자가 없습니다.",
+   "itemId": "scan@18",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-15T00:34:41.289443+00:00",
+   "notHelpful": 0
+  }
+ ],
+ "rechecks": []
+}

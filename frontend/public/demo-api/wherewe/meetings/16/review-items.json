@@ -1,0 +1,57 @@
+{
+ "items": [
+  {
+   "id": 44,
+   "runId": 101,
+   "kind": "conflict",
+   "target": "장소가 지난 회의록의 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 변경된 내용인지 확인해 주세요.",
+   "why": "①이 회의 중 알림: 이번 발언의 장소가 지난 회의록에 기록된 장소와 다릅니다.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 45,
+   "runId": 101,
+   "kind": "open_todo",
+   "target": "간식 주문 담당자가 발언과 보드에 없어요.",
+   "why": "①이 회의 중 알림: 행사 전날까지 도착해야 하는 간식 주문을 해야 하지만 담당자가 없어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 46,
+   "runId": 101,
+   "kind": "weak",
+   "target": "지난 일 점검에 관해 결정할 사항은 아직 정해지지 않았어요.",
+   "why": "합의가 약함(UNDECIDED)",
+   "evidenceSeqs": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 47,
+   "runId": 101,
+   "kind": "carry_over",
+   "target": "상품 예산 알아보기 (담당 준호)",
+   "why": "지난 회의 할 일을 이어서 진행 중",
+   "evidenceSeqs": [
+    3
+   ],
+   "checked": false,
+   "resolution": null
+  }
+ ]
+}
