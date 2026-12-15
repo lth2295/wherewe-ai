@@ -1,0 +1,118 @@
+[
+ {
+  "run": 102,
+  "meeting": 17,
+  "question": "심사 방식은 어떻게 정했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "심사 방식은 「참가자 투표 50%, 심사위원 50%」로 하겠다고 했어요 [회11].",
+   "cites": [
+    11
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"심사 방식은 「참가자 투표 50%, 심사위원 50%」로 하겠다고 했어요 [회11].\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 104,
+  "meeting": 17,
+  "question": "해커톤 심사 기준은 보통 어떤 게 있어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "이번 회의에서는 심사를 참가자 투표 50%, 심사위원 50%로 하기로 했습니다. [회11]",
+   "cites": [
+    11
+   ]
+  },
+  "past_box": null,
+  "general_box": {
+   "mark": "회의 내용이 아니라 일반 설명이에요",
+   "text": "보통 문제 해결력, 창의성, 구현 완성도, 사용성, 발표력을 심사 기준으로 봅니다."
+  },
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"이번 회의에서는 심사를 참가자 투표 50%, 심사위원 50%로 하기로 했습니다. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"보통 문제 해결력, 창의성, 구현 완성도, 사용성, 발표력을 심사 기준으로 봅니다.\"}}",
+   "kept": [
+    "meeting",
+    "general"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 111,
+  "meeting": 18,
+  "question": "지난 회의에서 장소 어디로 정했었지?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "장소는 3층 대회의실에서 2층 라운지로 달라 보여요. [회7] [지1]",
+   "cites": [
+    7
+   ]
+  },
+  "past_box": {
+   "text": "지난 회의에서는 장소를 「3층 대회의실」로 정했어요. [지1]",
+   "cites": [
+    1
+   ]
+  },
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [
+   {
+    "input": {
+     "k": 5,
+     "query": "지난 회의에서 장소 어디로 정했었지?",
+     "docIds": [
+      1000000017
+     ]
+    },
+    "result": {
+     "via": "meeting",
+     "docs": [
+      1000000017,
+      1000000017,
+      1000000017,
+      1000000017,
+      1000000017
+     ],
+     "count": 5,
+     "scores": [
+      0.755,
+      0.652,
+      0.639,
+      0.626,
+      0.626
+     ],
+     "indexed": 1,
+     "llmCalls": 3,
+     "meetings": 1,
+     "inputTokens": 1898,
+     "outputTokens": 1437
+    },
+    "error": null
+   }
+  ],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"장소는 3층 대회의실에서 2층 라운지로 달라 보여요. [회7] [지1]\",\"cites\":[7,1]},\"past\":{\"text\":\"지난 회의에서는 장소를 「3층 대회의실」로 정했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting",
+    "past"
+   ],
+   "dropped": []
+  }
+ }
+]
