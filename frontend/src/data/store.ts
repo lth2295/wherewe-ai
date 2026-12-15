@@ -569,7 +569,7 @@ let serverOn = false
 let staticPulled = false
 let syncing = false
 const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수 (/settled 가 없는 예전 서버일 때만 씀)
-const SETTLE_LIMIT_MS = 150_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다 (서버가 ② 전에 기다리는 120초보다 길게)
+const SETTLE_LIMIT_MS = 330_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다 (서버가 ② 전에 기다리는 300초보다 길게, 12-15)
 const REVIEW_POLL_MS = 180_000 // 종료 뒤 ② 확인 목록을 기다리는 시간
 const PULL_MS = 30_000 // 서버 회의 목록·회의록을 다시 받아 오는 간격
 

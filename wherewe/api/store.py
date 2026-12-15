@@ -299,7 +299,14 @@ def gap_todos(conn, meeting_id):
     saved = _one(conn, "SELECT result FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'save_gap_todos' ORDER BY step DESC LIMIT 1",
                  (run["id"],))
     todos = [{k: t.get(k) for k in ("task", "owner", "due", "evidenceSeqs")} for t in ((saved or {}).get("result") or {}).get("todos") or []]
-    return {"status": run["status"], "runId": run["id"], "todos": todos if run["status"] == "done" else []}
+    # 찾기는 팀 마지막 보드보다 먼저 돌 수 있다(팀 마무리가 기다림 상한을 넘긴 긴 회의, 실제 회의 기록 12-15).
+    # 읽을 때 지금 보드의 할 일과 근거 줄이 겹치는 것을 다시 뺀다 (찾을 때와 같은 규칙, gap_todos.check)
+    b = get_board(conn, meeting_id, "agenda_board")
+    board_ev = [set(t.get("evidenceSeqs") or []) for a in ((b or {}).get("payload") or {}).get("agendas") or [] for t in a.get("todos") or []]
+    late = [t for t in todos if any(set(t.get("evidenceSeqs") or []) & ev for ev in board_ev)]
+    todos = [t for t in todos if t not in late]
+    return {"status": run["status"], "runId": run["id"], "todos": todos if run["status"] == "done" else [],
+            **({"droppedLate": len(late)} if late and run["status"] == "done" else {})}
 
 
 # ---- ① 알림·보류, ② 확인 목록 ----

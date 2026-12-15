@@ -115,6 +115,14 @@ try:
     saved = rn["toolCalls"][2]["result"]
     assert len(saved["dropped"]) == 6 and saved["raw"].startswith("{")
 
+    # (12-15) 팀 마지막 보드가 찾기보다 늦게 와 같은 할 일을 올리면, 읽을 때 근거 줄이 겹치는 것을 다시 뺀다 (실제 회의 기록에서 찾음)
+    import copy
+    late = copy.deepcopy(BOARD)
+    late["agendas"][0].setdefault("todos", []).append({"id": "late", "task": "상품 예산 견적 받기", "assigneeName": "준호", "evidenceSeqs": [5]})
+    assert cl.put(f"/internal/meetings/{mid}/agenda-board", json={"version": 2, **late}).status_code == 200
+    g = cl.get(f"/wherewe/meetings/{mid}/gap-todos").json()
+    assert [t["task"] for t in g["todos"]] == ["참가 신청 폼 만들기", "심사위원 섭외"] and g["droppedLate"] == 1, g
+
     # 보드가 없어도 찾는다 (팀 서버가 보드를 못 보낸 회의)
     cl2, ai2 = make(LLM({"todos": P[:1]}))
     mid2 = cl2.post("/wherewe/meetings", json={"title": "보드 없음"}).json()["id"]
@@ -130,6 +138,6 @@ try:
     g3 = cl3.get(f"/wherewe/meetings/{mid2}/gap-todos").json()
     assert g3["status"] == "failed" and g3["todos"] == [], "가장 나중 실행이 실패면 앞 실행 결과도 쓰지 않는다"
     assert cl.get("/wherewe/meetings/999999/gap-todos").status_code == 404
-    print("할 일 찾기 서버 시험 통과 (실행 기록, gap-todos API, 보드 없음, 모델 오류)")
+    print("할 일 찾기 서버 시험 통과 (실행 기록, gap-todos API, 늦게 온 보드와 겹침, 보드 없음, 모델 오류)")
 finally:
     pool.close()
