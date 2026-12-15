@@ -11,7 +11,7 @@ import json
 import re
 from dataclasses import dataclass, field
 
-from .tools import AGENT1_TOOLS, Toolbox
+from .tools import reply_owner, AGENT1_TOOLS, Toolbox
 
 SYSTEM = """너는 회의 중에 조용히 옆에서 보는 도우미야. 사람 대신 결정하거나 확정하지 않아. 알릴지, 미룰지, 가만있을지만 판단해.
 
@@ -280,6 +280,16 @@ def _window_text(lines, board_brief):
     return f"[새 발언]\n{body}\n\n[보드]\n{board_brief}"
 
 
+def _reply_hint(utterances, lines):
+    """창 안 요청 줄에 다른 사람이 '예, 알겠습니다'처럼 답했으면 알려 준다 (창 뒤에 이미 들어온 줄도 본다). 없으면 빈 글이라 입력이 그대로다."""
+    out = []
+    for u in lines:
+        got = reply_owner(utterances, [u["seq"]])
+        if got:
+            out.append(f"- {u['seq']}줄 요청에 {got[1]}줄 {got[0]}이(가) '{got[2]}'로 답함 → {got[0]}을(를) 담당으로 본다")
+    return ("\n\n[답한 사람]\n" + "\n".join(out)) if out else ""
+
+
 def _board_brief(board):
     out = []
     for a in board.get("agendas", []):
@@ -297,7 +307,11 @@ def scan(self, lines, board):
     tb.scope = key
     tb.calls[key] = 0
     tb.caps.agent1_per_candidate = max(tb.caps.agent1_per_candidate, SCAN_MAX_CALLS)
-    user = _window_text(lines, _board_brief(board))
+    hint = _reply_hint(tb.utterances, lines)
+    user = _window_text(lines, _board_brief(board)) + hint
+    if hint:                                       # 알려 준 답 줄(창 뒤일 수 있음)도 근거로 적을 수 있게 (REPLY_OWNER.md 5절)
+        got = [reply_owner(tb.utterances, [u["seq"]]) for u in lines]
+        tb.now_seq = max([end] + [g[1] for g in got if g])
     n0 = len(tb.alerts)
     self.last_raw = None
     if self.mode == "agent":

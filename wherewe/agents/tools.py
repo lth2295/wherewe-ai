@@ -22,6 +22,36 @@ DUE_QUESTION = re.compile(r"(언제|며칠|몇 ?[시일주])\s*까지")
 DUE_SINCE = re.compile(r"(지금|현재|여태|아직|이제|그동안)\s*까지")
 
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
+# 요청에 다른 사람이 받아 답한 꼴 (docs/REPLY_OWNER.md). 실제 질의응답 회의에서 담당이 화자로만 드러난다
+REQUEST_WORDS = re.compile(r"주세요|주시고|주시면|주셨으면|주시기|해 ?달라|부탁|맡아|해 주실")
+ACCEPT_REPLY = re.compile(r"^(예|네)[,.\s!]*(예[,.\s]*)?.{0,20}(알겠습니다|알겠어요|하겠습니다|할게요|그렇게 하겠|하도록 하겠)")
+SPEAKER_PREFIX = re.compile(r"^\s*([^\s:]{1,10}(?: [^\s:]{1,10})?)\s*:\s*")
+
+
+def speaker_and_text(u):
+    """(화자, 말). 화자 칸이 비면 글 앞 "이름: " 에서 읽는다 (화면에서 적은 발언, "가 위원" 처럼 띄어쓰기 하나까지)."""
+    text = u.get("text") or ""
+    if u.get("speaker"):
+        return u["speaker"], text
+    m = SPEAKER_PREFIX.match(text)
+    return (m.group(1), text[m.end():]) if m else ("", text)
+
+
+def reply_owner(utterances, seqs):
+    """근거 줄 중 요청 말이 있는 줄 뒤 두 줄 안에 다른 화자가 수락 말로 답했으면 (화자, 답한 줄 번호, 답 글). 없으면 None."""
+    by = {u["seq"]: u for u in utterances}
+    for s in sorted(seqs or []):
+        if s not in by:
+            continue
+        asker, said = speaker_and_text(by[s])
+        if not REQUEST_WORDS.search(said):
+            continue
+        for r in (s + 1, s + 2):
+            if r in by:
+                who, reply = speaker_and_text(by[r])
+                if who and who != asker and ACCEPT_REPLY.search(reply):
+                    return who, r, reply.strip()[:30]
+    return None
 REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)")     # 앞 줄의 일을 가리키며 시작하는 말 (앞에 붙은 "이름: " 은 건너뜀)
 
 
@@ -202,6 +232,10 @@ class Toolbox:
             said = " ".join(m[s]["text"] for s in evidence_seqs if s in m)
             if "due" in missing and due_word(said):
                 return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{due_word(said)}'). 기한이 비었다고 알릴 수 없어요"}
+            got = reply_owner(self.utterances, evidence_seqs) if "owner" in missing else None
+            if got:
+                return {"ok": False, "error": f"{got[1]}줄에 {got[0]}이(가) '{got[2]}'로 답했어요. 그 사람이 담당이라 담당이 비었다고 알릴 수 없어요 "
+                                              "(기한만 비었으면 missing 을 [\"due\"] 로)"}
             if "owner" in missing and (SELF_WORDS.search(said) or any(n and n in said for n in self.names)):
                 return {"ok": False, "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"}
             if self.echo_todo(item_id):

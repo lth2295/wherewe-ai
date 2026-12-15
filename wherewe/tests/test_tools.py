@@ -156,3 +156,46 @@ assert al([10], "scan@10")["ok"], "정해지지 않은 결정은 보지 않는�
 assert al([6, 7], "scan@7")["ok"], "근거 줄이 결정 밖으로 나가면 막지 않는다"
 assert not tb.scan_on_decision("todo@6", [6]) and not tb.scan_on_decision("dp@1", [6]), "보드 후보는 이 규칙의 대상이 아니다 (글 겹침으로 가름)"
 print("새 발언 읽기 알림 잡음 막기 시험 통과 (결정을 말한 줄, 창 경계의 '그건')")
+
+# ---- (12-15, docs/REPLY_OWNER.md) 요청에 다른 사람이 '예, 알겠습니다'로 답하면 그 사람이 담당 ----
+from wherewe.agents.tools import reply_owner, speaker_and_text
+from wherewe.agents.agent1 import _reply_hint
+RU = [{"seq": 1, "text": "나 위원: 원본 파일을 확인해 보셔서 보고를 한번 해 주셨으면 좋겠습니다."},
+      {"seq": 2, "text": "정책기획관: 예, 알겠습니다."},
+      {"seq": 3, "text": "나 위원: 성과포인트도 조금 챙겨주셨으면 좋겠습니다."},
+      {"seq": 4, "text": "나 위원: 예, 제가 다시 말씀드리겠습니다."},
+      {"seq": 5, "text": "정책기획관: 예, 성과포인, 예, 알겠습니다. 그렇게 하도록 하겠습니다."},
+      {"seq": 6, "text": "지수: 간식도 주문해야 해요."}, {"seq": 7, "text": "민지: 네."},
+      {"seq": 8, "speaker": "태화", "text": "수동 확인 버튼은 준호님이 구현해주세요."}, {"seq": 9, "speaker": "준호", "text": "네, 알겠어요."}]
+assert speaker_and_text(RU[0]) == ("나 위원", "원본 파일을 확인해 보셔서 보고를 한번 해 주셨으면 좋겠습니다.")
+assert reply_owner(RU, [1])[:2] == ("정책기획관", 2), "같은 창 안의 답"
+assert reply_owner(RU, [3])[:2] == ("정책기획관", 5), "두 줄 안의 답 (같은 화자의 '제가'는 답이 아님)"
+assert reply_owner(RU, [6]) is None, "요청이 아니고 수락 말도 아닌 '네.'"
+assert reply_owner(RU, [8])[:2] == ("준호", 9) and reply_owner(RU, [2]) is None
+assert _reply_hint(RU, RU[2:4]).count("→") == 1 and "5줄 정책기획관" in _reply_hint(RU, RU[2:4]), "창(3~4줄) 뒤에 들어온 5줄 답도 본다"
+assert _reply_hint(RU, RU[5:7]) == "", "답한 사람이 없으면 입력이 그대로"
+tbr = Toolbox({"agendas": []}, RU)
+tbr.now_seq = 2
+r = tbr.call("emit_alert", kind="missing_owner_or_due", missing=["owner", "due"], text="원본 파일 확인 담당과 기한이 없어요", evidence_seqs=[1, 2], reason="x", item_id="scan@1")
+assert not r["ok"] and "정책기획관" in r["error"], r
+assert tbr.call("emit_alert", kind="missing_owner_or_due", missing=["due"], text="원본 파일 확인의 기한이 없어요", evidence_seqs=[1, 2], reason="x", item_id="scan@1")["ok"], "기한만 비었으면 지난다"
+# 창(3~4줄) 뒤의 답 줄(5줄)을 근거로 적어도 '없는 줄'로 막히지 않는다
+from wherewe.agents.agent1 import Agent1
+
+
+class _Two:
+    model = "two"
+    def __init__(self): self.n = 0
+    def generate(self, system, user, timeout_s):
+        from shared.llm import Reply
+        self.n += 1
+        if self.n == 1:
+            return Reply('{"claims": [{"seq": 3, "kind": "task"}]}', input_tokens=1, output_tokens=1)
+        return Reply('{"alerts": [{"kind": "missing_owner_or_due", "text": "성과포인트 챙기기의 기한이 없어요", "evidence_seqs": [3, 5], '
+                     '"reason": "기한 없음", "item_id": "scan@3", "missing": ["due"]}]}', input_tokens=1, output_tokens=1)
+
+
+tbw = Toolbox({"agendas": []}, RU)
+Agent1(_Two(), tbw, mode="fixed").scan(RU[2:4], {"agendas": []})
+assert [a["evidenceSeqs"] for a in tbw.alerts] == [[3, 5]], tbw.alerts
+print("답한 사람 담당 시험 통과 (같은 창·다음 줄 답, 같은 화자·'네.' 제외, 판단 입력, 알림 막기)")

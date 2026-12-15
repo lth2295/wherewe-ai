@@ -1,0 +1,1268 @@
+{
+ "agendas": [
+  {
+   "todos": [
+    {
+     "id": "mxob10m88a-t1",
+     "task": "사무량을 분석해 현원과 정원을 맞추도록 규정을 바꾸고 인건비 불용액을 줄이기로 했어요",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "정책기획관",
+     "evidenceSeqs": [
+      1
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t2",
+     "task": "책임연구원들을 가능한 빨리 뽑아 적재적소에 배치하기로 했어요",
+     "edited": false,
+     "dueText": "가능한 빨리",
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "시정연구원장",
+     "evidenceSeqs": [
+      4
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t3",
+     "task": "소통해 협의하기로 했어요",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "정책기획관",
+     "evidenceSeqs": [
+      5
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    }
+   ],
+   "status": "UNDECIDED",
+   "summary": [
+    {
+     "id": "mxob10m82c-1",
+     "text": "「2015년」 연구원이 만들어질 당시 정원을 「40명」으로 잡았으나 현원이 정원에 미치지 않아 매년 인건비 불용액이 발생하므로, 사무량을 분석해 정원과 현원을 맞추고 규정을 변경해 정원을 탄력 조정하겠다는 의견이 나옴. 정원은 「40년 동안 40명」으로 되어 있고 현원이 매년 「10명」가량 부족하며 「2년」 동안 연구비와 인건비 불용액이 이어진 상황에서, 외부 용역 연구원 충원이나 인건비를 다른 곳에 쓰는 등 융통성 있게 운영하자는 제안이 나왔고 소통해 협의하겠다는 답변이 나옴.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "agendaId": 1,
+   "opinions": [
+    {
+     "id": "mxob10m8d5-o1",
+     "kind": "OPINION",
+     "text": "사무량을 분석해 현원에 맞게 정원을 조정하고 인건비 불용액이 생기지 않도록 하자는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      1
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o2",
+     "kind": "EVIDENCE",
+     "text": "정원보다 현원이 부족하고 정원 기준으로 예산을 편성해 매년 불용액이 발생한다는 설명이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      1,
+      3
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o3",
+     "kind": "OPINION",
+     "text": "필요한 인력이 있을 때 가능하다면 외부 용역을 추가해 운영하자는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      2
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o4",
+     "kind": "EVIDENCE",
+     "text": "외부 용역으로 연구원을 충원하기도 한다는 설명이 있었다고 언급했어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      2
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o5",
+     "kind": "OPINION",
+     "text": "책임연구원들을 가능한 한 빨리 뽑아 적재적소에 배치하자는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      4
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o6",
+     "kind": "OPINION",
+     "text": "인건비 불용액을 계속 남기기보다 인건비를 다른 곳에도 쓸 수 있도록 융통성 있게 운영하자는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      4
+     ]
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+    "evidenceSeqs": [
+     5
+    ]
+   },
+   "decisionPoints": [
+    {
+     "edited": false,
+     "status": "UNDECIDED",
+     "needsCheck": false,
+     "decisionText": "정원을 현원과 사무량에 맞춰 조정하고 인건비를 융통성 있게 운영하자는 말이 있었지만, 구체적인 정원·인건비 방안은 아직 정해지지 않았어요.",
+     "evidenceSeqs": [
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "statusEdited": false,
+     "decisionPointId": 11
+    }
+   ]
+  },
+  {
+   "todos": [
+    {
+     "id": "mxob10m88a-t10",
+     "task": "자료 제출 원칙이 지켜지도록 적극적으로 나서 협조하기로 했어요.",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "기획조정실장",
+     "evidenceSeqs": [
+      18,
+      21,
+      22,
+      23
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t14",
+     "task": "「사무관리비」 세부 내역 자료를 제출하기로 했어요.",
+     "edited": false,
+     "dueText": "모레",
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "담당 국장",
+     "evidenceSeqs": [
+      38
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t12",
+     "task": "자료가 빨리 수합되면 빨리 제출해야 해요.",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": null,
+     "evidenceSeqs": [
+      39
+     ],
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t11",
+     "task": "의원별 자료 제출이 달라지는 일이 다시 생기면 관리하기로 했어요.",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "기획조정실장",
+     "evidenceSeqs": [
+      45
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t13",
+     "task": "공식 회의에서 정보 공개 방향을 제시하고 제공 가능한 자료를 최대한 신속하고 충분히 제출하도록 챙기기로 했어요.",
+     "edited": false,
+     "dueText": "빠른 시일 내에",
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "기획조정실장",
+     "evidenceSeqs": [
+      47
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    }
+   ],
+   "status": "DECISION_CHECK",
+   "summary": [
+    {
+     "id": "mxob10m82c-21",
+     "text": "의원은 의사국·의회협력계·부서 간 소통이 되지 않아 직접 집행부에 자료를 요구하고 밤늦게와 주말에도 대응했으며, 변호사 자문을 받은 자료도 받지 못했다고 말함. 실장은 자료 제출이 원칙이고 회피나 미제출이 있으면 개입한다고 설명하면서도 일부 자료가 완전하게 제출되지 않고 있음을 알고 있으며 더 적극적으로 나서겠다고 말함.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+     ]
+    },
+    {
+     "id": "mxob10m82c-22",
+     "text": "사무관리비 세부 내역은 담당 주무관이 「15분, 20분이면 위원님께 드릴 수 있습니다.」(15분, 20분으로 읽힘)라고 보고했지만 담당 국장은 「모레 주겠다.」고 했다는 사례가 나왔고, 실장은 자료가 빨리 수합되면 「3일 정도 안에」(3일로 읽힘)라는 기간을 채우지 않고도 빨리 내야 한다고 답함. 의원은 기간보다 담당 국장의 생각이 문제라고 했고, 같은 자료를 한 의원에게 주고 다른 의원에게 주지 않는 일도 있어서는 안 된다는 답변이 나옴.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45
+     ]
+    },
+    {
+     "id": "mxob10m82c-23",
+     "text": "실장은 관계 실·국장이 참여하는 간부회의 등에서 정보 공개 방향을 제시하고, 정보공개법과 지방자치법에 근거해 제공할 수 있는 자료를 최대한 빠르고 풍부하게 제공하도록 공식 회의에서 안건으로 제시하겠다고 말함. 의원은 실장이 적극적으로 나서는지 의회에서도 지켜본다고 말함.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      46,
+      47,
+      48,
+      49,
+      50
+     ]
+    }
+   ],
+   "agendaId": 2,
+   "opinions": [
+    {
+     "id": "mxob10m8d5-o27",
+     "kind": "OPINION",
+     "text": "의원들의 자료 요구에는 가능한 한 자료를 제공하고 공개할 수 없는 자료를 만들지 않는 것이 원칙이라는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      15,
+      19,
+      21
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o28",
+     "kind": "EVIDENCE",
+     "text": "자료 제출 주체는 부서이고 일부 자료가 완벽하게 제출되지 않는 경우가 있다는 설명이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      15
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o29",
+     "kind": "CONCERN",
+     "text": "원칙을 지키지 않는 부서가 있고 필요한 자료조차 받지 못해 늦은 밤과 주말까지 대응하는 상황이 이어진다는 점이 걱정된다는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      16,
+      18
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o30",
+     "kind": "CONCERN",
+     "text": "담당 주무관은 자료를 곧 제공할 수 있다고 했지만 담당 국장이 늦게 주겠다고 한 일이 문제라는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      38,
+      40
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o31",
+     "kind": "CONCERN",
+     "text": "같은 자료를 한 의원에게는 제출하고 다른 의원에게는 제출하지 않는 일이 생기는 점이 걱정된다는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      44,
+      45
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o32",
+     "kind": "OPINION",
+     "text": "자료 제출 문제가 다시 발생하면 실장님이 직접 나서서 부서 간 소통과 제출을 챙겨 달라고 요청했어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      18,
+      22,
+      46,
+      48
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o33",
+     "kind": "OPINION",
+     "text": "관계 실·국장이 참여하는 공식 회의에서 정보공개 방향을 안건으로 제시하고, 가능한 자료를 빠르고 풍부하게 제공하도록 하겠다는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      47
+     ]
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+    "evidenceSeqs": [
+     19,
+     20,
+     21,
+     22,
+     23,
+     45,
+     46,
+     47,
+     48,
+     49,
+     50
+    ]
+   },
+   "decisionPoints": [
+    {
+     "edited": false,
+     "status": "DECISION_CHECK",
+     "needsCheck": false,
+     "decisionText": "부서 사유가 있을 수는 있지만, 자료 요구는 제공하는 것이 원칙이고 실장이 공식 회의에서 방향을 제시해 가능한 자료를 최대한 빠르고 풍부하게 제출하도록 나서기로 한 것 같아요.",
+     "evidenceSeqs": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+     ],
+     "statusEdited": false,
+     "decisionPointId": 21
+    }
+   ]
+  },
+  {
+   "todos": [
+    {
+     "id": "mxob10m88a-t15",
+     "task": "성과포인트 중심으로 조직문화가 개선되도록 챙기기로 했어요.",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "정책기획관",
+     "evidenceSeqs": [
+      30,
+      31
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    },
+    {
+     "id": "mxob10m88a-t16",
+     "task": "수정된 PDF를 제공하는 이유와 원본 또는 엑셀 원본 파일을 의회에 제출할 수 있는지 확인해 보고하기로 했어요.",
+     "edited": false,
+     "dueText": null,
+     "unclear": false,
+     "needsCheck": false,
+     "assigneeName": "정책기획관",
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ],
+     "assigneeStatus": null,
+     "assigneeUserId": null
+    }
+   ],
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxob10m82c-16",
+     "text": "「2023년」 실적은 「34포인트」, 「94명」, 「23개 사업」으로 전년보다 줄었고, 종합등급에서 등급이 맞는 사람이 없어 줄었다는 설명이 나옴. 성과포인트 중심으로 조직문화 개선을 챙겨 달라는 의견과 알겠다는 답변이 나옴.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      28,
+      29,
+      30,
+      31
+     ]
+    },
+    {
+     "id": "mxob10m82c-17",
+     "text": "의회에 제출된 예산서나 사업조서 파일이 수정된 PDF라 검색이 잘 안 되고 희미하다는 말과, 왜 수정된 PDF를 제공하는지에 대한 질문이 나옴. 원본 파일이나 엑셀 원본 파일을 제출하면 검색과 모니터링이 편할 것이라는 제안이 나왔고, 해당 사안을 파악해 보겠다는 답변이 나옴.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      32,
+      33,
+      34,
+      35
+     ]
+    }
+   ],
+   "agendaId": 3,
+   "opinions": [
+    {
+     "id": "mxob10m8d5-o34",
+     "kind": "OPINION",
+     "text": "앞으로 성과포인트 중심으로 조직문화가 개선될 수 있도록 챙겨 달라는 의견이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      30
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o35",
+     "kind": "EVIDENCE",
+     "text": "성과포인트 운영 실적이 지난해보다 줄었고, 이전 연도에는 인원과 포인트가 더 많았다는 설명이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      28,
+      30
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o36",
+     "kind": "EVIDENCE",
+     "text": "종합등급에 맞는 사람이 많지 않아 성과포인트가 줄었다는 설명이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      29
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o37",
+     "kind": "QUESTION",
+     "text": "수정된 PDF를 제공하는 이유가 무엇이냐는 질문이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      32
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o38",
+     "kind": "CONCERN",
+     "text": "수정된 PDF는 검색이 잘되지 않고 희미하며 자료가 방대해 면밀히 살피기 어렵다는 우려가 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      32,
+      34
+     ]
+    },
+    {
+     "id": "mxob10m8d5-o39",
+     "kind": "OPINION",
+     "text": "원본 파일이나 엑셀 원본 파일을 의회에 제출할 수 있도록 확인하고 보고해 달라는 제안이 있었어요.",
+     "edited": false,
+     "needsCheck": false,
+     "evidenceSeqs": [
+      34
+     ]
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     30,
+     31
+    ]
+   },
+   "decisionPoints": [
+    {
+     "edited": false,
+     "status": "DECIDED",
+     "needsCheck": true,
+     "decisionText": "성과포인트 중심으로 조직문화 개선을 챙기기로 했어요.",
+     "evidenceSeqs": [
+      30,
+      31
+     ],
+     "statusEdited": false,
+     "decisionPointId": 31
+    }
+   ]
+  }
+ ],
+ "version": 1797315542211,
+ "leftover": {
+  "final": true,
+  "agendas": [
+   {
+    "status": "UNDECIDED",
+    "summary": [
+     {
+      "id": "mxob10m82c-1",
+      "text": "「2015년」 연구원이 만들어질 당시 정원을 「40명」으로 잡았으나 현원이 정원에 미치지 않아 매년 인건비 불용액이 발생하므로, 사무량을 분석해 정원과 현원을 맞추고 규정을 변경해 정원을 탄력 조정하겠다는 의견이 나옴. 정원은 「40년 동안 40명」으로 되어 있고 현원이 매년 「10명」가량 부족하며 「2년」 동안 연구비와 인건비 불용액이 이어진 상황에서, 외부 용역 연구원 충원이나 인건비를 다른 곳에 쓰는 등 융통성 있게 운영하자는 제안이 나왔고 소통해 협의하겠다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "agendaId": 1,
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "UNDECIDED",
+      "needsCheck": false,
+      "decisionText": "정원을 현원과 사무량에 맞춰 조정하고 인건비를 융통성 있게 운영하자는 말이 있었지만, 구체적인 정원·인건비 방안은 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "statusEdited": false,
+      "decisionPointId": 11
+     }
+    ]
+   },
+   {
+    "status": "DECISION_CHECK",
+    "summary": [
+     {
+      "id": "mxob10m82c-21",
+      "text": "의원은 의사국·의회협력계·부서 간 소통이 되지 않아 직접 집행부에 자료를 요구하고 밤늦게와 주말에도 대응했으며, 변호사 자문을 받은 자료도 받지 못했다고 말함. 실장은 자료 제출이 원칙이고 회피나 미제출이 있으면 개입한다고 설명하면서도 일부 자료가 완전하게 제출되지 않고 있음을 알고 있으며 더 적극적으로 나서겠다고 말함.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     {
+      "id": "mxob10m82c-22",
+      "text": "사무관리비 세부 내역은 담당 주무관이 「15분, 20분이면 위원님께 드릴 수 있습니다.」(15분, 20분으로 읽힘)라고 보고했지만 담당 국장은 「모레 주겠다.」고 했다는 사례가 나왔고, 실장은 자료가 빨리 수합되면 「3일 정도 안에」(3일로 읽힘)라는 기간을 채우지 않고도 빨리 내야 한다고 답함. 의원은 기간보다 담당 국장의 생각이 문제라고 했고, 같은 자료를 한 의원에게 주고 다른 의원에게 주지 않는 일도 있어서는 안 된다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45
+      ]
+     },
+     {
+      "id": "mxob10m82c-23",
+      "text": "실장은 관계 실·국장이 참여하는 간부회의 등에서 정보 공개 방향을 제시하고, 정보공개법과 지방자치법에 근거해 제공할 수 있는 자료를 최대한 빠르고 풍부하게 제공하도록 공식 회의에서 안건으로 제시하겠다고 말함. 의원은 실장이 적극적으로 나서는지 의회에서도 지켜본다고 말함.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       46,
+       47,
+       48,
+       49,
+       50
+      ]
+     }
+    ],
+    "agendaId": 2,
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+     "evidenceSeqs": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECISION_CHECK",
+      "needsCheck": false,
+      "decisionText": "부서 사유가 있을 수는 있지만, 자료 요구는 제공하는 것이 원칙이고 실장이 공식 회의에서 방향을 제시해 가능한 자료를 최대한 빠르고 풍부하게 제출하도록 나서기로 한 것 같아요.",
+      "evidenceSeqs": [
+       19,
+       20,
+       21,
+       22,
+       23,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ],
+      "statusEdited": false,
+      "decisionPointId": 21
+     }
+    ]
+   }
+  ],
+  "requestRev": null
+ },
+ "offTopic": null,
+ "basedOnSeq": 50,
+ "todaySummary": {
+  "final": true,
+  "agendas": [
+   {
+    "todos": [
+     {
+      "id": "mxob10m88a-t1",
+      "task": "사무량을 분석해 현원과 정원을 맞추도록 규정을 바꾸고 인건비 불용액을 줄이기로 했어요",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       1
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t2",
+      "task": "책임연구원들을 가능한 빨리 뽑아 적재적소에 배치하기로 했어요",
+      "edited": false,
+      "dueText": "가능한 빨리",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "시정연구원장",
+      "evidenceSeqs": [
+       4
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t3",
+      "task": "소통해 협의하기로 했어요",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       5
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "UNDECIDED",
+    "summary": [
+     {
+      "id": "mxob10m82c-1",
+      "text": "「2015년」 연구원이 만들어질 당시 정원을 「40명」으로 잡았으나 현원이 정원에 미치지 않아 매년 인건비 불용액이 발생하므로, 사무량을 분석해 정원과 현원을 맞추고 규정을 변경해 정원을 탄력 조정하겠다는 의견이 나옴. 정원은 「40년 동안 40명」으로 되어 있고 현원이 매년 「10명」가량 부족하며 「2년」 동안 연구비와 인건비 불용액이 이어진 상황에서, 외부 용역 연구원 충원이나 인건비를 다른 곳에 쓰는 등 융통성 있게 운영하자는 제안이 나왔고 소통해 협의하겠다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     }
+    ],
+    "agendaId": 1,
+    "opinions": [
+     {
+      "id": "mxob10m8d5-o1",
+      "kind": "OPINION",
+      "text": "사무량을 분석해 현원에 맞게 정원을 조정하고 인건비 불용액이 생기지 않도록 하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o2",
+      "kind": "EVIDENCE",
+      "text": "정원보다 현원이 부족하고 정원 기준으로 예산을 편성해 매년 불용액이 발생한다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1,
+       3
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o3",
+      "kind": "OPINION",
+      "text": "필요한 인력이 있을 때 가능하다면 외부 용역을 추가해 운영하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       2
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o4",
+      "kind": "EVIDENCE",
+      "text": "외부 용역으로 연구원을 충원하기도 한다는 설명이 있었다고 언급했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       2
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o5",
+      "kind": "OPINION",
+      "text": "책임연구원들을 가능한 한 빨리 뽑아 적재적소에 배치하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       4
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o6",
+      "kind": "OPINION",
+      "text": "인건비 불용액을 계속 남기기보다 인건비를 다른 곳에도 쓸 수 있도록 융통성 있게 운영하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       4
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      5
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "UNDECIDED",
+      "needsCheck": false,
+      "decisionText": "정원을 현원과 사무량에 맞춰 조정하고 인건비를 융통성 있게 운영하자는 말이 있었지만, 구체적인 정원·인건비 방안은 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5
+      ],
+      "statusEdited": false,
+      "decisionPointId": 11
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxob10m88a-t10",
+      "task": "자료 제출 원칙이 지켜지도록 적극적으로 나서 협조하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       18,
+       21,
+       22,
+       23
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t14",
+      "task": "「사무관리비」 세부 내역 자료를 제출하기로 했어요.",
+      "edited": false,
+      "dueText": "모레",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "담당 국장",
+      "evidenceSeqs": [
+       38
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t12",
+      "task": "자료가 빨리 수합되면 빨리 제출해야 해요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": null,
+      "evidenceSeqs": [
+       39
+      ],
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t11",
+      "task": "의원별 자료 제출이 달라지는 일이 다시 생기면 관리하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       45
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t13",
+      "task": "공식 회의에서 정보 공개 방향을 제시하고 제공 가능한 자료를 최대한 신속하고 충분히 제출하도록 챙기기로 했어요.",
+      "edited": false,
+      "dueText": "빠른 시일 내에",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       47
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECISION_CHECK",
+    "summary": [
+     {
+      "id": "mxob10m82c-21",
+      "text": "의원은 의사국·의회협력계·부서 간 소통이 되지 않아 직접 집행부에 자료를 요구하고 밤늦게와 주말에도 대응했으며, 변호사 자문을 받은 자료도 받지 못했다고 말함. 실장은 자료 제출이 원칙이고 회피나 미제출이 있으면 개입한다고 설명하면서도 일부 자료가 완전하게 제출되지 않고 있음을 알고 있으며 더 적극적으로 나서겠다고 말함.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23
+      ]
+     },
+     {
+      "id": "mxob10m82c-22",
+      "text": "사무관리비 세부 내역은 담당 주무관이 「15분, 20분이면 위원님께 드릴 수 있습니다.」(15분, 20분으로 읽힘)라고 보고했지만 담당 국장은 「모레 주겠다.」고 했다는 사례가 나왔고, 실장은 자료가 빨리 수합되면 「3일 정도 안에」(3일로 읽힘)라는 기간을 채우지 않고도 빨리 내야 한다고 답함. 의원은 기간보다 담당 국장의 생각이 문제라고 했고, 같은 자료를 한 의원에게 주고 다른 의원에게 주지 않는 일도 있어서는 안 된다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       36,
+       37,
+       38,
+       39,
+       40,
+       41,
+       42,
+       43,
+       44,
+       45
+      ]
+     },
+     {
+      "id": "mxob10m82c-23",
+      "text": "실장은 관계 실·국장이 참여하는 간부회의 등에서 정보 공개 방향을 제시하고, 정보공개법과 지방자치법에 근거해 제공할 수 있는 자료를 최대한 빠르고 풍부하게 제공하도록 공식 회의에서 안건으로 제시하겠다고 말함. 의원은 실장이 적극적으로 나서는지 의회에서도 지켜본다고 말함.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       46,
+       47,
+       48,
+       49,
+       50
+      ]
+     }
+    ],
+    "agendaId": 2,
+    "opinions": [
+     {
+      "id": "mxob10m8d5-o27",
+      "kind": "OPINION",
+      "text": "의원들의 자료 요구에는 가능한 한 자료를 제공하고 공개할 수 없는 자료를 만들지 않는 것이 원칙이라는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       15,
+       19,
+       21
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o28",
+      "kind": "EVIDENCE",
+      "text": "자료 제출 주체는 부서이고 일부 자료가 완벽하게 제출되지 않는 경우가 있다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       15
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o29",
+      "kind": "CONCERN",
+      "text": "원칙을 지키지 않는 부서가 있고 필요한 자료조차 받지 못해 늦은 밤과 주말까지 대응하는 상황이 이어진다는 점이 걱정된다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       16,
+       18
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o30",
+      "kind": "CONCERN",
+      "text": "담당 주무관은 자료를 곧 제공할 수 있다고 했지만 담당 국장이 늦게 주겠다고 한 일이 문제라는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       38,
+       40
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o31",
+      "kind": "CONCERN",
+      "text": "같은 자료를 한 의원에게는 제출하고 다른 의원에게는 제출하지 않는 일이 생기는 점이 걱정된다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       44,
+       45
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o32",
+      "kind": "OPINION",
+      "text": "자료 제출 문제가 다시 발생하면 실장님이 직접 나서서 부서 간 소통과 제출을 챙겨 달라고 요청했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       18,
+       22,
+       46,
+       48
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o33",
+      "kind": "OPINION",
+      "text": "관계 실·국장이 참여하는 공식 회의에서 정보공개 방향을 안건으로 제시하고, 가능한 자료를 빠르고 풍부하게 제공하도록 하겠다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       47
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+     "evidenceSeqs": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECISION_CHECK",
+      "needsCheck": false,
+      "decisionText": "부서 사유가 있을 수는 있지만, 자료 요구는 제공하는 것이 원칙이고 실장이 공식 회의에서 방향을 제시해 가능한 자료를 최대한 빠르고 풍부하게 제출하도록 나서기로 한 것 같아요.",
+      "evidenceSeqs": [
+       19,
+       20,
+       21,
+       22,
+       23,
+       45,
+       46,
+       47,
+       48,
+       49,
+       50
+      ],
+      "statusEdited": false,
+      "decisionPointId": 21
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxob10m88a-t15",
+      "task": "성과포인트 중심으로 조직문화가 개선되도록 챙기기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       30,
+       31
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxob10m88a-t16",
+      "task": "수정된 PDF를 제공하는 이유와 원본 또는 엑셀 원본 파일을 의회에 제출할 수 있는지 확인해 보고하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxob10m82c-16",
+      "text": "「2023년」 실적은 「34포인트」, 「94명」, 「23개 사업」으로 전년보다 줄었고, 종합등급에서 등급이 맞는 사람이 없어 줄었다는 설명이 나옴. 성과포인트 중심으로 조직문화 개선을 챙겨 달라는 의견과 알겠다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       28,
+       29,
+       30,
+       31
+      ]
+     },
+     {
+      "id": "mxob10m82c-17",
+      "text": "의회에 제출된 예산서나 사업조서 파일이 수정된 PDF라 검색이 잘 안 되고 희미하다는 말과, 왜 수정된 PDF를 제공하는지에 대한 질문이 나옴. 원본 파일이나 엑셀 원본 파일을 제출하면 검색과 모니터링이 편할 것이라는 제안이 나왔고, 해당 사안을 파악해 보겠다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       32,
+       33,
+       34,
+       35
+      ]
+     }
+    ],
+    "agendaId": 3,
+    "opinions": [
+     {
+      "id": "mxob10m8d5-o34",
+      "kind": "OPINION",
+      "text": "앞으로 성과포인트 중심으로 조직문화가 개선될 수 있도록 챙겨 달라는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       30
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o35",
+      "kind": "EVIDENCE",
+      "text": "성과포인트 운영 실적이 지난해보다 줄었고, 이전 연도에는 인원과 포인트가 더 많았다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       28,
+       30
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o36",
+      "kind": "EVIDENCE",
+      "text": "종합등급에 맞는 사람이 많지 않아 성과포인트가 줄었다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       29
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o37",
+      "kind": "QUESTION",
+      "text": "수정된 PDF를 제공하는 이유가 무엇이냐는 질문이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       32
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o38",
+      "kind": "CONCERN",
+      "text": "수정된 PDF는 검색이 잘되지 않고 희미하며 자료가 방대해 면밀히 살피기 어렵다는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       32,
+       34
+      ]
+     },
+     {
+      "id": "mxob10m8d5-o39",
+      "kind": "OPINION",
+      "text": "원본 파일이나 엑셀 원본 파일을 의회에 제출할 수 있도록 확인하고 보고해 달라는 제안이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       34
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      30,
+      31
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": true,
+      "decisionText": "성과포인트 중심으로 조직문화 개선을 챙기기로 했어요.",
+      "evidenceSeqs": [
+       30,
+       31
+      ],
+      "statusEdited": false,
+      "decisionPointId": 31
+     }
+    ]
+   }
+  ],
+  "requestRev": null
+ },
+ "currentAgendaId": 2
+}
