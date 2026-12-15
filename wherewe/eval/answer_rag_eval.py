@@ -196,7 +196,8 @@ def run(method, sample, provider, force, recheck=False, judge_new=False):
     gold = json.load(open(GOLD, encoding="utf-8"))
     if provider != "echo" and gold["status"] != "confirmed":
         sys.exit("정답 요약이 아직 확정되지 않았다 (answers_rag_gold.json status). 점검은 --provider echo")
-    tag = f"{method}/s{sample}" + ("-echo" if provider == "echo" else "")
+    pv = os.environ.get("WHEREWE_ASK_PROMPT")                # --prompt v4 등: 지시문 판 비교 (docs/ANSWER_CAUSE.md). 결과는 <방식>-<판>/ 에
+    tag = f"{method}{'-' + pv if pv else ''}/s{sample}" + ("-echo" if provider == "echo" else "")
     if recheck:                                  # 점검: 받아 둔 답을 지금 코드의 근거 검사로 다시 본다. 새 호출 없음, 본 결과는 그대로
         tag = f"recheck/{method}/s{sample}"
     out = OUT / f"{tag}.json"
@@ -367,11 +368,14 @@ def main():
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--recheck", action="store_true", help="받아 둔 답을 지금 근거 검사로 다시 보기 (새 호출 0, out/answer_rag/recheck/)")
     ap.add_argument("--judge-new", action="store_true", help="--recheck 에서 판정 캐시에 없는 답만 새로 판정 (요금 발생)")
+    ap.add_argument("--prompt", help="세 칸 답변 지시문 판 (예: v4). 없으면 서버 기본")
     ap.add_argument("--set", default="cde", choices=["cde", "f"], help="f: 시리즈 F (docs/SERIES_F_EVAL.md, 정답 answers_rag_gold_f.json, 결과 out/answer_rag_f)")
     a = ap.parse_args()
     if a.set == "f":
         global SERIES, GOLD, OUT
         SERIES, GOLD, OUT = ("F",), SYN / "answers_rag_gold_f.json", ROOT / "out/answer_rag_f"
+    if a.prompt:
+        os.environ["WHEREWE_ASK_PROMPT"] = a.prompt
     if a.report:
         return report()
     if not a.method:

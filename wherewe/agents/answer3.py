@@ -11,6 +11,7 @@
 """
 import json
 import pathlib
+import os
 import re
 
 from .agent1 import _parse
@@ -24,7 +25,8 @@ _INLINE = re.compile(r"\[(회|지)(\d+)\]")
 
 
 def prompt_text(version=None):
-    t = (PROMPTS / f"answer_3box_{version or PROMPT_VERSION}.md").read_text(encoding="utf-8")
+    # WHEREWE_ASK_PROMPT: 평가에서 다른 판을 고를 때만 (서버 기본은 PROMPT_VERSION, docs/ANSWER_CAUSE.md)
+    t = (PROMPTS / f"answer_3box_{version or os.environ.get('WHEREWE_ASK_PROMPT') or PROMPT_VERSION}.md").read_text(encoding="utf-8")
     return t.split("---", 2)[2].strip()
 
 
