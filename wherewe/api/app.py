@@ -86,7 +86,7 @@ if review_real or assistant_real or gap_real:
             with pool.connection() as conn:
                 ai.review(conn, meeting_id)
 
-    install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "120")),
+    install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "300")),   # 실제 회의 기록(50줄)에서 팀 마무리가 141초 (12-15, GAP_TODOS.md)
             before_review=_before_review if (gap_real or live) else None)
 
 
