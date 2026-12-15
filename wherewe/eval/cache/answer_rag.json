@@ -5043,5 +5043,635 @@
   "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
   "in": 1024,
   "out": 67
+ },
+ "gpt-6-luna|answer-3box-v1|s0|5c24a17512c798d8d8cfca58e1802d9e52cb9857": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"스토리텔링 클래스는 매주 화요일 오후 2시에 엽니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1143,
+  "out": 162
+ },
+ "gpt-6-luna|answer-3box-v1|s0|2d562c2cb1316acef325681ff28f27b1d37ea7a3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학을 프로그램 기간으로 보면, 상호대차는 한 사람당 5권까지예요. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1169,
+  "out": 446
+ },
+ "gpt-6-luna|answer-3box-v1|s0|23f9025b42ba8d9dcc79d1feef56f49361ef040b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 6주 동안 해요. [지1][지3]\",\"cites\":[1,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1178,
+  "out": 116
+ },
+ "gpt-6-luna|answer-3box-v1|s0|1b18a00afd50db0e7f3bd7eb894e2f9a8533dc40": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"어린이실 입구에 만들어요. [지1][지4]\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 166
+ },
+ "gpt-6-luna|answer-3box-v1|s0|0a5ea22d942f7152c4f1ccf944a0e61daa6cd495": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"처음에는 프로그램을 1월 6일에 시작하려고 했어요 [지5]. 이후 시작일을 1월 13일로 미뤘어요 [지2].\",\"cites\":[5,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1147,
+  "out": 249
+ },
+ "gpt-6-luna|answer-3box-v1|s0|95563e6c72f868b8f2ff7203affb89f72395915d": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"프로그램 참가비는 받지 않기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1127,
+  "out": 120
+ },
+ "gpt-6-luna|answer-3box-v1|s0|03ee51dae103c38e117e90beaf06dda1f8ae6018": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 동안 책 10권입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 164
+ },
+ "gpt-6-luna|answer-3box-v1|s0|4234cfe33d0623abed456460ef4a03c75522bbcd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"남은 수량을 세는 할 일만 있고, 몇 개인지는 나오지 않습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1155,
+  "out": 208
+ },
+ "gpt-6-luna|answer-3box-v1|s0|0a2546e02b2ce68f9d4104203a722a41aa4a508e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"스토리텔링 클래스 강사 섭외는 태오가 11월 6일까지 하기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 256
+ },
+ "gpt-6-luna|answer-3box-v1|s0|c4296249e3d178da73c36bed4b836f01c93798fd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 기록장 만들기는 이어서 진행 중으로 적혀 있지만, 담당은 기록되어 있지 않습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1134,
+  "out": 150
+ },
+ "gpt-6-luna|answer-3box-v1|s0|d1fdb442715dc376972057f0a19338a00cd03561": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 나연이고, 기한은 11월 20일입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 137
+ },
+ "gpt-6-luna|answer-3box-v1|s0|c4c194f4165ed197b29c5d122adb40b8278fbc67": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"책갈피 세트 주문 기한은 11월 26일이에요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1189,
+  "out": 100
+ },
+ "gpt-6-luna|answer-3box-v1|s0|8146f6126a1ffc4ded88c80b0e4d108f9a736ffc": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당자는 정해지지 않았어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 120
+ },
+ "gpt-6-luna|answer-3box-v1|s0|1eeeb17f661628592f3daa83aa9c3c5095fe53ff": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당 미정인 일은 홍보 포스터 만들기(기한 11월 13일) [지1], 신청 페이지 열기(기한 12월 1일) [지2], 프로그램 신청 폼 만들기(기한 11월 16일)입니다 [지3].\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1168,
+  "out": 198
+ },
+ "gpt-6-luna|answer-3box-v1|s0|7cb8b0faa00f4023a418b47ccc6adb7b04ac1804": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 맡은 일은 책갈피 세트 주문(기한 11월 26일) [지1], 스토리텔링 클래스 강사 섭외(기한 11월 6일) [지2], 시작일 변경 공지 올리기(기한 미정, 미완료) [지3], 상호대차 안내문 고치기(기한 11월 10일) [지4], 스토리텔링 클래스 요일을 강사님께 다시 묻기(기한 미정, 미완료)입니다 [지5].\",\"cites\":[1,2,3,4,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 253
+ },
+ "gpt-6-luna|answer-3box-v1|s0|7403106441bc4cd70a70fc3eb396c4c771b87e86": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"할 일은 시작일 변경 공지 올리기(담당 태오, 기한 미정), 북큐레이션 코너 책 고르기(담당 나연, 기한 11월 20일), 에코백 주문(담당 나연, 기한 11월 27일)입니다. [지1] [지2] [지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 257
+ },
+ "gpt-6-luna|answer-3box-v1|s0|5913906f9a307310d666580d95ca7f6d658d431a": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 완주 기준은 방학 동안 책 10권입니다. [지1] 완주 선물은 책갈피 세트입니다. [지2] 이전에는 완주 선물이 에코백이었어요. [지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1143,
+  "out": 235
+ },
+ "gpt-6-luna|answer-3box-v1|s0|17b715bd5ca0febe5d04b3c3f5c9b65910348281": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"나연이 맡은 일은 북큐레이션 코너 책 고르기(기한 11월 20일), 에코백 주문(기한 11월 27일), 윈터 리딩 챌린지 기록장 만들기(기한 미정, 미완료)입니다. 에코백 주문은 다음 주 금요일까지 넣겠다고 했습니다. [지1][지2][지3][지4]\",\"cites\":[1,2,3,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1168,
+  "out": 234
+ },
+ "gpt-6-luna|answer-3box-v1|s0|cd520881bd7c29bc37ef9d511701afd719e4c40f": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"가장 최근 회의에서는 프로그램 시작일을 1월 13일로 미뤘어요. 이전에는 1월 6일이었어요. 달라 보여요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1134,
+  "out": 306
+ },
+ "gpt-6-luna|answer-3box-v1|s0|3d72a9d6ff0c0d6ac29323c93a33dfbab46cddc3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가 대상은 초등 4학년까지입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1133,
+  "out": 103
+ },
+ "gpt-6-luna|answer-3box-v1|s0|4eecf19be820058b9124a1e993bfada09a9020be": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 완주 선물은 책갈피 세트입니다 [지3]. 이전에는 에코백이었어요 [지4].\",\"cites\":[3,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1138,
+  "out": 164
+ },
+ "gpt-6-luna|answer-3box-v1|s0|e6f89fd93f9a1d561c2c708ccd3e2ac49ca068b3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가비는 지금처럼 받지 않기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 85
+ },
+ "gpt-6-luna|answer-3box-v1|s0|765e520d97abfb3817812d596e5abcd991ae533c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 기록장을 다 만들었고, 인쇄소에 백 부 맡겼어요. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 105
+ },
+ "gpt-6-luna|answer-3box-v1|s0|95cab2767f7a15ab5857ea4c11465cfe6f675157": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"에코백 주문 여부는 기록에 없어요. 11월 23일에는 완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸기로 했고, 이전 11월 16일에는 에코백 주문이 할 일로 적혀 있었어요. [지1] [지4]\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1151,
+  "out": 412
+ },
+ "gpt-6-luna|answer-3box-v1|s0|b14f12e923ec25e310bf5296e9eb2a099b308360": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"포스터도 목요일에 붙였다고 합니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 106
+ },
+ "gpt-6-luna|answer-3box-v1|s0|f5a3f53784633943605c84503c037a41f307ed08": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"아직 다 고르지 않았고, 이어서 진행 중이에요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1147,
+  "out": 99
+ },
+ "gpt-6-luna|answer-3box-v1|s0|1b0ef7ed62274d71517b551a8a45f95306f98427": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"학교 공문이 나와서 시작일 바뀐 공지는 수요일에 올렸어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 99
+ },
+ "gpt-6-luna|answer-3box-v1|s0|95b563941538de1267c52c50796ee3000e48bccd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 상호대차 안내문을 내일까지 고치겠다고 했지만, 고쳤는지는 나오지 않습니다. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 175
+ },
+ "gpt-6-luna|answer-3box-v1|s0|19752d5771c8a57522b3912b835d244948cde7a2": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년엔 방학 시작하고 2주 지나서 열었더니 신청이 적어서 이번엔 일찍 시작하려고 했습니다. [지3] [지5]\",\"cites\":[3,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 156
+ },
+ "gpt-6-luna|answer-3box-v1|s0|c8830f6184b2a17c055fae624b6fd2b5ce0f7d4a": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년에 제일 많이 온 게 저학년이었어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1183,
+  "out": 170
+ },
+ "gpt-6-luna|answer-3box-v1|s0|1d67c96e4f83e0607a4fdfb841ab9cb74be94236": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"4학년 부모님들 문의가 여러 건 왔고, 작년에도 4학년이 형제와 같이 오고 싶다는 얘기가 있었습니다. 스토리텔링 클래스는 한 반이 스무 명이고 다섯 명 정도 더 받을 수 있다는 말도 나왔습니다. [지1][지2][지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1181,
+  "out": 294
+ },
+ "gpt-6-luna|answer-3box-v1|s0|035c6812e04c5cb367086ce7662a4bd003097547": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"올해는 구청 지원금으로 재료비가 다 나오고, 돈을 받으면 오히려 정산이 복잡해지기 때문입니다.[지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1155,
+  "out": 191
+ },
+ "gpt-6-luna|answer-3box-v1|s0|7a2c63203ff381ef89222fade24f7da6016b62f3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"근처 초등학교 방학식이 1월 9일로 늦어졌고, 1월 6일에 시작하면 아이들이 아직 학교에 있기 때문입니다. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 201
+ },
+ "gpt-6-luna|answer-3box-v1|s0|7d2eab974bb57844ddd0ce86d7c2d2aae5314f81": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년엔 아무것도 안 줘서 중간에 많이 그만뒀어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1173,
+  "out": 170
+ },
+ "gpt-6-luna|answer-3box-v1|s0|ffc21194b592277cbdc253baadb935734527ca14": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"6주에 열 권이면 저학년도 할 만하다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1170,
+  "out": 122
+ },
+ "gpt-6-luna|answer-3box-v1|s0|f0862d95afd1a09a8e29e88ad30ab2e4933f507c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"주문 전에 다시 견적을 봤는데 단가가 올라 예산을 넘었기 때문입니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 155
+ },
+ "gpt-6-luna|answer-3box-v1|s0|dfe39b2bee7030358ec76bc99c622d17904f6a86": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 땐 상호대차 신청이 몰려요. 지금 한 사람당 세 권인데 모자라요.[지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 240
+ },
+ "gpt-6-luna|answer-3box-v1|s0|06c75e52629853cc7339619642f136b53e26adba": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울이니까 첫 주제로 겨울 동물을 제안했어요.[지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1153,
+  "out": 155
+ },
+ "gpt-6-luna|answer-3box-v1|s0|70294aa806695e5c494f8d4a60a0b8b395229bfd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 61
+ },
+ "gpt-6-luna|answer-3box-v1|s0|6de51b0994641bb1d9a70a77557fb2f9d36481c1": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"신청은 12월 1일부터 온라인으로만 받습니다. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+  "in": 1137,
+  "out": 168
+ },
+ "gpt-6-luna|answer-3box-v1|s0|2ccbf480838f63b905678241883acf98c6375056": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 67
+ },
+ "gpt-6-luna|answer-3box-v1|s0|b3f0ae2d284511f1031067e1a7973a8a8237f34b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1143,
+  "out": 59
+ },
+ "gpt-6-luna|answer-3box-v1|s1|3f1739748ddd3e940cb5180f6eb065707c87653e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"스토리텔링 클래스는 매주 화요일 오후 2시에 엽니다. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 187
+ },
+ "gpt-6-luna|answer-3box-v1|s1|73f5b332dc0e5a3ecdfe220200efebd75bdddae4": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"프로그램 기간에는 상호대차를 한 사람당 다섯 권까지 늘리기로 했어요. [지1] [지5]\",\"cites\":[1,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1169,
+  "out": 63
+ },
+ "gpt-6-luna|answer-3box-v1|s1|23f9025b42ba8d9dcc79d1feef56f49361ef040b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 6주 동안 합니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1178,
+  "out": 260
+ },
+ "gpt-6-luna|answer-3box-v1|s1|3ccd534eb4172a2fbbf6d1a9635d6afbcffc301d": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"어린이실 입구에 만듭니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 92
+ },
+ "gpt-6-luna|answer-3box-v1|s1|304dd17bbf90d753ffff29a66e4ab67809151bea": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"처음에는 프로그램은 1월 6일에 시작하려고 했어요 [지5]. 이후 11월 16일 회의에서 시작일을 1월 13일로 미루기로 했어요 [지3]. 달라 보여요.\",\"cites\":[5,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1174,
+  "out": 302
+ },
+ "gpt-6-luna|answer-3box-v1|s1|95563e6c72f868b8f2ff7203affb89f72395915d": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"프로그램 참가비는 받지 않아요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1127,
+  "out": 99
+ },
+ "gpt-6-luna|answer-3box-v1|s1|6cf8c677697f6a6ab5b49a30b0e2ceaa3a211325": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 동안 책 10권을 읽어야 합니다.[지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 122
+ },
+ "gpt-6-luna|answer-3box-v1|s1|43fbd84519560a80be0e1e443f476ee0080de302": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1166,
+  "out": 108
+ },
+ "gpt-6-luna|answer-3box-v1|s1|0a2546e02b2ce68f9d4104203a722a41aa4a508e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 11월 6일까지 강사 섭외를 하기로 했어요 [지1]. 이후 11월 23일 회의에는 태오가 강사님께 요일을 다시 묻는 할 일이 있었고, 기한은 미정이며 미완료였어요 [지2].\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 425
+ },
+ "gpt-6-luna|answer-3box-v1|s1|698f1ae69851dbe8dad3d7f27e91c6b110bc276e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"지난 회의록에는 윈터 리딩 챌린지 기록장을 이어서 진행 중이라고만 되어 있고, 담당자는 없습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1144,
+  "out": 166
+ },
+ "gpt-6-luna|answer-3box-v1|s1|36e7dcaacafe90e4935205b6759008a306bc1f60": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"북큐레이션 코너 책 고르기는 나연이 11월 20일까지 하기로 되어 있습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1146,
+  "out": 102
+ },
+ "gpt-6-luna|answer-3box-v1|s1|b55038c489958f7812570b4ecdadab34c85cfee8": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"기한은 11월 26일입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1189,
+  "out": 92
+ },
+ "gpt-6-luna|answer-3box-v1|s1|8146f6126a1ffc4ded88c80b0e4d108f9a736ffc": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당은 미정입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 89
+ },
+ "gpt-6-luna|answer-3box-v1|s1|6fde8d601160c9944cad62adc7c13a28c6c74401": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당 미정인 일은 「신청 페이지 열기」, 「홍보 포스터 만들기」, 「프로그램 신청 폼 만들기」입니다. [지1][지2][지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1168,
+  "out": 205
+ },
+ "gpt-6-luna|answer-3box-v1|s1|36909af29ce14839bbad5222742c24a1ece19a39": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 맡은 일은 다음과 같습니다: 책갈피 세트 주문(기한 11월 26일) [지3], 스토리텔링 클래스 요일을 강사님께 다시 묻기(기한 미정, 미완료) [지5], 시작일 변경 공지 올리기(기한 미정, 미완료) [지4], 상호대차 안내문 고치기(기한 11월 10일) [지1], 스토리텔링 클래스 강사 섭외(기한 11월 6일) [지2].\",\"cites\":[3,5,4,1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 337
+ },
+ "gpt-6-luna|answer-3box-v1|s1|0a866374b6ee5ecb7e95d1492676ff8e1d2f9797": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"할 일 목록은 시작일 변경 공지 올리기(담당 태오, 기한 미정, 미완료) [지1], 북큐레이션 코너 책 고르기(담당 나연, 기한 11월 20일) [지2], 에코백 주문(담당 나연, 기한 11월 27일) [지3]입니다.\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 284
+ },
+ "gpt-6-luna|answer-3box-v1|s1|089d21d49b0ac15718bd67be178bcbfd495ba146": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"완주 기준은 방학 동안 책 10권입니다. [지1] 완주 선물은 책갈피 세트입니다. 이전에는 에코백으로 정했어요. [지2][지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1139,
+  "out": 276
+ },
+ "gpt-6-luna|answer-3box-v1|s1|80c4e3433522ebfa7ba3a453ae4cf34543607fb0": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"북큐레이션 코너 책 고르기(기한 11월 20일), 에코백 주문(기한 11월 27일), 윈터 리딩 챌린지 기록장 만들기(기한 미정·미완료)를 맡았습니다. [지1] [지2] [지3] 또 목요일까지 붙이겠다고 했지만, 무엇을 붙이는지는 기록에 없습니다. [지4]\",\"cites\":[1,2,3,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1153,
+  "out": 560
+ },
+ "gpt-6-luna|answer-3box-v1|s1|cd520881bd7c29bc37ef9d511701afd719e4c40f": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"최근 회의 기준 시작일은 1월 13일이고, 이전에는 1월 6일이어서 달라 보여요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1134,
+  "out": 352
+ },
+ "gpt-6-luna|answer-3box-v1|s1|3d72a9d6ff0c0d6ac29323c93a33dfbab46cddc3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가 대상은 초등 4학년까지입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1133,
+  "out": 81
+ },
+ "gpt-6-luna|answer-3box-v1|s1|7318c50e4370fdcaefac7de1358bb868e4110640": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 완주 선물은 에코백 대신 책갈피 세트로 하기로 결정됐어요. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 152
+ },
+ "gpt-6-luna|answer-3box-v1|s1|e6f89fd93f9a1d561c2c708ccd3e2ac49ca068b3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가비는 지금처럼 받지 않는다고 정리돼 있어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 168
+ },
+ "gpt-6-luna|answer-3box-v1|s1|765e520d97abfb3817812d596e5abcd991ae533c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"네, 챌린지 기록장은 다 만들었어요. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 125
+ },
+ "gpt-6-luna|answer-3box-v1|s1|95cab2767f7a15ab5857ea4c11465cfe6f675157": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"11월 23일에는 완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸기로 했어요 [지1]. 11월 16일에는 에코백 주문이 할 일로 적혀 있었지만, 주문 완료 여부는 기록에 없습니다 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1151,
+  "out": 352
+ },
+ "gpt-6-luna|answer-3box-v1|s1|b14f12e923ec25e310bf5296e9eb2a099b308360": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"나연이 포스터도 목요일에 붙였다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 116
+ },
+ "gpt-6-luna|answer-3box-v1|s1|f5a3f53784633943605c84503c037a41f307ed08": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"아직 다 고르지 못했고 이어서 진행 중이에요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1147,
+  "out": 113
+ },
+ "gpt-6-luna|answer-3box-v1|s1|1b0ef7ed62274d71517b551a8a45f95306f98427": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"학교 공문이 나와서 시작일 바뀐 공지는 수요일에 올렸어요.[지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 163
+ },
+ "gpt-6-luna|answer-3box-v1|s1|95b563941538de1267c52c50796ee3000e48bccd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 상호대차 안내문을 내일까지 고치겠다고 했지만, 고쳤는지는 나와 있지 않습니다. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 168
+ },
+ "gpt-6-luna|answer-3box-v1|s1|19752d5771c8a57522b3912b835d244948cde7a2": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년에는 방학이 시작하고 2주 지나서 열었더니 신청이 적었기 때문입니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 176
+ },
+ "gpt-6-luna|answer-3box-v1|s1|c8830f6184b2a17c055fae624b6fd2b5ce0f7d4a": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년에 가장 많이 온 학년이 저학년이었고, 초등 1학년부터 3학년까지로 하면 될 것 같다는 의견이 근거였습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1183,
+  "out": 142
+ },
+ "gpt-6-luna|answer-3box-v1|s1|1d67c96e4f83e0607a4fdfb841ab9cb74be94236": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"4학년 부모님들 문의가 여러 건 왔고, 작년에도 4학년이 형제와 같이 오고 싶어 했어요. 스토리텔링 클래스 한 반에 다섯 명 정도 더 받을 수 있다는 말도 나왔어요. [지1][지2][지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1181,
+  "out": 281
+ },
+ "gpt-6-luna|answer-3box-v1|s1|035c6812e04c5cb367086ce7662a4bd003097547": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"올해는 구청 지원금으로 재료비가 다 나오고, 참가비를 받으면 오히려 정산이 복잡해지기 때문입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1155,
+  "out": 151
+ },
+ "gpt-6-luna|answer-3box-v1|s1|7a2c63203ff381ef89222fade24f7da6016b62f3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"근처 초등학교 방학식이 1월 9일로 늦어졌고 [지1], 1월 6일에 시작하면 아이들이 아직 학교에 있기 때문입니다 [지2].\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 213
+ },
+ "gpt-6-luna|answer-3box-v1|s1|7d2eab974bb57844ddd0ce86d7c2d2aae5314f81": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년엔 아무것도 안 줘서 중간에 많이 그만뒀다고 했습니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1173,
+  "out": 205
+ },
+ "gpt-6-luna|answer-3box-v1|s1|ffc21194b592277cbdc253baadb935734527ca14": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"6주에 열 권이면 저학년도 할 만해요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1170,
+  "out": 182
+ },
+ "gpt-6-luna|answer-3box-v1|s1|f0862d95afd1a09a8e29e88ad30ab2e4933f507c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"에코백은 단가가 올라 예산을 넘었고, 책갈피 세트는 반값이며 아이들도 좋아해서 완주 선물에서 뺐어요. [지3][지4][지5]\",\"cites\":[3,4,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 207
+ },
+ "gpt-6-luna|answer-3box-v1|s1|dfe39b2bee7030358ec76bc99c622d17904f6a86": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학에는 상호대차 신청이 몰리고, 기존 한 사람당 세 권으로는 모자랐기 때문입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 128
+ },
+ "gpt-6-luna|answer-3box-v1|s1|06c75e52629853cc7339619642f136b53e26adba": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"“첫 주제는 겨울이니까 겨울 동물 어때요?”라는 생각에서 제안했어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1153,
+  "out": 186
+ },
+ "gpt-6-luna|answer-3box-v1|s1|fa2243cbc3c038188db24b28614d9a553d4ea172": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1153,
+  "out": 66
+ },
+ "gpt-6-luna|answer-3box-v1|s1|66d8292110af92ab1e04ebccadc65e460f4c2f55": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"신청은 12월 1일부터 온라인으로만 받습니다. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+  "in": 1137,
+  "out": 171
+ },
+ "gpt-6-luna|answer-3box-v1|s1|8b3173e221a174aa3328cd66c80034ff0536abe0": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1145,
+  "out": 58
+ },
+ "gpt-6-luna|answer-3box-v1|s1|3e9af414e4cc439c3d5394bb16024c90b5e42c7b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\",\"cites\":[]}}",
+  "in": 1161,
+  "out": 30
+ },
+ "gpt-6-luna|answer-3box-v1|s2|e1523cc8c4cd5920354dd721536ea11a65bd9474": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1162,
+  "out": 92
+ },
+ "gpt-6-luna|answer-3box-v1|s2|a9ec5902f8acfb3349035bf868869b02d11d4e95": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학에는 상호대차 신청이 몰리고 당시 한 사람당 3권이었으며, 프로그램 기간에는 한 사람당 5권까지 늘리기로 했어요. [지2] [지4] [지5]\",\"cites\":[2,4,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1173,
+  "out": 448
+ },
+ "gpt-6-luna|answer-3box-v1|s2|23f9025b42ba8d9dcc79d1feef56f49361ef040b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 6주 동안 해요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1178,
+  "out": 112
+ },
+ "gpt-6-luna|answer-3box-v1|s2|3ccd534eb4172a2fbbf6d1a9635d6afbcffc301d": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"어린이실 입구에 만들어요.[지1][지4]\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 134
+ },
+ "gpt-6-luna|answer-3box-v1|s2|ffcfe8ca233c1a0ca4b8967dde8157c3a0491567": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"처음에는 1월 6일에 시작하기로 했어요 [지1]. 이후 11월 16일 회의에서 1월 13일로 미뤘어요 [지2].\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1137,
+  "out": 227
+ },
+ "gpt-6-luna|answer-3box-v1|s2|95563e6c72f868b8f2ff7203affb89f72395915d": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"프로그램 참가비는 받지 않습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1127,
+  "out": 93
+ },
+ "gpt-6-luna|answer-3box-v1|s2|7e64cfffac5bf4b5d366b2d338e4362f23d4c96a": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 동안 책 10권입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1145,
+  "out": 102
+ },
+ "gpt-6-luna|answer-3box-v1|s2|1282a12bac43665036ff56e407e457edba80aa56": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"남은 수량은 기록에 없고, 북스타트 꾸러미 남은 수량을 세기로 한 할 일만 있어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 173
+ },
+ "gpt-6-luna|answer-3box-v1|s2|0a2546e02b2ce68f9d4104203a722a41aa4a508e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 11월 6일까지 하기로 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 138
+ },
+ "gpt-6-luna|answer-3box-v1|s2|673b09a57c8b60b42183f87801a1d5a185642481": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"나연이 맡겠다고 했습니다. [지2]\",\"cites\":[2]},\"general\":{\"text\":\"\"}}",
+  "in": 1144,
+  "out": 198
+ },
+ "gpt-6-luna|answer-3box-v1|s2|e269da69a5d8dc7a0f52275a7ba4d04b5c4b435c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"북큐레이션 코너 책은 나연이 11월 20일까지 고르기로 되어 있습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 96
+ },
+ "gpt-6-luna|answer-3box-v1|s2|b55038c489958f7812570b4ecdadab34c85cfee8": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"책갈피 세트 주문 기한은 11월 26일입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1189,
+  "out": 111
+ },
+ "gpt-6-luna|answer-3box-v1|s2|8146f6126a1ffc4ded88c80b0e4d108f9a736ffc": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당자는 미정이고, 정해야 하지만 11월 23일 회의에서는 넘어갔어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 159
+ },
+ "gpt-6-luna|answer-3box-v1|s2|ae8f6b17d5a109c794a3299b6e4432291406dd6e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"담당 미정으로 적힌 일은 홍보 포스터 만들기(기한 11월 13일), 프로그램 신청 폼 만들기(기한 11월 16일), 신청 페이지 열기(기한 12월 1일)입니다. [지1][지2][지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1168,
+  "out": 286
+ },
+ "gpt-6-luna|answer-3box-v1|s2|7cb8b0faa00f4023a418b47ccc6adb7b04ac1804": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 맡은 일은 책갈피 세트 주문(기한 11월 26일), 스토리텔링 클래스 요일을 강사님께 다시 묻기(기한 미정, 미완료), 스토리텔링 클래스 강사 섭외(기한 11월 6일), 시작일 변경 공지 올리기(기한 미정, 미완료), 상호대차 안내문 고치기(기한 11월 10일)입니다. [지1][지5][지2][지3][지4]\",\"cites\":[1,5,2,3,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 332
+ },
+ "gpt-6-luna|answer-3box-v1|s2|0a866374b6ee5ecb7e95d1492676ff8e1d2f9797": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"할 일은 시작일 변경 공지 올리기(담당 태오, 기한 미정, 미완료), 북큐레이션 코너 책 고르기(담당 나연, 기한 11월 20일), 에코백 주문(담당 나연, 기한 11월 27일)입니다. [지1] [지2] [지3]\",\"cites\":[1,2,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 226
+ },
+ "gpt-6-luna|answer-3box-v1|s2|62758ab9c314b03285fd689ae2291b345a37380b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 완주 기준은 방학 동안 책 10권입니다. [지2] 완주 선물은 책갈피 세트입니다. [지1] 이전에는 완주 선물이 에코백이었어요. [지3]\",\"cites\":[2,1,3]},\"general\":{\"text\":\"\"}}",
+  "in": 1143,
+  "out": 277
+ },
+ "gpt-6-luna|answer-3box-v1|s2|1691e0d9c2535c826f524ad8982113ae477529f2": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"나연이 맡은 일은 북큐레이션 코너 책 고르기(기한 11월 20일), 에코백 주문(기한 11월 27일), 윈터 리딩 챌린지 기록장 만들기(기한 미정)입니다. [지1][지2][지3] 기록장은 다 만들었고 인쇄소에 백 부 맡겼다고 했습니다. [지4]\",\"cites\":[1,2,3,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1161,
+  "out": 365
+ },
+ "gpt-6-luna|answer-3box-v1|s2|cd520881bd7c29bc37ef9d511701afd719e4c40f": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"프로그램은 1월 13일에 시작합니다. 이전에는 1월 6일이었어요. [지1] [지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1134,
+  "out": 65
+ },
+ "gpt-6-luna|answer-3box-v1|s2|1426da41d4c9c429ded6d9604bab108b76d1231e": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가 대상은 초등 4학년까지입니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1141,
+  "out": 107
+ },
+ "gpt-6-luna|answer-3box-v1|s2|c068dbc960b184c68bc2ed3ef838dd797664927f": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 완주 선물은 에코백 대신 책갈피 세트로 합니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1147,
+  "out": 108
+ },
+ "gpt-6-luna|answer-3box-v1|s2|e6f89fd93f9a1d561c2c708ccd3e2ac49ca068b3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"아니요. 11월 16일 회의에서 참가비는 지금처럼 받지 않기로 했습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 132
+ },
+ "gpt-6-luna|answer-3box-v1|s2|765e520d97abfb3817812d596e5abcd991ae533c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"챌린지 기록장 다 만들었어요. [지4]\",\"cites\":[4]},\"general\":{\"text\":\"\"}}",
+  "in": 1149,
+  "out": 101
+ },
+ "gpt-6-luna|answer-3box-v1|s2|95cab2767f7a15ab5857ea4c11465cfe6f675157": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"11월 23일 회의록에는 완주 선물에서 에코백을 빼고 책갈피 세트로 바꾼다고 되어 있어, 에코백 주문을 넣었는지는 확인되지 않습니다 [지1]. 이전에는 에코백 주문이 할 일로 적혀 있었고, 담당은 나연, 기한은 11월 27일이었습니다 [지4].\",\"cites\":[1,4]},\"general\":{\"text\":\"\"}}",
+  "in": 1151,
+  "out": 378
+ },
+ "gpt-6-luna|answer-3box-v1|s2|b14f12e923ec25e310bf5296e9eb2a099b308360": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"포스터도 목요일에 붙였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1150,
+  "out": 134
+ },
+ "gpt-6-luna|answer-3box-v1|s2|f5a3f53784633943605c84503c037a41f307ed08": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"아직 다 고르지 않았고, 이어서 진행 중이에요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1147,
+  "out": 116
+ },
+ "gpt-6-luna|answer-3box-v1|s2|1b0ef7ed62274d71517b551a8a45f95306f98427": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"시작일 바뀐 공지는 수요일에 올렸어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1156,
+  "out": 107
+ },
+ "gpt-6-luna|answer-3box-v1|s2|95b563941538de1267c52c50796ee3000e48bccd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"태오가 상호대차 안내문을 내일까지 고치겠다고 했고, 할 일로 기록됐지만 완료 여부는 없습니다. [지4] [지1]\",\"cites\":[4,1]},\"general\":{\"text\":\"\"}}",
+  "in": 1148,
+  "out": 159
+ },
+ "gpt-6-luna|answer-3box-v1|s2|19752d5771c8a57522b3912b835d244948cde7a2": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년에는 방학이 시작하고 2주 지나서 열었더니 신청이 적었기 때문입니다. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1164,
+  "out": 119
+ },
+ "gpt-6-luna|answer-3box-v1|s2|c8830f6184b2a17c055fae624b6fd2b5ce0f7d4a": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년에 제일 많이 온 게 저학년이었고, 초등 1학년부터 3학년까지로 하면 될 것 같다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1183,
+  "out": 188
+ },
+ "gpt-6-luna|answer-3box-v1|s2|1d67c96e4f83e0607a4fdfb841ab9cb74be94236": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"4학년 부모님들 문의가 여러 건 왔고, 작년에도 4학년이 형제와 같이 오고 싶어 했기 때문입니다. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1181,
+  "out": 194
+ },
+ "gpt-6-luna|answer-3box-v1|s2|035c6812e04c5cb367086ce7662a4bd003097547": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"참가비는 지금처럼 받지 않기로 했고, 올해는 구청 지원금으로 재료비가 다 나오며 돈을 받으면 정산이 복잡해지기 때문입니다. [지3] [지1]\",\"cites\":[3,1]},\"general\":{\"text\":\"\"}}",
+  "in": 1155,
+  "out": 153
+ },
+ "gpt-6-luna|answer-3box-v1|s2|7a2c63203ff381ef89222fade24f7da6016b62f3": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"근처 초등학교 방학식이 1월 9일로 늦어져, 1월 6일에 시작하면 아이들이 아직 학교에 있기 때문입니다. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 214
+ },
+ "gpt-6-luna|answer-3box-v1|s2|7d2eab974bb57844ddd0ce86d7c2d2aae5314f81": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"작년엔 아무것도 안 줘서 중간에 많이 그만뒀어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1173,
+  "out": 138
+ },
+ "gpt-6-luna|answer-3box-v1|s2|ffc21194b592277cbdc253baadb935734527ca14": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"6주에 열 권이면 저학년도 할 만하다고 했어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1170,
+  "out": 113
+ },
+ "gpt-6-luna|answer-3box-v1|s2|f0862d95afd1a09a8e29e88ad30ab2e4933f507c": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"주문 전에 다시 견적을 봤는데 단가가 올라 예산을 넘었기 때문입니다. 그래서 완주 선물에서 에코백을 빼고 책갈피 세트로 바꿨습니다. [지3][지5]\",\"cites\":[3,5]},\"general\":{\"text\":\"\"}}",
+  "in": 1184,
+  "out": 207
+ },
+ "gpt-6-luna|answer-3box-v1|s2|dfe39b2bee7030358ec76bc99c622d17904f6a86": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"방학 땐 상호대차 신청이 몰리고, 한 사람당 세 권으로는 모자라서 늘렸습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1165,
+  "out": 125
+ },
+ "gpt-6-luna|answer-3box-v1|s2|06c75e52629853cc7339619642f136b53e26adba": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"겨울이니까 첫 주제를 겨울 동물로 하자는 의견이 있었어요. [지3]\",\"cites\":[3]},\"general\":{\"text\":\"\"}}",
+  "in": 1153,
+  "out": 143
+ },
+ "gpt-6-luna|answer-3box-v1|s2|70294aa806695e5c494f8d4a60a0b8b395229bfd": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1154,
+  "out": 73
+ },
+ "gpt-6-luna|answer-3box-v1|s2|db1c8e8031ea82acb80552b37dc006b37d07a512": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"신청은 12월 1일부터 온라인으로만 받습니다. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+  "in": 1137,
+  "out": 167
+ },
+ "gpt-6-luna|answer-3box-v1|s2|7be6f6cc6907c0cac1b4996bcb58bd61ec7a40bf": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1167,
+  "out": 60
+ },
+ "gpt-6-luna|answer-3box-v1|s2|3e9af414e4cc439c3d5394bb16024c90b5e42c7b": {
+  "text": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+  "in": 1161,
+  "out": 61
  }
 }
