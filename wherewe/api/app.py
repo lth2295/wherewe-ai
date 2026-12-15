@@ -42,13 +42,15 @@ live = None
 if assistant_real:
     from .real_ai import RagSearch, default_llm
     from .live_assistant import LiveAssistant
-    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode, scan=assistant_scan)
+    scan_wait = float(os.environ.get("WHEREWE_SCAN_WAIT_S", "45"))   # 보드가 안 따라와도 이만큼 지난 줄은 읽음. 0 이면 보드만 기다림 (docs/LIVE_SCAN_WAIT.md)
+    live = LiveAssistant(pool, default_llm, search=RagSearch(), mode=assistant_mode, scan=assistant_scan, scan_wait_s=scan_wait)
 # 확정 회의록을 팀 RAG 에 넣기: 팀 RAG 가 켜져 있을 때만 (server/main.py 와 같은 조건). 처리 결과 콜백은 BACKEND_BASE_URL 로 받는다
 indexer = None
 if os.environ.get("RAG_DATABASE_URL"):
     from .minutes_rag import MinutesIndexer
     indexer = MinutesIndexer()
-app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None, on_confirm=indexer))
+app.include_router(make_router(pool, ai=ai, on_board=live.notify if live else None, on_confirm=indexer,
+                               on_utterances=live.heard if live else None))
 
 # 보드 밖 할 일을 찾는 중인 회의. 찾는 동안 /settled 는 false 라서 화면은 결과를 받은 뒤 회의록 초안을 만든다.
 # 메모리에만 둔다: 서버를 다시 켜면 비고, 그 회의는 보드 할 일만으로 초안을 만든다.

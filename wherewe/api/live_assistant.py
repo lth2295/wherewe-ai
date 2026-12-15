@@ -8,6 +8,8 @@
      모델을 부르거나 알림·보류·판단이 생긴 때만 실행 기록(wherewe_agent_runs)과 도구 호출을 남긴다
      scan=True 면 같은 실행 안에서 새 발언 읽기(agent1.scan)도 한다: 보드가 이미 읽은 줄(basedOnSeq)까지 6줄씩.
      팀 보드가 빠뜨린 할 일(회의 끝 "할 일 정리"처럼 팀 서버가 안건 없음으로 뺀 줄)을 ① 이 직접 읽는 길이다 (12-09)
+     (12-15) 보드를 기다리는 데 상한을 둔다: 들어온 지 scan_wait_s(기본 45초)가 지난 줄도 읽는다. 발언이 저장되면 heard() 로
+     들어온 시각을 받고, 그 줄이 기다림을 넘길 때 다시 깨어나 새 보드가 없어도 새 발언 읽기만 한다 (docs/LIVE_SCAN_WAIT.md)
   4) 회의가 끝나면 finish(회의) 가 남은 발언을 읽고(scan=True 일 때, 6줄이 안 돼도) 남은 보류를 마무리한다 (on_end 훅이 ② 보다 먼저 부른다)
      마무리는 늘 실행 기록을 하나 만들고, 마지막 도구 호출 자리에 'end_of_meeting'(끝까지 보류로 남은 후보, 모델 오류 수)을 적는다.
      ② 는 이 표시가 있어야 ① 의 기록(알림·보류)을 믿고 넘겨받는다 (store.assistant_record)
@@ -16,6 +18,7 @@
 이미 알린 알림은 DB 에 남아 있지만 '안 함'으로 끝낸 후보는 다시 판단될 수 있다.
 """
 import logging
+import time
 from datetime import datetime, timezone
 import threading
 from dataclasses import dataclass, field
@@ -51,16 +54,23 @@ class _Session:
 
 
 SCAN_WINDOW = 6          # 새 발언 읽기 창 크기 (평가 실행기 run_agent1 --scan 과 같다)
+SCAN_WAIT_S = 45.0       # 보드가 안 따라와도 이만큼 지난 줄은 읽는다. E2E 12회의에서 보드가 따라온 창의 중간값 41초 (LIVE_SCAN_WAIT.md)
 
 
 class LiveAssistant:
-    def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None, scan=False):
+    def __init__(self, pool, llm_factory, search=None, mode="fixed", agent_factory=None, scan=False, scan_wait_s=SCAN_WAIT_S,
+                 clock=time.monotonic):
         """llm_factory() -> (llm, timeout_s). search(workspace_id, docs, query, k) -> hits (RagSearch 와 같은 모양).
-        scan: 새 발언 읽기도 할지. 서버(app.py)는 기본으로 켠다 (WHEREWE_ASSISTANT_SCAN=0 이면 끔)."""
+        scan: 새 발언 읽기도 할지. 서버(app.py)는 기본으로 켠다 (WHEREWE_ASSISTANT_SCAN=0 이면 끔).
+        scan_wait_s: 보드가 읽지 않은 줄도 들어온 지 이만큼 지나면 읽는다. 0 이면 보드만 기다린다 (12-09 방식)."""
         assert mode in ("agent", "fixed")
         self.pool, self.llm_factory, self.search, self.mode, self.scan = pool, llm_factory, search, mode, scan
+        self.scan_wait_s, self.clock = scan_wait_s, clock
         self.agent_factory = agent_factory or Agent1
         self._sessions, self._pending = {}, []
+        self._heard, self._timers = {}, {}             # 회의 -> {줄 번호: 들어온 시각}, 회의 -> 다시 깨울 타이머
+        self._heard_lock = threading.Lock()
+        self._done = set()                             # 마무리(finish)한 회의
         self._cv = threading.Condition()
         self._busy = False
         self._thread = None
@@ -74,6 +84,45 @@ class LiveAssistant:
                 self._thread = threading.Thread(target=self._loop, name="wherewe-live-assistant", daemon=True)
                 self._thread.start()
             self._cv.notify_all()
+
+    def heard(self, meeting_id, seqs):
+        """발언이 새로 저장됐을 때 (라우터가 부른다). 줄마다 들어온 시각을 적고, 기다림이 끝나는 때 다시 깨운다."""
+        if not (self.scan and self.scan_wait_s > 0 and seqs):
+            return
+        now = self.clock()
+        with self._heard_lock:
+            got = self._heard.setdefault(meeting_id, {})
+            for q in seqs:
+                got.setdefault(int(q), now)
+            old = self._timers.get(meeting_id)
+            if old is not None and old.is_alive():
+                return                                    # 이미 걸린 타이머가 깨어나 다음 타이머를 건다
+            self._arm(meeting_id, self.scan_wait_s)
+
+    def _arm(self, meeting_id, delay):
+        t = threading.Timer(max(delay, 0.0), self._wake, args=(meeting_id,))
+        t.daemon = True
+        self._timers[meeting_id] = t
+        t.start()
+
+    def _wake(self, meeting_id):
+        """기다림이 끝난 줄이 생긴 때. 깨운 뒤, 아직 기다리는 줄이 있으면 그 줄의 때에 맞춰 다시 건다."""
+        self.notify(meeting_id)
+        now = self.clock()
+        with self._heard_lock:
+            got = self._heard.get(meeting_id) or {}
+            waiting = [t for t in got.values() if t + self.scan_wait_s > now]
+            if waiting:
+                self._arm(meeting_id, min(waiting) + self.scan_wait_s - now)
+            else:
+                self._timers.pop(meeting_id, None)
+
+    def _forget(self, meeting_id):
+        with self._heard_lock:
+            self._heard.pop(meeting_id, None)
+            t = self._timers.pop(meeting_id, None)
+        if t is not None:
+            t.cancel()
 
     def wait_idle(self, timeout=60.0):
         with self._cv:
@@ -129,24 +178,52 @@ class LiveAssistant:
         return b, lines
 
     def process(self, meeting_id):
-        """가장 최신 보드 하나를 처리한다. 이미 처리한 보드(version 이 같거나 작음)면 아무것도 안 한다."""
+        """가장 최신 보드 하나를 처리한다. 이미 처리한 보드(version 이 같거나 작음)면 후보 판단은 건너뛰고,
+        기다림이 끝난 줄로 새 발언 읽기 창이 찼으면 그것만 읽는다."""
         with self.pool.connection() as conn:
             b, lines = self._read(conn, meeting_id)
             if not b:
                 return None
+            if meeting_id in self._done:                 # 마무리한 회의: 늦게 깬 타이머가 새 세션으로 창을 다시 읽지 않게
+                return None
             s = self._session(conn, meeting_id, lines)
             with s.lock:
                 board = b["payload"]
-                if b["version"] <= s.last_version:
+                new_board = b["version"] > s.last_version
+                upto = self._readable(meeting_id, lines, board.get("basedOnSeq") or 0)
+                if not new_board and not self._window_ready(s, lines, upto):
                     return None
                 def act():
-                    s.agent.step(board)
-                    self._scan(s, lines, board, board.get("basedOnSeq") or 0, final=False)
-                return self._run(conn, meeting_id, s, act, b["version"])
+                    if new_board:
+                        s.agent.step(board)
+                    self._scan(s, lines, board, upto, final=False)
+                return self._run(conn, meeting_id, s, act, b["version"] if new_board else None)
+
+    def _readable(self, meeting_id, lines, based_on):
+        """회의 중 새 발언 읽기가 읽어도 되는 마지막 줄: 보드가 읽은 줄, 또는 그 뒤로 끊김 없이 들어온 지 scan_wait_s 가 지난 줄."""
+        upto = based_on
+        if not (self.scan and self.scan_wait_s > 0):
+            return upto
+        now = self.clock()
+        with self._heard_lock:
+            got = dict(self._heard.get(meeting_id) or {})
+        for u in sorted(lines, key=lambda x: x["seq"]):
+            if u["seq"] <= upto:
+                continue
+            t = got.get(u["seq"])
+            if t is None or now - t < self.scan_wait_s:
+                break                                     # 들어온 시각을 모르는 줄(서버 재시작)은 예전처럼 보드를 기다린다
+            upto = u["seq"]
+        return upto
+
+    def _window_ready(self, s, lines, upto):
+        return self.scan and len([u for u in lines if s.scanned_seq < u["seq"] <= upto]) >= SCAN_WINDOW
 
     def finish(self, meeting_id, wait_s=60.0):
         """회의가 끝났을 때. 처리 중인 보드를 먼저 기다린 뒤, 남은 보류를 알림 또는 안 함으로 마무리한다."""
         self.wait_idle(wait_s)
+        self._done.add(meeting_id)                       # 이 뒤로는 보드·타이머가 와도 다시 처리하지 않는다
+        self._forget(meeting_id)
         with self.pool.connection() as conn:
             b, lines = self._read(conn, meeting_id)
             s = self._sessions.get(meeting_id)
@@ -162,7 +239,7 @@ class LiveAssistant:
             return out
 
     def _scan(self, s, lines, board, upto, final):
-        """아직 안 읽은 발언을 6줄 창으로 읽는다. 회의 중에는 보드가 읽은 줄(upto)까지 6줄이 찬 창만,
+        """아직 안 읽은 발언을 6줄 창으로 읽는다. 회의 중에는 읽어도 되는 줄(upto: 보드가 읽은 줄, 또는 기다림이 끝난 줄)까지 6줄이 찬 창만,
         끝날 때(final)는 남은 줄을 모두 (마지막 창은 6줄이 안 될 수 있다)."""
         if not self.scan:
             return
