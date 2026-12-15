@@ -18,6 +18,8 @@ DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수
 # 기한을 묻는 말의 '까지'("언제까지 될까요?")는 기한이 아직 없다는 뜻이라 기한 표현에서 뺀다 (wherewe/docs/DUE_QUESTION.md).
 # 수량·시간 범위의 '까지'("24팀까지", "5시까지")는 그대로 둔다.
 DUE_QUESTION = re.compile(r"(언제|며칠|몇 ?[시일주])\s*까지")
+# "지금까지·현재까지"의 '까지'는 지금 이때까지라는 뜻이지 기한이 아니다 (실제 회의 기록에서 찾음, DUE_QUESTION.md 2절). "오늘까지"는 기한이라 넣지 않는다
+DUE_SINCE = re.compile(r"(지금|현재|여태|아직|이제|그동안)\s*까지")
 
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
 REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)")     # 앞 줄의 일을 가리키며 시작하는 말 (앞에 붙은 "이름: " 은 건너뜀)
@@ -25,7 +27,7 @@ REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)"
 
 def due_word(text):
     """근거 글에 기한 표현이 있으면 그 낱말, 없으면 None."""
-    m = DUE_WORDS.search(DUE_QUESTION.sub(" ", text))
+    m = DUE_WORDS.search(DUE_SINCE.sub(" ", DUE_QUESTION.sub(" ", text)))
     return m.group(0) if m else None
 
 
