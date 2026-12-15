@@ -8,6 +8,8 @@
   decisions.json ① 판단 기록 (모델 답 원문 포함)
   gap_todos.json 보드 밖 할 일 찾기
   cost.json      팀 서버(/metrics, 새로 띄운 서버라 0에서 시작) + WhereWe(실행 기록), 걸린 시간
+  timing.json    (12-15) 알림이 회의 끝 알림보다 몇 초 먼저 생겼나, ① 새 발언 읽기 창이 마지막 줄이 들어온 뒤 몇 초에 읽혔나
+                 (회의 시작 = wherewe_meetings.created_at, 줄 시각 = start_ms 라 몇 초 어긋날 수 있다. docs/LIVE_SCAN_WAIT.md)
 - 7차까지는 같은 모양을 손으로 모았다. 이 스크립트는 그 모양을 따른다.
 """
 import argparse
@@ -87,6 +89,25 @@ def main():
                       "final": r["final"], "modelError": r["model_error"], "raw": r["raw"]}
                      for r in q("SELECT * FROM wherewe_assistant_decisions WHERE meeting_id = ANY(%s) ORDER BY id", mids)]
 
+        timing = {}
+        for m in mids:
+            created, ended = q("SELECT created_at, ended_at FROM wherewe_meetings WHERE id = %s", m)[0].values()
+            start_ms = {r["seq"]: r["start_ms"] for r in q("SELECT seq, start_ms FROM wherewe_utterances WHERE meeting_id = %s", m)}
+            last = max(start_ms) if start_ms else 0
+            end_run = q("SELECT min(r.started_at) AS t FROM wherewe_agent_runs r JOIN wherewe_tool_calls t ON t.run_id = r.id "
+                        "WHERE r.meeting_id = %s AND t.tool = 'end_of_meeting'", m)[0]["t"]
+            wins = []
+            for d in q("SELECT d.item_key, d.decision, r.started_at FROM wherewe_assistant_decisions d JOIN wherewe_agent_runs r ON r.id = d.run_id "
+                       "WHERE d.meeting_id = %s AND d.item_type = 'scan' ORDER BY d.id", m):
+                first = int(d["item_key"].split("@")[1])
+                ls = min(first + 5, last)
+                arrived = created.timestamp() + (start_ms.get(ls) or 0) / 1000
+                wins.append({"window": f"{first}-{ls}", "decision": d["decision"], "readAfterLastLineS": round(d["started_at"].timestamp() - arrived, 1),
+                             "atFinish": bool(end_run and d["started_at"] >= end_run)})
+            al = [{"itemId": r["item_id"], "kind": r["kind"], "beforeEndS": round(ended.timestamp() - r["created_at"].timestamp(), 1) if ended else None}
+                  for r in q("SELECT item_id, kind, created_at FROM wherewe_alerts WHERE meeting_id = %s ORDER BY id", m)]
+            timing[str(m)] = {"endedAt": str(ended), "scanWindows": wins, "alerts": al}
+
         gap = {}
         for r in runs:
             if r["kind"] != "gap_todos":
@@ -124,7 +145,7 @@ def main():
     cost["run_seconds"] = {k: [{"meeting": r["meeting_id"], "calls": r["llm_calls"], "sec": round(r["sec"] or 0, 2)}
                                for r in runs if r["kind"] == k] for k in by_kind}
 
-    for name, obj in (("answers", answers), ("alerts", alerts), ("decisions", decisions), ("gap_todos", gap), ("cost", cost)):
+    for name, obj in (("answers", answers), ("alerts", alerts), ("decisions", decisions), ("gap_todos", gap), ("cost", cost), ("timing", timing)):
         (out / f"{name}.json").write_text(json.dumps(obj, ensure_ascii=False, indent=1, default=str) + "\n", encoding="utf-8")
     print(json.dumps({"answers": len(answers), "alerts": {k: len(v) for k, v in alerts.items()}, "decisions": len(decisions),
                       "gap": {k: len(v["todos"] or []) for k, v in gap.items()}, "cost": cost.get("all"), "wherewe": ww,

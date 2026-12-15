@@ -86,8 +86,18 @@ window.addEventListener('storage', (e) => {
   }
 })
 
+function latest(): DB {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) return JSON.parse(raw) as DB
+  } catch { /* 저장소를 못 읽으면 이 탭의 사본으로 */ }
+  return structuredClone(cache)
+}
+
+// 탭 여러 개가 같은 저장소를 쓴다. 이 탭의 사본(cache)은 다른 탭의 저장을 storage 이벤트로 늦게 받으므로,
+// 사본이 아니라 저장소의 지금 값에서 고친다. 사본에서 고치면 다른 탭이 방금 쓴 것(예: 참석자 탭의 답)을 덮는다 (E2E 9회째, 12-15)
 export function update(fn: (db: DB) => void) {
-  const next = structuredClone(cache)
+  const next = latest()
   fn(next)
   save(next)
 }

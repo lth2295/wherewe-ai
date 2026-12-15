@@ -1,0 +1,85 @@
+
+=== 회의 1: 해커톤 준비 1차
+지난 할 일 칸 없음
+url http://localhost:5175/meetings/m-baszix1a
+질문 (줄 12 뒤) 심사 방식은 어떻게 정했어?
+질문 (줄 20 뒤) 해커톤 심사 기준은 보통 어떤 게 있어?
+발언 다 넣음, 팀 서버·① 이 따라오길 기다림 60초
+진행자 알림 []
+참석자 알림 []
+참석자 질문 ["심사 방식은 어떻게 정했어?","해커톤 심사 기준은 보통 어떤 게 있어?"]
+참석자 답변 ["회의에서는 | 심사 방식은 「참가자 투표 50%, 심사위원 50%」로 하겠다고 했어요 [회11].12:58","회의에서는 | 이번 회의에서는 심사를 참가자 투표 50%, 심사위원 50%로 하기로 했습니다. [회11]12:58 | 일반 설명 | 보통 문제 해결력, 창의성, 구현 완성도, 사용성, 발표력을 심사 기준으로 봅니다."]
+회의록 작성 화면까지 40초
+확인 목록 ["확인이 필요해요 · 0/2 확인함 | AI가 회의록에서 사람이 볼 곳을 골랐어요. 확인하지 않아도 확정할 수 있어요 | 담당·기한이 비어 있어요 | 상품 예산 조사에 기한이 없습니다. | ①이 회의 중 알림: 할 일이며 담당자는 말했지만 기한이 없고 보드에도 없습니다. · 근거 12:58, 12:58, 12:58 | 확인함 | 담당·기한이 비어 있어요 | 심사위원 섭외 담당자가 없습니다. | ①이 회의 중 알림: 할 일이며 기한은 말했지만 담당자가 없고 보드에도 없습니다. · 근거 12:59 | 확인함"]
+AI가 한 일 ② ["② 회의 마무리 확인 | 이번 실행의 도구 호출 순서 · 순서가 고정된 파이프라인이에요 | 1 | get_board | 안건 보드를 가져왔어요 | 2 | get_utterances | 발언 20줄을 읽었어요 | 3 | get_assistant_record | ①이 남긴 기록을 넘겨받았어요 (알림 2 · 보류 0) | 4 | get_previous_todos | 이어 볼 앞 회의가 없어요 | 5 | verify_citation | 문장 9개의 근거 발언을 확인했어요 → 통과 9개 | 6 | save_review_list | 확인이 필요한 항목 2개를 저장했어요 (담당·기한 없음 2) | 도구 호출 | 6번 (상한 12번) | 모델 호출 | 0번 | 걸린 시간 | 0초 | 끝난 이유 | 스스로 마침"]
+AI가 한 일 ① ["① 회의 중 진행 도우미 | 알릴지 말지 정한 기록 · 고정 순서 방식 · 실행 5번 · 모델 호출 9번 · 후보마다 도구 상한 6번 | 시각 | 계기 | 판단 | 이유 | 12:58 | 할 일 후보 \"해커톤을 「12월 19일」 금요일에 진행하기로 했어요.\" | 안 함 | 해커톤 날짜에 대한 일정 합의 내용이며 알림 대상이 아닙니다. | 12:58 | 할 일 후보 \"장소를 「3층」 대회의실로 정하기로 했어요.\" | 안 함 | 장소를 3층 대회의실로 하겠다는 결정 내용을 되풀이한 것으로, 할 일이 아닙니다. | 12:58 | 새 발언 묶음 | 안 함 | 비교하거나 알릴 줄이 없음 | 12:58 | 할 일 후보 \"심사를 참가자 투표 「50%」, 심사위원 「50%」로 하기로 했어요.\" | 안 함 | 심사 비율을 정한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다. | 12:58 | 새 발언 묶음 | 안 함 | 비교하거나 알릴 줄이 없음 | 12:59 | 새 발언 묶음 | 알림 | 판정 완료 | 12:59 | 할 일 후보 \"심사위원을 섭외해야 해요.\" | 안 함 | 알림이 막힘: 첫 근거 줄이 앞 줄의 일을 가리켜요('그건' 등). 바로 앞 줄에 같은 종류 알림을 이미 냈어요 (알림 1) | 12:59 | 새 발언 묶음 | 안 함 | 비교하거나 알릴 줄이 없음 | 알림 | 1 | 보류 | 0 | 안 함 | 7 | 도움 안 됨이 눌린 알림 | 0개 / 알림 2개 | \"안 함\"과 \"보류\"는 회의 화면에는 보이지 않는 판단이에요. 너무 자주 끼어드는지, 놓치는지를 이 기록으로 재요. 회의 중 카드의 [도움 안 됨]은 누른 사실만 남아요"]
+서버 회의 번호 17
+ragStatus ready
+
+=== 회의 2: 해커톤 준비 2차
+지난 할 일 지난 회의에서 안 끝난 일 · 3개 · 해커톤 준비 1차
+
+[이어서]로 둔 것만 회의가 끝난 뒤 AI가 오늘 어떻게 됐는지 확인해요. 고르지 않으면 이어서로 봐요
+
+참가 신청 폼 만들기 (담당 민지, 기한 수요일)
+
+끝남
+이어서
+
+상품 예산 알아보기 (담당 준호)
+
+끝남
+이어서
+
+심사위원을 섭외해야 해요. (기한 금요일까지는)
+
+끝남
+이어서
+끝남으로 고름 참가 신청 폼 만들기 (담당 민지, 기한 수요일) 끝났나요
+url http://localhost:5175/meetings/m-4ob3n991
+질문 (줄 8 뒤) 지난 회의에서 장소 어디로 정했었지?
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '보내기' })[22m
+[2m    - locator resolved to <button disabled class="send" type="submit" title="답을 만드는 동안은 기다려 주세요">보내기</button>[22m
+[2m  - attempting click action[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m    - waiting 20ms[22m
+[2m    2 × waiting for element to be visible, enabled and stable[22m
+[2m      - element is not enabled[22m
+[2m    - retrying click action[22m
+[2m      - waiting 100ms[22m
+[2m    56 × waiting for element to be visible, enabled and stable[22m
+[2m       - element is not enabled[22m
+[2m     - retrying click action[22m
+[2m       - waiting 500ms[22m
+
+    at runMeeting (/tmp/claude-1000/-home-lth4904-wherewe-ai/d223b27e-8445-4afd-8cd3-e26fc6f9f081/scratchpad/e2e/e2e_real.mjs:120:75)
+    at async file:///tmp/claude-1000/-home-lth4904-wherewe-ai/d223b27e-8445-4afd-8cd3-e26fc6f9f081/scratchpad/e2e/e2e_real.mjs:185:12 {
+  log: [
+    "  - waiting for getByRole('button', { name: '보내기' })",
+    '    - locator resolved to <button disabled class="send" type="submit" title="답을 만드는 동안은 기다려 주세요">보내기</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    56 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

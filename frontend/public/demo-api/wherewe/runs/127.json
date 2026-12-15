@@ -1,0 +1,92 @@
+{
+ "id": 127,
+ "kind": "assistant_fixed",
+ "meeting_id": 20,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 3,
+ "input_tokens": 1212,
+ "output_tokens": 986,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T05:41:11.317507+00:00",
+ "finished_at": "2026-12-15T05:41:19.166911+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "행사 장소"
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000019,
+      "text": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+      "score": 0.53,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     },
+     {
+      "doc": 1000000019,
+      "text": "해커톤 준비 1차 중 일정과 장소과 심사 방식을 논의함",
+      "score": 0.415,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     },
+     {
+      "doc": 1000000019,
+      "text": "참가 신청 폼 만들기 (담당 민지, 기한 수요일)",
+      "score": 0.281,
+      "title": "해커톤 준비 1차 (2026-12-15)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "장소가 지난 회의록의 3층 대회의실과 달라 보여요.",
+    "reason": "새 발언에서 장소를 2층 라운지로 바꾼다고 했어요.",
+    "item_id": "scan@7",
+    "missing": null,
+    "past_ref": "일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.",
+    "evidence_seqs": [
+     7
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "당일 간식 주문이 필요하고 행사 전날까지 도착해야 해요.",
+    "reason": "발언에 담당자가 없고 보드에도 해당 할 일이 없어요.",
+    "item_id": "scan@11",
+    "missing": [
+     "owner"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     11,
+     12
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  }
+ ]
+}

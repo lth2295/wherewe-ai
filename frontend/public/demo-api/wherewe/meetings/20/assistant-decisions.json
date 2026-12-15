@@ -1,0 +1,79 @@
+{
+ "decisions": [
+  {
+   "id": 105,
+   "runId": 126,
+   "itemKey": "todo@7",
+   "itemType": "todo",
+   "itemText": "장소를 「2층 라운지」로 바꾸기로 했어요.",
+   "decision": "안 함",
+   "reason": "장소 변경 내용을 정한 것으로, 별도 할 일로 알릴 내용은 아닙니다.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 1,
+   "modelError": false,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"장소 변경 내용을 정한 것으로, 별도 할 일로 알릴 내용은 아닙니다.\"}",
+   "createdAt": "2026-12-15T05:41:08.474594+00:00"
+  },
+  {
+   "id": 106,
+   "runId": 126,
+   "itemKey": "dp@21",
+   "itemType": "decision",
+   "itemText": "장소를 2층 라운지로 바꾸기로 했어요.",
+   "decision": "알림",
+   "reason": "이번 회의에서 장소를 2층 라운지로 바꾸겠다고 말해 지난 회의록과 다릅니다.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 장소인 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 바꾸기로 했어요.\",\"evidence_seqs\":[7,8],\"reason\":\"이번 회의에서 장소를 2층 라운지로 바꾸겠다고 말해 지난 회의록과 다릅니다.\",\"past_ref\":\"일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.\"}",
+   "createdAt": "2026-12-15T05:41:08.475523+00:00"
+  },
+  {
+   "id": 107,
+   "runId": 126,
+   "itemKey": "scan@1",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "안 함",
+   "reason": "같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 0)",
+   "atSeq": 6,
+   "final": false,
+   "toolCalls": 4,
+   "modelError": false,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"3층 대회의실이 그 주에 공사 중이라 지난 장소 결정과 달라 보여요.\",\"evidence_seqs\":[5],\"past_ref\":\"일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.\",\"reason\":\"지난 장소가 3층 대회의실인데 해당 주에 공사한다고 언급했어요.\",\"item_id\":\"scan@5\"}]}",
+   "createdAt": "2026-12-15T05:41:08.476628+00:00"
+  },
+  {
+   "id": 108,
+   "runId": 127,
+   "itemKey": "scan@7",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "알림",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "atSeq": 12,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소가 지난 회의록의 3층 대회의실과 달라 보여요.\",\"evidence_seqs\":[7],\"past_ref\":\"일정은 「12월 19일 금요일」로, 장소는 「3층 대회의실」로 정했어요.\",\"reason\":\"새 발언에서 장소를 2층 라운지로 바꾼다고 했어요.\",\"item_id\":\"scan@7\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"당일 간식 주문이 필요하고 행사 전날까지 도착해야 해요.\",\"evidence_seqs\":[11,12],\"reason\":\"발언에 담당자가 없고 보드에도 해당 할 일이 없어요.\",\"item_id\":\"scan@11\",\"missing\":[\"owner\"]}]}",
+   "createdAt": "2026-12-15T05:41:19.165505+00:00"
+  },
+  {
+   "id": 109,
+   "runId": 129,
+   "itemKey": "scan@13",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "atSeq": 13,
+   "final": false,
+   "toolCalls": 0,
+   "modelError": false,
+   "raw": "{\"claims\": []}",
+   "createdAt": "2026-12-15T05:42:20.172866+00:00"
+  }
+ ]
+}

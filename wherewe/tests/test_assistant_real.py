@@ -76,17 +76,19 @@ class Seen(HeuristicLLM):
     model = "heuristic"
 
 
-def make(llm, search=None, mode="fixed", scan=False):
+def make(llm, search=None, mode="fixed", scan=False, wait=None):
+    """wait 를 주면 발언 알림(on_utterances)을 잇고 그만큼 기다린 줄도 읽는다 (12-15). 주지 않으면 보드만 기다린다."""
     pool = make_pool(URL, max_size=4)
     POOLS.append(pool)
-    live = LiveAssistant(pool, lambda: (llm, 5.0), search=search, mode=mode, scan=scan)
+    live = LiveAssistant(pool, lambda: (llm, 5.0), search=search, mode=mode, scan=scan,
+                         **({"scan_wait_s": wait} if wait is not None else {}))
     notified = []
 
     def on_board(mid):
         notified.append(mid)
         live.notify(mid)
     app = FastAPI()
-    app.include_router(make_router(pool, on_board=on_board))
+    app.include_router(make_router(pool, on_board=on_board, on_utterances=live.heard if wait is not None else None))
     return TestClient(app), pool, live, notified
 
 
@@ -362,6 +364,39 @@ assert live121.wait_idle(20)
 live121.finish(m121)
 assert llm121.windows == [] and alerts(cl121, m121)["alerts"] == []
 
+# ---- 12-2) 보드 기다리기 상한 (12-15, docs/LIVE_SCAN_WAIT.md): 보드가 8줄에서 멈춰도 들어온 지 wait 가 지난 줄은 읽는다 ----
+import time as _t
+L122 = [f"이야기 {i}" for i in range(1, 12)] + ["간식 주문도 해야 해요", "이야기 13"]       # 12번 줄이 보드에 없는 할 일
+llm122 = ScanLLM()
+cl122, pool122, live122, _ = make(llm122, scan=True, wait=0.3)
+m122 = meeting(cl122, "보드가 멈춤", lines=L122)
+put(cl122, m122, board(1, 8, []))                                  # 보드는 8줄까지 → 바로 읽는 창은 1~6 하나
+assert live122.wait_idle(20)
+assert llm122.windows == [[1, 2, 3, 4, 5, 6]], llm122.windows
+assert alerts(cl122, m122)["alerts"] == []
+for _ in range(50):                                                # 타이머가 깨워 새 보드 없이 7~12 창을 읽는다 (13 은 6줄이 안 차 아직)
+    _t.sleep(0.1)
+    if live122.wait_idle(5) and len(llm122.windows) >= 2:
+        break
+assert llm122.windows[1:] == [[7, 8, 9, 10, 11, 12]], llm122.windows
+a122 = alerts(cl122, m122)["alerts"]
+assert [x["itemId"] for x in a122] == ["scan@7"] and a122[0]["evidenceSeqs"] == [12], "회의가 끝나기 전에 알림이 생긴다"
+_t.sleep(0.5); assert live122.wait_idle(20)
+assert len(llm122.windows) == 2, ("같은 창을 다시 읽지 않는다", llm122.windows)
+out122 = live122.finish(m122)
+assert llm122.windows[2:] == [[13]] and out122["alerts"] == 0, (llm122.windows, out122)
+live122.notify(m122); assert live122.wait_idle(20)                # 마무리 뒤 늦게 깨워도 새 세션으로 다시 읽지 않는다
+assert len(llm122.windows) == 3 and len(alerts(cl122, m122)["alerts"]) == 1, llm122.windows
+assert [r["kind"] for r in runs(pool122, m122)] == ["assistant_fixed"] * 3, "보드 한 장 + 타이머 한 번 + 마무리"
+
+# ---- 12-3) 기다림 0 이면 예전처럼 보드만 기다린다 ----
+llm123 = ScanLLM()
+cl123, pool123, live123, _ = make(llm123, scan=True, wait=0)
+m123 = meeting(cl123, "기다림 끔", lines=L122)
+put(cl123, m123, board(1, 8, []))
+assert live123.wait_idle(20); _t.sleep(0.5); assert live123.wait_idle(20)
+assert llm123.windows == [[1, 2, 3, 4, 5, 6]] and alerts(cl123, m123)["alerts"] == [], llm123.windows
+
 # ---- 13) 실행 기록의 시작 시각은 판단을 시작한 때다 (기록은 판단 뒤에 남겨도 걸린 시간이 맞아야 운영 지표로 쓴다) ----
 import time
 
@@ -383,4 +418,4 @@ assert took["llm_calls"] >= 1 and took["s"] >= 0.3 * took["llm_calls"] - 0.05, t
 
 for p in POOLS:
     p.close()
-print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리, 새 발언 읽기, 실행 시각")
+print("통과: 보드 저장 → 자동 ①, 중복 없음, stale 무시, 보류·재확인, 마무리, 모델 오류, 빈 보드, 검색 범위·실패, 종료 훅 순서, 회의 분리, 새 발언 읽기·보드 기다리기 상한, 실행 시각")

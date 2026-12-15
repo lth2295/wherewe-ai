@@ -182,9 +182,10 @@ def parse_doc(v):
     return out
 
 
-def make_router(pool, ai=None, on_board=None, on_confirm=None):
+def make_router(pool, ai=None, on_board=None, on_confirm=None, on_utterances=None):
     """pool: .connection() 이 있는 연결 풀 (db.LazyPool 또는 psycopg_pool.ConnectionPool). ai: slots.FakeAI 같은 객체.
     on_board(meeting_id): 안건 보드가 새로 저장될 때 부른다 (① 자동 동작). 실패해도 PUT 응답에는 영향이 없다.
+    on_utterances(meeting_id, seqs): 발언을 받았을 때 부른다 (① 새 발언 읽기의 기다림 상한, docs/LIVE_SCAN_WAIT.md). 실패해도 응답은 그대로.
     on_confirm(conn, meeting_id): 회의록을 확정했을 때 부른다 (minutes_rag.MinutesIndexer: 팀 RAG 에 넣기).
     실패해도 회의록 저장은 그대로다. 없으면 확정해도 RAG 에 넣지 않는다."""
     from psycopg import OperationalError
@@ -296,6 +297,11 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None):
                 return not_found("알 수 없는 회의")
             added = store.add_utterances(conn, mid, lines)
         log.info("발언 저장 meeting=%s 받음=%d 새로=%d", mid, len(lines), added)
+        if on_utterances is not None and added:
+            try:
+                on_utterances(mid, [ln["seq"] for ln in lines])
+            except Exception as e:
+                log.error("발언 후속 처리 호출 실패 meeting=%s error=%s", mid, type(e).__name__)
         return {"received": len(lines), "added": added}
 
     @router.get("/wherewe/meetings/{meeting_id}/utterances", tags=["회의"])
