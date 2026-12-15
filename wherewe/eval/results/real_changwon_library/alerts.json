@@ -1,0 +1,78 @@
+{
+ "22": [
+  {
+   "id": 47,
+   "runId": 153,
+   "kind": "missing_owner_or_due",
+   "text": "이용자를 늘리는 방안의 기한이 아직 언급되지 않았어요.",
+   "evidenceSeqs": [
+    31,
+    32
+   ],
+   "reason": "이용자를 늘리라는 후속 요청은 있으나 기한이 나오지 않았어요.",
+   "itemId": "todo@31",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 32,
+   "createdAt": "2026-12-15 08:34:12.050539+00:00"
+  },
+  {
+   "id": 48,
+   "runId": 155,
+   "kind": "carry_over",
+   "text": "바코드 현장 회원가입 기능 요청은 아직 구현되지 않았다고 하니, 후속 진행 상황을 확인할 필요가 있어요.",
+   "evidenceSeqs": [
+    21,
+    22
+   ],
+   "reason": "이전에 제안한 기능이 아직 구현되지 않았다고 언급됐어요.",
+   "itemId": "todo@21",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 33,
+   "createdAt": "2026-12-15 08:35:14.231288+00:00"
+  }
+ ],
+ "23": [
+  {
+   "id": 49,
+   "runId": 164,
+   "kind": "missing_owner_or_due",
+   "text": "교육청과 협업해 학생들이 원하는 책을 이용할 수 있는 방안을 검토하는 기한이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    10,
+    11
+   ],
+   "reason": "검토 요청에 응답했지만 기한은 언급되지 않았고 뒤에 나올 가능성도 낮아요.",
+   "itemId": "todo@2",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 16,
+   "createdAt": "2026-12-15 08:37:39.938275+00:00"
+  },
+  {
+   "id": 50,
+   "runId": 166,
+   "kind": "missing_owner_or_due",
+   "text": "행사 연계 현장 홍보의 기한을 확인할 필요가 있어 보여요.",
+   "evidenceSeqs": [
+    17
+   ],
+   "reason": "올해 행사와 연계해 홍보할 계획은 언급됐지만 기한은 제시되지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24,
+   "createdAt": "2026-12-15 08:38:02.670572+00:00"
+  }
+ ]
+}
