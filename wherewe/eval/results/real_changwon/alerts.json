@@ -1,0 +1,75 @@
+{
+ "21": [
+  {
+   "id": 43,
+   "runId": 132,
+   "kind": "missing_owner_or_due",
+   "text": "협의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    5
+   ],
+   "reason": "협의하겠다는 의사는 명확하지만 기한이 언급되지 않았고, 뒤 줄에도 나오지 않았어요.",
+   "itemId": "todo@5",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 8,
+   "createdAt": "2026-12-15 06:13:39.937941+00:00"
+  },
+  {
+   "id": 44,
+   "runId": 136,
+   "kind": "missing_owner_or_due",
+   "text": "자료가 제출될 수 있도록 더 적극적으로 나서겠다고 했지만 기한이 없습니다.",
+   "evidenceSeqs": [
+    21
+   ],
+   "reason": "기획조정실이 하겠다고 한 일이며, 보드에 해당 할 일이 없고 발언에 기한이 없습니다.",
+   "itemId": "scan@21",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24,
+   "createdAt": "2026-12-15 06:14:43.373880+00:00"
+  },
+  {
+   "id": 45,
+   "runId": 139,
+   "kind": "missing_owner_or_due",
+   "text": "성과포인트 중심으로 조직문화가 개선될 수 있도록 챙겨달라는 요청이 있습니다.",
+   "evidenceSeqs": [
+    30
+   ],
+   "reason": "구체적인 후속 조치 요청이지만 담당자와 기한이 발언에 없습니다.",
+   "itemId": "scan@30",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 30,
+   "createdAt": "2026-12-15 06:15:07.402538+00:00"
+  },
+  {
+   "id": 46,
+   "runId": 140,
+   "kind": "missing_owner_or_due",
+   "text": "수정 PDF 대신 검색 가능한 원본 파일 제공 가능 여부를 확인해 보고해 달라는 요청이 나왔으나 담당과 기한이 발언에 없습니다.",
+   "evidenceSeqs": [
+    34,
+    35
+   ],
+   "reason": "보드에 없는 새 할 일이며 발언에 담당과 기한이 없습니다.",
+   "itemId": "scan@34",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 36,
+   "createdAt": "2026-12-15 06:15:32.702988+00:00"
+  }
+ ]
+}

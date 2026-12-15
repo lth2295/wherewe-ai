@@ -2,6 +2,7 @@
 // 준비: 아무 폴더에서 npm i playwright-core@1.49.1 뒤 그 폴더로 이 파일을 복사해 돌린다 (Chrome 을 그대로 씀).
 // 사용: WEB=http://localhost:5175 API=http://127.0.0.1:8002 GAP_MS=4000 node e2e_real.mjs <결과 폴더> <모임 이름>
 // Chrome 경로: CHROME (없으면 macOS 기본 위치). Linux 는 playwright 가 받은 chromium 의 chrome-linux64/chrome 도 된다
+// 대본 파일: SCRIPT=<json> 이면 그 회의들을 차례로 돈다 (wherewe/data/real/*.json 모양, docs/REAL_MEETING.md). 없으면 아래 해커톤 대본 두 회의
 // 캡처용(9절): VW=1440 VH=900 FRAMES=1 을 더하면 보이는 부분 캡처와 진행자 탭 2초 간격 그림(frames_m<n>/)을 남긴다
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
@@ -181,8 +182,9 @@ async function runMeeting(M, n) {
   return sid
 }
 
-const s1 = await runMeeting(M1, 1)
-const s2 = await runMeeting(M2, 2)
-fs.writeFileSync(`${OUT}/ids.json`, JSON.stringify({ series: SERIES, m1: s1, m2: s2 }))
+const MEETINGS = process.env.SCRIPT ? JSON.parse(fs.readFileSync(process.env.SCRIPT, 'utf8')).meetings : [M1, M2]
+const ids = { series: SERIES }
+for (let n = 1; n <= MEETINGS.length; n++) ids[`m${n}`] = await runMeeting(MEETINGS[n - 1], n)
+fs.writeFileSync(`${OUT}/ids.json`, JSON.stringify(ids))
 log('errors', errors)
 await browser.close()

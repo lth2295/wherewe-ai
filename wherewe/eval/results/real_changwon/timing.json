@@ -1,0 +1,83 @@
+{
+ "21": {
+  "endedAt": "2026-12-15 06:16:41.148561+00:00",
+  "scanWindows": [
+   {
+    "window": "1-6",
+    "decision": "안 함",
+    "readAfterLastLineS": 44.1,
+    "atFinish": false
+   },
+   {
+    "window": "7-12",
+    "decision": "안 함",
+    "readAfterLastLineS": 45.0,
+    "atFinish": false
+   },
+   {
+    "window": "13-18",
+    "decision": "안 함",
+    "readAfterLastLineS": 45.8,
+    "atFinish": false
+   },
+   {
+    "window": "19-24",
+    "decision": "알림",
+    "readAfterLastLineS": 44.2,
+    "atFinish": false
+   },
+   {
+    "window": "25-30",
+    "decision": "알림",
+    "readAfterLastLineS": 44.5,
+    "atFinish": false
+   },
+   {
+    "window": "31-36",
+    "decision": "알림",
+    "readAfterLastLineS": 44.8,
+    "atFinish": false
+   },
+   {
+    "window": "37-42",
+    "decision": "안 함",
+    "readAfterLastLineS": 45.6,
+    "atFinish": false
+   },
+   {
+    "window": "43-48",
+    "decision": "안 함",
+    "readAfterLastLineS": 44.0,
+    "atFinish": false
+   },
+   {
+    "window": "49-50",
+    "decision": "안 함",
+    "readAfterLastLineS": 186.6,
+    "atFinish": true
+   }
+  ],
+  "alerts": [
+   {
+    "itemId": "todo@5",
+    "kind": "missing_owner_or_due",
+    "beforeEndS": 181.2
+   },
+   {
+    "itemId": "scan@21",
+    "kind": "missing_owner_or_due",
+    "beforeEndS": 117.8
+   },
+   {
+    "itemId": "scan@30",
+    "kind": "missing_owner_or_due",
+    "beforeEndS": 93.7
+   },
+   {
+    "itemId": "scan@34",
+    "kind": "missing_owner_or_due",
+    "beforeEndS": 68.4
+   }
+  ]
+ }
+}

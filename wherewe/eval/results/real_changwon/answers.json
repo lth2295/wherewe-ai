@@ -1,0 +1,52 @@
+[
+ {
+  "run": 135,
+  "meeting": 21,
+  "question": "원본 파일 확인은 누가 하기로 했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "정책기획관이 해당 사안을 파악하고 확인해 보고하기로 했습니다. [회33] [회34] [회35]",
+   "cites": [
+    33,
+    34,
+    35
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"정책기획관이 해당 사안을 파악하고 확인해 보고하기로 했습니다. [회33] [회34] [회35]\",\"cites\":[33,34,35]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 138,
+  "meeting": 21,
+  "question": "자료 제출 기한은 보통 며칠이야?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "자료 제출은 보통 3일 정도 안에 제출한다고 되어 있습니다 [회39].",
+   "cites": [
+    39
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"자료 제출은 보통 3일 정도 안에 제출한다고 되어 있습니다 [회39].\",\"cites\":[39]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ }
+]

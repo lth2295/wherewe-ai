@@ -54,7 +54,7 @@ def main():
     a = ap.parse_args()
     out = pathlib.Path(a.run) if os.sep in a.run else RES / a.run   # 경로를 주면 그 폴더 (리허설)
     ids = json.loads((out / "ids.json").read_text())
-    mids = [ids["m1"], ids["m2"]]
+    mids = [ids[k] for k in sorted(ids, key=lambda k: int(k[1:]) if k[1:].isdigit() else 0) if k.startswith("m") and k[1:].isdigit()]
     import psycopg
     from psycopg.rows import dict_row
     with psycopg.connect(os.environ["RAG_DATABASE_URL"], row_factory=dict_row) as c:
