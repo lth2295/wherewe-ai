@@ -1,0 +1,79 @@
+{
+ "decisions": [
+  {
+   "id": 81,
+   "runId": 98,
+   "itemKey": "todo@7",
+   "itemType": "todo",
+   "itemText": "장소를 「2층 라운지」로 바꾸기로 했어요.",
+   "decision": "안 함",
+   "reason": "장소를 바꾸기로 한 결정 내용을 되풀이한 후보예요.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 1,
+   "modelError": false,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"장소를 바꾸기로 한 결정 내용을 되풀이한 후보예요.\"}",
+   "createdAt": "2026-12-15T00:36:08.859649+00:00"
+  },
+  {
+   "id": 82,
+   "runId": 98,
+   "itemKey": "dp@21",
+   "itemType": "decision",
+   "itemText": "장소는 2층 라운지로 바꾸기로 했어요.",
+   "decision": "알림",
+   "reason": "이번 발언의 장소가 지난 회의록에 기록된 장소와 다릅니다.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"장소가 지난 회의록의 3층 대회의실과 달라 보여요. 이번에는 2층 라운지로 변경된 내용인지 확인해 주세요.\",\"evidence_seqs\":[7,8],\"reason\":\"이번 발언의 장소가 지난 회의록에 기록된 장소와 다릅니다.\",\"past_ref\":\"일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.\"}",
+   "createdAt": "2026-12-15T00:36:08.870088+00:00"
+  },
+  {
+   "id": 83,
+   "runId": 98,
+   "itemKey": "scan@1",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "atSeq": 6,
+   "final": false,
+   "toolCalls": 0,
+   "modelError": false,
+   "raw": "{\"claims\": []}",
+   "createdAt": "2026-12-15T00:36:08.871235+00:00"
+  },
+  {
+   "id": 84,
+   "runId": 100,
+   "itemKey": "scan@7",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "알림",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "atSeq": 12,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소가 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[7],\"past_ref\":\"일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.\",\"reason\":\"이번 발언에서는 장소를 2층 라운지로 바꾼다고 했어요.\",\"item_id\":\"scan@7\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"간식 주문 담당자가 발언과 보드에 없어요.\",\"evidence_seqs\":[11,12],\"reason\":\"행사 전날까지 도착해야 하는 간식 주문을 해야 하지만 담당자가 없어요.\",\"item_id\":\"scan@11\",\"missing\":[\"owner\"]}]}",
+   "createdAt": "2026-12-15T00:37:35.159264+00:00"
+  },
+  {
+   "id": 85,
+   "runId": 100,
+   "itemKey": "scan@13",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "atSeq": 13,
+   "final": false,
+   "toolCalls": 0,
+   "modelError": false,
+   "raw": "{\"claims\": []}",
+   "createdAt": "2026-12-15T00:37:35.160399+00:00"
+  }
+ ]
+}

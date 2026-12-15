@@ -1,0 +1,96 @@
+{
+ "utterances": [
+  {
+   "seq": 1,
+   "startMs": 288,
+   "endMs": 2588,
+   "speaker": null,
+   "text": "지수: 지난주 할 일부터 볼게요."
+  },
+  {
+   "seq": 2,
+   "startMs": 4309,
+   "endMs": 6609,
+   "speaker": null,
+   "text": "민지: 참가 신청 폼 열었어요. 벌써 스무 명 신청했어요."
+  },
+  {
+   "seq": 3,
+   "startMs": 8331,
+   "endMs": 10631,
+   "speaker": null,
+   "text": "준호: 상품 예산은 견적 두 곳 중 한 곳만 왔어요. 이번 주 안에 나머지도 받을게요."
+  },
+  {
+   "seq": 4,
+   "startMs": 12353,
+   "endMs": 14653,
+   "speaker": null,
+   "text": "지수: 심사위원 섭외는 제가 맡을게요. 다음 주 월요일까지 연락할게요."
+  },
+  {
+   "seq": 5,
+   "startMs": 16887,
+   "endMs": 19187,
+   "speaker": null,
+   "text": "민지: 그런데 3층 대회의실이 그 주에 공사래요."
+  },
+  {
+   "seq": 6,
+   "startMs": 20907,
+   "endMs": 23207,
+   "speaker": null,
+   "text": "준호: 2층 라운지는 비어 있고 서른 명은 들어가요."
+  },
+  {
+   "seq": 7,
+   "startMs": 24931,
+   "endMs": 27231,
+   "speaker": null,
+   "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+  },
+  {
+   "seq": 8,
+   "startMs": 28959,
+   "endMs": 31259,
+   "speaker": null,
+   "text": "민지: 좋아요."
+  },
+  {
+   "seq": 9,
+   "startMs": 33047,
+   "endMs": 35347,
+   "speaker": null,
+   "text": "지수: 라운지 예약은 준호님이 목요일까지 해 주세요."
+  },
+  {
+   "seq": 10,
+   "startMs": 37067,
+   "endMs": 39367,
+   "speaker": null,
+   "text": "준호: 네."
+  },
+  {
+   "seq": 11,
+   "startMs": 41109,
+   "endMs": 43409,
+   "speaker": null,
+   "text": "민지: 당일 간식도 주문해야 해요. 행사 전날까지는 와야 하고요."
+  },
+  {
+   "seq": 12,
+   "startMs": 45128,
+   "endMs": 47428,
+   "speaker": null,
+   "text": "준호: 간식은 누가 하죠?"
+  },
+  {
+   "seq": 13,
+   "startMs": 49148,
+   "endMs": 51448,
+   "speaker": null,
+   "text": "지수: 일단 올려 두고 정해요."
+  }
+ ],
+ "more": false
+}

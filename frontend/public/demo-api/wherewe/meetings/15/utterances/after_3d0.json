@@ -1,0 +1,145 @@
+{
+ "utterances": [
+  {
+   "seq": 1,
+   "startMs": 304,
+   "endMs": 2604,
+   "speaker": null,
+   "text": "지수: 오늘은 해커톤 일정이랑 장소부터 정할게요."
+  },
+  {
+   "seq": 2,
+   "startMs": 4326,
+   "endMs": 6626,
+   "speaker": null,
+   "text": "민지: 12월 셋째 주 금요일이 다들 일정이 비어요."
+  },
+  {
+   "seq": 3,
+   "startMs": 8369,
+   "endMs": 10669,
+   "speaker": null,
+   "text": "지수: 그럼 해커톤은 12월 19일 금요일에 해요."
+  },
+  {
+   "seq": 4,
+   "startMs": 12390,
+   "endMs": 14690,
+   "speaker": null,
+   "text": "준호: 좋아요."
+  },
+  {
+   "seq": 5,
+   "startMs": 16412,
+   "endMs": 18712,
+   "speaker": null,
+   "text": "민지: 장소는 3층 대회의실이 서른 명까지 들어가요."
+  },
+  {
+   "seq": 6,
+   "startMs": 20432,
+   "endMs": 22732,
+   "speaker": null,
+   "text": "지수: 그럼 장소는 3층 대회의실로 할게요."
+  },
+  {
+   "seq": 7,
+   "startMs": 24453,
+   "endMs": 26753,
+   "speaker": null,
+   "text": "준호: 네."
+  },
+  {
+   "seq": 8,
+   "startMs": 28985,
+   "endMs": 31285,
+   "speaker": null,
+   "text": "지수: 다음은 심사 방식이요."
+  },
+  {
+   "seq": 9,
+   "startMs": 33003,
+   "endMs": 35303,
+   "speaker": null,
+   "text": "준호: 참가자 투표만 하면 인기투표가 될 수 있어요."
+  },
+  {
+   "seq": 10,
+   "startMs": 37025,
+   "endMs": 39325,
+   "speaker": null,
+   "text": "민지: 심사위원 점수랑 반반 섞으면 어때요?"
+  },
+  {
+   "seq": 11,
+   "startMs": 41049,
+   "endMs": 43349,
+   "speaker": null,
+   "text": "지수: 그럼 심사는 참가자 투표 50%, 심사위원 50%로 할게요."
+  },
+  {
+   "seq": 12,
+   "startMs": 45070,
+   "endMs": 47370,
+   "speaker": null,
+   "text": "준호: 좋아요."
+  },
+  {
+   "seq": 13,
+   "startMs": 49156,
+   "endMs": 51456,
+   "speaker": null,
+   "text": "지수: 할 일 정리할게요. 참가 신청 폼은 민지님이 수요일까지 만들어 주세요."
+  },
+  {
+   "seq": 14,
+   "startMs": 53178,
+   "endMs": 55478,
+   "speaker": null,
+   "text": "민지: 네."
+  },
+  {
+   "seq": 15,
+   "startMs": 57199,
+   "endMs": 59499,
+   "speaker": null,
+   "text": "준호: 상품 예산은 제가 알아볼게요."
+  },
+  {
+   "seq": 16,
+   "startMs": 61223,
+   "endMs": 63523,
+   "speaker": null,
+   "text": "지수: 언제까지 될까요?"
+  },
+  {
+   "seq": 17,
+   "startMs": 65244,
+   "endMs": 67544,
+   "speaker": null,
+   "text": "준호: 견적이 와 봐야 해서 날짜는 아직 모르겠어요."
+  },
+  {
+   "seq": 18,
+   "startMs": 69265,
+   "endMs": 71565,
+   "speaker": null,
+   "text": "지수: 심사위원 섭외도 금요일까지는 해야 해요."
+  },
+  {
+   "seq": 19,
+   "startMs": 73288,
+   "endMs": 75588,
+   "speaker": null,
+   "text": "민지: 그건 누가 하죠?"
+  },
+  {
+   "seq": 20,
+   "startMs": 77310,
+   "endMs": 79610,
+   "speaker": null,
+   "text": "지수: 일단 올려 두고 담당은 다음에 정해요."
+  }
+ ],
+ "more": false
+}

@@ -1,0 +1,90 @@
+{
+ "id": 97,
+ "kind": "answer",
+ "meeting_id": 16,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 4,
+ "input_tokens": 1662,
+ "output_tokens": 332,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:35:44.462506+00:00",
+ "finished_at": "2026-12-15T00:35:48.103769+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797294893927
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 13,
+    "pastDocs": 1
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 5,
+    "query": "상품 예산은 누가 알아보고 있어?",
+    "docIds": [
+     1000000015
+    ]
+   },
+   "result": {
+    "via": "meeting",
+    "docs": [
+     1000000015,
+     1000000015,
+     1000000015,
+     1000000015,
+     1000000015
+    ],
+    "count": 5,
+    "scores": [
+     0.63,
+     0.497,
+     0.41,
+     0.377,
+     0.352
+    ],
+    "indexed": 0,
+    "llmCalls": 1,
+    "meetings": 1,
+    "inputTokens": 331,
+    "outputTokens": 101
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"준호가 상품 예산 견적 두 곳 중 아직 오지 않은 나머지도 이번 주 안에 받겠다고 했어요. [회3]\",\"cites\":[3]},\"past\":{\"text\":\"준호가 상품 예산을 알아보기로 했어요. [지1][지2]\",\"cites\":[1,2]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting",
+     "past"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

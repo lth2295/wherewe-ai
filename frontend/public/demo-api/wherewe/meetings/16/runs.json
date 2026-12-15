@@ -1,0 +1,88 @@
+{
+ "runs": [
+  {
+   "id": 96,
+   "kind": "answer",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 4,
+   "toolCalls": 4,
+   "inputTokens": 3102,
+   "outputTokens": 2260,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:35:24.199276+00:00",
+   "finishedAt": "2026-12-15T00:35:44.382820+00:00"
+  },
+  {
+   "id": 97,
+   "kind": "answer",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 2,
+   "toolCalls": 4,
+   "inputTokens": 1662,
+   "outputTokens": 332,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:35:44.462506+00:00",
+   "finishedAt": "2026-12-15T00:35:48.103769+00:00"
+  },
+  {
+   "id": 98,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 3,
+   "toolCalls": 4,
+   "inputTokens": 1768,
+   "outputTokens": 1661,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:35:54.937147+00:00",
+   "finishedAt": "2026-12-15T00:36:08.872221+00:00"
+  },
+  {
+   "id": 99,
+   "kind": "gap_todos",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 979,
+   "outputTokens": 191,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:37:22.719043+00:00",
+   "finishedAt": "2026-12-15T00:37:25.270583+00:00"
+  },
+  {
+   "id": 100,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 3,
+   "toolCalls": 3,
+   "inputTokens": 1609,
+   "outputTokens": 973,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:37:25.272509+00:00",
+   "finishedAt": "2026-12-15T00:37:35.162126+00:00"
+  },
+  {
+   "id": 101,
+   "kind": "review",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 2,
+   "toolCalls": 7,
+   "inputTokens": 841,
+   "outputTokens": 377,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-15T00:37:35.163434+00:00",
+   "finishedAt": "2026-12-15T00:37:40.399916+00:00"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": 99,
+ "kind": "gap_todos",
+ "meeting_id": 16,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 979,
+ "output_tokens": 191,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:37:22.719043+00:00",
+ "finished_at": "2026-12-15T00:37:25.270583+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797295042712,
+    "basedOnSeq": 10
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 13
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "save_gap_todos",
+   "input": {
+    "prompt": "v3",
+    "proposed": 1
+   },
+   "result": {
+    "raw": "{\"todos\":[{\"task\":\"당일 간식 주문하기\",\"owner\":\"\",\"due\":\"행사 전날까지\",\"evidence_seqs\":[11,12,13]}]}",
+    "todos": [
+     {
+      "due": "행사 전날까지",
+      "task": "당일 간식 주문하기",
+      "owner": "",
+      "evidenceSeqs": [
+       11,
+       12,
+       13
+      ]
+     }
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": 89,
+ "kind": "answer",
+ "meeting_id": 15,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 1133,
+ "output_tokens": 245,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-15T00:32:44.586161+00:00",
+ "finished_at": "2026-12-15T00:32:46.821983+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797294763699
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 12,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"지수는 「심사는 참가자 투표 50%, 심사위원 50%로 할게요」라고 말했어요. [회11]\",\"cites\":[11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

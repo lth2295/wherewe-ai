@@ -1,0 +1,180 @@
+{
+ "model": "gpt-6-luna",
+ "price_per_1M": {
+  "input": 0.1,
+  "output": 0.5
+ },
+ "team_server": {
+  "by_task": {
+   "agenda_classification": {
+    "calls": 5,
+    "input": 3181,
+    "output": 1045
+   },
+   "agenda_status": {
+    "calls": 5,
+    "input": 6546,
+    "output": 1351
+   },
+   "agenda_summary": {
+    "calls": 5,
+    "input": 7850,
+    "output": 3380
+   },
+   "agenda_opinions": {
+    "calls": 5,
+    "input": 5021,
+    "output": 2466
+   },
+   "agenda_todos": {
+    "calls": 5,
+    "input": 6046,
+    "output": 1600
+   },
+   "live_summary": {
+    "calls": 3,
+    "input": 5349,
+    "output": 4219
+   }
+  },
+  "total": {
+   "calls": 28,
+   "input": 33993,
+   "output": 14061,
+   "usd": 0.01043
+  },
+  "source": "새로 띄운 서버 /metrics (0에서 시작)"
+ },
+ "wherewe": {
+  "by_kind": {
+   "answer": {
+    "runs": 4,
+    "calls": 8,
+    "input": 7181,
+    "output": 2980,
+    "status": {
+     "done": 4
+    }
+   },
+   "assistant_fixed": {
+    "runs": 5,
+    "calls": 16,
+    "input": 8574,
+    "output": 5072,
+    "status": {
+     "done": 5
+    }
+   },
+   "gap_todos": {
+    "runs": 2,
+    "calls": 2,
+    "input": 2051,
+    "output": 408,
+    "status": {
+     "done": 2
+    }
+   },
+   "review": {
+    "runs": 2,
+    "calls": 2,
+    "input": 841,
+    "output": 377,
+    "status": {
+     "done": 2
+    }
+   }
+  },
+  "total": {
+   "calls": 28,
+   "input": 18647,
+   "output": 8837,
+   "usd": 0.00628
+  },
+  "meeting_rag_inside_answer": {
+   "calls": 4,
+   "input": 2201,
+   "output": 1790,
+   "usd": 0.00112
+  },
+  "source": "DB wherewe_agent_runs, 회의 15·16"
+ },
+ "all": {
+  "calls": 56,
+  "usd": 0.01671
+ },
+ "run_seconds": {
+  "answer": [
+   {
+    "meeting": 15,
+    "calls": 1,
+    "sec": 2.24
+   },
+   {
+    "meeting": 15,
+    "calls": 1,
+    "sec": 1.75
+   },
+   {
+    "meeting": 16,
+    "calls": 4,
+    "sec": 20.18
+   },
+   {
+    "meeting": 16,
+    "calls": 2,
+    "sec": 3.64
+   }
+  ],
+  "assistant_fixed": [
+   {
+    "meeting": 15,
+    "calls": 3,
+    "sec": 6.56
+   },
+   {
+    "meeting": 15,
+    "calls": 3,
+    "sec": 6.95
+   },
+   {
+    "meeting": 15,
+    "calls": 4,
+    "sec": 10.66
+   },
+   {
+    "meeting": 16,
+    "calls": 3,
+    "sec": 13.94
+   },
+   {
+    "meeting": 16,
+    "calls": 3,
+    "sec": 9.89
+   }
+  ],
+  "gap_todos": [
+   {
+    "meeting": 15,
+    "calls": 1,
+    "sec": 2.24
+   },
+   {
+    "meeting": 16,
+    "calls": 1,
+    "sec": 2.55
+   }
+  ],
+  "review": [
+   {
+    "meeting": 15,
+    "calls": 0,
+    "sec": 0.02
+   },
+   {
+    "meeting": 16,
+    "calls": 2,
+    "sec": 5.24
+   }
+  ]
+ }
+}
