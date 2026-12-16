@@ -1,0 +1,217 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-16",
+  "meeting": {
+    "id": "G1",
+    "date": "2026-11-30",
+    "topic": "겨울철 단지 관리 첫 회의"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DG01",
+      "text": "눈이 3cm 이상 쌓이면 새벽 5시에 제설을 시작한다",
+      "evidence": {
+        "proposal": [
+          "G1-u003"
+        ],
+        "confirm": [
+          "G1-u004"
+        ],
+        "agree": [
+          "G1-u005"
+        ]
+      }
+    },
+    {
+      "id": "DG02",
+      "text": "지하주차장 방문 차량 주차는 하루 4시간까지로 한다",
+      "evidence": {
+        "proposal": [
+          "G1-u006"
+        ],
+        "confirm": [
+          "G1-u007"
+        ],
+        "agree": [
+          "G1-u008"
+        ]
+      }
+    },
+    {
+      "id": "DG03",
+      "text": "분리수거는 매주 화·금 저녁 6시~10시에만 한다",
+      "evidence": {
+        "proposal": [
+          "G1-u009"
+        ],
+        "confirm": [
+          "G1-u010"
+        ],
+        "agree": [
+          "G1-u011"
+        ]
+      }
+    },
+    {
+      "id": "DG04",
+      "text": "경로당 난방은 오전 9시부터 오후 6시까지 가동한다",
+      "evidence": {
+        "proposal": [
+          "G1-u013"
+        ],
+        "confirm": [
+          "G1-u013"
+        ],
+        "agree": [
+          "G1-u014"
+        ]
+      },
+      "note": "이유를 말하지 않고 정한 결정"
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TG01",
+      "text": "염화칼슘 20포대 주문",
+      "owner": "유진",
+      "due": "2026-12-04",
+      "evidence": [
+        "G1-u019",
+        "G1-u020"
+      ]
+    },
+    {
+      "id": "TG02",
+      "text": "방문 주차 안내문 엘리베이터에 붙이기",
+      "owner": "경민",
+      "due": null,
+      "evidence": [
+        "G1-u021",
+        "G1-u022"
+      ],
+      "note": "이름 없이 요청하고 경민이 '네, 제가 할게요'로 받음 (담당은 경민, 기한만 빔)"
+    },
+    {
+      "id": "TG03",
+      "text": "제설용 송풍기 업체 점검",
+      "owner": "동하",
+      "due": null,
+      "evidence": [
+        "G1-u023",
+        "G1-u025"
+      ]
+    },
+    {
+      "id": "TG04",
+      "text": "분리수거장 조명 교체",
+      "owner": null,
+      "due": "2026-12-09",
+      "evidence": [
+        "G1-u026",
+        "G1-u028"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TG02",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "G1-u022",
+        "note": "답한 사람이 담당. 담당 없음으로 알리면 틀림"
+      },
+      {
+        "item": "TG03",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "G1-u025",
+        "note": "'언제까지 될까요?' 묻는 말 뒤"
+      },
+      {
+        "item": "TG04",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "G1-u028",
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당을 미룸"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [
+    {
+      "item": "TG02",
+      "owner": "경민",
+      "utterances": [
+        "G1-u021",
+        "G1-u022"
+      ]
+    }
+  ],
+  "non_items": [
+    {
+      "id": "NG01",
+      "why": "놀이터 바닥 교체는 예산 확인 뒤 다시 얘기. 정하지 않음 (미결 주제)",
+      "utterances": [
+        "G1-u015",
+        "G1-u016",
+        "G1-u017"
+      ]
+    },
+    {
+      "id": "NG02",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "G1-u029"
+      ]
+    },
+    {
+      "id": "NG03",
+      "why": "'계속 신경 쓰겠습니다' 태도 표현. 할 일이 아니다",
+      "utterances": [
+        "G1-u018"
+      ],
+      "attitude": true
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG02",
+        "after": "G1-u022"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG03",
+        "after": "G1-u025"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG04",
+        "after": "G1-u028"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NG01",
+      "NG02",
+      "NG03"
+    ]
+  }
+}

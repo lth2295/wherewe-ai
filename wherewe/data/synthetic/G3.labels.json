@@ -1,0 +1,246 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-16",
+  "meeting": {
+    "id": "G3",
+    "date": "2026-12-14",
+    "topic": "분리수거 요일과 경로당 난방"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DG07",
+      "text": "분리수거는 매주 화·일 저녁 6시~10시로 바꾼다",
+      "evidence": {
+        "proposal": [
+          "G3-u007"
+        ],
+        "confirm": [
+          "G3-u008"
+        ],
+        "agree": [
+          "G3-u009"
+        ]
+      },
+      "note": "DG03 과 충돌하는 결정 후보 (요일 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DG08",
+      "text": "경로당 난방은 밤 8시까지 가동한다",
+      "evidence": {
+        "proposal": [
+          "G3-u011"
+        ],
+        "confirm": [
+          "G3-u011"
+        ],
+        "agree": [
+          "G3-u012"
+        ]
+      },
+      "note": "DG04 와 충돌하는 결정 후보 (끝나는 시각 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DG09",
+      "text": "커뮤니티센터 헬스장은 겨울 동안 오전 6시~밤 10시에 연다",
+      "evidence": {
+        "proposal": [
+          "G3-u013"
+        ],
+        "confirm": [
+          "G3-u014"
+        ],
+        "agree": [
+          "G3-u015"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TG08",
+      "text": "분리수거 요일 변경 방송·게시",
+      "owner": "동하",
+      "due": "2026-12-18",
+      "evidence": [
+        "G3-u020"
+      ]
+    },
+    {
+      "id": "TG09",
+      "text": "경로당 난방 타이머를 밤 8시로 바꾸기",
+      "owner": "동하",
+      "due": null,
+      "evidence": [
+        "G3-u021",
+        "G3-u022"
+      ],
+      "note": "이름 없이 요청하고 동하가 '네, 그건 제가 하겠습니다'로 받음"
+    },
+    {
+      "id": "TG10",
+      "text": "헬스장 운영 시간 안내판 새로 만들기",
+      "owner": "유진",
+      "due": null,
+      "evidence": [
+        "G3-u023",
+        "G3-u025"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TG03",
+      "resolution": "done(점검 끝, 이상 없음)",
+      "evidence": [
+        "G3-u002"
+      ]
+    },
+    {
+      "item": "TG05",
+      "resolution": "done(경비실 세 곳에 전달)",
+      "evidence": [
+        "G3-u003"
+      ]
+    },
+    {
+      "item": "TG07",
+      "resolution": "assigned(담당 경민, 이번 주 금요일까지)",
+      "evidence": [
+        "G3-u005"
+      ]
+    },
+    {
+      "item": "TG06",
+      "resolution": "not_mentioned",
+      "evidence": []
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CG02",
+        "text": "금요일 분리수거가 토요일 아침까지 쌓인다는 발언",
+        "conflicts_with": "DG03",
+        "utterances": [
+          "G3-u006",
+          "G3-u007"
+        ],
+        "resolved_at": "G3-u008",
+        "resolved_by": "DG07",
+        "should_alert_at": "G3-u006",
+        "note": "이 회의에서 요일을 바꿈 (DG07)"
+      },
+      {
+        "id": "CG03",
+        "text": "경로당 난방이 6시에 꺼져 춥다는 발언",
+        "conflicts_with": "DG04",
+        "utterances": [
+          "G3-u010"
+        ],
+        "resolved_at": "G3-u011",
+        "resolved_by": "DG08",
+        "should_alert_at": "G3-u010",
+        "note": "이 회의에서 끝나는 시각을 바꿈 (DG08)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TG09",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "G3-u022",
+        "note": "답한 사람이 담당. 담당 없음으로 알리면 틀림"
+      },
+      {
+        "item": "TG10",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "G3-u025",
+        "note": "'언제까지 될까요?' 묻는 말 뒤"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [
+    {
+      "item": "TG09",
+      "owner": "동하",
+      "utterances": [
+        "G3-u021",
+        "G3-u022"
+      ]
+    }
+  ],
+  "non_items": [
+    {
+      "id": "NG07",
+      "why": "택배 보관함 추가는 알아보고 나중에. 정하지 않음 (미결 주제)",
+      "utterances": [
+        "G3-u016",
+        "G3-u017",
+        "G3-u018"
+      ]
+    },
+    {
+      "id": "NG08",
+      "why": "'앞으로도 꾸준히 살피겠습니다' 태도 표현. 할 일이 아니다",
+      "utterances": [
+        "G3-u019"
+      ],
+      "attitude": true
+    },
+    {
+      "id": "NG09",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "G3-u026"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CG02",
+        "refers_to": "DG03",
+        "after": "G3-u006"
+      },
+      {
+        "type": "conflict",
+        "item": "CG03",
+        "refers_to": "DG04",
+        "after": "G3-u010"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG09",
+        "after": "G3-u022"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG10",
+        "after": "G3-u025"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NG07",
+      "NG08",
+      "NG09"
+    ]
+  }
+}

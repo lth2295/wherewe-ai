@@ -1,0 +1,621 @@
+{
+ "version": 1797428770058,
+ "basedOnSeq": 25,
+ "currentAgendaId": 3,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6l8bl79-4",
+     "text": "금요일 저녁에 내놓은 분리수거가 토요일 아침 수거 때까지 밤새 쌓인다는 말과 업체가 일요일 아침에는 올 수 있다는 답이 나왔고, 화요일하고 일요일 저녁으로 바꾸자는 말이 나옴. 시간은 「6시부터 10시」 그대로라는 내용임 (6시부터 10시로 읽힘).",
+     "evidenceSeqs": [
+      6,
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl79-5",
+     "text": "분리수거 민원을 꾸준히 살피겠다는 말이 나왔고, 요일 변경은 「금요일까지」 방송하고 게시판에도 붙이겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6l8bl10-o9",
+     "text": "분리수거 요일을 화요일과 일요일 저녁으로 바꾸고 시간은 그대로 두자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl10-o10",
+     "text": "금요일 저녁에 내놓은 분리수거가 토요일 아침에 수거 업체가 올 때까지 밤새 쌓여 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl10-o11",
+     "text": "업체가 일요일 아침에는 올 수 있다고 했다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6l8bl2f-t3",
+     "task": "분리수거를 화요일과 일요일 저녁으로 바꾸기로 했어요.",
+     "assigneeName": "세아",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 1,
+     "dueText": null,
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6l8bl2f-t4",
+     "task": "분리수거 민원을 꾸준히 살피기로 했어요.",
+     "assigneeName": "동하",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6l8bl2f-t5",
+     "task": "분리수거 요일이 바뀐 내용을 방송하고 게시판에 붙이기로 했어요.",
+     "assigneeName": "동하",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     8,
+     9
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "분리수거 요일을 화요일과 일요일 저녁으로 바꾸기로 했어요.",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6l8bl79-6",
+     "text": "저녁 드시고 「8시」(20:00으로 읽힘)까지 계시는데 「6시」(18:00으로 읽힘)에 난방이 꺼져 춥다는 말이 나옴. 난방을 「밤 8시」(20:00으로 읽힘)까지 틀자는 말이 나왔고, 타이머를 「8시」(20:00으로 읽힘)로 바꿀 사람을 묻자 하겠다는 응답이 나옴.",
+     "evidenceSeqs": [
+      10,
+      11,
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6l8bl10-o4",
+     "text": "경로당 어르신들이 저녁을 드시고도 8시까지 계시는데 6시에 난방이 꺼져 춥다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl10-o5",
+     "text": "경로당 난방을 밤 8시까지 틀자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6l8bl2f-t6",
+     "task": "경로당 난방 타이머를 「8시」로 바꾸기로 했어요.",
+     "assigneeName": "동하",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      11,
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     11,
+     12
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "경로당 난방을 밤 8시까지 틀기로 했어요.",
+     "evidenceSeqs": [
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6l8bl79-7",
+     "text": "새벽에 오는 사람이 많다는 이유로 겨울 운영 시간은 「오전 6시부터 밤 10시까지」로 언급됐음(오전 6시부터 22시까지로 읽힘).",
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl79-8",
+     "text": "운영 시간 안내판을 새로 만들겠다는 말이 나왔고, 언제까지 되는지 묻자 인쇄소 답을 받아 봐야 해서 아직 모른다는 답이 나옴.",
+     "evidenceSeqs": [
+      23,
+      24,
+      25
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6l8bl10-o12",
+     "text": "겨울에는 오전 6시부터 밤 10시까지 운영하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      14,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl10-o13",
+     "text": "새벽에 오시는 분이 많다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6l8bl10-o14",
+     "text": "운영 시간 안내판을 새로 만들자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6l8bl2f-t7",
+     "task": "헬스장 운영 시간 안내판을 새로 만들기로 했어요.",
+     "assigneeName": "유진",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": null,
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     14,
+     15
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "겨울 운영 시간은 오전 6시부터 밤 10시까지로 정했어요.",
+     "evidenceSeqs": [
+      14,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      8,
+      9
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "분리수거 요일을 화요일과 일요일 저녁으로 바꾸기로 했어요.",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6l8bl79-4",
+      "text": "금요일 저녁에 내놓은 분리수거가 토요일 아침 수거 때까지 밤새 쌓인다는 말과 업체가 일요일 아침에는 올 수 있다는 답이 나왔고, 화요일하고 일요일 저녁으로 바꾸자는 말이 나옴. 시간은 「6시부터 10시」 그대로라는 내용임 (6시부터 10시로 읽힘).",
+      "evidenceSeqs": [
+       6,
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl79-5",
+      "text": "분리수거 민원을 꾸준히 살피겠다는 말이 나왔고, 요일 변경은 「금요일까지」 방송하고 게시판에도 붙이겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6l8bl10-o9",
+      "text": "분리수거 요일을 화요일과 일요일 저녁으로 바꾸고 시간은 그대로 두자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl10-o10",
+      "text": "금요일 저녁에 내놓은 분리수거가 토요일 아침에 수거 업체가 올 때까지 밤새 쌓여 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl10-o11",
+      "text": "업체가 일요일 아침에는 올 수 있다고 했다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6l8bl2f-t3",
+      "task": "분리수거를 화요일과 일요일 저녁으로 바꾸기로 했어요.",
+      "assigneeName": "세아",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 1,
+      "dueText": null,
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6l8bl2f-t4",
+      "task": "분리수거 민원을 꾸준히 살피기로 했어요.",
+      "assigneeName": "동하",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6l8bl2f-t5",
+      "task": "분리수거 요일이 바뀐 내용을 방송하고 게시판에 붙이기로 했어요.",
+      "assigneeName": "동하",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "경로당 난방을 밤 8시까지 틀기로 했어요.",
+      "evidenceSeqs": [
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6l8bl79-6",
+      "text": "저녁 드시고 「8시」(20:00으로 읽힘)까지 계시는데 「6시」(18:00으로 읽힘)에 난방이 꺼져 춥다는 말이 나옴. 난방을 「밤 8시」(20:00으로 읽힘)까지 틀자는 말이 나왔고, 타이머를 「8시」(20:00으로 읽힘)로 바꿀 사람을 묻자 하겠다는 응답이 나옴.",
+      "evidenceSeqs": [
+       10,
+       11,
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6l8bl10-o4",
+      "text": "경로당 어르신들이 저녁을 드시고도 8시까지 계시는데 6시에 난방이 꺼져 춥다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl10-o5",
+      "text": "경로당 난방을 밤 8시까지 틀자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6l8bl2f-t6",
+      "task": "경로당 난방 타이머를 「8시」로 바꾸기로 했어요.",
+      "assigneeName": "동하",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       11,
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      14,
+      15
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "겨울 운영 시간은 오전 6시부터 밤 10시까지로 정했어요.",
+      "evidenceSeqs": [
+       14,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6l8bl79-7",
+      "text": "새벽에 오는 사람이 많다는 이유로 겨울 운영 시간은 「오전 6시부터 밤 10시까지」로 언급됐음(오전 6시부터 22시까지로 읽힘).",
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl79-8",
+      "text": "운영 시간 안내판을 새로 만들겠다는 말이 나왔고, 언제까지 되는지 묻자 인쇄소 답을 받아 봐야 해서 아직 모른다는 답이 나옴.",
+      "evidenceSeqs": [
+       23,
+       24,
+       25
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6l8bl10-o12",
+      "text": "겨울에는 오전 6시부터 밤 10시까지 운영하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       14,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl10-o13",
+      "text": "새벽에 오시는 분이 많다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6l8bl10-o14",
+      "text": "운영 시간 안내판을 새로 만들자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6l8bl2f-t7",
+      "task": "헬스장 운영 시간 안내판을 새로 만들기로 했어요.",
+      "assigneeName": "유진",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": null,
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

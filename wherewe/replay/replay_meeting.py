@@ -19,7 +19,8 @@ sys.path.insert(0, str(ROOT))
 SYN = ROOT / "wherewe" / "data" / "synthetic"
 MIDS = {"A1": 101, "A2": 102, "A3": 103, "A4": 104, "A5": 105, "A6": 106, "B1": 201, "B2": 202, "B3": 203, "B4": 204,
         "C1": 301, "C2": 302, "C3": 303, "C4": 304, "D1": 401, "D2": 402, "D3": 403, "D4": 404,
-        "E1": 501, "E2": 502, "E3": 503, "E4": 504, "F1": 601, "F2": 602, "F3": 603, "F4": 604}
+        "E1": 501, "E2": 502, "E3": 503, "E4": 504, "F1": 601, "F2": 602, "F3": 603, "F4": 604,
+        "G1": 701, "G2": 702, "G3": 703, "G4": 704}
 # 이번 회의에서 쓸 모델 호출 상한 (구성요소별). 합계가 이 회의에서 쓸 수 있는 최대 호출 수다
 CAPS = {"MAX_CALLS_PER_MEETING": 1,                 # 회의 중 요약: 보드에 안 쓰이므로 최소로
         "MAX_CLASSIFY_CALLS_PER_MEETING": 40, "MAX_AGENDA_SUMMARY_CALLS_PER_MEETING": 20,
@@ -36,8 +37,9 @@ def load_lines(meeting, backchannel):
         start = (int(m) * 60 + int(s)) * 1000
         nxt = (lambda x: (int(x[-2]) * 60 + int(x[-1])) * 1000)(rows[i + 1]["t"].split(":")) if i + 1 < len(rows) else start + 5000
         end = min(nxt - 200, start + max(1500, len(r["text"]) * 220))
-        kind = "backchannel" if backchannel and BACKCHANNEL.match(r["text"].strip()) else None
-        out.append({"id": r["id"], "seq": i + 1, "startMs": start, "endMs": max(end, start + 500), "text": r["text"],
+        kind = "backchannel" if backchannel and BACKCHANNEL.match(r["text"].strip()) else None   # 맞장구는 말 부분으로 판단 (G 도 F 와 같은 가정)
+        text = f"{r['speaker']}: {r['text']}" if meeting[0] >= "G" else r["text"]           # G 부터 서버가 받는 "이름: 말" (SERIES_G_EVAL.md 3-1절)
+        out.append({"id": r["id"], "seq": i + 1, "startMs": start, "endMs": max(end, start + 500), "text": text,
                     "kind": kind, "lowConfidence": False, "recovered": False, "manual": False})
     return out
 

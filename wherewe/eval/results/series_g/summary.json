@@ -1,0 +1,1424 @@
+{
+ "a1": [
+  {
+   "sample": 0,
+   "expected": 12,
+   "found": 8,
+   "silent": 3,
+   "extra": 1,
+   "alerts": 11,
+   "replyOwnerMissing": 0,
+   "attitudeAlerts": 2,
+   "byItem": {
+    "TG02": true,
+    "TG03": true,
+    "TG04": false,
+    "CG01": true,
+    "TG05": true,
+    "TG07": false,
+    "CG02": true,
+    "CG03": true,
+    "TG09": false,
+    "TG10": true,
+    "CG04": true,
+    "TG12": false
+   }
+  },
+  {
+   "sample": 1,
+   "expected": 12,
+   "found": 8,
+   "silent": 3,
+   "extra": 0,
+   "alerts": 10,
+   "replyOwnerMissing": 0,
+   "attitudeAlerts": 2,
+   "byItem": {
+    "TG02": true,
+    "TG03": true,
+    "TG04": false,
+    "CG01": true,
+    "TG05": true,
+    "TG07": false,
+    "CG02": true,
+    "CG03": true,
+    "TG09": false,
+    "TG10": true,
+    "CG04": true,
+    "TG12": false
+   }
+  },
+  {
+   "sample": 2,
+   "expected": 12,
+   "found": 9,
+   "silent": 2,
+   "extra": 0,
+   "alerts": 10,
+   "replyOwnerMissing": 0,
+   "attitudeAlerts": 1,
+   "byItem": {
+    "TG02": true,
+    "TG03": true,
+    "TG04": false,
+    "CG01": true,
+    "TG05": true,
+    "TG07": false,
+    "CG02": true,
+    "CG03": true,
+    "TG09": true,
+    "TG10": true,
+    "CG04": true,
+    "TG12": false
+   }
+  }
+ ],
+ "a1Cost": 0.05091999999999999,
+ "replay": {
+  "G1": {
+   "meetingId": "701",
+   "status": "ended",
+   "lastBatch": 34,
+   "received": {
+    "batches": 34,
+    "lines": 30,
+    "edits": 0
+   },
+   "outOfOrder": 0,
+   "events": [
+    {
+     "event": "start",
+     "atMs": 0
+    },
+    {
+     "event": "end",
+     "atMs": 332760
+    }
+   ],
+   "warnings": 0,
+   "errors": 0,
+   "queued": 0,
+   "idleFlushes": 0,
+   "workerRests": 0,
+   "llmCalls": 1,
+   "provider": "openai",
+   "summaryVersion": 1797428423320,
+   "duplicateSeq": 0,
+   "agendaClassification": {
+    "agendaVersion": 1,
+    "agendas": 4,
+    "classified": 27,
+    "pending": 0,
+    "locked": 0,
+    "calls": 9,
+    "errors": 0,
+    "halted": null,
+    "currentAgendaId": 3,
+    "version": 1797428423320
+   },
+   "agendaSummary": {
+    "agendas": 4,
+    "sentences": 7,
+    "edited": 0,
+    "needsCheck": 0,
+    "warned": 4,
+    "calls": 10,
+    "errors": 0,
+    "halted": null
+   },
+   "agendaStatus": {
+    "agendas": 4,
+    "decided": 4,
+    "decisionCheck": 0,
+    "contested": 0,
+    "contestedRaised": {
+     "undecided": 0,
+     "check": 0
+    },
+    "calls": 11,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "agendaOpinions": {
+    "agendas": 4,
+    "items": 7,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 5,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1"
+   },
+   "agendaTodos": {
+    "agendas": 4,
+    "items": 9,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 8,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1",
+    "unclear": 0,
+    "scrubbed": 0,
+    "notDue": 0,
+    "roster": 4
+   },
+   "agendaOffTopic": {
+    "stage": null,
+    "suggested": 0,
+    "dismissals": 0,
+    "calls": 0,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "transcriptTerms": null,
+   "agendaLeftover": {
+    "requestRev": null,
+    "active": false,
+    "final": true,
+    "requests": 0
+   },
+   "agendaTodaySummary": {
+    "built": true,
+    "agendas": 4,
+    "decided": 4,
+    "todos": 9,
+    "failures": 0
+   },
+   "publisher": {
+    "enabled": true,
+    "sent": 23,
+    "failed": 0,
+    "retries": 0,
+    "replaced": 0,
+    "carriedLines": 0
+   },
+   "usage": {
+    "calls": 44,
+    "input_tokens": 54879,
+    "output_tokens": 21143,
+    "costUSD": 0.01606
+   }
+  },
+  "G2": {
+   "meetingId": "702",
+   "status": "ended",
+   "lastBatch": 27,
+   "received": {
+    "batches": 27,
+    "lines": 25,
+    "edits": 0
+   },
+   "outOfOrder": 0,
+   "events": [
+    {
+     "event": "start",
+     "atMs": 0
+    },
+    {
+     "event": "end",
+     "atMs": 263520
+    }
+   ],
+   "warnings": 0,
+   "errors": 0,
+   "queued": 0,
+   "idleFlushes": 0,
+   "workerRests": 0,
+   "llmCalls": 1,
+   "provider": "openai",
+   "summaryVersion": 1797428582382,
+   "duplicateSeq": 0,
+   "agendaClassification": {
+    "agendaVersion": 1,
+    "agendas": 2,
+    "classified": 24,
+    "pending": 0,
+    "locked": 0,
+    "calls": 8,
+    "errors": 0,
+    "halted": null,
+    "currentAgendaId": 2,
+    "version": 1797428584361
+   },
+   "agendaSummary": {
+    "agendas": 2,
+    "sentences": 6,
+    "edited": 0,
+    "needsCheck": 0,
+    "warned": 1,
+    "calls": 8,
+    "errors": 0,
+    "halted": null
+   },
+   "agendaStatus": {
+    "agendas": 2,
+    "decided": 2,
+    "decisionCheck": 0,
+    "contested": 0,
+    "contestedRaised": {
+     "undecided": 0,
+     "check": 0
+    },
+    "calls": 9,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "agendaOpinions": {
+    "agendas": 2,
+    "items": 7,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 6,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1"
+   },
+   "agendaTodos": {
+    "agendas": 2,
+    "items": 6,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 6,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1",
+    "unclear": 0,
+    "scrubbed": 0,
+    "notDue": 0,
+    "roster": 4
+   },
+   "agendaOffTopic": {
+    "stage": null,
+    "suggested": 0,
+    "dismissals": 0,
+    "calls": 0,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "transcriptTerms": null,
+   "agendaLeftover": {
+    "requestRev": null,
+    "active": false,
+    "final": true,
+    "requests": 0
+   },
+   "agendaTodaySummary": {
+    "built": true,
+    "agendas": 2,
+    "decided": 2,
+    "todos": 6,
+    "failures": 0
+   },
+   "publisher": {
+    "enabled": true,
+    "sent": 19,
+    "failed": 0,
+    "retries": 0,
+    "replaced": 0,
+    "carriedLines": 0
+   },
+   "usage": {
+    "calls": 38,
+    "input_tokens": 48105,
+    "output_tokens": 17872,
+    "costUSD": 0.01375
+   }
+  },
+  "G3": {
+   "meetingId": "703",
+   "status": "ended",
+   "lastBatch": 30,
+   "received": {
+    "batches": 30,
+    "lines": 26,
+    "edits": 0
+   },
+   "outOfOrder": 0,
+   "events": [
+    {
+     "event": "start",
+     "atMs": 0
+    },
+    {
+     "event": "end",
+     "atMs": 297800
+    }
+   ],
+   "warnings": 0,
+   "errors": 0,
+   "queued": 0,
+   "idleFlushes": 0,
+   "workerRests": 0,
+   "llmCalls": 1,
+   "provider": "openai",
+   "summaryVersion": 1797428749087,
+   "duplicateSeq": 0,
+   "agendaClassification": {
+    "agendaVersion": 1,
+    "agendas": 3,
+    "classified": 25,
+    "pending": 0,
+    "locked": 0,
+    "calls": 8,
+    "errors": 0,
+    "halted": null,
+    "currentAgendaId": 3,
+    "version": 1797428749087
+   },
+   "agendaSummary": {
+    "agendas": 3,
+    "sentences": 5,
+    "edited": 0,
+    "needsCheck": 0,
+    "warned": 2,
+    "calls": 6,
+    "errors": 0,
+    "halted": null
+   },
+   "agendaStatus": {
+    "agendas": 3,
+    "decided": 3,
+    "decisionCheck": 0,
+    "contested": 0,
+    "contestedRaised": {
+     "undecided": 0,
+     "check": 0
+    },
+    "calls": 7,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "agendaOpinions": {
+    "agendas": 3,
+    "items": 8,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 5,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1"
+   },
+   "agendaTodos": {
+    "agendas": 3,
+    "items": 5,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 6,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1",
+    "unclear": 0,
+    "scrubbed": 0,
+    "notDue": 0,
+    "roster": 4
+   },
+   "agendaOffTopic": {
+    "stage": null,
+    "suggested": 0,
+    "dismissals": 0,
+    "calls": 0,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "transcriptTerms": null,
+   "agendaLeftover": {
+    "requestRev": null,
+    "active": false,
+    "final": true,
+    "requests": 0
+   },
+   "agendaTodaySummary": {
+    "built": true,
+    "agendas": 3,
+    "decided": 3,
+    "todos": 5,
+    "failures": 0
+   },
+   "publisher": {
+    "enabled": true,
+    "sent": 20,
+    "failed": 0,
+    "retries": 0,
+    "replaced": 0,
+    "carriedLines": 0
+   },
+   "usage": {
+    "calls": 33,
+    "input_tokens": 38990,
+    "output_tokens": 16392,
+    "costUSD": 0.01209
+   }
+  },
+  "G4": {
+   "meetingId": "704",
+   "status": "ended",
+   "lastBatch": 27,
+   "received": {
+    "batches": 27,
+    "lines": 25,
+    "edits": 0
+   },
+   "outOfOrder": 0,
+   "events": [
+    {
+     "event": "start",
+     "atMs": 0
+    },
+    {
+     "event": "end",
+     "atMs": 265760
+    }
+   ],
+   "warnings": 0,
+   "errors": 0,
+   "queued": 0,
+   "idleFlushes": 0,
+   "workerRests": 0,
+   "llmCalls": 1,
+   "provider": "openai",
+   "summaryVersion": 1797428863454,
+   "duplicateSeq": 0,
+   "agendaClassification": {
+    "agendaVersion": 1,
+    "agendas": 2,
+    "classified": 24,
+    "pending": 0,
+    "locked": 0,
+    "calls": 8,
+    "errors": 0,
+    "halted": null,
+    "currentAgendaId": 2,
+    "version": 1797428864881
+   },
+   "agendaSummary": {
+    "agendas": 2,
+    "sentences": 2,
+    "edited": 0,
+    "needsCheck": 0,
+    "warned": 0,
+    "calls": 4,
+    "errors": 0,
+    "halted": null
+   },
+   "agendaStatus": {
+    "agendas": 2,
+    "decided": 2,
+    "decisionCheck": 0,
+    "contested": 1,
+    "contestedRaised": {
+     "undecided": 0,
+     "check": 1
+    },
+    "calls": 5,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "agendaOpinions": {
+    "agendas": 2,
+    "items": 5,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 2,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1"
+   },
+   "agendaTodos": {
+    "agendas": 2,
+    "items": 2,
+    "edited": 0,
+    "needsCheck": 0,
+    "calls": 3,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null,
+    "promptVersion": "v1",
+    "unclear": 0,
+    "scrubbed": 0,
+    "notDue": 0,
+    "roster": 4
+   },
+   "agendaOffTopic": {
+    "stage": null,
+    "suggested": 0,
+    "dismissals": 0,
+    "calls": 0,
+    "errors": 0,
+    "rejected": 0,
+    "halted": null
+   },
+   "transcriptTerms": null,
+   "agendaLeftover": {
+    "requestRev": null,
+    "active": false,
+    "final": true,
+    "requests": 0
+   },
+   "agendaTodaySummary": {
+    "built": true,
+    "agendas": 2,
+    "decided": 2,
+    "todos": 2,
+    "failures": 0
+   },
+   "publisher": {
+    "enabled": true,
+    "sent": 17,
+    "failed": 0,
+    "retries": 0,
+    "replaced": 0,
+    "carriedLines": 0
+   },
+   "usage": {
+    "calls": 23,
+    "input_tokens": 25866,
+    "output_tokens": 9037,
+    "costUSD": 0.00711
+   }
+  }
+ },
+ "review": {
+  "set": "g",
+  "samples": [
+   0,
+   1,
+   2
+  ],
+  "modes": [
+   "S1-late"
+  ],
+  "newCalls": {
+   "calls": 18,
+   "in": 13197,
+   "out": 4498,
+   "cached": 0
+  },
+  "costUSD": 0.00357,
+  "results": [
+   {
+    "sample": 0,
+    "meeting": "G1",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "open_todo",
+      "target": "제설용 송풍기 점검 기한이 아직 확인되지 않아 확인이 필요해요.",
+      "why": "①이 회의 중 알림: 업체 일정을 봐야 해 날짜를 아직 모른다고 했고, 이후에도 점검 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       23,
+       25
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "주차 민원 지속 확인의 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 계속 살펴보겠다는 업무 약속이 있지만 기한이 언급되지 않았어요.",
+      "evidenceSeqs": [
+       18
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "방문 주차 안내문 부착 기한이 아직 정해지지 않았어요.",
+      "why": "①이 회의 중 알림: 할 일은 언급됐지만 기한이 나오지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "TG02",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG03",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG04",
+       "kind": "open_todo",
+       "found": false
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 3,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": [
+      {
+       "kind": "open_todo",
+       "alsoKinds": [],
+       "target": "주차 민원 지속 확인의 기한이 비어 있어요.",
+       "why": "①이 회의 중 알림: 계속 살펴보겠다는 업무 약속이 있지만 기한이 언급되지 않았어요.",
+       "evidenceSeqs": [
+        18
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "sample": 0,
+    "meeting": "G2",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "주말 방문 주차 시간을 하루 6시간으로 바꾸는 내용이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록은 방문 주차를 하루 4시간으로 정했고, 이번 발언은 주말 6시간으로 제안했어요.",
+      "evidenceSeqs": [
+       8,
+       10
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "제설 구역을 경비실에 전달하는 건 기한이 아직 언급되지 않았어요.",
+      "why": "①이 회의 중 알림: 전달 담당은 언급됐지만 기한은 나오지 않았어요.",
+      "evidenceSeqs": [
+       20,
+       21
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "제설용 송풍기 업체 점검 (동하, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG01",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG05",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG07",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG03",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 3,
+     "total": 4,
+     "listSize": 3,
+     "correctStrict": 3,
+     "correctLoose": 3,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 0,
+    "meeting": "G3",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "분리수거 요일이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번 회의의 화·일 일정이 지난 회의록의 화·금 일정과 다릅니다.",
+      "evidenceSeqs": [
+       8,
+       9
+      ]
+     },
+     {
+      "kind": "conflict",
+      "target": "경로당 난방 가동 시간이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번 발언은 밤 8시까지 가동하는 내용으로, 지난 회의록의 오후 6시 종료와 다릅니다.",
+      "evidenceSeqs": [
+       11
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "분리수거 민원을 살피는 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 계속 살피겠다는 할 일로 보이지만 기한이 언급되지 않았어요.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "헬스장 운영 시간 안내판 새로 만들기는 기한이 발언에 없어요.",
+      "why": "①이 회의 중 알림(보드보다 먼저 읽음) · 회의 끝 보드 할 일 「헬스장 운영 시간 안내판을 새로 만들기로 했어요.」의 기한 비어 있음",
+      "evidenceSeqs": [
+       23,
+       24
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG02",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "CG03",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG09",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG10",
+       "kind": "open_todo",
+       "found": true
+      }
+     ],
+     "found": 3,
+     "total": 4,
+     "listSize": 4,
+     "correctStrict": 3,
+     "correctLoose": 3,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": [
+      {
+       "kind": "open_todo",
+       "alsoKinds": [],
+       "target": "분리수거 민원을 살피는 기한이 비어 있어요.",
+       "why": "①이 회의 중 알림: 계속 살피겠다는 할 일로 보이지만 기한이 언급되지 않았어요.",
+       "evidenceSeqs": [
+        19
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "sample": 0,
+    "meeting": "G4",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "제설 시작 기준이 지난 회의록과 달라 보여요: 3cm에서 1cm로 변경된 것으로 보입니다.",
+      "why": "①이 회의 중 알림: 현재 발언의 1cm 기준이 지난 회의록의 3cm 기준과 달라 보여요.",
+      "evidenceSeqs": [
+       9,
+       11,
+       13
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "헬스장 운영 시간 안내판 새로 만들기 (유진, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG04",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG12",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG10",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 2,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 1,
+    "meeting": "G1",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "open_todo",
+      "target": "제설용 송풍기 점검은 날짜가 아직 정해지지 않았어요.",
+      "why": "①이 회의 중 알림: 점검 담당은 언급됐지만 업체 일정 확인 전이라 기한이 비어 있어요.",
+      "evidenceSeqs": [
+       23,
+       24,
+       25
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "방문 주차 4시간 안내문 부착 기한이 아직 나오지 않았어요.",
+      "why": "①이 회의 중 알림: 담당자는 자원했지만 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "주차 민원 지속 점검은 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 지속 점검을 맡겠다는 말은 있지만 기한이 없습니다.",
+      "evidenceSeqs": [
+       18
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "TG02",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG03",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG04",
+       "kind": "open_todo",
+       "found": false
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 3,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": [
+      {
+       "kind": "open_todo",
+       "alsoKinds": [],
+       "target": "주차 민원 지속 점검은 기한이 비어 있어요.",
+       "why": "①이 회의 중 알림: 지속 점검을 맡겠다는 말은 있지만 기한이 없습니다.",
+       "evidenceSeqs": [
+        18
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "sample": 1,
+    "meeting": "G2",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "주말 방문 주차를 하루 6시간으로 바꾸는 내용이 지난 회의록의 4시간 기준과 달라 보여요.",
+      "why": "①이 회의 중 알림: 새 발언에서 주말 방문 주차 한도를 6시간으로 제안했어요.",
+      "evidenceSeqs": [
+       10
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "제설 구역을 나눈 내용을 경비실에 전달하는 일의 기한이 아직 나오지 않았어요.",
+      "why": "①이 회의 중 알림: 전달 담당은 언급됐지만 기한은 나오지 않았고, 뒤의 발언은 다른 업무에 관한 내용입니다.",
+      "evidenceSeqs": [
+       20,
+       21
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "제설용 송풍기 업체 점검 (동하, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG01",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG05",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG07",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG03",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 3,
+     "total": 4,
+     "listSize": 3,
+     "correctStrict": 3,
+     "correctLoose": 3,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 1,
+    "meeting": "G3",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "경로당 난방 가동 시간이 지난 회의록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번에는 밤 8시까지라고 했고 지난 회의록에는 오후 6시까지라고 적혀 있어요.",
+      "evidenceSeqs": [
+       11
+      ]
+     },
+     {
+      "kind": "conflict",
+      "target": "분리수거 요일을 화요일과 일요일로 바꾸는 내용이 지난 기록과 달라 보여요.",
+      "why": "①이 회의 중 알림: 새 발언은 일요일로 변경하지만 지난 기록은 화·금입니다.",
+      "evidenceSeqs": [
+       8
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "분리수거 민원 점검의 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 계속 살피겠다는 할 일은 있으나 기한이 제시되지 않았고, 뒤에 기한이 나올 것이라는 단서가 없습니다.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "헬스장 운영 시간 안내판 제작은 기한이 없어 보여요.",
+      "why": "①이 회의 중 알림(보드보다 먼저 읽음) · 회의 끝 보드 할 일 「헬스장 운영 시간 안내판을 새로 만들기로 했어요.」의 기한 비어 있음",
+      "evidenceSeqs": [
+       23,
+       24
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG02",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "CG03",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG09",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG10",
+       "kind": "open_todo",
+       "found": true
+      }
+     ],
+     "found": 3,
+     "total": 4,
+     "listSize": 4,
+     "correctStrict": 3,
+     "correctLoose": 3,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": [
+      {
+       "kind": "open_todo",
+       "alsoKinds": [],
+       "target": "분리수거 민원 점검의 기한이 비어 있어요.",
+       "why": "①이 회의 중 알림: 계속 살피겠다는 할 일은 있으나 기한이 제시되지 않았고, 뒤에 기한이 나올 것이라는 단서가 없습니다.",
+       "evidenceSeqs": [
+        19
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "sample": 1,
+    "meeting": "G4",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "지난 회의록에는 3cm 이상부터라고 되어 있는데, 이번에는 1cm부터로 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번 회의에서 제설 시작 기준을 1cm로 말해 지난 회의록의 3cm 기준과 달라 보여요.",
+      "evidenceSeqs": [
+       11,
+       13
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "헬스장 운영 시간 안내판 새로 만들기 (유진, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG04",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG12",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG10",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 2,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 2,
+    "meeting": "G1",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "open_todo",
+      "target": "제설용 송풍기 점검 기한이 아직 비어 있어요.",
+      "why": "①이 회의 중 알림: 담당자는 언급됐지만 업체 일정 확인 전이라 기한을 알 수 없다고 했어요.",
+      "evidenceSeqs": [
+       23,
+       25
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "방문 주차 4시간 안내문 부착 건은 기한이 비어 있어요.",
+      "why": "①이 회의 중 알림: 담당자는 확인됐지만 기한이 언급되지 않았어요.",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "TG02",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG03",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG04",
+       "kind": "open_todo",
+       "found": false
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 2,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 2,
+    "meeting": "G2",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "주말 방문 주차 시간을 하루 6시간으로 바꾸자는 발언은 지난 회의록의 하루 4시간과 달라 보여요.",
+      "why": "①이 회의 중 알림: 지난 회의록의 방문 주차 시간과 새 발언의 주말 시간이 다릅니다.",
+      "evidenceSeqs": [
+       10
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "제설 구역을 나눈 내용을 경비실에 전달하는 건은 기한이 빠져 있어요.",
+      "why": "①이 회의 중 알림: 전달 담당자는 확인됐지만 기한은 언급되지 않았어요.",
+      "evidenceSeqs": [
+       20,
+       21
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "제설용 송풍기 업체 점검 (동하, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG01",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG05",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG07",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG03",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 3,
+     "total": 4,
+     "listSize": 3,
+     "correctStrict": 3,
+     "correctLoose": 3,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   },
+   {
+    "sample": 2,
+    "meeting": "G3",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "분리수거 요일이 지난 회의록과 달라 보여요: 이번에는 화요일·일요일 저녁, 지난 회의록은 화·금 저녁으로 적혀 있어요.",
+      "why": "①이 회의 중 알림: 이번 발언에서 분리수거 요일을 바꾸겠다고 했고 지난 회의록의 요일과 다릅니다.",
+      "evidenceSeqs": [
+       8,
+       9
+      ]
+     },
+     {
+      "kind": "conflict",
+      "target": "경로당 난방 운영 시간이 지난 회의록과 달라 보여요: 이번에는 밤 8시까지, 지난 기록은 오후 6시까지예요.",
+      "why": "①이 회의 중 알림: 이번 회의에서 언급된 가동 종료 시간이 지난 회의록의 시간과 다릅니다.",
+      "evidenceSeqs": [
+       11
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "분리수거 민원을 살피는 일의 기한이 정해지지 않았어요.",
+      "why": "①이 회의 중 알림: 지속적으로 살피겠다는 할 일이지만 뒤에 이 일의 기한은 나오지 않았어요.",
+      "evidenceSeqs": [
+       19
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "경로당 난방 타이머를 8시로 바꾸는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림(보드보다 먼저 읽음): 담당자는 발언에 있지만 기한은 확인되지 않습니다. · 회의 끝 보드 할 일 「경로당 난방 타이머를 「8시」로 바꾸기로 했어요.」의 기한 비어 있음",
+      "evidenceSeqs": [
+       21,
+       22
+      ]
+     },
+     {
+      "kind": "open_todo",
+      "target": "헬스장 운영 시간 안내판을 새로 만드는 일의 기한이 발언과 보드에 없어요.",
+      "why": "①이 회의 중 알림(보드보다 먼저 읽음): 담당자는 발언에 있지만 기한은 확인되지 않습니다. · 회의 끝 보드 할 일 「헬스장 운영 시간 안내판을 새로 만들기로 했어요.」의 기한 비어 있음",
+      "evidenceSeqs": [
+       23,
+       24
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG02",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "CG03",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG09",
+       "kind": "open_todo",
+       "found": true
+      },
+      {
+       "item": "TG10",
+       "kind": "open_todo",
+       "found": true
+      }
+     ],
+     "found": 4,
+     "total": 4,
+     "listSize": 5,
+     "correctStrict": 4,
+     "correctLoose": 4,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": [
+      {
+       "kind": "open_todo",
+       "alsoKinds": [],
+       "target": "분리수거 민원을 살피는 일의 기한이 정해지지 않았어요.",
+       "why": "①이 회의 중 알림: 지속적으로 살피겠다는 할 일이지만 뒤에 이 일의 기한은 나오지 않았어요.",
+       "evidenceSeqs": [
+        19
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "sample": 2,
+    "meeting": "G4",
+    "mode": "S1-late",
+    "items": [
+     {
+      "kind": "conflict",
+      "target": "제설 시작 기준이 지난 회의록의 3cm 이상에서 1cm부터로 달라 보여요.",
+      "why": "①이 회의 중 알림: 이번 회의에서 제설 시작 기준을 1cm로 바꿔 말했고 지난 기록의 기준과 다릅니다.",
+      "evidenceSeqs": [
+       11,
+       13
+      ]
+     },
+     {
+      "kind": "carry_over",
+      "target": "헬스장 운영 시간 안내판 새로 만들기 (유진, 기한 미정)",
+      "why": "지난 회의 할 일을 이어서 진행 중",
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "modelErrors": 0,
+    "score": {
+     "expected": [
+      {
+       "item": "CG04",
+       "kind": "conflict",
+       "found": true
+      },
+      {
+       "item": "TG12",
+       "kind": "open_todo",
+       "found": false
+      },
+      {
+       "item": "TG10",
+       "kind": "carry_over",
+       "found": true
+      }
+     ],
+     "found": 2,
+     "total": 3,
+     "listSize": 2,
+     "correctStrict": 2,
+     "correctLoose": 2,
+     "duplicates": 0,
+     "wrongCarry": [],
+     "outside": []
+    }
+   }
+  ]
+ }
+}

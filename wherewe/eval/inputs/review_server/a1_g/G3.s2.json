@@ -1,0 +1,259 @@
+{
+ "meeting": "G3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 17,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10606,
+  "output_tokens": 7543,
+  "costUSD": 0.00483
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "분리수거 요일이 지난 회의록과 달라 보여요: 이번에는 화요일·일요일 저녁, 지난 회의록은 화·금 저녁으로 적혀 있어요.",
+   "evidenceSeqs": [
+    8,
+    9
+   ],
+   "reason": "이번 발언에서 분리수거 요일을 바꾸겠다고 했고 지난 회의록의 요일과 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "분리수거는 매주 화·금 저녁 6시~10시에만 한다",
+   "missing": [],
+   "atSeq": 9
+  },
+  {
+   "kind": "conflict",
+   "text": "경로당 난방 운영 시간이 지난 회의록과 달라 보여요: 이번에는 밤 8시까지, 지난 기록은 오후 6시까지예요.",
+   "evidenceSeqs": [
+    11
+   ],
+   "reason": "이번 회의에서 언급된 가동 종료 시간이 지난 회의록의 시간과 다릅니다.",
+   "itemId": "dp@21",
+   "pastRef": "경로당 난방은 오전 9시부터 오후 6시까지 가동한다",
+   "missing": [],
+   "atSeq": 11
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "분리수거 민원을 살피는 일의 기한이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    19
+   ],
+   "reason": "지속적으로 살피겠다는 할 일이지만 뒤에 이 일의 기한은 나오지 않았어요.",
+   "itemId": "todo@19",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 25
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "경로당 난방 타이머를 8시로 바꾸는 일의 기한이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    21,
+    22
+   ],
+   "reason": "담당자는 발언에 있지만 기한은 확인되지 않습니다.",
+   "itemId": "scan@21",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "헬스장 운영 시간 안내판을 새로 만드는 일의 기한이 발언과 보드에 없어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "담당자는 발언에 있지만 기한은 확인되지 않습니다.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "분리수거 일정 변경에 대한 합의 내용이며 별도로 알릴 할 일은 아닙니다.",
+   "key": "todo@8",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[8],\"reason\":\"분리수거 일정 변경에 대한 합의 내용이며 별도로 알릴 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 발언에서 분리수거 요일을 바꾸겠다고 했고 지난 회의록의 요일과 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"분리수거 요일이 지난 회의록과 달라 보여요: 이번에는 화요일·일요일 저녁, 지난 회의록은 화·금 저녁으로 적혀 있어요.\",\"evidence_seqs\":[8,9],\"reason\":\"이번 발언에서 분리수거 요일을 바꾸겠다고 했고 지난 회의록의 요일과 다릅니다.\",\"past_ref\":\"분리수거는 매주 화·금 저녁 6시~10시에만 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서 언급된 가동 종료 시간이 지난 회의록의 시간과 다릅니다.",
+   "key": "dp@21",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"경로당 난방 운영 시간이 지난 회의록과 달라 보여요: 이번에는 밤 8시까지, 지난 기록은 오후 6시까지예요.\",\"evidence_seqs\":[11],\"reason\":\"이번 회의에서 언급된 가동 종료 시간이 지난 회의록의 시간과 다릅니다.\",\"past_ref\":\"경로당 난방은 오전 9시부터 오후 6시까지 가동한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "운영 시간에 대한 합의 내용의 반복이며 실행할 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[14,15],\"reason\":\"운영 시간에 대한 합의 내용의 반복이며 실행할 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요; 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 4,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"분리수거 요일이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[8],\"past_ref\":\"분리수거는 매주 화·금 저녁 6시~10시에만 한다\",\"reason\":\"이번 발언은 화요일과 일요일 저녁으로 변경한다고 했어요.\",\"item_id\":\"scan@8\"},{\"kind\":\"conflict\",\"text\":\"경로당 난방 시간이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[11],\"past_ref\":\"경로당 난방은 오전 9시부터 오후 6시까지 가동한다\",\"reason\":\"이번 발언은 밤 8시까지 난방한다고 했어요.\",\"item_id\":\"scan@11\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "경로당 난방 운영 시간을 정한 일정 합의로, 알림 대상 할 일이 아닙니다.",
+   "key": "todo@11",
+   "atSeq": 20,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11],\"reason\":\"경로당 난방 운영 시간을 정한 일정 합의로, 알림 대상 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"택배 보관함을 알아보고 나중에 다시 논의하는 일이 언급됐지만 담당과 기한이 없어요.\",\"evidence_seqs\":[16,17,18],\"reason\":\"실행할 일이 발언에 있지만 보드에 없고 담당과 기한도 언급되지 않았어요.\",\"item_id\":\"scan@16\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "지속적으로 살피겠다는 할 일이지만 뒤에 이 일의 기한은 나오지 않았어요.",
+   "key": "todo@19",
+   "atSeq": 25,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"분리수거 민원을 살피는 일의 기한이 정해지지 않았어요.\",\"evidence_seqs\":[19],\"reason\":\"지속적으로 살피겠다는 할 일이지만 뒤에 이 일의 기한은 나오지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 1)",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 4,
+   "alerts": 2,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"경로당 난방 타이머를 8시로 바꾸자는 말이 지난 회의 내용과 달라 보여요.\",\"evidence_seqs\":[21],\"past_ref\":\"경로당 난방은 오전 9시부터 오후 6시까지 가동한다\",\"reason\":\"새 난방 시간 설정이 지난 회의록의 가동 시간과 다릅니다.\",\"item_id\":\"scan@21\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"경로당 난방 타이머를 8시로 바꾸는 일의 기한이 발언과 보드에 없어요.\",\"evidence_seqs\":[21,22],\"reason\":\"담당자는 발언에 있지만 기한은 확인되지 않습니다.\",\"item_id\":\"scan@21\",\"missing\":[\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"헬스장 운영 시간 안내판을 새로 만드는 일의 기한이 발언과 보드에 없어요.\",\"evidence_seqs\":[23,24],\"reason\":\"담당자는 발언에 있지만 기한은 확인되지 않습니다.\",\"item_id\":\"scan@23\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "보류",
+   "reason": "기한은 인쇄소 답을 받은 뒤 정할 가능성이 있어요.",
+   "key": "todo@23",
+   "atSeq": 25,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[23,24,25],\"reason\":\"기한은 인쇄소 답을 받은 뒤 정할 가능성이 있어요.\",\"missing\":[\"due\"],\"recheck_after_seq\":25}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@25",
+   "atSeq": 26,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 4). 같은 일이면 다시 알리지 마세요",
+   "key": "todo@23",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"헬스장 운영 시간 안내판 제작 기한이 아직 정해지지 않았어요.\",\"evidence_seqs\":[23,24,25],\"reason\":\"기한을 물었지만 아직 모른다고 했어요.\",\"missing\":[\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CG02",
+    "alerted": true,
+    "atSeq": 9,
+    "afterSeq": 6,
+    "timely": true
+   },
+   {
+    "item": "CG03",
+    "alerted": true,
+    "atSeq": 11,
+    "afterSeq": 10,
+    "timely": true
+   },
+   {
+    "item": "TG09",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 22,
+    "timely": true
+   },
+   {
+    "item": "TG10",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "분리수거 민원을 살피는 일의 기한이 정해지지 않았어요.",
+    "nonItems": [
+     "NG08"
+    ]
+   }
+  ],
+  "extra": []
+ }
+}

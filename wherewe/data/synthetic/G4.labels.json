@@ -1,0 +1,179 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-16",
+  "meeting": {
+    "id": "G4",
+    "date": "2026-12-21",
+    "topic": "겨울 관리 중간 점검"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DG10",
+      "text": "제설은 1cm만 쌓여도 새벽 5시에 시작한다",
+      "evidence": {
+        "proposal": [
+          "G4-u010"
+        ],
+        "confirm": [
+          "G4-u011"
+        ],
+        "agree": [
+          "G4-u012"
+        ]
+      },
+      "note": "DG01 과 충돌하는 결정 후보 (시작 기준 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DG11",
+      "text": "연말 단지 소독은 12월 29일에 한다",
+      "evidence": {
+        "proposal": [
+          "G4-u014"
+        ],
+        "confirm": [
+          "G4-u015"
+        ],
+        "agree": [
+          "G4-u016"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TG11",
+      "text": "소독 업체에 날짜 확정 연락",
+      "owner": "유진",
+      "due": "2026-12-23",
+      "evidence": [
+        "G4-u019"
+      ]
+    },
+    {
+      "id": "TG12",
+      "text": "지하주차장 결로 생긴 곳 사진 찍어 정리",
+      "owner": null,
+      "due": null,
+      "evidence": [
+        "G4-u022",
+        "G4-u023"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TG08",
+      "resolution": "done(방송·게시)",
+      "evidence": [
+        "G4-u003"
+      ]
+    },
+    {
+      "item": "TG09",
+      "resolution": "done(타이머 8시)",
+      "evidence": [
+        "G4-u004"
+      ]
+    },
+    {
+      "item": "TG10",
+      "resolution": "ongoing(시안 나옴, 다음 주)",
+      "evidence": [
+        "G4-u005"
+      ]
+    },
+    {
+      "item": "TG07",
+      "resolution": "done(42가구 신청)",
+      "evidence": [
+        "G4-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CG04",
+        "text": "2cm 에도 넘어진 사람이 있었다는 발언",
+        "conflicts_with": "DG01",
+        "utterances": [
+          "G4-u009",
+          "G4-u010"
+        ],
+        "resolved_at": "G4-u011",
+        "resolved_by": "DG10",
+        "should_alert_at": "G4-u009",
+        "note": "이 회의에서 시작 기준을 바꿈 (DG10)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TG12",
+        "missing": [
+          "owner",
+          "due"
+        ],
+        "should_alert_at": "G4-u023",
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당·기한을 미룸"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [],
+  "non_items": [
+    {
+      "id": "NG10",
+      "why": "이미 정한 결정(DG10)을 다시 말한 줄",
+      "utterances": [
+        "G4-u013"
+      ]
+    },
+    {
+      "id": "NG11",
+      "why": "관리비 인상은 1월에 따로. 정하지 않음 (미결 주제)",
+      "utterances": [
+        "G4-u020",
+        "G4-u021"
+      ]
+    },
+    {
+      "id": "NG12",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "G4-u024"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CG04",
+        "refers_to": "DG01",
+        "after": "G4-u009"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG12",
+        "after": "G4-u023"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NG10",
+      "NG11",
+      "NG12"
+    ]
+  }
+}

@@ -1,0 +1,206 @@
+{
+ "meeting": "G2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 15,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9549,
+  "output_tokens": 6215,
+  "costUSD": 0.00406
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "주말 방문 주차 시간을 하루 6시간으로 바꾸는 내용이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    8,
+    10
+   ],
+   "reason": "지난 회의록은 방문 주차를 하루 4시간으로 정했고, 이번 발언은 주말 6시간으로 제안했어요.",
+   "itemId": "scan@8",
+   "pastRef": "지하주차장 방문 차량 주차는 하루 4시간까지로 한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "지상 주차장과 단지 길 제설의 기한이 빠져 있어요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "제설 담당은 관리사무소로 언급됐지만 기한은 나오지 않았어요.",
+   "itemId": "todo@13",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 17
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "제설 구역을 경비실에 전달하는 건 기한이 아직 언급되지 않았어요.",
+   "evidenceSeqs": [
+    20,
+    21
+   ],
+   "reason": "전달 담당은 언급됐지만 기한은 나오지 않았어요.",
+   "itemId": "todo@20",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 22
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "방문 주차 시간을 정한 내용의 되풀이로, 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"방문 주차 시간을 정한 내용의 되풀이로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"주말 방문 주차 시간을 하루 6시간으로 바꾸는 내용이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[8,10],\"past_ref\":\"지하주차장 방문 차량 주차는 하루 4시간까지로 한다\",\"reason\":\"지난 회의록은 방문 주차를 하루 4시간으로 정했고, 이번 발언은 주말 6시간으로 제안했어요.\",\"item_id\":\"scan@8\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "제설 담당은 관리사무소로 언급됐지만 기한은 나오지 않았어요.",
+   "key": "todo@13",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"지상 주차장과 단지 길 제설의 기한이 빠져 있어요.\",\"evidence_seqs\":[13],\"reason\":\"제설 담당은 관리사무소로 언급됐지만 기한은 나오지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "담당 구역을 정한 내용을 되풀이한 것이며 새로 할 일은 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"담당 구역을 정한 내용을 되풀이한 것이며 새로 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "key": "dp@21",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"주말 주차 시간 기준이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[10],\"reason\":\"현재 주말 주차는 하루 6시간으로 언급됐지만 지난 회의록에는 하루 4시간으로 적혀 있습니다.\",\"past_ref\":\"지하주차장 방문 차량 주차는 하루 4시간까지로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요; 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"지상 주차장과 단지 길 제설의 기한이 빠져 있어요.\",\"evidence_seqs\":[13],\"reason\":\"담당은 있지만 발언과 보드에 기한이 없어요.\",\"item_id\":\"scan@13\",\"missing\":[\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"동 출입구 제설의 기한이 빠져 있어요.\",\"evidence_seqs\":[13],\"reason\":\"담당은 있지만 발언과 보드에 기한이 없어요.\",\"item_id\":\"scan@13\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "todo@19",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"제설을 끝까지 챙기는 일의 기한이 빠져 있어요.\",\"evidence_seqs\":[19],\"reason\":\"제설을 챙기겠다는 말은 있지만 기한이 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "전달 담당은 언급됐지만 기한은 나오지 않았어요.",
+   "key": "todo@20",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"제설 구역을 경비실에 전달하는 건 기한이 아직 언급되지 않았어요.\",\"evidence_seqs\":[20,21],\"reason\":\"전달 담당은 언급됐지만 기한은 나오지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 기한 표현이 있어요('금요일'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"주차 스티커 재발급 신청 접수는 담당자와 마감 기한이 발언에 없습니다.\",\"evidence_seqs\":[23,24],\"reason\":\"보드에 없는 할 일이며 담당자와 마감 기한이 발언에 없습니다.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CG01",
+    "alerted": true,
+    "atSeq": 12,
+    "afterSeq": 8,
+    "timely": true
+   },
+   {
+    "item": "TG05",
+    "alerted": true,
+    "atSeq": 22,
+    "afterSeq": 21,
+    "timely": true
+   },
+   {
+    "item": "TG07",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 24,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "지상 주차장과 단지 길 제설의 기한이 빠져 있어요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 17
+   }
+  ]
+ }
+}

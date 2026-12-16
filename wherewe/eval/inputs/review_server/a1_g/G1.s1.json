@@ -1,0 +1,298 @@
+{
+ "meeting": "G1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 11,
+ "llmCalls": 23,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 14508,
+  "output_tokens": 8488,
+  "costUSD": 0.00569
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "제설용 송풍기 점검은 날짜가 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24,
+    25
+   ],
+   "reason": "점검 담당은 언급됐지만 업체 일정 확인 전이라 기한이 비어 있어요.",
+   "itemId": "todo@23",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 26
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "방문 주차 4시간 안내문 부착 기한이 아직 나오지 않았어요.",
+   "evidenceSeqs": [
+    21,
+    22
+   ],
+   "reason": "담당자는 자원했지만 기한은 언급되지 않았어요.",
+   "itemId": "todo@21",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 26
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "주차 민원 지속 점검은 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    18
+   ],
+   "reason": "지속 점검을 맡겠다는 말은 있지만 기한이 없습니다.",
+   "itemId": "todo@18",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "조건과 시각이 포함된 실행 합의를 되풀이한 후보라 누락 알림 대상으로 보지 않습니다.",
+   "key": "todo@4",
+   "atSeq": 5,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[4,5],\"reason\":\"조건과 시각이 포함된 실행 합의를 되풀이한 후보라 누락 알림 대상으로 보지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "제설 시작 조건과 시간을 정한 내용을 되풀이한 것이며, 별도 할 일 후보가 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 5,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[4,5],\"reason\":\"제설 시작 조건과 시간을 정한 내용을 되풀이한 것이며, 별도 할 일 후보가 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "방문 주차 기준을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"방문 주차 기준을 정한 내용을 되풀이한 것으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "방문 주차 제한에 대한 합의 내용이며, 할 일로 보이지 않습니다.",
+   "key": "todo@7",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,8],\"reason\":\"방문 주차 제한에 대한 합의 내용이며, 할 일로 보이지 않습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "분리수거 일정 합의 내용의 반복으로, 새로 할 일을 알릴 후보가 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"분리수거 일정 합의 내용의 반복으로, 새로 할 일을 알릴 후보가 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "분리수거 일정 안내일 뿐 담당자에게 맡기는 할 일은 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"분리수거 일정 안내일 뿐 담당자에게 맡기는 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "난방 시간을 정한 내용을 되풀이한 말로, 할 일이 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 13,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13],\"reason\":\"난방 시간을 정한 내용을 되풀이한 말로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"놀이터 바닥 교체를 위해 예산을 확인하고 다음에 다시 논의하자는 말이 나왔지만 담당과 기한이 없습니다.\",\"evidence_seqs\":[15,16,17],\"reason\":\"예산 확인과 후속 논의가 제안됐지만 보드에 없고 담당·기한도 발언에 없습니다.\",\"item_id\":\"scan@15\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "보류",
+   "reason": "누가 맡을지 묻고 있어 담당이 뒤에 정해질 수 있습니다.",
+   "key": "todo@21",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[21],\"reason\":\"누가 맡을지 묻고 있어 담당이 뒤에 정해질 수 있습니다.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":22}"
+  },
+  {
+   "decision": "보류",
+   "reason": "업체 일정을 확인해야 날짜를 알 수 있어 뒤에 기한이 나올 수 있습니다.",
+   "key": "todo@23",
+   "atSeq": 25,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"evidence_seqs\":[23,24,25],\"reason\":\"업체 일정을 확인해야 날짜를 알 수 있어 뒤에 기한이 나올 수 있습니다.\",\"recheck_after_seq\":25}"
+  },
+  {
+   "decision": "보류",
+   "reason": "담당은 정해졌고 기한을 묻는 말이 나와 답변을 기다립니다.",
+   "key": "todo@21",
+   "atSeq": 25,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[21,22,24],\"reason\":\"담당은 정해졌고 기한을 묻는 말이 나와 답변을 기다립니다.\",\"recheck_after_seq\":24}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "점검 담당은 언급됐지만 업체 일정 확인 전이라 기한이 비어 있어요.",
+   "key": "todo@23",
+   "atSeq": 26,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"제설용 송풍기 점검은 날짜가 아직 정해지지 않았어요.\",\"evidence_seqs\":[23,24,25],\"reason\":\"점검 담당은 언급됐지만 업체 일정 확인 전이라 기한이 비어 있어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "보류",
+   "reason": "뒤이어 할 일을 정하고 담당자를 묻고 있어 담당·기한이 더 나올 수 있습니다.",
+   "key": "todo@18",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[18],\"reason\":\"뒤이어 할 일을 정하고 담당자를 묻고 있어 담당·기한이 더 나올 수 있습니다.\",\"recheck_after_seq\":21}"
+  },
+  {
+   "decision": "알림",
+   "reason": "담당자는 자원했지만 기한은 언급되지 않았어요.",
+   "key": "todo@21",
+   "atSeq": 26,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"방문 주차 4시간 안내문 부착 기한이 아직 나오지 않았어요.\",\"evidence_seqs\":[21,22],\"reason\":\"담당자는 자원했지만 기한은 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요",
+   "key": "todo@26",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"분리수거장 조명 교체는 담당이 비어 있어요.\",\"evidence_seqs\":[26],\"reason\":\"교체 할 일과 기한은 언급됐지만 담당은 정해지지 않았고, 뒤에 나올 단서가 없어요.\",\"missing\":[\"owner\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요; 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"제설용 송풍기 점검 날짜가 아직 정해지지 않았어요.\",\"evidence_seqs\":[25],\"reason\":\"보드에 점검 기한이 없고 발언에서도 날짜를 모른다고 했어요.\",\"item_id\":\"scan@25\",\"missing\":[\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"분리수거장 조명 교체 담당이 보드에 없어요.\",\"evidence_seqs\":[26,27,28],\"reason\":\"교체 기한은 있지만 담당은 다음 회의에서 정한다고 했어요.\",\"item_id\":\"scan@26\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "지속 점검을 맡겠다는 말은 있지만 기한이 없습니다.",
+   "key": "todo@18",
+   "atSeq": 30,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"주차 민원 지속 점검은 기한이 비어 있어요.\",\"evidence_seqs\":[18],\"reason\":\"지속 점검을 맡겠다는 말은 있지만 기한이 없습니다.\",\"missing\":[\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TG02",
+    "alerted": true,
+    "atSeq": 26,
+    "afterSeq": 22,
+    "timely": true
+   },
+   {
+    "item": "TG03",
+    "alerted": true,
+    "atSeq": 26,
+    "afterSeq": 25,
+    "timely": true
+   },
+   {
+    "item": "TG04",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 28,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "주차 민원 지속 점검은 기한이 비어 있어요.",
+    "nonItems": [
+     "NG03"
+    ]
+   }
+  ],
+  "extra": []
+ }
+}

@@ -1,0 +1,809 @@
+{
+ "version": 1797428453667,
+ "basedOnSeq": 26,
+ "currentAgendaId": 3,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6dbvwbc-10",
+     "text": "작년에는 눈이 온 뒤 「아침 8시」(8시로 읽힘)에 치우기 시작해 출근길 민원이 많았고, 새벽에 미리 치우면 좋겠지만 조금 내릴 때마다 나가면 사람이 모자란다는 의견이 나옴. 눈이 「3센티 이상」 쌓이면 「새벽 5시」(5시로 읽힘)에 제설을 시작하자는 제안과 동의가 나옴.",
+     "evidenceSeqs": [
+      2,
+      3,
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvwbc-11",
+     "text": "염화칼슘 「20포대」를 「금요일까지」 주문해 달라는 말이 나왔고, 「오늘」 업체에 연락하겠다는 응답이 나옴.",
+     "evidenceSeqs": [
+      19,
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvwbc-12",
+     "text": "제설용 송풍기를 업체를 불러 점검받겠다는 말이 나옴. 업체 일정을 봐야 해서 점검 날짜는 아직 모른다는 답이 나옴.",
+     "evidenceSeqs": [
+      23,
+      24,
+      25
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6dbvw0d-o9",
+     "text": "작년에는 눈이 온 뒤 아침 8시에 제설을 시작해 출근길 민원이 많았다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      2
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvw0d-o10",
+     "text": "새벽에 미리 치우면 좋겠다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      3
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvw0d-o11",
+     "text": "눈이 조금 내릴 때마다 제설하러 나가면 사람이 부족하다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      3
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvw0d-o12",
+     "text": "눈이 3센티 이상 쌓이면 새벽 5시에 제설을 시작하자는 제안이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      4
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6dbvw9c-t5",
+     "task": "눈이 「3센티」 이상 쌓이면 「새벽 5시」에 제설을 시작하기로 했어요.",
+     "assigneeName": "동하",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t6",
+     "task": "「염화칼슘」 「20포대」를 주문하기로 했어요.",
+     "assigneeName": "유진",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t7",
+     "task": "오늘 업체에 연락하기로 했어요.",
+     "assigneeName": "유진",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "오늘",
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t8",
+     "task": "업체를 불러 「제설용 송풍기」를 점검받기로 했어요.",
+     "assigneeName": "동하",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     4,
+     5
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "눈이 「3센티」 이상 쌓이면 새벽 「5시」에 제설을 시작하기로 했어요.",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6dbvwbc-13",
+     "text": "외부 차량이 며칠씩 세워 두는 일이 있어 방문 주차를 「4시간」까지로 하자는 의견이 나옴 (4시간으로 읽힘).",
+     "evidenceSeqs": [
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvwbc-14",
+     "text": "주차 민원을 계속 신경 쓰겠다는 말이 나왔고, 엘리베이터마다 방문 주차 「4시간」 안내문을 붙여야 한다는 말과 안내문을 붙이겠다는 응답이 나옴 (4시간으로 읽힘).",
+     "evidenceSeqs": [
+      18,
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6dbvw0d-o13",
+     "text": "방문 주차를 하루 4시간까지로 제한하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvw0d-o14",
+     "text": "외부 차가 며칠씩 세워 두는 일이 있다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      6
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6dbvw0d-o15",
+     "text": "방문 주차 4시간 안내문을 엘리베이터마다 붙이자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      21
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6dbvw9c-t9",
+     "task": "방문 주차를 하루 「4시간」까지로 하기로 했어요.",
+     "assigneeName": "세아",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 1,
+     "dueText": null,
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t10",
+     "task": "주차 민원을 계속 살펴야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t11",
+     "task": "방문 주차 「4시간」 안내문을 엘리베이터마다 붙이기로 했어요.",
+     "assigneeName": "경민",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": null,
+     "evidenceSeqs": [
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     7,
+     8
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "방문 주차는 하루 4시간까지로 정했어요.",
+     "evidenceSeqs": [
+      7,
+      8
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6dbvwbc-15",
+     "text": "겨울엔 분리수거 요일도 다시 봐야 하고, 매일 열어 두어 아무 때나 내놓아 지저분하다는 말과 「매주 화요일하고 금요일 저녁 6시부터 10시까지만」 한다는 말이 나옴 (저녁 18시부터 22시까지로 읽힘). 분리수거장 조명이 나간 게 있어 「다음 주 수요일까지」 바꿔야 한다는 말이 나옴.",
+     "evidenceSeqs": [
+      9,
+      10,
+      26
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxq6dbvw9c-t12",
+     "task": "분리수거는 매주 「화요일」과 「금요일」 저녁 「6시」부터 「10시」까지만 해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxq6dbvw9c-t13",
+     "task": "분리수거장 조명을 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "다음 주 수요일까지",
+     "evidenceSeqs": [
+      26
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     10,
+     11
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "분리수거는 매주 화요일하고 금요일 저녁 「6시부터 10시까지만」 하기로 했어요.",
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 4,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6dbvwbc-6",
+     "text": "경로당 난방은 작년처럼 하면 되는지 질문이 나왔고, 「오전 9시부터 오후 6시까지」 틀어야 한다는 답변이 나옴 (09:00~18:00로 읽힘).",
+     "evidenceSeqs": [
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     13,
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 41,
+     "status": "DECIDED",
+     "decisionText": "경로당 난방은 오전 9시부터 오후 6시까지 틀기로 했어요.",
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      4,
+      5
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "눈이 「3센티」 이상 쌓이면 새벽 「5시」에 제설을 시작하기로 했어요.",
+      "evidenceSeqs": [
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6dbvwbc-10",
+      "text": "작년에는 눈이 온 뒤 「아침 8시」(8시로 읽힘)에 치우기 시작해 출근길 민원이 많았고, 새벽에 미리 치우면 좋겠지만 조금 내릴 때마다 나가면 사람이 모자란다는 의견이 나옴. 눈이 「3센티 이상」 쌓이면 「새벽 5시」(5시로 읽힘)에 제설을 시작하자는 제안과 동의가 나옴.",
+      "evidenceSeqs": [
+       2,
+       3,
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvwbc-11",
+      "text": "염화칼슘 「20포대」를 「금요일까지」 주문해 달라는 말이 나왔고, 「오늘」 업체에 연락하겠다는 응답이 나옴.",
+      "evidenceSeqs": [
+       19,
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvwbc-12",
+      "text": "제설용 송풍기를 업체를 불러 점검받겠다는 말이 나옴. 업체 일정을 봐야 해서 점검 날짜는 아직 모른다는 답이 나옴.",
+      "evidenceSeqs": [
+       23,
+       24,
+       25
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6dbvw0d-o9",
+      "text": "작년에는 눈이 온 뒤 아침 8시에 제설을 시작해 출근길 민원이 많았다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       2
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvw0d-o10",
+      "text": "새벽에 미리 치우면 좋겠다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvw0d-o11",
+      "text": "눈이 조금 내릴 때마다 제설하러 나가면 사람이 부족하다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       3
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvw0d-o12",
+      "text": "눈이 3센티 이상 쌓이면 새벽 5시에 제설을 시작하자는 제안이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       4
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6dbvw9c-t5",
+      "task": "눈이 「3센티」 이상 쌓이면 「새벽 5시」에 제설을 시작하기로 했어요.",
+      "assigneeName": "동하",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t6",
+      "task": "「염화칼슘」 「20포대」를 주문하기로 했어요.",
+      "assigneeName": "유진",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t7",
+      "task": "오늘 업체에 연락하기로 했어요.",
+      "assigneeName": "유진",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "오늘",
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t8",
+      "task": "업체를 불러 「제설용 송풍기」를 점검받기로 했어요.",
+      "assigneeName": "동하",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7,
+      8
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "방문 주차는 하루 4시간까지로 정했어요.",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6dbvwbc-13",
+      "text": "외부 차량이 며칠씩 세워 두는 일이 있어 방문 주차를 「4시간」까지로 하자는 의견이 나옴 (4시간으로 읽힘).",
+      "evidenceSeqs": [
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvwbc-14",
+      "text": "주차 민원을 계속 신경 쓰겠다는 말이 나왔고, 엘리베이터마다 방문 주차 「4시간」 안내문을 붙여야 한다는 말과 안내문을 붙이겠다는 응답이 나옴 (4시간으로 읽힘).",
+      "evidenceSeqs": [
+       18,
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6dbvw0d-o13",
+      "text": "방문 주차를 하루 4시간까지로 제한하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvw0d-o14",
+      "text": "외부 차가 며칠씩 세워 두는 일이 있다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       6
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6dbvw0d-o15",
+      "text": "방문 주차 4시간 안내문을 엘리베이터마다 붙이자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       21
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6dbvw9c-t9",
+      "task": "방문 주차를 하루 「4시간」까지로 하기로 했어요.",
+      "assigneeName": "세아",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 1,
+      "dueText": null,
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t10",
+      "task": "주차 민원을 계속 살펴야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t11",
+      "task": "방문 주차 「4시간」 안내문을 엘리베이터마다 붙이기로 했어요.",
+      "assigneeName": "경민",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": null,
+      "evidenceSeqs": [
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      10,
+      11
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "분리수거는 매주 화요일하고 금요일 저녁 「6시부터 10시까지만」 하기로 했어요.",
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6dbvwbc-15",
+      "text": "겨울엔 분리수거 요일도 다시 봐야 하고, 매일 열어 두어 아무 때나 내놓아 지저분하다는 말과 「매주 화요일하고 금요일 저녁 6시부터 10시까지만」 한다는 말이 나옴 (저녁 18시부터 22시까지로 읽힘). 분리수거장 조명이 나간 게 있어 「다음 주 수요일까지」 바꿔야 한다는 말이 나옴.",
+      "evidenceSeqs": [
+       9,
+       10,
+       26
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxq6dbvw9c-t12",
+      "task": "분리수거는 매주 「화요일」과 「금요일」 저녁 「6시」부터 「10시」까지만 해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxq6dbvw9c-t13",
+      "task": "분리수거장 조명을 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "다음 주 수요일까지",
+      "evidenceSeqs": [
+       26
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 4,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      13,
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 41,
+      "status": "DECIDED",
+      "decisionText": "경로당 난방은 오전 9시부터 오후 6시까지 틀기로 했어요.",
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6dbvwbc-6",
+      "text": "경로당 난방은 작년처럼 하면 되는지 질문이 나왔고, 「오전 9시부터 오후 6시까지」 틀어야 한다는 답변이 나옴 (09:00~18:00로 읽힘).",
+      "evidenceSeqs": [
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,53 @@
+{
+  "meetingId": 702,
+  "status": "confirmed",
+  "note": "회의 전에 등록한 안건 (시리즈 G, docs/SERIES_G_EVAL.md). E·F 와 같은 규칙: 결정 내용은 쓰지 않고 질문 형태로만, 회의 제목과 여는 말에 나온 주제만. LLM 초안 → LLM 재검토 (lth2295 가 확정을 위임, 12-16).",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-16",
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "세아"
+    },
+    {
+      "userId": 2,
+      "name": "동하"
+    },
+    {
+      "userId": 3,
+      "name": "유진"
+    },
+    {
+      "userId": 4,
+      "name": "경민"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "제설 구역",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "제설 구역을 어떻게 나눌지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "방문 주차",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "방문 주차 시간을 다시 볼지 정한다"
+        }
+      ]
+    }
+  ]
+}
