@@ -1,7 +1,7 @@
 {
-  "status": "draft_unconfirmed",
-  "confirmed_by": null,
-  "confirmed_at": null,
+  "status": "confirmed",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-16",
   "meeting": {
     "id": "G3",
     "date": "2026-12-14",
