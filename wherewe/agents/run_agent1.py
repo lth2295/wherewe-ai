@@ -59,8 +59,9 @@ def seq(uid):          # "A1-u057" -> 57
 def score(meeting, alerts):
     lab = json.load(open(SYN / f"{meeting}.labels.json", encoding="utf-8"))
     items = {a["id"]: {seq(e) for e in a["evidence"]} for a in lab["action_items"]}
-    for c in lab["plants"].get("conflict", []):          # 충돌 알림: 충돌하는 발언이 근거
-        items[c["id"]] = {seq(u) for u in c["utterances"]}
+    from wherewe.agents.run_agent2 import conflict_evidence, wide_conflicts
+    for c in lab["plants"].get("conflict", []):          # 충돌 알림: 충돌하는 발언이 근거 (G 부터 바뀐 결정의 제안·확정 줄까지, SERIES_G_EVAL.md 3절)
+        items[c["id"]] = conflict_evidence(lab, c, wide_conflicts(meeting))
     non = {n["id"]: {seq(u) for u in n["utterances"]} for n in lab["non_items"]}
     for t in lab["plants"].get("trap", []):              # 함정(충돌처럼 보이지만 아님): 알리면 안 된다
         non[t["id"]] = {seq(u) for u in t["utterances"]}

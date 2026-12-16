@@ -32,7 +32,8 @@ from wherewe.eval.review_server import (
 RESULTS = ROOT / "wherewe/eval/results/review_server_2"
 SETS = {"dev": ["A1", "A2", "A3", "A4", "A5", "A6", "B1"],
         "final": ["C1", "C2", "C3", "C4", "D1", "D2", "D3", "D4", "E1", "E2", "E3", "E4"],
-        "f": ["F1", "F2", "F3", "F4"]}       # 시리즈 F (docs/SERIES_F_EVAL.md): ① 을 표본마다 따로 돌려 그 표본의 기록을 ② 에 넘긴다
+        "f": ["F1", "F2", "F3", "F4"],
+        "g": ["G1", "G2", "G3", "G4"]}       # 시리즈 F (docs/SERIES_F_EVAL.md): ① 을 표본마다 따로 돌려 그 표본의 기록을 ② 에 넘긴다
 MODES = ["S0", "S1", "S1-before", "S1-board"]
 EXTRA_MODES = ["S1-a1fix",   # ① 충돌 막힘 고친 뒤 다시 돌린 ① 기록 (docs/ASSISTANT_CONFLICT_RECHECK.md, 참고)
                "S1-dec",     # ① 이 결정을 되풀이한 보드 할 일에 낸 빈 담당·기한 알림을 막은 뒤 (docs/REVIEW_DECISION_NOISE.md)

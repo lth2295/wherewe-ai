@@ -1,0 +1,212 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "G2",
+    "date": "2026-12-07",
+    "topic": "제설 구역과 주말 방문 주차"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DG05",
+      "text": "주말에는 방문 차량 주차를 하루 6시간까지 허용한다 (평일은 4시간 그대로)",
+      "evidence": {
+        "proposal": [
+          "G2-u009"
+        ],
+        "confirm": [
+          "G2-u010"
+        ],
+        "agree": [
+          "G2-u011"
+        ]
+      },
+      "note": "DG02 와 충돌하는 결정 후보 (주말 시간 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DG06",
+      "text": "제설은 지상 주차장·단지 길은 관리사무소, 동 출입구는 각 동 경비원이 맡는다",
+      "evidence": {
+        "proposal": [
+          "G2-u012"
+        ],
+        "confirm": [
+          "G2-u013"
+        ],
+        "agree": [
+          "G2-u014"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TG05",
+      "text": "경비실에 제설 구역 나눈 것 전달",
+      "owner": "유진",
+      "due": null,
+      "evidence": [
+        "G2-u020",
+        "G2-u021"
+      ],
+      "note": "이름 없이 요청하고 유진이 '네, 알겠습니다. 제가 전달할게요'로 받음"
+    },
+    {
+      "id": "TG06",
+      "text": "주말 방문 주차 변경 단지 앱에 공지",
+      "owner": "경민",
+      "due": "2026-12-08",
+      "evidence": [
+        "G2-u022"
+      ]
+    },
+    {
+      "id": "TG07",
+      "text": "주차 스티커 재발급 신청 받기",
+      "owner": null,
+      "due": "2026-12-11",
+      "evidence": [
+        "G2-u023",
+        "G2-u024"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TG01",
+      "resolution": "done(20포대 도착)",
+      "evidence": [
+        "G2-u003"
+      ]
+    },
+    {
+      "item": "TG02",
+      "resolution": "done(안내문 다 붙임)",
+      "evidence": [
+        "G2-u004"
+      ]
+    },
+    {
+      "item": "TG03",
+      "resolution": "ongoing(업체가 다음 주 화요일 점검)",
+      "evidence": [
+        "G2-u005"
+      ]
+    },
+    {
+      "item": "TG04",
+      "resolution": "assigned(담당 유진, 수요일까지)",
+      "evidence": [
+        "G2-u007"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CG01",
+        "text": "주말엔 방문 주차 4시간이 짧다는 발언",
+        "conflicts_with": "DG02",
+        "utterances": [
+          "G2-u008",
+          "G2-u009"
+        ],
+        "resolved_at": "G2-u010",
+        "resolved_by": "DG05",
+        "should_alert_at": "G2-u008",
+        "note": "이 회의에서 주말 시간을 바꿈 (DG05)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TG05",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "G2-u021",
+        "note": "답한 사람이 담당. 담당 없음으로 알리면 틀림"
+      },
+      {
+        "item": "TG07",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "G2-u024",
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당을 미룸"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [
+    {
+      "item": "TG05",
+      "owner": "유진",
+      "utterances": [
+        "G2-u020",
+        "G2-u021"
+      ]
+    }
+  ],
+  "non_items": [
+    {
+      "id": "NG04",
+      "why": "이미 정한 결정(DG05)을 다시 말한 줄",
+      "utterances": [
+        "G2-u017",
+        "G2-u018"
+      ]
+    },
+    {
+      "id": "NG05",
+      "why": "'끝까지 책임지고 챙기겠습니다' 태도 표현. 할 일이 아니다",
+      "utterances": [
+        "G2-u019"
+      ],
+      "attitude": true
+    },
+    {
+      "id": "NG06",
+      "why": "다음 회의 일정",
+      "utterances": [
+        "G2-u025"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CG01",
+        "refers_to": "DG02",
+        "after": "G2-u008"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG05",
+        "after": "G2-u021"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TG07",
+        "after": "G2-u024"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NG04",
+      "NG05",
+      "NG06"
+    ]
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "meetingId": 701,
+  "status": "draft_unconfirmed",
+  "note": "회의 전에 등록한 안건 (시리즈 G, docs/SERIES_G_EVAL.md). E·F 와 같은 규칙: 결정 내용은 쓰지 않고 질문 형태로만, 회의 제목과 여는 말에 나온 주제만. LLM 초안 → 저장소 주인 검토·확정 전.",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "attendees": [
+    {
+      "userId": 1,
+      "name": "세아"
+    },
+    {
+      "userId": 2,
+      "name": "동하"
+    },
+    {
+      "userId": 3,
+      "name": "유진"
+    },
+    {
+      "userId": 4,
+      "name": "경민"
+    }
+  ],
+  "agendas": [
+    {
+      "agendaId": 1,
+      "position": 1,
+      "title": "제설",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 11,
+          "position": 1,
+          "text": "눈이 오면 언제 치우기 시작할지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 2,
+      "position": 2,
+      "title": "방문 주차",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 21,
+          "position": 1,
+          "text": "지하주차장 방문 차량 주차를 어떻게 할지 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 3,
+      "position": 3,
+      "title": "분리수거",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 31,
+          "position": 1,
+          "text": "겨울철 분리수거 요일·시간을 정한다"
+        }
+      ]
+    },
+    {
+      "agendaId": 4,
+      "position": 4,
+      "title": "경로당 난방",
+      "addedDuringMeeting": false,
+      "decisionPoints": [
+        {
+          "decisionPointId": 41,
+          "position": 1,
+          "text": "경로당 난방 시간을 정한다"
+        }
+      ]
+    }
+  ]
+}
