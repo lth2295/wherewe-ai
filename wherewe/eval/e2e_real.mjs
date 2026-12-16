@@ -146,7 +146,7 @@ async function runMeeting(M, n) {
   await host.getByRole('button', { name: '회의 마무리' }).click()
   await host.getByRole('button', { name: '마무리하고 종료' }).click()
   const t0 = Date.now()
-  await host.getByRole('button', { name: '확정', exact: true }).first().waitFor({ timeout: 240000 })
+  await host.getByRole('button', { name: '확정', exact: true }).first().waitFor({ timeout: 400000 }) // 화면은 끝난 뒤 최대 330초 기다린다 (12-16, 긴 실제 회의에서 240초로 멈춤)
   log('회의록 작성 화면까지', Math.round((Date.now() - t0) / 1000) + '초')
   // ② 확인 목록 (최대 180초)
   const review = host.locator('section[aria-label="확인이 필요해요"]')
