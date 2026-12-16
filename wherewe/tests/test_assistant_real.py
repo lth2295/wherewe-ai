@@ -302,6 +302,30 @@ def boom(m):
 _after_end(Reg(), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0, boom)
 assert order == ["end", "review"], order
 
+# ---- 10-1) 끝 처리 중에 서버가 다시 켜졌으면 켤 때 이어서 돌린다 (12-16, docs/AFTER_END_RECOVER.md) ----
+from wherewe.api.on_end import recover
+clr, poolr, liver, _ = make(Seen())
+ra, rb, rc, rd, re_ = (meeting(clr, t) for t in ("아무것도 안 돎", "② 만 빠짐", "다 돎", "오래전에 끝남", "안 끝남"))
+with poolr.connection() as conn:
+    for mid in (ra, rb, rc, rd):
+        store.mark_ended(conn, mid)
+    conn.execute("UPDATE wherewe_meetings SET ended_at = now() - interval '2 days' WHERE id = %s", (rd,))
+    for mid, kinds in ((rb, ["gap_todos"]), (rc, ["gap_todos", "review"])):
+        for k in kinds:
+            store.finish_run(conn, store.start_run(conn, k, mid, "x"), "done", "finished")
+calls, pend = [], []
+got = recover(poolr, 6, gap=lambda m: calls.append(("gap", m)), finish=lambda m: calls.append(("finish", m)),
+              review=lambda m: calls.append(("review", m)), mark_pending=lambda m, on: pend.append((m, on)))
+assert calls == [("gap", ra), ("finish", ra), ("review", ra), ("finish", rb), ("review", rb)], calls
+assert pend == [(ra, True), (ra, False)] and [m for m, _ in got] == [ra, rb], (pend, got)
+assert recover(poolr, 0, review=lambda m: 1 / 0) == [], "0 이면 끈다"
+def boom(m):
+    raise RuntimeError("x")
+calls = []
+assert [m for m, _ in recover(poolr, 6, gap=boom, finish=lambda m: calls.append(m), review=None)] == [ra], "② 가 꺼져 있으면 ② 만 빠진 회의는 할 일이 없다"
+assert calls == [ra], "찾기가 실패해도 다음 단계는 돈다"
+print("끝 처리 이어서 돌리기 시험 통과")
+
 # ---- 11) 회의마다 따로 돈다 ----
 cl11, pool11, live11, _ = make(Seen())
 ma, mb = meeting(cl11, "가"), meeting(cl11, "나")
