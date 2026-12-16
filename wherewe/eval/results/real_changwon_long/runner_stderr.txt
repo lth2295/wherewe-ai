@@ -1,0 +1,29 @@
+
+=== 회의 1: 2024 행정사무감사 기획조정실 (151줄)
+지난 할 일 칸 없음
+url http://localhost:5175/meetings/m-zc8gk9bz
+질문 (줄 96 뒤) 통합 재정 인센티브 기간 연장은 어떻게 하기로 했어?
+질문 (줄 126 뒤) 국가산단 인센티브 자료는 누가 챙기기로 했어?
+질문 (줄 141 뒤) 원본 파일 확인은 누가 하기로 했어?
+발언 다 넣음, 팀 서버·① 이 따라오길 기다림 60초
+진행자 알림 []
+참석자 알림 []
+참석자 질문 ["통합 재정 인센티브 기간 연장은 어떻게 하기로 했어?","국가산단 인센티브 자료는 누가 챙기기로 했어?","원본 파일 확인은 누가 하기로 했어?"]
+참석자 답변 ["회의에서는 | 기간 연장을 위해 논리를 다시 발굴하고, 지역 국회의원들이나 서울사무소와 협의하기로 했어요. 법률 개정사항이라고 했지만, 구체적인 대응 방안은 아직 정해지지 않았어요. [회8][회10][회11]14:48","회의에서는 | 정책기획관이 챙기기로 했어요. [회47][회48]14:50","회의에서는 | 정책기획관이 확인해 보기로 했습니다.[회134][회136]14:56"]
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 240000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '확정', exact: true }).first() to be visible[22m
+
+    at runMeeting (/tmp/claude-1000/-home-lth4904-wherewe-ai/d223b27e-8445-4afd-8cd3-e26fc6f9f081/scratchpad/e2e/e2e_real.mjs:149:71)
+    at async file:///tmp/claude-1000/-home-lth4904-wherewe-ai/d223b27e-8445-4afd-8cd3-e26fc6f9f081/scratchpad/e2e/e2e_real.mjs:187:59 {
+  log: [
+    "  - waiting for getByRole('button', { name: '확정', exact: true }).first() to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

@@ -1,0 +1,78 @@
+[
+ {
+  "run": 204,
+  "meeting": 26,
+  "question": "통합 재정 인센티브 기간 연장은 어떻게 하기로 했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "기간 연장을 위해 논리를 다시 발굴하고, 지역 국회의원들이나 서울사무소와 협의하기로 했어요. 법률 개정사항이라고 했지만, 구체적인 대응 방안은 아직 정해지지 않았어요. [회8][회10][회11]",
+   "cites": [
+    8,
+    10,
+    11
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"기간 연장을 위해 논리를 다시 발굴하고, 지역 국회의원들이나 서울사무소와 협의하기로 했어요. 법률 개정사항이라고 했지만, 구체적인 대응 방안은 아직 정해지지 않았어요. [회8][회10][회11]\",\"cites\":[8,10,11]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 213,
+  "meeting": 26,
+  "question": "국가산단 인센티브 자료는 누가 챙기기로 했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "정책기획관이 챙기기로 했어요. [회47][회48]",
+   "cites": [
+    47,
+    48
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"정책기획관이 챙기기로 했어요. [회47][회48]\",\"cites\":[47,48]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 217,
+  "meeting": 26,
+  "question": "원본 파일 확인은 누가 하기로 했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "정책기획관이 확인해 보기로 했습니다.[회134][회136]",
+   "cites": [
+    134,
+    136
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"정책기획관이 확인해 보기로 했습니다.[회134][회136]\",\"cites\":[134,136]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ }
+]
