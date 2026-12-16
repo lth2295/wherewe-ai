@@ -26,6 +26,31 @@ JUDGE_CARRY = """지난 회의에서 정한 할 일 목록과 오늘 회의 발�
 - 근거 줄 번호는 발언에 실제로 있는 번호만."""
 
 
+NOT_DECIDED = re.compile(r"정해지지\s*않|정하지\s*(않|못)|결정되지\s*않|결정하지\s*(않|못)|결론[이은]?\s*(나지|안\s*나)|미정|미결")
+DECIDED_WORDS = re.compile(r"기로\s*(했|함|하였)|로\s*정했|결정했|확정했")
+
+
+def weak_items(board, fixes=True):
+    """합의가 약한 결정 후보 (docs/REVIEW_UNDECIDED.md).
+    DECISION_CHECK(결정으로 보이지만 확신이 낮음)는 올린다. UNDECIDED 는 글이 '아직 정해지지 않았다'는 말이면 올리지 않는다
+    (결정이 없다는 것은 안건 상태 '미완료'가 이미 보여 준다). 글에 결정 말('하기로 했')이 있는데 팀 보드가 미결로 둔 것은 올린다
+(가상 F4: '…하기로 했으며 … 다만 담당자는 아직 정해지지 않았어요').
+    fixes=False 는 고치기 전 규칙(결정이 아닌 후보 모두)."""
+    out = []
+    for a in board.get("agendas", []):
+        for d in a.get("decisionPoints", []):
+            st, text = d["status"], d.get("decisionText") or ""
+            if st == "DECIDED":
+                continue
+            why = f"합의가 약함({st})"
+            if fixes and st == "UNDECIDED":
+                if NOT_DECIDED.search(text) and not DECIDED_WORDS.search(text):
+                    continue
+                why = "결정처럼 적혔지만 팀 보드가 미결로 둠"
+            out.append({"kind": "weak", "target": text, "why": why, "evidenceSeqs": d["evidenceSeqs"]})
+    return out
+
+
 def _sentences(board):
     """(종류, 글, 근거 줄) — 근거가 달린 문장만"""
     for a in board.get("agendas", []):
@@ -160,10 +185,7 @@ def review(tb, llm, a1=None, prev_minutes=None, timeout_s=40.0, past_todos=None,
                 continue
             t = by_key.get(key) or _held_from_line(key, tb)
             items.append({"kind": "held", "target": t["task"] if t else key, "why": "①이 보류한 채 회의가 끝남", "evidenceSeqs": t["evidenceSeqs"] if t else []})
-    for a in board.get("agendas", []):
-        for d in a.get("decisionPoints", []):
-            if d["status"] != "DECIDED":
-                items.append({"kind": "weak", "target": d["decisionText"], "why": f"합의가 약함({d['status']})", "evidenceSeqs": d["evidenceSeqs"]})
+    items.extend(weak_items(board, fixes))
     for kind, text, ev in _sentences(board):
         if not ev:
             continue
