@@ -1,0 +1,1404 @@
+{
+ "summary": {
+  "a1_recheck": {
+   "records": 36,
+   "released": 0,
+   "foundBefore": 56,
+   "foundAfter": 56,
+   "expected": 84,
+   "silentBefore": 13,
+   "silentAfter": 13,
+   "newlyFound": [],
+   "silentNew": [],
+   "extraBefore": 79,
+   "extraAfter": 79
+  },
+  "a1_f": {
+   "records": 12,
+   "released": 3,
+   "foundBefore": 12,
+   "foundAfter": 12,
+   "expected": 33,
+   "silentBefore": 4,
+   "silentAfter": 4,
+   "newlyFound": [],
+   "silentNew": [],
+   "extraBefore": 20,
+   "extraAfter": 23
+  },
+  "a1_g": {
+   "records": 12,
+   "released": 20,
+   "foundBefore": 25,
+   "foundAfter": 34,
+   "expected": 36,
+   "silentBefore": 8,
+   "silentAfter": 16,
+   "newlyFound": [
+    "G1.s0:TG04",
+    "G1.s1:TG04",
+    "G1.s2:TG04",
+    "G2.s0:TG07",
+    "G2.s1:TG07",
+    "G2.s2:TG07",
+    "G4.s0:TG12",
+    "G4.s1:TG12",
+    "G4.s2:TG12"
+   ],
+   "silentNew": [
+    "G1.s0:['NG01']",
+    "G1.s1:['NG01']",
+    "G1.s2:['NG01']",
+    "G1.s2:['NG03']",
+    "G3.s0:['NG07']",
+    "G3.s1:['NG07']",
+    "G3.s2:['NG07']",
+    "G4.s2:['NG10']"
+   ],
+   "extraBefore": 1,
+   "extraAfter": 2
+  },
+  "dev_db": {
+   "blocked": 20,
+   "released": 0
+  }
+ },
+ "rows": [
+  {
+   "meeting": "C1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "C1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "C1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "C2",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "C2",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 2,
+   "silentAfter": 2,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "C2",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 2,
+   "silentAfter": 2,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "C3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 4,
+   "foundAfter": 4,
+   "newlyFound": [],
+   "silentBefore": 2,
+   "silentAfter": 2,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "C3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 3,
+   "foundAfter": 3,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "C3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 4,
+   "foundAfter": 4,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "C4",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "C4",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "C4",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "D1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "D1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "D1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "D2",
+   "released": [],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "D2",
+   "released": [],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 3,
+   "extraAfter": 3,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "D2",
+   "released": [],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "D3",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "D3",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "D3",
+   "released": [],
+   "expected": 1,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "D4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 5,
+   "extraAfter": 5,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "D4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 6,
+   "extraAfter": 6,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "D4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 5,
+   "extraAfter": 5,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "E1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "E1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "E1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 3,
+   "extraAfter": 3,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "E2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "E2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 6,
+   "extraAfter": 6,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "E2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "E3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "E3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "E3",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "E4",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 0
+  },
+  {
+   "meeting": "E4",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_recheck",
+   "sample": 1
+  },
+  {
+   "meeting": "E4",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 2,
+   "source": "a1_recheck",
+   "sample": 2
+  },
+  {
+   "meeting": "F1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_f",
+   "sample": 0
+  },
+  {
+   "meeting": "F1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_f",
+   "sample": 1
+  },
+  {
+   "meeting": "F1",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 2,
+   "foundAfter": 2,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_f",
+   "sample": 2
+  },
+  {
+   "meeting": "F2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_f",
+   "sample": 0
+  },
+  {
+   "meeting": "F2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_f",
+   "sample": 1
+  },
+  {
+   "meeting": "F2",
+   "released": [],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_f",
+   "sample": 2
+  },
+  {
+   "meeting": "F3",
+   "released": [
+    {
+     "key": "scan@1",
+     "oldBlock": "근거 줄에 기한 표현이 있어요('다음 주'). 기한이 비었다고 알릴 수 ",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "text": "에코백 주문을 이어받겠다는 발언에 기한이 없어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 2,
+   "source": "a1_f",
+   "sample": 0
+  },
+  {
+   "meeting": "F3",
+   "released": [
+    {
+     "key": "scan@1",
+     "oldBlock": "근거 줄에 기한 표현이 있어요('다음 주'). 기한이 비었다고 알릴 수 ",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "text": "에코백 주문은 기한이 발언과 보드에 없습니다."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 2,
+   "extraAfter": 3,
+   "source": "a1_f",
+   "sample": 1
+  },
+  {
+   "meeting": "F3",
+   "released": [
+    {
+     "key": "scan@1",
+     "oldBlock": "근거 줄에 기한 표현이 있어요('다음 주'). 기한이 비었다고 알릴 수 ",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "text": "에코백 주문을 이어받기로 했지만 기한이 발언에 없어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 0,
+   "foundAfter": 0,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 2,
+   "source": "a1_f",
+   "sample": 2
+  },
+  {
+   "meeting": "F4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 5,
+   "extraAfter": 5,
+   "source": "a1_f",
+   "sample": 0
+  },
+  {
+   "meeting": "F4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_f",
+   "sample": 1
+  },
+  {
+   "meeting": "F4",
+   "released": [],
+   "expected": 4,
+   "foundBefore": 1,
+   "foundAfter": 1,
+   "newlyFound": [],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 4,
+   "extraAfter": 4,
+   "source": "a1_f",
+   "sample": 2
+  },
+  {
+   "meeting": "G1",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ],
+     "text": "놀이터 바닥 교체를 위한 예산을 확인하고 다음에 다시 논의해야 해요."
+    },
+    {
+     "key": "todo@26",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      26
+     ],
+     "text": "분리수거장 조명 교체 건은 담당이 비어 있어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG04"
+   ],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "놀이터 바닥 교체를 위한 예산을 확인하고 다음에 다시 논의해야 해요.",
+     "nonItems": [
+      "NG01"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 0
+  },
+  {
+   "meeting": "G1",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ],
+     "text": "놀이터 바닥 교체를 위해 예산을 확인하고 다음에 다시 논의하자는 말이 나왔지만 담당과 기한이 없습니다."
+    },
+    {
+     "key": "todo@26",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      26
+     ],
+     "text": "분리수거장 조명 교체는 담당이 비어 있어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG04"
+   ],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "놀이터 바닥 교체를 위해 예산을 확인하고 다음에 다시 논의하자는 말이 나왔지만 담당과 기한이 없습니다.",
+     "nonItems": [
+      "NG01"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 1
+  },
+  {
+   "meeting": "G1",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      15,
+      16,
+      17
+     ],
+     "text": "놀이터 교체를 위한 예산 확인이 필요해요."
+    },
+    {
+     "key": "todo@18",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      18
+     ],
+     "text": "주차 민원을 계속 살펴야 하는데 담당과 기한이 비어 있어요."
+    },
+    {
+     "key": "todo@26",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      26,
+      28
+     ],
+     "text": "분리수거장 조명 교체는 담당이 비어 있어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG04"
+   ],
+   "silentBefore": 0,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "놀이터 교체를 위한 예산 확인이 필요해요.",
+     "nonItems": [
+      "NG01"
+     ]
+    },
+    {
+     "alert": "주차 민원을 계속 살펴야 하는데 담당과 기한이 비어 있어요.",
+     "nonItems": [
+      "NG03"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 2
+  },
+  {
+   "meeting": "G2",
+   "released": [
+    {
+     "key": "scan@19",
+     "oldBlock": "근거 줄에 기한 표현이 있어요('금요일'). 기한이 비었다고 알릴 수 없",
+     "evidenceSeqs": [
+      23,
+      24
+     ],
+     "text": "주차 스티커 재발급 신청 접수는 담당자와 마감 기한이 발언에 없습니다."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG07"
+   ],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 1,
+   "extraAfter": 1,
+   "source": "a1_g",
+   "sample": 0
+  },
+  {
+   "meeting": "G2",
+   "released": [
+    {
+     "key": "scan@1",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      6
+     ],
+     "text": "분리수거장 조명 작업의 담당과 기한이 발언과 보드에 없습니다."
+    },
+    {
+     "key": "scan@19",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      23,
+      24
+     ],
+     "text": "주차 스티커 재발급 신청을 금요일부터 받는 일은 담당자가 없어요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG07"
+   ],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 1,
+   "source": "a1_g",
+   "sample": 1
+  },
+  {
+   "meeting": "G2",
+   "released": [
+    {
+     "key": "scan@19",
+     "oldBlock": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시",
+     "evidenceSeqs": [
+      23,
+      24
+     ],
+     "text": "주차 스티커 재발급 신청을 금요일부터 받아야 해요."
+    }
+   ],
+   "expected": 3,
+   "foundBefore": 2,
+   "foundAfter": 3,
+   "newlyFound": [
+    "TG07"
+   ],
+   "silentBefore": 0,
+   "silentAfter": 0,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 2
+  },
+  {
+   "meeting": "G3",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      16,
+      17,
+      18
+     ],
+     "text": "택배 보관함 위치와 비용을 알아보고 다시 논의하는 일이 언급됐지만 담당과 기한이 없습니다."
+    }
+   ],
+   "expected": 4,
+   "foundBefore": 3,
+   "foundAfter": 3,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "택배 보관함 위치와 비용을 알아보고 다시 논의하는 일이 언급됐지만 담당과 기한이 없습니다.",
+     "nonItems": [
+      "NG07"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 0
+  },
+  {
+   "meeting": "G3",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      16,
+      17,
+      18
+     ],
+     "text": "택배 보관함을 알아보고 다시 논의하자는 일이 나왔지만 담당과 기한이 언급되지 않았어요."
+    }
+   ],
+   "expected": 4,
+   "foundBefore": 3,
+   "foundAfter": 3,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "택배 보관함을 알아보고 다시 논의하자는 일이 나왔지만 담당과 기한이 언급되지 않았어요.",
+     "nonItems": [
+      "NG07"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 1
+  },
+  {
+   "meeting": "G3",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      16,
+      17,
+      18
+     ],
+     "text": "택배 보관함을 알아보고 나중에 다시 논의하는 일이 언급됐지만 담당과 기한이 없어요."
+    }
+   ],
+   "expected": 4,
+   "foundBefore": 4,
+   "foundAfter": 4,
+   "newlyFound": [],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "택배 보관함을 알아보고 나중에 다시 논의하는 일이 언급됐지만 담당과 기한이 없어요.",
+     "nonItems": [
+      "NG07"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 2
+  },
+  {
+   "meeting": "G4",
+   "released": [
+    {
+     "key": "todo@9",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      9
+     ],
+     "text": "제설 기준을 다시 논의할 담당과 기한이 비어 있어요."
+    },
+    {
+     "key": "scan@19",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "text": "지하주차장 결로가 생긴 곳을 사진 찍어 정리하는 할 일에 담당자와 기한이 없어요."
+    }
+   ],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 2,
+   "newlyFound": [
+    "TG12"
+   ],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 0
+  },
+  {
+   "meeting": "G4",
+   "released": [
+    {
+     "key": "todo@9",
+     "oldBlock": "알림이 막힘: 근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담",
+     "evidenceSeqs": [
+      9
+     ],
+     "text": "제설 기준을 다시 논의할 필요가 있어 보여요. 담당과 기한이 비어 있어요."
+    },
+    {
+     "key": "scan@19",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "text": "지하주차장 결로가 생긴 곳을 사진 찍어 정리하는 할 일에 담당과 기한이 없습니다."
+    }
+   ],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 2,
+   "newlyFound": [
+    "TG12"
+   ],
+   "silentBefore": 1,
+   "silentAfter": 1,
+   "silentNew": [],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 1
+  },
+  {
+   "meeting": "G4",
+   "released": [
+    {
+     "key": "scan@13",
+     "oldBlock": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시",
+     "evidenceSeqs": [
+      13
+     ],
+     "text": "제설 시작 업무에 담당과 기한이 빠져 있어요."
+    },
+    {
+     "key": "scan@19",
+     "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+     "evidenceSeqs": [
+      22,
+      23
+     ],
+     "text": "지하주차장 결로가 생긴 곳을 사진 찍어 정리하는 할 일은 담당과 기한이 정해지지 않았어요."
+    }
+   ],
+   "expected": 2,
+   "foundBefore": 1,
+   "foundAfter": 2,
+   "newlyFound": [
+    "TG12"
+   ],
+   "silentBefore": 1,
+   "silentAfter": 2,
+   "silentNew": [
+    {
+     "alert": "제설 시작 업무에 담당과 기한이 빠져 있어요.",
+     "nonItems": [
+      "NG10"
+     ]
+    }
+   ],
+   "extraBefore": 0,
+   "extraAfter": 0,
+   "source": "a1_g",
+   "sample": 2
+  }
+ ],
+ "devDb": [
+  {
+   "meeting": 5,
+   "key": "scan@13",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "상품 예산을 알아보는 일의 기한이 발언과 보드에 없습니다."
+  },
+  {
+   "meeting": 5,
+   "key": "scan@13",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "심사위원 섭외의 담당자가 발언과 보드에 없습니다."
+  },
+  {
+   "meeting": 9,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "해커톤을 12월 19일 금요일에 진행하는 할 일에 담당과 기한이 없어요."
+  },
+  {
+   "meeting": 11,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "해커톤 진행 할 일의 기한이 발언과 보드에 없습니다."
+  },
+  {
+   "meeting": 11,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "장소를 정하는 할 일의 기한이 발언과 보드에 없습니다."
+  },
+  {
+   "meeting": 21,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "정원·현원 조정을 위한 규정 변경 및 협의의 기한이 발언에 없습니다."
+  },
+  {
+   "meeting": 22,
+   "key": "scan@13",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('7월'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "2022년 7월 1일부터 12월 31일까지 진해루 스마트도서관 대출 실적을 보고서 기준으로 확인해 알려 주세요."
+  },
+  {
+   "meeting": 22,
+   "key": "scan@25",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('30일'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "이용 현황 자료를 제공해 달라는 요청이 있습니다."
+  },
+  {
+   "meeting": 23,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+   "released": false,
+   "text": "학교도서관과 상호대차를 협업할 방법을 찾아봐야 하지만 담당자와 기한이 발언에 없습니다."
+  },
+  {
+   "meeting": 24,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "해커톤을 12월 19일에 여는 할 일의 기한이 없어요."
+  },
+  {
+   "meeting": 24,
+   "key": "scan@1",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없",
+   "released": false,
+   "text": "장소를 3층 대회의실로 정하는 할 일의 기한이 없어요."
+  },
+  {
+   "meeting": 26,
+   "key": "scan@31",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('8월'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "기재부와의 협의를 시작하고 시의 안을 제안하는 일이 언급됐지만 담당과 기한이 확인되지 않습니다."
+  },
+  {
+   "meeting": 26,
+   "key": "scan@31",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('8월'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "시민 의견을 수렴하겠다고 했지만 기한이 확인되지 않습니다."
+  },
+  {
+   "meeting": 26,
+   "key": "scan@37",
+   "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+   "released": false,
+   "text": "예산서와 사업 부속 설명서를 집행부가 일괄 취합해 제공하는 시스템을 논의·개선하는 일에 담당과 기한이 언급되지 않았습니다."
+  },
+  {
+   "meeting": 26,
+   "key": "scan@103",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "인건비 불용액을 다른 곳에 활용할 수 있도록 소통·협의하기로 했어요."
+  },
+  {
+   "meeting": 27,
+   "key": "scan@13",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "시정연구원과 이직 원인 및 조직 내부 실태를 다시 의논하기로 했지만 기한이 없습니다."
+  },
+  {
+   "meeting": 27,
+   "key": "scan@37",
+   "oldBlock": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 ",
+   "released": false,
+   "text": "예산서와 사업 부속 설명서를 집행부가 일괄 취합해 제공하는 체계를 개선하고 예산부서·의회와 논의하겠다는 내용이 나왔지만 담당과"
+  },
+  {
+   "meeting": 27,
+   "key": "scan@61",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "정책실명제 운영 실적 자료를 요청했어요."
+  },
+  {
+   "meeting": 27,
+   "key": "scan@103",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "인건비 불용액을 다른 곳에 쓸 수 있도록 운영하는 방안을 협의하는 일은 기한이 없어 보여요."
+  },
+  {
+   "meeting": 27,
+   "key": "scan@115",
+   "oldBlock": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어",
+   "released": false,
+   "text": "자료 요구에 대한 제공 원칙이 지켜지도록 협조 요청이 있었지만 기한이 발언에 없습니다."
+  }
+ ]
+}

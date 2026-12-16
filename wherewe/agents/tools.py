@@ -20,6 +20,9 @@ DUE_WORDS = re.compile(r"다음 ?주|이번 ?주|내일|오늘|모레|[월화수
 DUE_QUESTION = re.compile(r"(언제|며칠|몇 ?[시일주])\s*까지")
 # "지금까지·현재까지"의 '까지'는 지금 이때까지라는 뜻이지 기한이 아니다 (실제 회의 기록에서 찾음, DUE_QUESTION.md 2절). "오늘까지"는 기한이라 넣지 않는다
 DUE_SINCE = re.compile(r"(지금|현재|여태|아직|이제|그동안)\s*까지")
+# 기한 낱말 뒤의 '부터'는 시작이지 마감이 아니다 ("금요일부터 받아야 해요", 시리즈 G 에서 찾음, docs/ALERT_GUARD_SPEAKER.md)
+GUARD_SPEECH_ONLY = True     # 평가 재생에서 고치기 전과 견줄 때만 False (eval/alert_guard_check.py)
+DUE_START = re.compile(r"(다음 ?주|이번 ?주|내일|오늘|모레|[월화수목금토일]요일|[0-9]+월(?: ?[0-9]+일)?|[0-9]+일|주말)\s*부터")
 
 SELF_WORDS = re.compile(r"제가|저는|저도|제 쪽|내가")
 # 요청에 다른 사람이 받아 답한 꼴 (docs/REPLY_OWNER.md). 실제 질의응답 회의에서 담당이 화자로만 드러난다
@@ -57,7 +60,8 @@ REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)"
 
 def due_word(text):
     """근거 글에 기한 표현이 있으면 그 낱말, 없으면 None."""
-    m = DUE_WORDS.search(DUE_SINCE.sub(" ", DUE_QUESTION.sub(" ", text)))
+    t = DUE_SINCE.sub(" ", DUE_QUESTION.sub(" ", text))
+    m = DUE_WORDS.search(DUE_START.sub(" ", t) if GUARD_SPEECH_ONLY else t)
     return m.group(0) if m else None
 
 
@@ -229,7 +233,7 @@ class Toolbox:
             if not missing or not set(missing) <= {"owner", "due"}:
                 return {"ok": False, "error": "missing 에 무엇이 비었는지(owner, due) 적어야 해요"}
             m = self._seq_map()
-            said = " ".join(m[s]["text"] for s in evidence_seqs if s in m)
+            said = " ".join((speaker_and_text(m[s])[1] if GUARD_SPEECH_ONLY else m[s]["text"]) for s in evidence_seqs if s in m)   # 말한 사람 이름("세아: ")은 담당·기한이 아니다 (ALERT_GUARD_SPEAKER.md)
             if "due" in missing and due_word(said):
                 return {"ok": False, "error": f"근거 줄에 기한 표현이 있어요('{due_word(said)}'). 기한이 비었다고 알릴 수 없어요"}
             got = reply_owner(self.utterances, evidence_seqs) if "owner" in missing else None
