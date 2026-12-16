@@ -1,0 +1,514 @@
+{
+ "summary": {
+  "devMeetings": 23,
+  "devWithReview": 22,
+  "devSavedWeak": 15,
+  "devBefore": 15,
+  "devAfter": 1,
+  "devBoardsBefore": 16,
+  "devBoardsAfter": 1,
+  "synthBefore": 1,
+  "synthAfter": 1
+ },
+ "rows": [
+  {
+   "where": "dev_db",
+   "meeting": 1,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 2,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에 대해 별도로 정한 내용은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 3,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 4,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에서 확인한 내용에 대한 결정은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 5,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 6,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검의 결정 사항은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 7,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 8,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에 대한 결정은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 9,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 10,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검의 진행 상황은 공유됐지만, 이 안건의 별도 결정은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 11,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 12,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에 대해서는 진행 상황만 공유됐고, 결정은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 13,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 14,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검 결과는 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 15,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 16,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에 관해 결정할 사항은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 17,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 18,
+   "title": "해커톤 준비 2차",
+   "hasReview": false,
+   "savedWeak": 0,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검에 대한 결론은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 19,
+   "title": "해커톤 준비 1차",
+   "hasReview": true,
+   "savedWeak": 0,
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "dev_db",
+   "meeting": 20,
+   "title": "해커톤 준비 2차",
+   "hasReview": true,
+   "savedWeak": 1,
+   "before": 1,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "지난 일 점검의 결론은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 21,
+   "title": "2024 행정사무감사 기획조정실",
+   "hasReview": true,
+   "savedWeak": 2,
+   "before": 2,
+   "after": 1,
+   "kept": [
+    [
+     "합의가 약함(DECISION_CHECK)",
+     "부서 사유가 있을 수는 있지만, 자료 요구는 제공하는 것이 원칙이고 실장이 공식 회의에서 방향을 제시해 가능한 자료를 최대한 빠르고 풍부하게 제출하도록 나서기로 한 것 같아요."
+    ]
+   ],
+   "dropped": [
+    "정원을 현원과 사무량에 맞춰 조정하고 인건비를 융통성 있게 운영하자는 말이 있었지만, 구체적인 정원·인건비 방안은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 22,
+   "title": "2023 행정사무감사 도서관사업소",
+   "hasReview": true,
+   "savedWeak": 2,
+   "before": 2,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "상호대차 택배 서비스에 관해 별도의 결정은 아직 정해지지 않았어요.",
+    "진해 스마트도서관의 이용자를 늘릴 방법이나 조치는 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "dev_db",
+   "meeting": 23,
+   "title": "2024 행정사무감사 도서관사업소",
+   "hasReview": true,
+   "savedWeak": 2,
+   "before": 2,
+   "after": 0,
+   "kept": [],
+   "dropped": [
+    "과장은 현재 어렵다고 했고 위원은 전향적으로 검토해 보자고 했지만, 학교도서관 상호대차를 추진할지는 아직 정해지지 않았어요.",
+    "진해 스마트도서관에 대한 결정은 아직 정해지지 않았어요."
+   ]
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A4",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A5",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "A6",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "B1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "B2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "B3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "B4",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "C1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "C2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "C3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "C4",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "D1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "D2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "D3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "D4",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "E1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "E2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "E3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "E4",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "F1",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "F2",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "F3",
+   "before": 0,
+   "after": 0,
+   "kept": [],
+   "dropped": []
+  },
+  {
+   "where": "synthetic",
+   "meeting": "F4",
+   "before": 1,
+   "after": 1,
+   "kept": [
+    [
+     "결정처럼 적혔지만 팀 보드가 미결로 둠",
+     "신청은 12월 1일부터 온라인으로만 받고 완주 선물은 책갈피 세트로 바꾸기로 했으며, 남은 책은 이번 주에 고르고 책갈피 세트 주문은 태오 씨가 목요일까지 하기로 했어요. 다만 클래스 요일과 신청 페이지 담당자는 아직 정해지지 않았어요."
+    ]
+   ],
+   "dropped": []
+  }
+ ]
+}

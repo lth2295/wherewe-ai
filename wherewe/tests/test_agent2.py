@@ -2,7 +2,7 @@
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from wherewe.agents.agent2 import merge_same_todo, review
+from wherewe.agents.agent2 import merge_same_todo, review, weak_items
 from wherewe.agents.tools import Toolbox
 
 class Seq:
@@ -118,4 +118,17 @@ r = review(Toolbox(be, utt, search_fn=None), Seq([]), fixes=False, a1={"held": [
     {"kind": "missing_owner_or_due", "text": "정원 30명 담당 없음", "reason": "x", "evidenceSeqs": [1]},
     {"kind": "missing_owner_or_due", "text": "질문지 담당 없음", "reason": "y", "evidenceSeqs": [3]}]})
 assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["질문지 담당 없음"], "고치기 전 규칙은 거른다"
-print("② 시험 통과 (근거 없는 충돌 버림, 결정과 상관없는 줄의 충돌 버림, 약한 합의, 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
+# 미결(UNDECIDED) 안건은 '아직 정해지지 않았어요'면 약한 합의로 올리지 않는다 (docs/REVIEW_UNDECIDED.md, 실제 회의·E2E 잡음 14개)
+wb = {"agendas": [{"agendaId": 1, "status": "UNDECIDED", "summary": [], "todos": [], "decisionPoints": [
+    {"decisionPointId": 1, "status": "UNDECIDED", "decisionText": "지난 일 점검에 대한 결정은 아직 정해지지 않았어요.", "evidenceSeqs": [1]},
+    {"decisionPointId": 2, "status": "UNDECIDED", "decisionText": "월 사용량을 확인하기 전이라 승인 여부를 정하지 못함", "evidenceSeqs": [2]},
+    {"decisionPointId": 3, "status": "UNDECIDED", "decisionText": "온라인으로만 받기로 했으며, 다만 담당자는 아직 정해지지 않았어요.", "evidenceSeqs": [3]},
+    {"decisionPointId": 4, "status": "DECISION_CHECK", "decisionText": "자료를 빠르게 내도록 나서기로 한 것 같아요.", "evidenceSeqs": [4]},
+    {"decisionPointId": 5, "status": "DECIDED", "decisionText": "정원은 30명", "evidenceSeqs": [1]}]}]}
+got = weak_items(wb)
+assert [w["evidenceSeqs"] for w in got] == [[3], [4]], got                          # 결정 말이 섞인 미결과 확인 필요만
+assert got[0]["why"] == "결정처럼 적혔지만 팀 보드가 미결로 둠" and got[1]["why"] == "합의가 약함(DECISION_CHECK)"
+assert len(weak_items(wb, fixes=False)) == 4, "고치기 전 규칙은 결정이 아닌 후보 모두"
+r = review(Toolbox(wb, utt, search_fn=None), Seq([]))
+assert [i["evidenceSeqs"] for i in r["items"] if i["kind"] == "weak"] == [[3], [4]], r["items"]
+print("② 시험 통과 (근거 없는 충돌 버림, 결정과 상관없는 줄의 충돌 버림, 약한 합의(미결 '정해지지 않았어요'는 뺌), 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
