@@ -67,6 +67,12 @@ assert due_word("셀러는 24팀까지 받는 걸로 바꿀게요") == "까지",
 assert due_word("오후 2시부터 5시까지만 팔게요") == "까지", "시간 범위의 '까지'는 그대로"
 assert due_word("금요일까지 될까요?") == "금요일", "날짜를 넣어 묻는 말은 그대로"
 assert due_word("언제까지 될까요? 행사 전날까지요") == "까지", "묻는 말 뒤에 답한 기한은 그대로"
+# 기한 낱말 뒤의 '부터'는 시작이다 (docs/ALERT_GUARD_SPEAKER.md, 시리즈 G 의 "금요일부터 받아야 해요")
+assert due_word("주차 스티커 재발급 신청도 금요일부터 받아야 해요.") is None
+assert due_word("12월 1일부터 신청 받아요") is None and due_word("다음 주부터 시작해요") is None
+assert due_word("금요일부터 받고 다음 주 수요일까지 마감해요") == "다음 주", "'부터' 뒤에 다른 기한이 있으면 그대로"
+assert due_word("금요일까지 해 주세요") == "금요일"
+
 # (12-15, DUE_QUESTION.md 2절) "지금까지·현재까지"는 기한이 아니다. "오늘까지"·날짜 기한은 그대로
 assert due_word("지금 현재까지도 정원에 한참 못 미치게 현원이 운영되고 있습니다. 다음에 규정을 조금 변경해서라도 조정하도록 하겠습니다") is None
 assert due_word("지금까지 나온 아이디어가 랭킹 정도죠?") is None and due_word("아직까지 연락이 없어요") is None
@@ -199,3 +205,19 @@ tbw = Toolbox({"agendas": []}, RU)
 Agent1(_Two(), tbw, mode="fixed").scan(RU[2:4], {"agendas": []})
 assert [a["evidenceSeqs"] for a in tbw.alerts] == [[3, 5]], tbw.alerts
 print("답한 사람 담당 시험 통과 (같은 창·다음 줄 답, 같은 화자·'네.' 제외, 판단 입력, 알림 막기)")
+
+# 담당·기한 검사는 말 부분만 본다: 줄 앞 "이름: " 은 말한 사람이지 담당이 아니다 (ALERT_GUARD_SPEAKER.md)
+from wherewe.agents.tools import Toolbox as _TB
+_g = [{"seq": 1, "text": "세아: 할 일 정리할게요. 결로 생긴 곳도 사진 찍어서 정리해 둬야 해요."},
+      {"seq": 2, "text": "세아: 누가 언제 할지는 다음에 정해요."},
+      {"seq": 3, "text": "세아: 결로 사진은 경민 씨가 맡아 주세요."},
+      {"seq": 4, "text": "세아: 주차 스티커 재발급 신청도 금요일부터 받아야 해요."}]
+_tb = _TB({"agendas": []}, _g, names=["세아", "동하", "유진", "경민"])
+_tb.now_seq = 4
+assert _tb.emit_alert("missing_owner_or_due", "결로 사진 정리의 담당·기한이 비어 있어요", [1, 2], "다음에 정한다고 함",
+                      item_id="scan@1", missing=["owner", "due"])["ok"], "말한 사람 이름만 있는 줄은 담당이 아니다"
+_r = _tb.emit_alert("missing_owner_or_due", "결로 사진 담당이 비어 있어요", [3], "담당 없음", item_id="scan@3", missing=["owner"])
+assert not _r["ok"] and "담당이 이미" in _r["error"], ("말 안에 이름이 있으면 그대로 막는다", _r)
+assert _tb.emit_alert("missing_owner_or_due", "스티커 재발급 담당·기한이 비어 있어요", [4], "담당·기한 없음",
+                      item_id="scan@4", missing=["owner", "due"])["ok"], "'금요일부터'는 기한이 아니다"
+print("알림 도구 말한 사람 이름·'부터' 시험 통과")
