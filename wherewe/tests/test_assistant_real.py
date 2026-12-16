@@ -424,6 +424,73 @@ for workers, want in ((1, 1), (2, 2)):
     assert live124.wait_idle(5, m1) and live124.wait_idle(5, m2)
 print("일꾼 여러 개 시험 통과 (일꾼 1 이면 차례로, 2 면 두 회의를 동시에)")
 
+# ---- 14) 서버를 다시 켜도 이미 한 판단을 되풀이하지 않는다 (12-16, docs/ASSISTANT_RESTART.md) ----
+class RestartLLM(ScanLLM):
+    """새 발언 읽기는 ScanLLM 과 같다. 후보 판단: todo@3 은 알림, todo@4 는 hold 면 보류(99줄 뒤), 아니면 알림 (다시 켠 서버의 마무리)."""
+    def __init__(self, hold=True):
+        super().__init__()
+        self.judged, self.hold = [], hold
+
+    def generate(self, system, user, timeout_s):
+        import re
+        m = re.search(r"번호 (todo@\d+)", user)
+        if not m or system.startswith("아래 새 발언") or system.startswith("새 발언(창)"):
+            return super().generate(system, user, timeout_s)
+        key = m.group(1)
+        self.judged.append(key)
+        if key == "todo@3":
+            r = {"decision": "알림", "kind": "missing_owner_or_due", "text": "포스터 담당이 없어요", "evidence_seqs": [3], "reason": "비어 있음", "missing": ["owner"]}
+        elif self.hold:
+            r = {"decision": "보류", "reason": "더 봐요", "recheck_after_seq": 99}
+        else:
+            r = {"decision": "알림", "kind": "missing_owner_or_due", "text": "예산안 담당이 없어요", "evidence_seqs": [4], "reason": "끝까지 비어 있음", "missing": ["owner"]}
+        return Reply(json.dumps(r, ensure_ascii=False), input_tokens=10, output_tokens=5)
+
+
+L14 = [f"이야기 {i}" for i in range(1, 15)]
+L14[2], L14[3], L14[4] = "포스터는 누가 만들지 정해야 해요", "예산안도 정리해야 해요", "간식 주문도 해야 해요"
+llm14a = RestartLLM()
+cl14, pool14, live14, _ = make(llm14a, scan=True)
+m14 = meeting(cl14, "다시 켜기", lines=L14)
+put(cl14, m14, board(1, 8, [T1, T2]))                              # 후보 todo@3 알림, todo@4 보류, 새 발언 1~6 창에서 간식 알림
+assert live14.wait_idle(20)
+assert sorted(llm14a.judged) == ["todo@3", "todo@4"] and llm14a.windows == [[1, 2, 3, 4, 5, 6]], (llm14a.judged, llm14a.windows)
+assert sorted(a["itemId"] for a in alerts(cl14, m14)["alerts"]) == ["scan@1", "todo@3"], alerts(cl14, m14)
+llm14b = RestartLLM(hold=False)                                            # 다시 켠 서버: 같은 DB, 새 LiveAssistant
+cl14b, pool14b, live14b, _ = make(llm14b, scan=True)
+put(cl14b, m14, board(2, 14, [T1, T2]))
+assert live14b.wait_idle(20)
+assert llm14b.windows == [[7, 8, 9, 10, 11, 12]], ("이미 읽은 창을 다시 읽지 않는다", llm14b.windows)
+assert llm14b.judged == [], ("처리한 후보·때가 안 된 보류는 다시 판단하지 않는다", llm14b.judged)
+assert len(alerts(cl14b, m14)["alerts"]) == 2, alerts(cl14b, m14)
+out14 = live14b.finish(m14)                                        # 다시 켜기 전의 보류(todo@4)도 마무리한다
+assert llm14b.judged == ["todo@4"] and llm14b.windows[1:] == [[13, 14]], (llm14b.judged, llm14b.windows)
+a14 = alerts(cl14b, m14)["alerts"]
+assert sorted(a["itemId"] for a in a14) == ["scan@1", "todo@3", "todo@4"], a14
+with pool14b.connection() as conn:
+    rec14 = store.assistant_record(conn, m14)
+    restored = store._one(conn, "SELECT c.result FROM wherewe_tool_calls c JOIN wherewe_agent_runs r ON r.id = c.run_id "
+                                "WHERE r.meeting_id = %s AND c.tool = 'restore_state'", (m14,))
+assert rec14["why"] == "used" and rec14["a1"]["held"] == [] and len(rec14["a1"]["alerts"]) == 3, rec14
+assert restored and restored["result"] == {"alerts": 2, "handled": 1, "held": 1, "scannedSeq": 6}, restored
+# 14-1) 다시 켠 뒤 보드 없이 바로 회의가 끝나도 되살려 마무리한다 (예전에는 세션이 없어 마무리를 건너뛰어 ② 가 ① 기록을 못 받음)
+llm141a = RestartLLM()
+cl141, pool141, live141, _ = make(llm141a, scan=True)
+m141 = meeting(cl141, "다시 켜고 바로 끝", lines=L14)
+put(cl141, m141, board(1, 8, [T1, T2]))
+assert live141.wait_idle(20)
+llm141b = RestartLLM(hold=False)
+_, pool141b, live141b, _ = make(llm141b, scan=True)
+out141 = live141b.finish(m141)
+assert out141 and llm141b.judged == ["todo@4"] and llm141b.windows == [[7, 8, 9, 10, 11, 12], [13, 14]], (out141, llm141b.judged, llm141b.windows)
+assert live141b.finish(m141) is None, "마무리는 한 번만"
+_, _, live141c, _ = make(RestartLLM(hold=False), scan=True)
+assert live141c.finish(m141) is None, "또 다시 켠 서버도 이미 마무리한 회의는 건너뛴다 (DB 의 마무리 표시)"
+with pool141b.connection() as conn:
+    rec141 = store.assistant_record(conn, m141)
+assert rec141["why"] == "used" and rec141["a1"]["held"] == [] and len(rec141["a1"]["alerts"]) == 3, rec141
+print("다시 켜기 시험 통과 (창·후보 되풀이 없음, 알림 겹침 없음, 보류 마무리, 보드 없이 끝나도 마무리, 마무리는 한 번)")
+
 # ---- 13) 실행 기록의 시작 시각은 판단을 시작한 때다 (기록은 판단 뒤에 남겨도 걸린 시간이 맞아야 운영 지표로 쓴다) ----
 import time
 

@@ -51,6 +51,7 @@ class _Session:
         self.saved_rechecks = set()
         self.saved_log = 0                 # agent1.log 중 DB 에 옮겨 적은 판단 수
         self.scanned_seq = 0               # 새 발언 읽기로 읽은 마지막 줄 번호
+        self.restored = None               # 서버를 다시 켠 뒤 DB 에서 되살린 상태 (다음 실행 기록에 한 번 남김)
         self.lock = threading.Lock()
 
 
@@ -176,12 +177,43 @@ class LiveAssistant:
                         return []
             tb = _TracedToolbox([], [], search_fn=search_fn)
             s = _Session(self.agent_factory(counter, tb, mode=self.mode, timeout_s=timeout), tb, counter)
+            self._restore(conn, meeting_id, s)
             self._sessions[meeting_id] = s
         tb = s.tb
         tb.utterances = lines
         names = sorted({u["speaker"] for u in lines if u.get("speaker")})
         tb.names = names
         return s
+
+    def _restore(self, conn, meeting_id, s):
+        """서버를 다시 켠 뒤 처음 만드는 세션이면, DB 에 남은 ① 기록으로 메모리 상태를 되살린다 (docs/ASSISTANT_RESTART.md).
+        되살릴 기록이 없으면(처음 보는 회의) 아무것도 하지 않는다. 시험용 가짜 ① 의 기록은 보지 않는다."""
+        real = _real_runs(conn, meeting_id)
+        if not real:
+            return
+        tb, agent = s.tb, s.agent
+        tb.alerts = [{"kind": a["kind"], "text": a["text"], "evidenceSeqs": list(a["evidenceSeqs"]), "reason": a["reason"],
+                      "itemId": a["itemId"], "pastRef": a["pastRef"], "missing": a["missing"], "atSeq": a["atSeq"]}
+                     for a in store.list_alerts(conn, meeting_id) if a["runId"] in real]
+        s.saved_alerts = len(tb.alerts)
+        last = {}
+        for d in store.list_decisions(conn, meeting_id):
+            if d["runId"] not in real:
+                continue
+            if d["itemType"] == "scan":
+                s.scanned_seq = max(s.scanned_seq, d["atSeq"] or 0)
+                continue
+            last[d["itemKey"]] = d["decision"]
+            agent.evals[d["itemKey"]] = agent.evals.get(d["itemKey"], 0) + 1
+        agent.handled = {k for k, v in last.items() if v in ("알림", "안 함")}
+        agent.held = {k for k, v in last.items() if v == "보류"}
+        rcs = [r for r in store.list_rechecks(conn, meeting_id) if r["runId"] in real]
+        s.saved_rechecks = {r["itemId"] for r in rcs}
+        tb.rechecks = [{"itemId": r["itemId"], "afterSeq": r["afterSeq"], "reason": r["reason"], "createdAtSeq": r["createdAtSeq"]}
+                       for r in rcs if r["itemId"] in agent.held]
+        s.restored = {"alerts": len(tb.alerts), "handled": len(agent.handled), "held": len(agent.held), "scannedSeq": s.scanned_seq}
+        log.warning("① 상태 되살림 meeting=%s alerts=%s handled=%s held=%s scanned=%s", meeting_id, len(tb.alerts),
+                    len(agent.handled), len(agent.held), s.scanned_seq)
 
     def _read(self, conn, meeting_id):
         b = store.get_board(conn, meeting_id, "agenda_board")
@@ -234,13 +266,14 @@ class LiveAssistant:
     def finish(self, meeting_id, wait_s=60.0):
         """회의가 끝났을 때. 처리 중인 보드를 먼저 기다린 뒤, 남은 보류를 알림 또는 안 함으로 마무리한다."""
         self.wait_idle(wait_s, meeting_id)              # 그 회의의 처리만 기다린다 (다른 회의는 다른 일꾼이 계속)
+        again = meeting_id in self._done
         self._done.add(meeting_id)                       # 이 뒤로는 보드·타이머가 와도 다시 처리하지 않는다
         self._forget(meeting_id)
         with self.pool.connection() as conn:
             b, lines = self._read(conn, meeting_id)
             s = self._sessions.get(meeting_id)
-            if not b or s is None:                           # 한 번도 처리한 적 없으면 마무리할 보류도 없다
-                return None
+            if not b or (s is None and (again or _finished(conn, meeting_id) or not _real_runs(conn, meeting_id))):
+                return None        # 한 번도 처리한 적 없거나 이미 마무리함. 다시 켠 뒤 보드 없이 끝났으면 아래 _session 이 DB 에서 되살린다
             s = self._session(conn, meeting_id, lines)
             with s.lock:
                 def act():
@@ -284,6 +317,8 @@ class LiveAssistant:
         kind = "assistant_agent" if self.mode == "agent" else "assistant_fixed"
         run_id = store.start_run(conn, kind, meeting_id, getattr(s.counter.llm, "model", None) or "unset", started_at=started)
         trace = s.tb.trace[trace0:]
+        if s.restored:                                       # 다시 켠 뒤 첫 실행: 무엇을 되살렸는지 첫 도구 줄로 남긴다
+            trace, s.restored = [("restore_state", {}, s.restored)] + trace, None
         for i, (tool, args, res) in enumerate(trace, 1):
             store.log_tool_call(conn, run_id, i, tool, _jsonable(args), _jsonable(res))
         for a in new_alerts:
@@ -303,6 +338,19 @@ class LiveAssistant:
                          llm_calls=llm_calls, tool_calls=len(trace), error=error,
                          input_tokens=s.counter.input_tokens - in0, output_tokens=s.counter.output_tokens - out0)
         return {"runId": run_id, "alerts": len(new_alerts), "rechecks": len(new_rechecks), "error": error}
+
+
+def _real_runs(conn, meeting_id):
+    """그 회의의 ① 실행 번호들 (시험용 가짜 ① 제외)."""
+    return {r["id"] for r in store._all(conn, "SELECT id FROM wherewe_agent_runs WHERE meeting_id = %s AND kind IN "
+                                              "('assistant_fixed', 'assistant_agent') AND stop_reason IS DISTINCT FROM 'fake'",
+                                        (meeting_id,))}
+
+
+def _finished(conn, meeting_id):
+    """① 마무리 표시(end_of_meeting)가 이미 있는가."""
+    return store._one(conn, "SELECT 1 AS ok FROM wherewe_tool_calls c JOIN wherewe_agent_runs r ON r.id = c.run_id "
+                            "WHERE r.meeting_id = %s AND c.tool = 'end_of_meeting' LIMIT 1", (meeting_id,)) is not None
 
 
 def _item_text(board, key):
