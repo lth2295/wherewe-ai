@@ -56,16 +56,15 @@ def minutes_doc(path):
 
 
 def run_one(meeting, mode, llm, sample=0):
-    with open(SYN / f"{meeting}.script.jsonl", encoding="utf-8") as f:
-        rows = [json.loads(line) for line in f if '"speaker"' in line]
-    utt = [{"seq": i + 1, "text": r["text"]} for i, r in enumerate(rows)]
+    from wherewe.agents.run_agent1 import load_utterances
+    utt = load_utterances(meeting)                                   # G 부터 "이름: 말" (SERIES_G_EVAL.md 3-1절)
     board = load(DATA / f"boards/{meeting}.json")
     from wherewe.agents.past_minutes import make_search_fn
     tb = Toolbox(board, utt, search_fn=make_search_fn(meeting))
     if mode == "S0":
         return review(tb, llm, a1=None, prev_minutes=prev_minutes_path(meeting), merge=False)
     a1 = load(DATA / (f"a1_recheck/{meeting}.s{sample}.json" if mode == "S1-a1fix"
-                      else f"a1_f/{meeting}.s{sample}.json" if meeting.startswith("F") else f"a1/{meeting}.json"))
+                      else f"a1_{meeting[0].lower()}/{meeting}.s{sample}.json" if meeting[0] in "FG" else f"a1/{meeting}.json"))
     a1 = None if a1["modelErrors"] else {"alerts": a1["alerts"], "held": a1["held"]}   # 서버와 같음: 모델 오류가 있으면 안 넘김
     if mode in ("S1-dec", "S1-carry", "S1-scan", "S1-late") and a1:            # 지금 emit_alert 가 막을 알림만 뺀다. 이 ① 기록은 겹침 줄이기(#35) 전 것이라 빼도 풀려나는 알림이 없다
         gone = []
@@ -104,7 +103,7 @@ def main():
         from wherewe.team_api import make_llm
         base, _ = make_llm(RAG_LLM_PROVIDER="openai")
     tag = f"{a.set}_s{''.join(map(str, a.samples))}" + ("" if a.modes == MODES else "_" + "_".join(a.modes))
-    if a.set in ("final", "f") and not a.estimate and (RESULTS / f"{tag}.json").exists():
+    if a.set in ("final", "f", "g") and not a.estimate and (RESULTS / f"{tag}.json").exists():
         sys.exit(f"최종은 한 번만 돌린다: {RESULTS / f'{tag}.json'} 가 이미 있음 (기준 문서 8절)")
     total = {"calls": 0, "in": 0, "out": 0, "cached": 0}
     results = []

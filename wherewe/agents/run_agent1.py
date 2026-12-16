@@ -12,6 +12,17 @@ from wherewe.agents.tools import Toolbox          # noqa: E402
 SYN = ROOT / "wherewe/data/synthetic"
 
 
+def with_speaker(meeting):
+    """시리즈 G 부터 발언을 서버가 받는 모양("이름: 말")으로 넘긴다 (docs/SERIES_G_EVAL.md 3-1절). A~F 는 예전처럼 글만."""
+    return meeting[0] >= "G"
+
+
+def load_utterances(meeting):
+    rows = [json.loads(l) for l in open(SYN / f"{meeting}.script.jsonl", encoding="utf-8") if '"speaker"' in l]
+    sp = with_speaker(meeting)
+    return [{"seq": i + 1, "text": f"{r['speaker']}: {r['text']}" if sp else r["text"]} for i, r in enumerate(rows)]
+
+
 class HeuristicLLM:
     """연결 확인용 가짜. 판단 품질을 재는 데 쓰지 않는다. 읽고 → 둘 다 비면 알림 → 아니면 안 함."""
     name = model = "heuristic"
@@ -106,8 +117,7 @@ def main():
         llm = Cap()
     else:
         llm = HeuristicLLM()
-    rows = [json.loads(l) for l in open(SYN / f"{a.meeting}.script.jsonl", encoding="utf-8") if '"speaker"' in l]
-    utt = [{"seq": i + 1, "text": r["text"]} for i, r in enumerate(rows)]
+    utt = load_utterances(a.meeting)
     search_fn = None
     if a.past:
         from wherewe.agents.past_minutes import make_search_fn

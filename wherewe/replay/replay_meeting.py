@@ -37,8 +37,9 @@ def load_lines(meeting, backchannel):
         start = (int(m) * 60 + int(s)) * 1000
         nxt = (lambda x: (int(x[-2]) * 60 + int(x[-1])) * 1000)(rows[i + 1]["t"].split(":")) if i + 1 < len(rows) else start + 5000
         end = min(nxt - 200, start + max(1500, len(r["text"]) * 220))
-        kind = "backchannel" if backchannel and BACKCHANNEL.match(r["text"].strip()) else None
-        out.append({"id": r["id"], "seq": i + 1, "startMs": start, "endMs": max(end, start + 500), "text": r["text"],
+        kind = "backchannel" if backchannel and BACKCHANNEL.match(r["text"].strip()) else None   # 맞장구는 말 부분으로 판단 (G 도 F 와 같은 가정)
+        text = f"{r['speaker']}: {r['text']}" if meeting[0] >= "G" else r["text"]           # G 부터 서버가 받는 "이름: 말" (SERIES_G_EVAL.md 3-1절)
+        out.append({"id": r["id"], "seq": i + 1, "startMs": start, "endMs": max(end, start + 500), "text": text,
                     "kind": kind, "lowConfidence": False, "recovered": False, "manual": False})
     return out
 
