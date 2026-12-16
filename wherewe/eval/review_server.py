@@ -124,7 +124,7 @@ def run_one(meeting, mode, llm):
     a1 = None if a1["modelErrors"] else {"alerts": a1["alerts"], "held": a1["held"]}   # 서버와 같음: 모델 오류가 있으면 안 넘김
     pm = prev_meeting(meeting)
     past = board_todos(load(DATA / f"boards/{pm}.json")) if pm else []
-    return review(tb, llm, a1=a1, past_todos=past, merge=(mode == "S1"))
+    return review(tb, llm, a1=a1, past_todos=past, merge=(mode == "S1"), late_board=False)   # 1차 재현: 그 뒤 고침은 끔
 
 
 def main():

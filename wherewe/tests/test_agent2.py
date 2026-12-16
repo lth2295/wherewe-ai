@@ -2,7 +2,7 @@
 import json, pathlib, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
-from wherewe.agents.agent2 import merge_same_todo, review, weak_items
+from wherewe.agents.agent2 import late_board_item, merge_same_todo, review, weak_items
 from wherewe.agents.tools import Toolbox
 
 class Seq:
@@ -131,4 +131,22 @@ assert got[0]["why"] == "결정처럼 적혔지만 팀 보드가 미결로 둠" 
 assert len(weak_items(wb, fixes=False)) == 4, "고치기 전 규칙은 결정이 아닌 후보 모두"
 r = review(Toolbox(wb, utt, search_fn=None), Seq([]))
 assert [i["evidenceSeqs"] for i in r["items"] if i["kind"] == "weak"] == [[3], [4]], r["items"]
-print("② 시험 통과 (근거 없는 충돌 버림, 결정과 상관없는 줄의 충돌 버림, 약한 합의(미결 '정해지지 않았어요'는 뺌), 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기)")
+# 보드보다 먼저 읽은 창(scan@)의 알림을 마지막 보드로 다시 맞춘다 (docs/SCAN_BEFORE_BOARD.md, 실제 회의 21 scan@34)
+lt = [{"task": "원본 파일 제출 가능 여부 확인해 보고", "assigneeName": "정책기획관", "dueText": None, "evidenceSeqs": [32, 33, 34, 35]},
+      {"task": "질문지 정리", "assigneeName": "준호", "dueText": "금요일", "evidenceSeqs": [3, 4]}]
+al = {"kind": "missing_owner_or_due", "text": "원본 파일 확인 요청에 담당과 기한이 없습니다.", "reason": "보드에 없는 새 할 일이며 담당과 기한이 없습니다.",
+      "evidenceSeqs": [34, 35], "itemId": "scan@34", "missing": ["owner", "due"]}
+got = late_board_item(al, lt)
+assert got["target"] == "원본 파일 제출 가능 여부 확인해 보고 — 기한이 비어 있어요" and "보드에 없는" not in got["why"] and "기한 비어 있음" in got["why"], got
+assert late_board_item({**al, "missing": ["owner"]}, lt) is None, "보드가 담당을 채웠으면 뺀다"
+assert late_board_item({**al, "itemId": "todo@34"}, lt) is False, "보드 할 일에 낸 알림은 그대로"
+assert late_board_item({**al, "evidenceSeqs": [50]}, lt) is False, "겹치는 보드 할 일이 없으면 그대로"
+kept = late_board_item({**al, "missing": ["due"], "reason": "기한을 다음에 정하자고 했어요."}, lt)
+assert kept["target"] == al["text"] and "기한을 다음에 정하자고 했어요." in kept["why"], "칸이 그대로면 글·이유를 남긴다"
+lb = {"agendas": [{"agendaId": 1, "status": "DECIDED", "summary": [], "decisionPoints": [], "todos": lt}]}
+lu = [{"seq": i, "text": f"발언 {i}"} for i in range(1, 40)]
+r = review(Toolbox(lb, lu, search_fn=None), Seq([]), a1={"held": [], "alerts": [al, {**al, "itemId": "scan@3", "evidenceSeqs": [3], "missing": ["owner"]}]})
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == ["원본 파일 제출 가능 여부 확인해 보고 — 기한이 비어 있어요"], r["items"]
+r = review(Toolbox(lb, lu, search_fn=None), Seq([]), late_board=False, a1={"held": [], "alerts": [al]})
+assert [i["target"] for i in r["items"] if i["kind"] == "open_todo"] == [al["text"]], "고치기 전 비교는 그대로 옮긴다"
+print("② 시험 통과 (근거 없는 충돌 버림, 결정과 상관없는 줄의 충돌 버림, 약한 합의(미결 '정해지지 않았어요'는 뺌), 근거 확인, ① 기록 연동, 같은 할 일 묶기, 같은 줄 묶기, 보류 글, 결정 다시 적은 할 일 빼기·거르기, 보드보다 먼저 읽은 창의 알림 다시 맞추기)")
