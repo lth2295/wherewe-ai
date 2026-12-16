@@ -1,0 +1,43 @@
+{
+ "id": 252,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 3714,
+ "output_tokens": 747,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:35:10.241037+00:00",
+ "finished_at": "2026-12-16T07:35:17.847603+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "작년 시정연구원 연구사업비 불용액 38%, 추경 약 4억 원(약 3억 8천만 원), 인건비와 연구비 비중"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "시정연구원 정원 40명, 현원 31명"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  }
+ ]
+}

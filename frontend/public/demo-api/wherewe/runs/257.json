@@ -1,0 +1,54 @@
+{
+ "id": 257,
+ "kind": "answer",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 9805,
+ "output_tokens": 216,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:36:52.675310+00:00",
+ "finished_at": "2026-12-16T07:36:55.040529+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797406602940
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 126,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"정책기획관이 「국가산단」 관련 인센티브와 지원사항 자료를 빨리 챙기기로 했어요. [회44][회47][회48]\",\"cites\":[44,47,48]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

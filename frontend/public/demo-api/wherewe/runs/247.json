@@ -1,0 +1,79 @@
+{
+ "id": 247,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 2,
+ "input_tokens": 671,
+ "output_tokens": 270,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:34:19.225722+00:00",
+ "finished_at": "2026-12-16T07:34:22.302037+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     44,
+     45,
+     46,
+     47,
+     48
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 44,
+      "text": "기획조정실장: 예, 국가산단 관련 인센티브하고 그 지원사항 이런 것들 요청했었습니다."
+     },
+     {
+      "seq": 45,
+      "text": "마 위원: 예, 그것 아직 안 왔습니다. 어느 분께 요청하셨나요? 지시를 어디다가 했습니까?"
+     },
+     {
+      "seq": 46,
+      "text": "기획조정실장: 아직 요청,"
+     },
+     {
+      "seq": 47,
+      "text": "마 위원: 아직 자료가 안 왔습니다. 좀 빨리 챙겨주시고요."
+     },
+     {
+      "seq": 48,
+      "text": "정책기획관: 예, 알겠습니다."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "국가산단 관련 인센티브와 지원사항 자료를 챙기는 건 기한이 비어 있어요.",
+    "reason": "자료를 빨리 챙기라는 요청은 있지만 구체적인 기한이 나오지 않았어요.",
+    "item_id": "todo@44",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     44,
+     47
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 5). 같은 일이면 다시 알리지 마세요"
+   },
+   "error": null
+  }
+ ]
+}

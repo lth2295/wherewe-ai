@@ -1,6 +1,40 @@
 {
  "meetings": [
   {
+   "id": 27,
+   "workspace_id": 1,
+   "series": "창원시의회 기획조정실 감사 (긴 실제 회의, 늦은 반영)",
+   "title": "2024 행정사무감사 기획조정실 (151줄)",
+   "meeting_date": "2026-12-16",
+   "status": "ended",
+   "host": "demo",
+   "agendas": [
+    {
+     "id": "a-vp3le8zf",
+     "title": "라 위원 질의"
+    },
+    {
+     "id": "a-p0la4o34",
+     "title": "마 위원 질의"
+    },
+    {
+     "id": "a-yk44vf07",
+     "title": "가 위원 질의"
+    },
+    {
+     "id": "a-ug1whv51",
+     "title": "나 위원 질의"
+    }
+   ],
+   "minutes_doc_id": 1000000027,
+   "started_at": null,
+   "ended_at": "2026-12-16T07:39:35.235667+00:00",
+   "created_at": "2026-12-16T07:28:25.236114+00:00",
+   "carryOver": null,
+   "minutes_status": "confirmed",
+   "minutes_version": 3
+  },
+  {
    "id": 25,
    "workspace_id": 1,
    "series": "사내 해커톤 준비 (열한째)",

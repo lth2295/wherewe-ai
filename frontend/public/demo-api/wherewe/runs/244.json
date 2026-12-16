@@ -1,0 +1,66 @@
+{
+ "id": 244,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 3,
+ "input_tokens": 2504,
+ "output_tokens": 884,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:33:32.741008+00:00",
+ "finished_at": "2026-12-16T07:33:40.359244+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "10년 이내 공무원, 혁신주니어보드 2기까지 지켜보겠다는 기준"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "정책실명제 공개 대상 기준인 100억 원 이상 대규모 사업과 1억 원 이상 연구용역"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "정책실명제 운영 실적 자료를 요청했어요.",
+    "reason": "자료 제공 요청은 발언에 있지만 담당과 기한은 언급되지 않았고 보드에도 없어요.",
+    "item_id": "scan@65",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     65
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  }
+ ]
+}

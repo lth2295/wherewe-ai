@@ -1,0 +1,40 @@
+{
+ "id": 249,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 2170,
+ "output_tokens": 578,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:34:45.241892+00:00",
+ "finished_at": "2026-12-16T07:34:50.513290+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "위원회 중복 가입 여부를 조사하고 위원을 선별해 위촉하는 일의 기한이 발언에 없습니다.",
+    "reason": "할 일이며 보드에 없고 기한이 발언에서 확인되지 않습니다.",
+    "item_id": "scan@81",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     81,
+     82
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 9
+   },
+   "error": null
+  }
+ ]
+}

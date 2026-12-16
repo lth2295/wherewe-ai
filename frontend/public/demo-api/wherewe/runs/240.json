@@ -1,0 +1,40 @@
+{
+ "id": 240,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 1390,
+ "output_tokens": 614,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:32:20.240681+00:00",
+ "finished_at": "2026-12-16T07:32:26.021450+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "요청한 국가산단 인센티브·지원 자료를 챙겨야 하지만 기한이 없습니다.",
+    "reason": "자료를 챙겨달라는 새 할 일이며 보드에 없고 발언에 기한이 없습니다.",
+    "item_id": "scan@43",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     47,
+     48
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 5
+   },
+   "error": null
+  }
+ ]
+}

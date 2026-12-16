@@ -1,0 +1,53 @@
+{
+ "id": 233,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 1826,
+ "output_tokens": 1302,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:30:17.741293+00:00",
+ "finished_at": "2026-12-16T07:30:27.998305+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "시정연구원의 연도별 이직자 수가 많을 때 4명까지라는 내용"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "시정연구원과 이직 원인 및 조직 내부 실태를 다시 의논하기로 했지만 기한이 없습니다.",
+    "reason": "새로 언급된 의논 과제가 보드에 없고 발언에 기한이 없습니다.",
+    "item_id": "scan@13",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     13,
+     18
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  }
+ ]
+}

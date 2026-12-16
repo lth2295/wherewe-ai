@@ -1,0 +1,54 @@
+{
+ "id": 236,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 1403,
+ "output_tokens": 1100,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:31:07.741257+00:00",
+ "finished_at": "2026-12-16T07:31:16.487971+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "마산교도소 이전부지 활용 사업의 소관 부처가 어디인지"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "시정연구원의 형식적 회의·실적 위주 운영 여부를 진단하는 일의 기한이 확인되지 않았어요.",
+    "reason": "진단 필요성이 제기됐고 협의하겠다는 답변이 있었지만 기한은 발언과 보드에 없습니다.",
+    "item_id": "scan@25",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     25,
+     27,
+     28
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  }
+ ]
+}

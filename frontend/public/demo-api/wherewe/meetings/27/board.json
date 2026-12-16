@@ -1,0 +1,2278 @@
+{
+ "version": 1797407238912,
+ "board": {
+  "agendas": [
+   {
+    "todos": [
+     {
+      "id": "mxpt6qvxb0-t18",
+      "task": "인센티브 연장 논리를 발굴하고 지역 국회의원 및 「서울사무소」와 협의해 기간 연장에 적극 대응하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       8,
+       11,
+       12
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t19",
+      "task": "「시정연구원」의 이직 현황을 연도별로 파악하고, 이직 원인과 근무환경 및 불필요한 조직·회의가 연구에 미치는 영향을 진단하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       13,
+       19,
+       25,
+       26,
+       27,
+       28
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t20",
+      "task": "「마산교도소」 이전 부지 활용 방향에 시민 의견을 수렴하고 「법무부」와 「기재부」에 협의하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       29,
+       30,
+       31,
+       34,
+       35,
+       36
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t21",
+      "task": "예산부서 및 의회와 협의해 부속 설명 자료를 집행부가 일괄 취합해 제공하는 방안을 결정하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       37,
+       38,
+       39,
+       40
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "UNDECIDED",
+    "summary": [
+     {
+      "id": "mxpt6qvxfb-18",
+      "text": "통합 인센티브는 「25년」(25년으로 읽힘)에 종료되며, 당초 「10년」(10년으로 읽힘)을 받은 뒤 법률 개정으로 「5년」(5년으로 읽힘) 연장됐고, 매년 「146억」(146억으로 읽힘)을 받던 방식에서 「10%」(10%로 읽힘), 「6%」(6%로 읽힘), 「4%」(4%로 읽힘), 「2%」(2%로 읽힘), 「1%」(1%로 읽힘)로 줄었다는 설명이 나옴. 재정 여건상 2차 연장이 필요하며 법률 개정 사항이므로 논리 발굴과 지역 국회의원·서울사무소 협의가 필요하다는 의견이 나옴",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-19",
+      "text": "시정연구원은 많은 해에는 「4명」(4명으로 읽힘)까지 이직하며, 지방연구원의 한계 등 여러 사유가 있고 급여만의 문제는 아니라는 설명이 나옴. 연구 외 행정업무와 부가적인 토론·역할, 많은 조직과 회의가 형식이나 실적 위주가 되는지 진단할 필요가 있다는 의견이 나옴",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-20",
+      "text": "마산교도소 이전부지는 규모가 큰 유휴부지로 시민에게 도움이 되도록 시의 전략적 계획을 마련해 법무부·기재부와 협의하고 시민 의견을 수렴해야 한다는 의견이 나옴; 공사 용역이 발주됐고 「8월 말」(8월 말로 읽힘)쯤 시의 방향성이 정해질 것이라는 설명이 나옴. 예산 부속 설명서와 자료 취합은 집행부의 책임 영역이며, 수치 판단을 위한 백데이터 등 정보도 함께 제공해야 한다는 의견과 예산부서·의회가 이 관계를 논의하겠다는 답변이 나옴",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41
+      ]
+     }
+    ],
+    "agendaId": 1,
+    "opinions": [
+     {
+      "id": "mxpt6qvx98-o42",
+      "kind": "OPINION",
+      "text": "통합 인센티브의 2차 연장을 위해 논리를 발굴하고 관계 기관과 협의하는 등 적극적으로 대응해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       6,
+       7,
+       8,
+       11
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o43",
+      "kind": "EVIDENCE",
+      "text": "현재 창원시의 재정 여건을 고려하면 2차 연장이 필요하다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       6
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o44",
+      "kind": "OPINION",
+      "text": "시정연구원의 이직 원인을 진단하고 조직을 안정화하며, 연구원들이 연구활동에 전념할 환경을 마련해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       13,
+       19
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o45",
+      "kind": "CONCERN",
+      "text": "불필요하게 조직과 회의가 늘거나 실적 위주로 운영되면 연구활동에 부담이 될 수 있다는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       19,
+       22,
+       25,
+       27
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o46",
+      "kind": "OPINION",
+      "text": "마산교도소 이전부지를 시민에게 도움이 되는 방향으로 활용할 수 있도록 시의 전략적 계획을 세우고 시민 의견도 수렴해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       31,
+       35
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o47",
+      "kind": "EVIDENCE",
+      "text": "마산회원구에서 규모가 큰 유휴부지라는 점을 고려해야 한다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       31
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o48",
+      "kind": "OPINION",
+      "text": "예산 부속 설명서는 집행부가 일괄 취합해 의회에 제공하고, 의회가 자료 취합을 맡는 구조를 개선해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       37,
+       41
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o49",
+      "kind": "EVIDENCE",
+      "text": "의회가 각 부서에 자료를 요청하고 취합해야 하는 문제가 있으며, 수치만으로는 예산을 판단하기 어렵다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       37,
+       38
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      41
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "UNDECIDED",
+      "needsCheck": false,
+      "decisionText": "재정 인센티브 연장 대응, 시정연구원 진단, 교도소 이전부지 활용 방향, 예산 부속 설명서 개선은 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17,
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26,
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35,
+       36,
+       37,
+       38,
+       39,
+       40,
+       41
+      ],
+      "statusEdited": false,
+      "decisionPointId": 11
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxpt6qvxb0-t30",
+      "task": "요청한 자료를 빨리 챙겨 전달하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       47,
+       48
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t31",
+      "task": "2기를 모집해 다시 운영하기로 했어요.",
+      "edited": false,
+      "dueText": "하반기 인사와 이후에",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       52
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t32",
+      "task": "정책실명제 운영 실적과 사업 내용을 표로 정리해 전달하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       68,
+       69,
+       70,
+       71
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t33",
+      "task": "위원회 중복 위촉 여부를 조사하고 기준에 맞게 위원을 선별해 위촉하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       81,
+       82
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxpt6qvxfb-30",
+      "text": "국가산단 인센티브와 지원사항 자료가 아직 오지 않아 요청한 사람과 지시처를 물었고, 「아직 요청,」이라는 답변은 끊겨 확인되지 않았으며 자료를 빨리 챙겨 달라는 말이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       43,
+       44,
+       45,
+       46,
+       47,
+       48
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-31",
+      "text": "혁신주니어보드는 「1기」(1기로 읽힘)를 「1년」(1년으로 읽힘) 운영하며 여러 회의와 행사를 했고 임기를 마쳤으며, 하반기 인사 이후 「2기」(2기로 읽힘)를 다시 모집해 운영할 예정이라는 설명이 나옴. 제안 사업은 당장 시정에 반영하기 어려운 경우도 있었지만 내부 소통과 직원·조직 간 미담·칭찬·좋은 업무 사례의 발굴·전파, 서로를 새롭게 바라보는 데 효과가 있다는 답이 나왔고, 「10년 이내」(10년 이내로 읽힘) 직원의 업무능력과 보고서가 향상되길 바란다는 의견이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       49,
+       50,
+       51,
+       52,
+       53,
+       54,
+       55,
+       56,
+       57,
+       58,
+       59,
+       60,
+       61,
+       62,
+       63,
+       64
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-32",
+      "text": "의원 요구자료가 미흡하고 연관 자료를 이어 요청해 직접 구성한 경험을 들며 소통 필요성을 언급했고, 홈페이지 정책실명제에서 정책을 만든 사람·공약·담당 부서와 진도율·성과율 및 연도별 내용을 확인할 수 있어 도움이 된다는 말이 나옴; 「100억」(100억으로 읽힘) 이상 사업과 「1억 원」(1억 원으로 읽힘) 이상 연구용역 등의 제한도 언급됐으며 사업내용을 정리해 표로 달라는 요청에 공개 자료를 정리하겠다는 답이 나옴. 위원회 성비는 의무가 아닌 권고라는 답이 나왔고 위촉은 조례·규칙·규정의 개별 기준에 따라 시민단체·의원·전문가·교수 등을 대상으로 하며 관련 단체 추천 사례가 있다는 설명이 나옴; 중복 가입은 매년 조사해 가급적 지양하되 위원회 성격에 따라 필요한 경우도 있다는 답이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       65,
+       66,
+       67,
+       68,
+       69,
+       70,
+       71,
+       72,
+       73,
+       74,
+       75,
+       76,
+       77,
+       78,
+       79,
+       80,
+       81,
+       82
+      ]
+     }
+    ],
+    "agendaId": 2,
+    "opinions": [
+     {
+      "id": "mxpt6qvx98-o81",
+      "kind": "OPINION",
+      "text": "요청한 국가산단 인센티브와 지원 자료가 아직 오지 않았으니 빨리 챙겨 달라고 했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       44,
+       45,
+       47
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o82",
+      "kind": "CONCERN",
+      "text": "혁신주니어보드가 만족할 만한 성과를 내지 못한 듯하다는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       53
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o83",
+      "kind": "EVIDENCE",
+      "text": "혁신주니어보드가 발굴한 사업 중에는 시정에 바로 반영하기 어려운 것도 있었다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       54
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o84",
+      "kind": "OPINION",
+      "text": "2기까지 지켜보면서 참여 공무원의 업무능력이 향상되도록 해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       63,
+       65
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o85",
+      "kind": "OPINION",
+      "text": "정책실명제 운영이 도움이 되는 좋은 제도라는 의견이 있었고, 실적 내용을 표로 정리해 달라고 요청했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       65,
+       67,
+       69
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o86",
+      "kind": "OPINION",
+      "text": "위원회의 중복 가입 여부를 조사하고 위원을 잘 선별해 위촉해 달라고 요청했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       81
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      47,
+      48
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": true,
+      "decisionText": "자료를 빨리 챙기기로 했어요.",
+      "evidenceSeqs": [
+       47,
+       48
+      ],
+      "statusEdited": false,
+      "decisionPointId": 21
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxpt6qvxb0-t44",
+      "task": "시정연구원과 계속 소통해 함께 발전할 수 있도록 노력하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       88
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t45",
+      "task": "사무량을 분석해 현원에 맞게 정원을 조정하고 인건비 불용액이 생기지 않도록 하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       102
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t46",
+      "task": "인건비 불용액을 다른 곳에 활용할 수 있도록 운영 방안을 소통하고 협의하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       105,
+       106
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t47",
+      "task": "의원 자료가 제출될 수 있도록 적극 나서고, 같은 일이 생기면 함께 대응하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       119,
+       122,
+       123,
+       124,
+       126
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECISION_CHECK",
+    "summary": [
+     {
+      "id": "mxpt6qvxfb-45",
+      "text": "작년 추경에서 불용액이 「38% 가까이」인 상태로 「4억에 가까운」 연구사업비를 다시 편성했고, 「3억 8,000 정도」 중 절반이 인건비라 삭감하기 어렵다는 설명이 이해되지 않으며 기조실과 먼저 소통해 타당성을 설명해야 한다는 의견이 나옴. 기획관은 올해 정책 반영과 사전 소통을 성과지표에 반영했다고 답했고, 과제·세미나 건수뿐 아니라 정성평가를 강화하자는 의견이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       85,
+       86,
+       87,
+       88,
+       89
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-46",
+      "text": "정원 「40명」에 현원 「31명」, 연구위원·부연구원 「18명」이며 관리직은 행정지원, 공무직은 연구보조나 구내식당 영양 업무를 맡고 선임연구원은 「세 분」이라는 확인이 나옴. 연구원이 만들어진 「2015년」부터 정원이 「40명」이고 현원이 채워지지 않아 「거의 한 10명 정도」 부족하다는 설명과, 사무량에 맞춰 정원을 조정하거나 필요한 인력을 외부 용역으로 보완하고 책임연구원을 채용하자는 의견이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       89,
+       90,
+       91,
+       92,
+       93,
+       94,
+       95,
+       96,
+       97,
+       98,
+       99,
+       100,
+       101,
+       102,
+       103,
+       104,
+       105,
+       106
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-47",
+      "text": "자료 제출 원칙에도 자료가 제출되지 않거나 회피·불완전 제출되고, 부서 간 소통이 되지 않아 직접 요구하며 밤늦게나 주말까지 대응했고 변호사 자문을 받은 자료도 받지 못했다는 문제 제기와 협조 요청이 나옴. 「자료 절대 줄 수 없다, 내가 책임진다」는 발언이 있었다고 했으며, 기획조정실장은 자료 제공이 원칙이고 일부 자료가 완전하게 제출되지 않는 점을 알고 있다며 더 적극적으로 자료 제출을 돕겠다고 답함.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       107,
+       108,
+       109,
+       110,
+       111,
+       112,
+       113,
+       114,
+       115,
+       116,
+       117,
+       118,
+       119,
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126
+      ]
+     }
+    ],
+    "agendaId": 3,
+    "opinions": [
+     {
+      "id": "mxpt6qvx98-o111",
+      "kind": "OPINION",
+      "text": "예산을 요청하기 전에 기획조정실과 먼저 소통하고 사업의 필요성을 설명해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       87
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o112",
+      "kind": "CONCERN",
+      "text": "큰 불용액이 남은 상태에서 연구사업비를 추가 편성하는 점이 납득되지 않는다는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       87
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o113",
+      "kind": "OPINION",
+      "text": "과제 수나 세미나 수 같은 단순 정량 지표보다 정책 반영 정도를 중심으로 성과를 평가해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       87,
+       88,
+       89
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o114",
+      "kind": "EVIDENCE",
+      "text": "성과 평가가 과제 수행 건수나 세미나 개최 건수 중심이었고, 정책 반영과 소통을 반영하는 지표로 개선했다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       87,
+       88
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o115",
+      "kind": "OPINION",
+      "text": "현원과 업무량을 분석해 정원을 조정하고 인건비 불용액을 줄여야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       102
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o116",
+      "kind": "OPINION",
+      "text": "정원 충원이 계속 어려우면 외부 용역을 활용하는 등 인건비 불용액을 줄일 수 있도록 유연하게 운영하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       103,
+       104,
+       105
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o117",
+      "kind": "CONCERN",
+      "text": "요청한 자료가 계속 제공되지 않아 자료를 받기 위해 늦은 시간과 주말까지 일하는 상황이 우려된다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       119
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o118",
+      "kind": "OPINION",
+      "text": "자료 제공 원칙이 지켜지도록 기획조정실이 더 적극적으로 나서서 자료 제출에 협조해야 한다는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       119,
+       120,
+       122,
+       123,
+       124
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+     "evidenceSeqs": [
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECISION_CHECK",
+      "needsCheck": false,
+      "decisionText": "자료 요구는 제공하는 것을 원칙으로 하고, 자료가 제출되도록 더 적극적으로 나서겠다고 한 것으로 보여요.",
+      "evidenceSeqs": [
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126
+      ],
+      "statusEdited": false,
+      "decisionPointId": 31
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxpt6qvxb0-t52",
+      "task": "성과포인트 중심으로 조직문화가 개선되도록 챙기기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       131,
+       132
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t53",
+      "task": "수정된 PDF를 제공하는 이유와 원본 파일 또는 엑셀 원본 파일을 제출할 수 있는지 확인해 보고하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "정책기획관",
+      "evidenceSeqs": [
+       134,
+       135,
+       136
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t54",
+      "task": "의원별로 자료 제출이 다르게 이뤄지는 일이 없도록 살피고, 발생하면 다시 관리하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       145,
+       146
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxpt6qvxb0-t55",
+      "task": "빠른 시일 내에 공식 회의에서 정보 공개 방향을 안건으로 제시하고, 제공할 수 있는 자료를 최대한 빠르고 풍부하게 제공하도록 살피기로 했어요.",
+      "edited": false,
+      "dueText": "빠른 시일 내에",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "기획조정실장",
+      "evidenceSeqs": [
+       147,
+       148,
+       149,
+       150,
+       151
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxpt6qvxfb-52",
+      "text": "「2023년」 실적은 「34포인트」·「94명」·「23개 사업」이고, 「2022년」에는 「149명」·「57포인트」였으며 종합등급에서 맞는 사람이 없어 줄었다는 설명이 나옴. 좋은 평가를 받지 못해 줄어든 것으로 보인다는 의견과 성과포인트 중심으로 조직문화를 개선하도록 챙겨 달라는 요청이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       129,
+       130,
+       131,
+       132
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-53",
+      "text": "제출된 수정 PDF는 검색이 잘 안 되고 희미하며 원본이 아닌데, 수정 PDF를 제공하는 이유는 파악하지 못해 확인해 보겠다는 답변이 나옴. 원본 파일이나 엑셀 원본 파일을 제공하면 의회가 모니터링하기 편할 것이라는 의견과 확인해 보고해 달라는 요청이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       133,
+       134,
+       135,
+       136
+      ]
+     },
+     {
+      "id": "mxpt6qvxfb-54",
+      "text": "사무관리비 세부 내역에 대해 담당 주무관은 「15분, 20분」이면 줄 수 있다고 했지만 담당 국장은 「모레」 주겠다고 했고, 민감하거나 공개할 수 없는 자료가 아닌데 제출을 늦추는 담당 국장의 생각이 문제라는 의견이 나옴. 자료는 보통 「3일」 안에 제출하더라도 빨리 수합되면 일찍 제출해야 하고 꼭 기간을 채울 이유는 없다는 답변, 내부적으로 다른 이유가 있을 수 있다는 설명이 나옴. 같은 자료를 한 의원에게 제출하고 다른 의원에게 제출하지 않는 일이 있어서는 안 되며, 정보 공개 방향을 간부회의에서 말하고 관련 법에 근거해 가능한 자료를 빠르고 풍부하게 제공하겠다는 답변이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       139,
+       140,
+       141,
+       142,
+       145,
+       146,
+       147,
+       148,
+       149,
+       150,
+       151
+      ]
+     }
+    ],
+    "agendaId": 4,
+    "opinions": [
+     {
+      "id": "mxpt6qvx98-o133",
+      "kind": "EVIDENCE",
+      "text": "성과포인트가 줄어든 이유로 종합등급에 맞는 사람이 적었다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       130
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o134",
+      "kind": "OPINION",
+      "text": "성과포인트 중심으로 조직문화가 개선될 수 있도록 챙겨 달라는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       131
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o135",
+      "kind": "QUESTION",
+      "text": "의회에 제출하는 PDF를 왜 수정본으로 제공하는지에 대한 질문이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       133
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o136",
+      "kind": "EVIDENCE",
+      "text": "자료가 방대하고 검색이 잘 되지 않으며 파일이 희미해 면밀히 살피기 어렵다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       133,
+       135
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o137",
+      "kind": "OPINION",
+      "text": "검색과 검토를 위해 원본 파일이나 엑셀 원본 파일을 제출하고, 확인 후 보고해 달라고 제안했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       135
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o138",
+      "kind": "EVIDENCE",
+      "text": "자료가 빨리 취합되면 제출을 앞당겨야 한다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       140
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o139",
+      "kind": "CONCERN",
+      "text": "자료 제출을 미루는 태도와 의원별로 같은 자료를 다르게 제출하는 일이 문제라는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       141,
+       145,
+       146
+      ]
+     },
+     {
+      "id": "mxpt6qvx98-o140",
+      "kind": "OPINION",
+      "text": "실장이 직접 정보 공개의 방향을 제시하고 자료를 빠르고 충분하게 제공하도록 관리해 달라고 제안했어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       147,
+       148
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      131,
+      132,
+      135,
+      136,
+      147,
+      148,
+      149,
+      150,
+      151
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": false,
+      "decisionText": "성과포인트 중심의 조직문화 개선을 챙기고, PDF 원본 제공 여부를 확인해 보고하며, 정보 공개 관련 방향을 공식 회의 안건으로 제시하기로 했어요.",
+      "evidenceSeqs": [
+       131,
+       132,
+       135,
+       136,
+       147,
+       148,
+       149,
+       150,
+       151
+      ],
+      "statusEdited": false,
+      "decisionPointId": 41
+     }
+    ]
+   }
+  ],
+  "version": 1797407238912,
+  "leftover": {
+   "final": true,
+   "agendas": [
+    {
+     "status": "UNDECIDED",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-18",
+       "text": "통합 인센티브는 「25년」(25년으로 읽힘)에 종료되며, 당초 「10년」(10년으로 읽힘)을 받은 뒤 법률 개정으로 「5년」(5년으로 읽힘) 연장됐고, 매년 「146억」(146억으로 읽힘)을 받던 방식에서 「10%」(10%로 읽힘), 「6%」(6%로 읽힘), 「4%」(4%로 읽힘), 「2%」(2%로 읽힘), 「1%」(1%로 읽힘)로 줄었다는 설명이 나옴. 재정 여건상 2차 연장이 필요하며 법률 개정 사항이므로 논리 발굴과 지역 국회의원·서울사무소 협의가 필요하다는 의견이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-19",
+       "text": "시정연구원은 많은 해에는 「4명」(4명으로 읽힘)까지 이직하며, 지방연구원의 한계 등 여러 사유가 있고 급여만의 문제는 아니라는 설명이 나옴. 연구 외 행정업무와 부가적인 토론·역할, 많은 조직과 회의가 형식이나 실적 위주가 되는지 진단할 필요가 있다는 의견이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-20",
+       "text": "마산교도소 이전부지는 규모가 큰 유휴부지로 시민에게 도움이 되도록 시의 전략적 계획을 마련해 법무부·기재부와 협의하고 시민 의견을 수렴해야 한다는 의견이 나옴; 공사 용역이 발주됐고 「8월 말」(8월 말로 읽힘)쯤 시의 방향성이 정해질 것이라는 설명이 나옴. 예산 부속 설명서와 자료 취합은 집행부의 책임 영역이며, 수치 판단을 위한 백데이터 등 정보도 함께 제공해야 한다는 의견과 예산부서·의회가 이 관계를 논의하겠다는 답변이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ]
+      }
+     ],
+     "agendaId": 1,
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+      "evidenceSeqs": [
+       41
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "UNDECIDED",
+       "needsCheck": false,
+       "decisionText": "재정 인센티브 연장 대응, 시정연구원 진단, 교도소 이전부지 활용 방향, 예산 부속 설명서 개선은 아직 정해지지 않았어요.",
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ],
+       "statusEdited": false,
+       "decisionPointId": 11
+      }
+     ]
+    },
+    {
+     "status": "DECISION_CHECK",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-45",
+       "text": "작년 추경에서 불용액이 「38% 가까이」인 상태로 「4억에 가까운」 연구사업비를 다시 편성했고, 「3억 8,000 정도」 중 절반이 인건비라 삭감하기 어렵다는 설명이 이해되지 않으며 기조실과 먼저 소통해 타당성을 설명해야 한다는 의견이 나옴. 기획관은 올해 정책 반영과 사전 소통을 성과지표에 반영했다고 답했고, 과제·세미나 건수뿐 아니라 정성평가를 강화하자는 의견이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        85,
+        86,
+        87,
+        88,
+        89
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-46",
+       "text": "정원 「40명」에 현원 「31명」, 연구위원·부연구원 「18명」이며 관리직은 행정지원, 공무직은 연구보조나 구내식당 영양 업무를 맡고 선임연구원은 「세 분」이라는 확인이 나옴. 연구원이 만들어진 「2015년」부터 정원이 「40명」이고 현원이 채워지지 않아 「거의 한 10명 정도」 부족하다는 설명과, 사무량에 맞춰 정원을 조정하거나 필요한 인력을 외부 용역으로 보완하고 책임연구원을 채용하자는 의견이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-47",
+       "text": "자료 제출 원칙에도 자료가 제출되지 않거나 회피·불완전 제출되고, 부서 간 소통이 되지 않아 직접 요구하며 밤늦게나 주말까지 대응했고 변호사 자문을 받은 자료도 받지 못했다는 문제 제기와 협조 요청이 나옴. 「자료 절대 줄 수 없다, 내가 책임진다」는 발언이 있었다고 했으며, 기획조정실장은 자료 제공이 원칙이고 일부 자료가 완전하게 제출되지 않는 점을 알고 있다며 더 적극적으로 자료 제출을 돕겠다고 답함.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+       ]
+      }
+     ],
+     "agendaId": 3,
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+      "evidenceSeqs": [
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECISION_CHECK",
+       "needsCheck": false,
+       "decisionText": "자료 요구는 제공하는 것을 원칙으로 하고, 자료가 제출되도록 더 적극적으로 나서겠다고 한 것으로 보여요.",
+       "evidenceSeqs": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+       ],
+       "statusEdited": false,
+       "decisionPointId": 31
+      }
+     ]
+    }
+   ],
+   "requestRev": null
+  },
+  "offTopic": null,
+  "basedOnSeq": 151,
+  "todaySummary": {
+   "final": true,
+   "agendas": [
+    {
+     "todos": [
+      {
+       "id": "mxpt6qvxb0-t18",
+       "task": "인센티브 연장 논리를 발굴하고 지역 국회의원 및 「서울사무소」와 협의해 기간 연장에 적극 대응하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        8,
+        11,
+        12
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t19",
+       "task": "「시정연구원」의 이직 현황을 연도별로 파악하고, 이직 원인과 근무환경 및 불필요한 조직·회의가 연구에 미치는 영향을 진단하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        13,
+        19,
+        25,
+        26,
+        27,
+        28
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t20",
+       "task": "「마산교도소」 이전 부지 활용 방향에 시민 의견을 수렴하고 「법무부」와 「기재부」에 협의하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "기획조정실장",
+       "evidenceSeqs": [
+        29,
+        30,
+        31,
+        34,
+        35,
+        36
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t21",
+       "task": "예산부서 및 의회와 협의해 부속 설명 자료를 집행부가 일괄 취합해 제공하는 방안을 결정하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "기획조정실장",
+       "evidenceSeqs": [
+        37,
+        38,
+        39,
+        40
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "UNDECIDED",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-18",
+       "text": "통합 인센티브는 「25년」(25년으로 읽힘)에 종료되며, 당초 「10년」(10년으로 읽힘)을 받은 뒤 법률 개정으로 「5년」(5년으로 읽힘) 연장됐고, 매년 「146억」(146억으로 읽힘)을 받던 방식에서 「10%」(10%로 읽힘), 「6%」(6%로 읽힘), 「4%」(4%로 읽힘), 「2%」(2%로 읽힘), 「1%」(1%로 읽힘)로 줄었다는 설명이 나옴. 재정 여건상 2차 연장이 필요하며 법률 개정 사항이므로 논리 발굴과 지역 국회의원·서울사무소 협의가 필요하다는 의견이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-19",
+       "text": "시정연구원은 많은 해에는 「4명」(4명으로 읽힘)까지 이직하며, 지방연구원의 한계 등 여러 사유가 있고 급여만의 문제는 아니라는 설명이 나옴. 연구 외 행정업무와 부가적인 토론·역할, 많은 조직과 회의가 형식이나 실적 위주가 되는지 진단할 필요가 있다는 의견이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-20",
+       "text": "마산교도소 이전부지는 규모가 큰 유휴부지로 시민에게 도움이 되도록 시의 전략적 계획을 마련해 법무부·기재부와 협의하고 시민 의견을 수렴해야 한다는 의견이 나옴; 공사 용역이 발주됐고 「8월 말」(8월 말로 읽힘)쯤 시의 방향성이 정해질 것이라는 설명이 나옴. 예산 부속 설명서와 자료 취합은 집행부의 책임 영역이며, 수치 판단을 위한 백데이터 등 정보도 함께 제공해야 한다는 의견과 예산부서·의회가 이 관계를 논의하겠다는 답변이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ]
+      }
+     ],
+     "agendaId": 1,
+     "opinions": [
+      {
+       "id": "mxpt6qvx98-o42",
+       "kind": "OPINION",
+       "text": "통합 인센티브의 2차 연장을 위해 논리를 발굴하고 관계 기관과 협의하는 등 적극적으로 대응해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        6,
+        7,
+        8,
+        11
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o43",
+       "kind": "EVIDENCE",
+       "text": "현재 창원시의 재정 여건을 고려하면 2차 연장이 필요하다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        6
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o44",
+       "kind": "OPINION",
+       "text": "시정연구원의 이직 원인을 진단하고 조직을 안정화하며, 연구원들이 연구활동에 전념할 환경을 마련해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        13,
+        19
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o45",
+       "kind": "CONCERN",
+       "text": "불필요하게 조직과 회의가 늘거나 실적 위주로 운영되면 연구활동에 부담이 될 수 있다는 우려가 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        19,
+        22,
+        25,
+        27
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o46",
+       "kind": "OPINION",
+       "text": "마산교도소 이전부지를 시민에게 도움이 되는 방향으로 활용할 수 있도록 시의 전략적 계획을 세우고 시민 의견도 수렴해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        31,
+        35
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o47",
+       "kind": "EVIDENCE",
+       "text": "마산회원구에서 규모가 큰 유휴부지라는 점을 고려해야 한다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        31
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o48",
+       "kind": "OPINION",
+       "text": "예산 부속 설명서는 집행부가 일괄 취합해 의회에 제공하고, 의회가 자료 취합을 맡는 구조를 개선해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        37,
+        41
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o49",
+       "kind": "EVIDENCE",
+       "text": "의회가 각 부서에 자료를 요청하고 취합해야 하는 문제가 있으며, 수치만으로는 예산을 판단하기 어렵다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        37,
+        38
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+      "evidenceSeqs": [
+       41
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "UNDECIDED",
+       "needsCheck": false,
+       "decisionText": "재정 인센티브 연장 대응, 시정연구원 진단, 교도소 이전부지 활용 방향, 예산 부속 설명서 개선은 아직 정해지지 않았어요.",
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41
+       ],
+       "statusEdited": false,
+       "decisionPointId": 11
+      }
+     ]
+    },
+    {
+     "todos": [
+      {
+       "id": "mxpt6qvxb0-t30",
+       "task": "요청한 자료를 빨리 챙겨 전달하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        47,
+        48
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t31",
+       "task": "2기를 모집해 다시 운영하기로 했어요.",
+       "edited": false,
+       "dueText": "하반기 인사와 이후에",
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        52
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t32",
+       "task": "정책실명제 운영 실적과 사업 내용을 표로 정리해 전달하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        68,
+        69,
+        70,
+        71
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t33",
+       "task": "위원회 중복 위촉 여부를 조사하고 기준에 맞게 위원을 선별해 위촉하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        81,
+        82
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECIDED",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-30",
+       "text": "국가산단 인센티브와 지원사항 자료가 아직 오지 않아 요청한 사람과 지시처를 물었고, 「아직 요청,」이라는 답변은 끊겨 확인되지 않았으며 자료를 빨리 챙겨 달라는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        43,
+        44,
+        45,
+        46,
+        47,
+        48
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-31",
+       "text": "혁신주니어보드는 「1기」(1기로 읽힘)를 「1년」(1년으로 읽힘) 운영하며 여러 회의와 행사를 했고 임기를 마쳤으며, 하반기 인사 이후 「2기」(2기로 읽힘)를 다시 모집해 운영할 예정이라는 설명이 나옴. 제안 사업은 당장 시정에 반영하기 어려운 경우도 있었지만 내부 소통과 직원·조직 간 미담·칭찬·좋은 업무 사례의 발굴·전파, 서로를 새롭게 바라보는 데 효과가 있다는 답이 나왔고, 「10년 이내」(10년 이내로 읽힘) 직원의 업무능력과 보고서가 향상되길 바란다는 의견이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60,
+        61,
+        62,
+        63,
+        64
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-32",
+       "text": "의원 요구자료가 미흡하고 연관 자료를 이어 요청해 직접 구성한 경험을 들며 소통 필요성을 언급했고, 홈페이지 정책실명제에서 정책을 만든 사람·공약·담당 부서와 진도율·성과율 및 연도별 내용을 확인할 수 있어 도움이 된다는 말이 나옴; 「100억」(100억으로 읽힘) 이상 사업과 「1억 원」(1억 원으로 읽힘) 이상 연구용역 등의 제한도 언급됐으며 사업내용을 정리해 표로 달라는 요청에 공개 자료를 정리하겠다는 답이 나옴. 위원회 성비는 의무가 아닌 권고라는 답이 나왔고 위촉은 조례·규칙·규정의 개별 기준에 따라 시민단체·의원·전문가·교수 등을 대상으로 하며 관련 단체 추천 사례가 있다는 설명이 나옴; 중복 가입은 매년 조사해 가급적 지양하되 위원회 성격에 따라 필요한 경우도 있다는 답이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72,
+        73,
+        74,
+        75,
+        76,
+        77,
+        78,
+        79,
+        80,
+        81,
+        82
+       ]
+      }
+     ],
+     "agendaId": 2,
+     "opinions": [
+      {
+       "id": "mxpt6qvx98-o81",
+       "kind": "OPINION",
+       "text": "요청한 국가산단 인센티브와 지원 자료가 아직 오지 않았으니 빨리 챙겨 달라고 했어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        44,
+        45,
+        47
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o82",
+       "kind": "CONCERN",
+       "text": "혁신주니어보드가 만족할 만한 성과를 내지 못한 듯하다는 우려가 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        53
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o83",
+       "kind": "EVIDENCE",
+       "text": "혁신주니어보드가 발굴한 사업 중에는 시정에 바로 반영하기 어려운 것도 있었다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        54
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o84",
+       "kind": "OPINION",
+       "text": "2기까지 지켜보면서 참여 공무원의 업무능력이 향상되도록 해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        63,
+        65
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o85",
+       "kind": "OPINION",
+       "text": "정책실명제 운영이 도움이 되는 좋은 제도라는 의견이 있었고, 실적 내용을 표로 정리해 달라고 요청했어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        65,
+        67,
+        69
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o86",
+       "kind": "OPINION",
+       "text": "위원회의 중복 가입 여부를 조사하고 위원을 잘 선별해 위촉해 달라고 요청했어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        81
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개가 모두 결정됐어요",
+      "evidenceSeqs": [
+       47,
+       48
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECIDED",
+       "needsCheck": true,
+       "decisionText": "자료를 빨리 챙기기로 했어요.",
+       "evidenceSeqs": [
+        47,
+        48
+       ],
+       "statusEdited": false,
+       "decisionPointId": 21
+      }
+     ]
+    },
+    {
+     "todos": [
+      {
+       "id": "mxpt6qvxb0-t44",
+       "task": "시정연구원과 계속 소통해 함께 발전할 수 있도록 노력하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        88
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t45",
+       "task": "사무량을 분석해 현원에 맞게 정원을 조정하고 인건비 불용액이 생기지 않도록 하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        102
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t46",
+       "task": "인건비 불용액을 다른 곳에 활용할 수 있도록 운영 방안을 소통하고 협의하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        105,
+        106
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t47",
+       "task": "의원 자료가 제출될 수 있도록 적극 나서고, 같은 일이 생기면 함께 대응하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "기획조정실장",
+       "evidenceSeqs": [
+        119,
+        122,
+        123,
+        124,
+        126
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECISION_CHECK",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-45",
+       "text": "작년 추경에서 불용액이 「38% 가까이」인 상태로 「4억에 가까운」 연구사업비를 다시 편성했고, 「3억 8,000 정도」 중 절반이 인건비라 삭감하기 어렵다는 설명이 이해되지 않으며 기조실과 먼저 소통해 타당성을 설명해야 한다는 의견이 나옴. 기획관은 올해 정책 반영과 사전 소통을 성과지표에 반영했다고 답했고, 과제·세미나 건수뿐 아니라 정성평가를 강화하자는 의견이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        85,
+        86,
+        87,
+        88,
+        89
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-46",
+       "text": "정원 「40명」에 현원 「31명」, 연구위원·부연구원 「18명」이며 관리직은 행정지원, 공무직은 연구보조나 구내식당 영양 업무를 맡고 선임연구원은 「세 분」이라는 확인이 나옴. 연구원이 만들어진 「2015년」부터 정원이 「40명」이고 현원이 채워지지 않아 「거의 한 10명 정도」 부족하다는 설명과, 사무량에 맞춰 정원을 조정하거나 필요한 인력을 외부 용역으로 보완하고 책임연구원을 채용하자는 의견이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        89,
+        90,
+        91,
+        92,
+        93,
+        94,
+        95,
+        96,
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-47",
+       "text": "자료 제출 원칙에도 자료가 제출되지 않거나 회피·불완전 제출되고, 부서 간 소통이 되지 않아 직접 요구하며 밤늦게나 주말까지 대응했고 변호사 자문을 받은 자료도 받지 못했다는 문제 제기와 협조 요청이 나옴. 「자료 절대 줄 수 없다, 내가 책임진다」는 발언이 있었다고 했으며, 기획조정실장은 자료 제공이 원칙이고 일부 자료가 완전하게 제출되지 않는 점을 알고 있다며 더 적극적으로 자료 제출을 돕겠다고 답함.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+       ]
+      }
+     ],
+     "agendaId": 3,
+     "opinions": [
+      {
+       "id": "mxpt6qvx98-o111",
+       "kind": "OPINION",
+       "text": "예산을 요청하기 전에 기획조정실과 먼저 소통하고 사업의 필요성을 설명해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        87
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o112",
+       "kind": "CONCERN",
+       "text": "큰 불용액이 남은 상태에서 연구사업비를 추가 편성하는 점이 납득되지 않는다는 우려가 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        87
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o113",
+       "kind": "OPINION",
+       "text": "과제 수나 세미나 수 같은 단순 정량 지표보다 정책 반영 정도를 중심으로 성과를 평가해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        87,
+        88,
+        89
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o114",
+       "kind": "EVIDENCE",
+       "text": "성과 평가가 과제 수행 건수나 세미나 개최 건수 중심이었고, 정책 반영과 소통을 반영하는 지표로 개선했다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        87,
+        88
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o115",
+       "kind": "OPINION",
+       "text": "현원과 업무량을 분석해 정원을 조정하고 인건비 불용액을 줄여야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        102
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o116",
+       "kind": "OPINION",
+       "text": "정원 충원이 계속 어려우면 외부 용역을 활용하는 등 인건비 불용액을 줄일 수 있도록 유연하게 운영하자는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        103,
+        104,
+        105
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o117",
+       "kind": "CONCERN",
+       "text": "요청한 자료가 계속 제공되지 않아 자료를 받기 위해 늦은 시간과 주말까지 일하는 상황이 우려된다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        119
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o118",
+       "kind": "OPINION",
+       "text": "자료 제공 원칙이 지켜지도록 기획조정실이 더 적극적으로 나서서 자료 제출에 협조해야 한다는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        119,
+        120,
+        122,
+        123,
+        124
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (결정 확인 필요 1개)",
+      "evidenceSeqs": [
+       120,
+       121,
+       122,
+       123,
+       124,
+       125,
+       126
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECISION_CHECK",
+       "needsCheck": false,
+       "decisionText": "자료 요구는 제공하는 것을 원칙으로 하고, 자료가 제출되도록 더 적극적으로 나서겠다고 한 것으로 보여요.",
+       "evidenceSeqs": [
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126
+       ],
+       "statusEdited": false,
+       "decisionPointId": 31
+      }
+     ]
+    },
+    {
+     "todos": [
+      {
+       "id": "mxpt6qvxb0-t52",
+       "task": "성과포인트 중심으로 조직문화가 개선되도록 챙기기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        131,
+        132
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t53",
+       "task": "수정된 PDF를 제공하는 이유와 원본 파일 또는 엑셀 원본 파일을 제출할 수 있는지 확인해 보고하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "정책기획관",
+       "evidenceSeqs": [
+        134,
+        135,
+        136
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t54",
+       "task": "의원별로 자료 제출이 다르게 이뤄지는 일이 없도록 살피고, 발생하면 다시 관리하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "기획조정실장",
+       "evidenceSeqs": [
+        145,
+        146
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxpt6qvxb0-t55",
+       "task": "빠른 시일 내에 공식 회의에서 정보 공개 방향을 안건으로 제시하고, 제공할 수 있는 자료를 최대한 빠르고 풍부하게 제공하도록 살피기로 했어요.",
+       "edited": false,
+       "dueText": "빠른 시일 내에",
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "기획조정실장",
+       "evidenceSeqs": [
+        147,
+        148,
+        149,
+        150,
+        151
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECIDED",
+     "summary": [
+      {
+       "id": "mxpt6qvxfb-52",
+       "text": "「2023년」 실적은 「34포인트」·「94명」·「23개 사업」이고, 「2022년」에는 「149명」·「57포인트」였으며 종합등급에서 맞는 사람이 없어 줄었다는 설명이 나옴. 좋은 평가를 받지 못해 줄어든 것으로 보인다는 의견과 성과포인트 중심으로 조직문화를 개선하도록 챙겨 달라는 요청이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        129,
+        130,
+        131,
+        132
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-53",
+       "text": "제출된 수정 PDF는 검색이 잘 안 되고 희미하며 원본이 아닌데, 수정 PDF를 제공하는 이유는 파악하지 못해 확인해 보겠다는 답변이 나옴. 원본 파일이나 엑셀 원본 파일을 제공하면 의회가 모니터링하기 편할 것이라는 의견과 확인해 보고해 달라는 요청이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        133,
+        134,
+        135,
+        136
+       ]
+      },
+      {
+       "id": "mxpt6qvxfb-54",
+       "text": "사무관리비 세부 내역에 대해 담당 주무관은 「15분, 20분」이면 줄 수 있다고 했지만 담당 국장은 「모레」 주겠다고 했고, 민감하거나 공개할 수 없는 자료가 아닌데 제출을 늦추는 담당 국장의 생각이 문제라는 의견이 나옴. 자료는 보통 「3일」 안에 제출하더라도 빨리 수합되면 일찍 제출해야 하고 꼭 기간을 채울 이유는 없다는 답변, 내부적으로 다른 이유가 있을 수 있다는 설명이 나옴. 같은 자료를 한 의원에게 제출하고 다른 의원에게 제출하지 않는 일이 있어서는 안 되며, 정보 공개 방향을 간부회의에서 말하고 관련 법에 근거해 가능한 자료를 빠르고 풍부하게 제공하겠다는 답변이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        139,
+        140,
+        141,
+        142,
+        145,
+        146,
+        147,
+        148,
+        149,
+        150,
+        151
+       ]
+      }
+     ],
+     "agendaId": 4,
+     "opinions": [
+      {
+       "id": "mxpt6qvx98-o133",
+       "kind": "EVIDENCE",
+       "text": "성과포인트가 줄어든 이유로 종합등급에 맞는 사람이 적었다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        130
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o134",
+       "kind": "OPINION",
+       "text": "성과포인트 중심으로 조직문화가 개선될 수 있도록 챙겨 달라는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        131
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o135",
+       "kind": "QUESTION",
+       "text": "의회에 제출하는 PDF를 왜 수정본으로 제공하는지에 대한 질문이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        133
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o136",
+       "kind": "EVIDENCE",
+       "text": "자료가 방대하고 검색이 잘 되지 않으며 파일이 희미해 면밀히 살피기 어렵다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        133,
+        135
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o137",
+       "kind": "OPINION",
+       "text": "검색과 검토를 위해 원본 파일이나 엑셀 원본 파일을 제출하고, 확인 후 보고해 달라고 제안했어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        135
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o138",
+       "kind": "EVIDENCE",
+       "text": "자료가 빨리 취합되면 제출을 앞당겨야 한다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        140
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o139",
+       "kind": "CONCERN",
+       "text": "자료 제출을 미루는 태도와 의원별로 같은 자료를 다르게 제출하는 일이 문제라는 우려가 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        141,
+        145,
+        146
+       ]
+      },
+      {
+       "id": "mxpt6qvx98-o140",
+       "kind": "OPINION",
+       "text": "실장이 직접 정보 공개의 방향을 제시하고 자료를 빠르고 충분하게 제공하도록 관리해 달라고 제안했어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        147,
+        148
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개가 모두 결정됐어요",
+      "evidenceSeqs": [
+       131,
+       132,
+       135,
+       136,
+       147,
+       148,
+       149,
+       150,
+       151
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECIDED",
+       "needsCheck": false,
+       "decisionText": "성과포인트 중심의 조직문화 개선을 챙기고, PDF 원본 제공 여부를 확인해 보고하며, 정보 공개 관련 방향을 공식 회의 안건으로 제시하기로 했어요.",
+       "evidenceSeqs": [
+        131,
+        132,
+        135,
+        136,
+        147,
+        148,
+        149,
+        150,
+        151
+       ],
+       "statusEdited": false,
+       "decisionPointId": 41
+      }
+     ]
+    }
+   ],
+   "requestRev": null
+  },
+  "currentAgendaId": 4
+ },
+ "updatedAt": "2026-12-16T07:47:18.917057+00:00"
+}
