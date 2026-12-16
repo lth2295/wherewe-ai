@@ -1,0 +1,425 @@
+{
+ "version": 1797387351242,
+ "board": {
+  "agendas": [
+   {
+    "todos": [
+     {
+      "id": "mxphxifjc9-t1",
+      "task": "해커톤을 「12월 19일」 금요일에 열기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "지수",
+      "evidenceSeqs": [
+       3
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxphxifjc9-t2",
+      "task": "장소를 「3층」 대회의실로 하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "지수",
+      "evidenceSeqs": [
+       6
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxphxifje7-1",
+      "text": "다들 일정이 비는 때가 「12월 셋째 주 금요일」이라는 말이 나왔고, 해커톤을 「12월 19일 금요일」에 한다는 말이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       2,
+       3
+      ]
+     },
+     {
+      "id": "mxphxifje7-2",
+      "text": "3층 대회의실은 「서른 명」까지 들어간다는 말이 나왔고(30명으로 읽힘), 장소를 3층 대회의실로 한다는 말이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       5,
+       6
+      ]
+     }
+    ],
+    "agendaId": 1,
+    "opinions": [
+     {
+      "id": "mxphxifj89-o1",
+      "kind": "OPINION",
+      "text": "해커톤을 「12월 19일」 금요일에 하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       3
+      ]
+     },
+     {
+      "id": "mxphxifj89-o2",
+      "kind": "EVIDENCE",
+      "text": "「12월 셋째 주 금요일」에는 다들 일정이 비어 있다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       2
+      ]
+     },
+     {
+      "id": "mxphxifj89-o3",
+      "kind": "OPINION",
+      "text": "장소를 「3층 대회의실」로 하자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       6
+      ]
+     },
+     {
+      "id": "mxphxifj89-o4",
+      "kind": "EVIDENCE",
+      "text": "「3층 대회의실」은 「서른 명」까지 들어간다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       5
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      3,
+      4,
+      6,
+      7
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": false,
+      "decisionText": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+      "evidenceSeqs": [
+       3,
+       4,
+       6,
+       7
+      ],
+      "statusEdited": false,
+      "decisionPointId": 11
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxphxifjc9-t3",
+      "task": "심사를 참가자 투표 「50%」와 심사위원 「50%」로 진행하기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "지수",
+      "evidenceSeqs": [
+       11
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxphxifje7-3",
+      "text": "참가자 투표만으로는 인기투표가 될 수 있다는 우려가 나왔고, 심사위원 점수와 반반 섞자는 제안 뒤 참가자 투표 50%, 심사위원 50%로 한다는 말이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       9,
+       10,
+       11
+      ]
+     }
+    ],
+    "agendaId": 2,
+    "opinions": [
+     {
+      "id": "mxphxifj89-o5",
+      "kind": "CONCERN",
+      "text": "참가자 투표만 하면 인기투표가 될 수 있다는 우려가 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       9
+      ]
+     },
+     {
+      "id": "mxphxifj89-o6",
+      "kind": "OPINION",
+      "text": "참가자 투표와 심사위원 점수를 반반 섞자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       10
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      10,
+      11,
+      12
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": false,
+      "decisionText": "참가자 투표와 심사위원 점수를 각각 50%씩 반영하기로 했어요.",
+      "evidenceSeqs": [
+       10,
+       11,
+       12
+      ],
+      "statusEdited": false,
+      "decisionPointId": 21
+     }
+    ]
+   }
+  ],
+  "version": 1797387351242,
+  "leftover": {
+   "final": true,
+   "agendas": [],
+   "requestRev": null
+  },
+  "offTopic": null,
+  "basedOnSeq": 12,
+  "todaySummary": {
+   "final": true,
+   "agendas": [
+    {
+     "todos": [
+      {
+       "id": "mxphxifjc9-t1",
+       "task": "해커톤을 「12월 19일」 금요일에 열기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "지수",
+       "evidenceSeqs": [
+        3
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxphxifjc9-t2",
+       "task": "장소를 「3층」 대회의실로 하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "지수",
+       "evidenceSeqs": [
+        6
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECIDED",
+     "summary": [
+      {
+       "id": "mxphxifje7-1",
+       "text": "다들 일정이 비는 때가 「12월 셋째 주 금요일」이라는 말이 나왔고, 해커톤을 「12월 19일 금요일」에 한다는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        2,
+        3
+       ]
+      },
+      {
+       "id": "mxphxifje7-2",
+       "text": "3층 대회의실은 「서른 명」까지 들어간다는 말이 나왔고(30명으로 읽힘), 장소를 3층 대회의실로 한다는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        5,
+        6
+       ]
+      }
+     ],
+     "agendaId": 1,
+     "opinions": [
+      {
+       "id": "mxphxifj89-o1",
+       "kind": "OPINION",
+       "text": "해커톤을 「12월 19일」 금요일에 하자는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        3
+       ]
+      },
+      {
+       "id": "mxphxifj89-o2",
+       "kind": "EVIDENCE",
+       "text": "「12월 셋째 주 금요일」에는 다들 일정이 비어 있다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        2
+       ]
+      },
+      {
+       "id": "mxphxifj89-o3",
+       "kind": "OPINION",
+       "text": "장소를 「3층 대회의실」로 하자는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        6
+       ]
+      },
+      {
+       "id": "mxphxifj89-o4",
+       "kind": "EVIDENCE",
+       "text": "「3층 대회의실」은 「서른 명」까지 들어간다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        5
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개가 모두 결정됐어요",
+      "evidenceSeqs": [
+       3,
+       4,
+       6,
+       7
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECIDED",
+       "needsCheck": false,
+       "decisionText": "일정은 12월 19일 금요일로, 장소는 3층 대회의실로 정했어요.",
+       "evidenceSeqs": [
+        3,
+        4,
+        6,
+        7
+       ],
+       "statusEdited": false,
+       "decisionPointId": 11
+      }
+     ]
+    },
+    {
+     "todos": [
+      {
+       "id": "mxphxifjc9-t3",
+       "task": "심사를 참가자 투표 「50%」와 심사위원 「50%」로 진행하기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "지수",
+       "evidenceSeqs": [
+        11
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECIDED",
+     "summary": [
+      {
+       "id": "mxphxifje7-3",
+       "text": "참가자 투표만으로는 인기투표가 될 수 있다는 우려가 나왔고, 심사위원 점수와 반반 섞자는 제안 뒤 참가자 투표 50%, 심사위원 50%로 한다는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        9,
+        10,
+        11
+       ]
+      }
+     ],
+     "agendaId": 2,
+     "opinions": [
+      {
+       "id": "mxphxifj89-o5",
+       "kind": "CONCERN",
+       "text": "참가자 투표만 하면 인기투표가 될 수 있다는 우려가 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        9
+       ]
+      },
+      {
+       "id": "mxphxifj89-o6",
+       "kind": "OPINION",
+       "text": "참가자 투표와 심사위원 점수를 반반 섞자는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        10
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개가 모두 결정됐어요",
+      "evidenceSeqs": [
+       10,
+       11,
+       12
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECIDED",
+       "needsCheck": false,
+       "decisionText": "참가자 투표와 심사위원 점수를 각각 50%씩 반영하기로 했어요.",
+       "evidenceSeqs": [
+        10,
+        11,
+        12
+       ],
+       "statusEdited": false,
+       "decisionPointId": 21
+      }
+     ]
+    }
+   ],
+   "requestRev": null
+  },
+  "currentAgendaId": 2
+ },
+ "updatedAt": "2026-12-16T02:15:51.253579+00:00"
+}

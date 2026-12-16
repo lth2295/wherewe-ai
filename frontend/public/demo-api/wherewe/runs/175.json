@@ -1,0 +1,82 @@
+{
+ "id": 175,
+ "kind": "gap_todos",
+ "meeting_id": 24,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 1074,
+ "output_tokens": 251,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T02:15:51.258924+00:00",
+ "finished_at": "2026-12-16T02:15:53.624244+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797387351242,
+    "basedOnSeq": 12
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 20
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "save_gap_todos",
+   "input": {
+    "prompt": "v3",
+    "proposed": 3
+   },
+   "result": {
+    "raw": "{\"todos\":[{\"task\":\"참가 신청 폼 만들기\",\"owner\":\"민지\",\"due\":\"수요일\",\"evidence_seqs\":[13,14]},{\"task\":\"상품 예산 알아보기\",\"owner\":\"준호\",\"due\":\"\",\"evidence_seqs\":[15,17]},{\"task\":\"심사위원 섭외하기\",\"owner\":\"\",\"due\":\"금요일\",\"evidence_seqs\":[18,19,20]}]}",
+    "todos": [
+     {
+      "due": "수요일",
+      "task": "참가 신청 폼 만들기",
+      "owner": "민지",
+      "evidenceSeqs": [
+       13,
+       14
+      ]
+     },
+     {
+      "due": "",
+      "task": "상품 예산 알아보기",
+      "owner": "준호",
+      "evidenceSeqs": [
+       15,
+       17
+      ]
+     },
+     {
+      "due": "금요일",
+      "task": "심사위원 섭외하기",
+      "owner": "",
+      "evidenceSeqs": [
+       18,
+       19,
+       20
+      ]
+     }
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}
