@@ -122,6 +122,11 @@ export interface ServerLink {
   minutesDirty?: boolean // 아직 서버에 올리지 못한 고침이 있음
   minutesError?: string | null
   imported?: boolean // 다른 브라우저에서 만든 회의를 서버에서 받아 옴 (회의 중 상태는 없다)
+  // 팀 서버 정리가 기다림 상한보다 늦을 때 (12-16, wherewe/docs/LATE_TEAM_FINISH.md)
+  lateBoard?: boolean // 받은 데까지로 초안을 만들었고, 팀 서버가 끝나길 계속 기다리는 중
+  lateAt?: number | null // 늦게 끝난 팀 서버의 마지막 보드를 받은 때 (그 뒤 ② 를 다시 기다린다)
+  lateNote?: string | null // 회의록 작성 화면에 보일 안내
+  docTouched?: boolean // AI 초안을 만든 뒤 사람이 회의록을 고쳤는지 (안 고쳤으면 늦게 온 보드로 초안을 다시 만든다)
   ragStatus?: RagStatus | null // 확정 회의록을 다음 회의 검색(팀 RAG)에 넣은 상태
   ragError?: string | null
 }

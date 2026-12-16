@@ -13,9 +13,11 @@ import threading
 log = logging.getLogger("wherewe.on_end")
 
 
-def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=None, before_review=None):
+def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=None, before_review=None, late=None, late_wait_s=1800.0):
     """registry.receive_event 를 감싼다. mark_ended(meeting_id), run_review(meeting_id) 는 호출하는 쪽이 정한다.
-    before_review(meeting_id): ② 앞에서 부른다 (① 마무리). 실패해도 ② 는 돈다."""
+    before_review(meeting_id): ② 앞에서 부른다 (① 마무리). 실패해도 ② 는 돈다.
+    late(meeting_id): 팀 처리가 wait_s 안에 안 끝났으면, 끝 처리 뒤에도 late_wait_s 까지 더 기다렸다가 끝나면 한 번 부른다
+    (늦게 온 마지막 보드로 ①·② 다시, docs/LATE_TEAM_FINISH.md)."""
     from input_adapter import adapt_event            # 팀 summary/ 의 입력 해석 (server.service 가 경로에 넣어 둔다)
     orig = registry.receive_event
     spawn = spawn or (lambda fn: threading.Thread(target=fn, name="wherewe-after-end", daemon=True).start())
@@ -26,7 +28,8 @@ def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=Non
             if out.get("result") == "accepted" and out.get("event") == "end":
                 key = adapt_event(msg)["meeting_id"]
                 if str(key).isdigit():
-                    spawn(lambda: _after_end(registry, publisher, key, int(key), mark_ended, run_review, wait_s, before_review))
+                    spawn(lambda: _after_end(registry, publisher, key, int(key), mark_ended, run_review, wait_s, before_review,
+                                             late, late_wait_s))
                 else:
                     log.warning("② 자동 실행 건너뜀: 회의 번호가 숫자가 아님")
         except Exception as e:                       # 훅이 망가져도 팀 서버의 응답은 그대로 나간다
@@ -36,12 +39,15 @@ def install(registry, publisher, mark_ended, run_review, wait_s=120.0, spawn=Non
     registry.receive_event = receive_event
 
 
-def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wait_s, before_review=None):
+def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wait_s, before_review=None, late=None, late_wait_s=1800.0):
+    team_done = sent = True
     try:
         mark_ended(meeting_id)
-        if not registry.wait_idle(key, wait_s):
+        team_done = registry.wait_idle(key, wait_s)
+        if not team_done:
             log.warning("팀 처리가 %s초 안에 안 끝남 meeting=%s", wait_s, meeting_id)
-        if not publisher.wait_idle(wait_s):
+        sent = publisher.wait_idle(wait_s)
+        if not sent:
             log.warning("결과 전송이 %s초 안에 안 끝남 meeting=%s", wait_s, meeting_id)
         if before_review is not None:
             try:
@@ -51,6 +57,16 @@ def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wai
         run_review(meeting_id)
     except Exception as e:
         log.error("종료 후 ② 실행 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
+    if late is None or (team_done and sent):
+        return
+    try:                                             # 늦게 끝난 팀 마무리: 마지막 보드가 오면 ①·② 를 다시 맞춘다
+        if registry.wait_idle(key, late_wait_s) and publisher.wait_idle(late_wait_s):
+            log.warning("팀 처리가 늦게 끝나 마지막 보드로 다시 맞춤 meeting=%s", meeting_id)
+            late(meeting_id)
+        else:
+            log.warning("팀 처리가 %s초를 더 기다려도 안 끝남 meeting=%s", late_wait_s, meeting_id)
+    except Exception as e:
+        log.error("늦은 반영 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
 
 
 def recover(pool, hours, gap=None, finish=None, review=None, mark_pending=None):

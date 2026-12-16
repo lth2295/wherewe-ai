@@ -137,6 +137,14 @@ class Agent1:
         left = [c for c in candidates(board, [], self.handled, has_search=self.tb.search_fn is not None) if c.key in self.held]
         self._judge(left, now, [], final=True)
 
+    def finish_late(self, board):
+        """회의를 마무리한 뒤 팀의 마지막 보드가 늦게 왔을 때 한 번 부른다 (docs/LATE_TEAM_FINISH.md).
+        그 보드에서 아직 판단하지 않은 후보만 마무리 판단(보류 없음)으로 본다. 이미 판단한 후보는 다시 보지 않는다."""
+        now = max((u["seq"] for u in self.tb.utterances), default=board.get("basedOnSeq") or 0)
+        self.tb.board, self.tb.now_seq = board, now
+        self.tb.rechecks = []
+        self._judge(candidates(board, [], self.handled, has_search=self.tb.search_fn is not None), now, [], final=True)
+
     def _ask(self, system, user):
         """모델에 묻는다. 실패하면 한 번 더 묻고, 그래도 실패하면 None (그 후보는 '안 함'으로 기록된다)."""
         for attempt in range(2):

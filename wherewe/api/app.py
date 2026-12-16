@@ -88,8 +88,16 @@ if review_real or assistant_real or gap_real:
             with pool.connection() as conn:
                 ai.review(conn, meeting_id)
 
+    def _late(meeting_id):
+        """팀 마무리가 상한보다 늦게 끝났을 때: 마지막 보드의 새 후보를 ① 이 마무리 판단하고 ② 를 다시 (docs/LATE_TEAM_FINISH.md)."""
+        if live:
+            live.late(meeting_id)
+        _run_review(meeting_id)
+
     install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "300")),   # 실제 회의 기록(50줄)에서 팀 마무리가 141초 (12-15, GAP_TODOS.md)
-            before_review=_before_review if (gap_real or live) else None)
+            before_review=_before_review if (gap_real or live) else None,
+            late=_late if (live or review_real) else None,                              # 151줄은 398초 (12-16, LATE_TEAM_FINISH.md)
+            late_wait_s=float(os.environ.get("WHEREWE_LATE_WAIT_S", "1800")))
 
     # 끝 처리 중에 서버가 다시 켜졌으면 이어서 돌린다 (docs/AFTER_END_RECOVER.md). 오래된 회의는 건드리지 않는다
     def _recover():
