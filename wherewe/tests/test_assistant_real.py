@@ -302,6 +302,29 @@ def boom(m):
 _after_end(Reg(), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0, boom)
 assert order == ["end", "review"], order
 
+# ---- 10-2) 팀 처리가 상한 안에 안 끝나면, 끝 처리 뒤에도 기다렸다가 끝나면 늦은 반영을 한 번 한다 (12-16, docs/LATE_TEAM_FINISH.md) ----
+class LateReg:
+    def __init__(self, answers): self.answers, self.asked = list(answers), []
+    def wait_idle(self, key, t):
+        self.asked.append(t)
+        return self.answers.pop(0)
+
+
+order.clear()
+lr = LateReg([False, True])                                         # 상한(1초) 안에 안 끝남 → 더 기다리면 끝남
+_after_end(lr, Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0,
+           lambda m: order.append("finish"), lambda m: order.append("late"), 9.0)
+assert order == ["end", "finish", "review", "late"] and lr.asked == [1.0, 9.0], (order, lr.asked)
+order.clear()
+_after_end(Reg(), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0,
+           lambda m: order.append("finish"), lambda m: order.append("late"), 9.0)
+assert order == ["end", "finish", "review"], "상한 안에 끝났으면 늦은 반영 없음"
+order.clear()
+_after_end(LateReg([False, False]), Pub(), "1", 1, lambda m: order.append("end"), lambda m: order.append("review"), 1.0,
+           lambda m: order.append("finish"), lambda m: order.append("late"), 9.0)
+assert order == ["end", "finish", "review"], "더 기다려도 안 끝나면 늦은 반영 없음"
+order.clear()
+
 # ---- 10-1) 끝 처리 중에 서버가 다시 켜졌으면 켤 때 이어서 돌린다 (12-16, docs/AFTER_END_RECOVER.md) ----
 from wherewe.api.on_end import recover
 clr, poolr, liver, _ = make(Seen())
@@ -514,6 +537,27 @@ with pool141b.connection() as conn:
     rec141 = store.assistant_record(conn, m141)
 assert rec141["why"] == "used" and rec141["a1"]["held"] == [] and len(rec141["a1"]["alerts"]) == 3, rec141
 print("다시 켜기 시험 통과 (창·후보 되풀이 없음, 알림 겹침 없음, 보류 마무리, 보드 없이 끝나도 마무리, 마무리는 한 번)")
+
+# ---- 14-2) 마무리한 회의에 팀의 마지막 보드가 늦게 오면, 새 후보만 마무리 판단한다 (12-16, docs/LATE_TEAM_FINISH.md) ----
+llm142 = RestartLLM(hold=False)
+cl142, pool142, live142, _ = make(llm142)
+m142 = meeting(cl142, "늦은 마지막 보드", lines=L14)
+assert live142.late(m142) is None, "마무리한 적 없는 회의는 건드리지 않는다"
+put(cl142, m142, board(1, 8, [T1]))
+assert live142.wait_idle(20)
+live142.finish(m142)
+assert llm142.judged == ["todo@3"], llm142.judged
+put(cl142, m142, board(2, 14, [T1, T2]))                           # 마무리 뒤 늦게 온 보드: 새 후보 todo@4
+assert live142.wait_idle(20) and llm142.judged == ["todo@3"], "마무리한 회의는 보드가 와도 보통 처리는 안 한다"
+out142 = live142.late(m142)
+assert out142 and out142["alerts"] == 1 and llm142.judged == ["todo@3", "todo@4"], (out142, llm142.judged)
+with pool142.connection() as conn:
+    rec142 = store.assistant_record(conn, m142)
+    ends = store._all(conn, "SELECT c.result FROM wherewe_tool_calls c JOIN wherewe_agent_runs r ON r.id = c.run_id "
+                            "WHERE r.meeting_id = %s AND c.tool = 'end_of_meeting'", (m142,))
+assert len(ends) == 2 and rec142["why"] == "used" and rec142["a1"]["held"] == [] and len(rec142["a1"]["alerts"]) == 2, (ends, rec142)
+assert live142.late(m142)["alerts"] == 0 and llm142.judged == ["todo@3", "todo@4"], "다시 불러도 판단한 후보는 다시 안 본다"
+print("늦은 마지막 보드 시험 통과 (새 후보만 마무리 판단, 마무리 표시 다시, 되풀이 없음)")
 
 # ---- 13) 실행 기록의 시작 시각은 판단을 시작한 때다 (기록은 판단 뒤에 남겨도 걸린 시간이 맞아야 운영 지표로 쓴다) ----
 import time

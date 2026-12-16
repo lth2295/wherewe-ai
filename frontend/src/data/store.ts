@@ -349,6 +349,7 @@ export function buildDraft(id: string) {
     if (order) sections.sort((a, b) => rank(order, a.title) - rank(order, b.title))
     m.doc = sections.map((s, i) => ({ ...s, title: `${i + 1}. ${s.title}` }))
     m.minutes = 'draft'
+    if (m.server) m.server.docTouched = false
     markDirty(m)
   })
   saveSoon(id)
@@ -364,6 +365,7 @@ function editDoc(id: string, fn: (m: Meeting) => void) {
   withMeeting(id, (m) => {
     if (m.minutes === 'confirmed') return
     fn(m)
+    if (m.server) m.server.docTouched = true
     markDirty(m)
   })
   saveSoon(id)
@@ -571,6 +573,7 @@ let syncing = false
 const quiet = new Map<string, number>() // 종료 뒤 팀 대기열이 연달아 빈 횟수 (/settled 가 없는 예전 서버일 때만 씀)
 const SETTLE_LIMIT_MS = 330_000 // 종료 뒤 이 시간이 지나면 마지막 보드를 못 받아도 초안으로 넘어간다 (서버가 ② 전에 기다리는 300초보다 길게, 12-15)
 const REVIEW_POLL_MS = 180_000 // 종료 뒤 ② 확인 목록을 기다리는 시간
+const LATE_LIMIT_MS = 40 * 60_000 // 받은 데까지로 초안을 만든 뒤에도 팀 서버가 끝나길 기다리는 시간 (서버는 1800초 더 기다린다, LATE_TEAM_FINISH.md)
 const PULL_MS = 30_000 // 서버 회의 목록·회의록을 다시 받아 오는 간격
 
 export const useServerOn = () => useSyncExternalStore(subscribe, () => serverOn)
@@ -608,6 +611,8 @@ function needsSync(m: Meeting): boolean {
   const s = m.server
   if (!s || m.minutes === 'confirmed') return false
   if (m.status !== 'ended') return true
+  if (s.lateBoard && m.endedAt !== null && Date.now() - m.endedAt < LATE_LIMIT_MS) return true
+  if (s.lateAt && Date.now() - s.lateAt < REVIEW_POLL_MS) return true // 늦은 마지막 보드로 서버가 ② 를 다시 돈다
   return !s.settled || (m.endedAt !== null && Date.now() - m.endedAt < REVIEW_POLL_MS)
 }
 
@@ -684,9 +689,26 @@ async function syncOne(id: string) {
     if (done || late) { // 팀 서버가 종료 처리와 마지막 보드 전송까지 끝낸 뒤다 (보드 밖 할 일 찾기도 끝남)
       await pullResults(id, sid)
       await pullGapTodos(id, sid)
-      patchLink(id, { settled: true, ...(late && !done ? { error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
+      patchLink(id, { settled: true, ...(late && !done ? { lateBoard: true, error: '팀 서버 정리가 늦어 받은 데까지로 초안을 만들어요' } : {}) })
     }
+  } else if (m.server!.lateBoard && await teamSettled(id, sid)) {
+    // 받은 데까지로 초안을 만든 뒤 팀 서버가 끝났다: 마지막 보드·보드 밖 할 일을 다시 받는다 (LATE_TEAM_FINISH.md)
+    await pullResults(id, sid)
+    await pullGapTodos(id, sid)
+    m = current(id)!
+    const pristine = m.minutes === 'draft' && !m.server!.docTouched
+    const missing = m.minutes === 'draft' && !pristine ? lateTodoCount(m) : 0
+    patchLink(id, { lateBoard: false, lateAt: Date.now(),
+      lateNote: pristine ? '팀 서버 정리가 늦게 끝나 마지막 보드로 초안을 다시 만들었어요'
+        : m.minutes === 'draft' ? `팀 서버 정리가 늦게 끝났어요 · 회의록에 없는 보드 할 일 ${missing}개 (고친 초안은 그대로 둬요)` : null })
+    if (pristine) buildDraft(id)
   }
+}
+
+// 늦게 온 마지막 보드의 할 일 중 회의록 할 일 칸에 근거 줄이 없는 것 (사람이 고친 초안에 새로 생긴 할 일)
+function lateTodoCount(m: Meeting): number {
+  const cited = new Set((m.doc ?? []).flatMap((s) => s.items.filter((it) => it.isTodo).flatMap((it) => it.cites)))   // 할 일 칸만 (미완료 안건 줄도 마지막 발언을 근거로 씀)
+  return m.live.todos.filter((t) => !t.evidenceSeqs.some((q) => cited.has(q))).length
 }
 
 // 회의 끝에 AI 가 발언에서 찾은, 보드에 없는 할 일. 서버에 없거나(예전 서버·꺼 둠) 실패했으면 비워 두고 보드 할 일만 쓴다

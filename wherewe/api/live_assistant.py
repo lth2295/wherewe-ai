@@ -283,6 +283,20 @@ class LiveAssistant:
             self._sessions.pop(meeting_id, None)
             return out
 
+    def late(self, meeting_id):
+        """마무리한 회의에 팀의 마지막 보드가 늦게 왔을 때 (docs/LATE_TEAM_FINISH.md). DB 에서 상태를 되살려
+        그 보드의 새 후보만 마무리 판단하고 마무리 표시를 다시 남긴다. 마무리한 적 없는 회의는 건드리지 않는다."""
+        with self.pool.connection() as conn:
+            b, lines = self._read(conn, meeting_id)
+            if not b or not _finished(conn, meeting_id):
+                return None
+            self._sessions.pop(meeting_id, None)              # 늘 DB 에서 새로 되살린다
+            s = self._session(conn, meeting_id, lines)
+            with s.lock:
+                out = self._run(conn, meeting_id, s, lambda: s.agent.finish_late(b["payload"]), None, end=True)
+            self._sessions.pop(meeting_id, None)
+            return out
+
     def _scan(self, s, lines, board, upto, final):
         """아직 안 읽은 발언을 6줄 창으로 읽는다. 회의 중에는 읽어도 되는 줄(upto: 보드가 읽은 줄, 또는 기다림이 끝난 줄)까지 6줄이 찬 창만,
         끝날 때(final)는 남은 줄을 모두 (마지막 창은 6줄이 안 될 수 있다)."""

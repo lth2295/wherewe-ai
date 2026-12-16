@@ -24,7 +24,7 @@ export function MinutesEdit({ m }: { m: Meeting }) {
     }
     tick()
     return () => { alive = false; clearTimeout(t) }
-  }, [m.id, sid])
+  }, [m.id, sid, m.server?.lateAt])     // 늦게 끝난 팀 서버 정리 뒤 ② 를 다시 기다린다
   const doc = m.doc ?? []
   const count = (word: string) => doc.find((s) => s.title.includes(word))?.items.length ?? 0
   const blanks = blankCount(m.doc)
@@ -45,6 +45,7 @@ export function MinutesEdit({ m }: { m: Meeting }) {
           <button className="btn primary" style={{ padding: '0 22px' }} onClick={() => setAsking(true)}>확정</button>
         </div>
       </div>
+      {m.server?.lateNote && <p className="small muted" role="status">{m.server.lateNote}</p>}
       <ReviewList m={m} />
       <AgendaResult m={m} />
       <MinutesBody m={m} edit />
