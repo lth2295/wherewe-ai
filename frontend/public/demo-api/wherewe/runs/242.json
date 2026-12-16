@@ -1,0 +1,52 @@
+{
+ "id": 242,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 1644,
+ "output_tokens": 1121,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:32:46.109513+00:00",
+ "finished_at": "2026-12-16T07:32:55.756154+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "혁신주니어보드 1기 운영 기간"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "혁신주니어보드 2기를 모집해 다시 운영할 예정이라고 했지만 담당자가 발언에 없습니다.",
+    "reason": "새로 추진할 예정인 일이며 보드에 해당 항목이 없습니다.",
+    "item_id": "scan@52",
+    "missing": [
+     "owner"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     52
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 6
+   },
+   "error": null
+  }
+ ]
+}

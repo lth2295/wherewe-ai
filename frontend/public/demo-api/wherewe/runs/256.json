@@ -1,0 +1,16 @@
+{
+ "id": 256,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 0,
+ "input_tokens": 955,
+ "output_tokens": 170,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:36:45.304572+00:00",
+ "finished_at": "2026-12-16T07:36:47.728987+00:00",
+ "toolCalls": []
+}

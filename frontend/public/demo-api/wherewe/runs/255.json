@@ -1,0 +1,66 @@
+{
+ "id": 255,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 3,
+ "input_tokens": 2943,
+ "output_tokens": 1131,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:36:22.740662+00:00",
+ "finished_at": "2026-12-16T07:36:31.472265+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "시정연구원 정원은 몇 명이고, 현원은 매년 몇 명 부족한가?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "연구비와 인건비 불용액이 몇 년 동안 계속됐는가?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "인건비 불용액을 다른 곳에 쓸 수 있도록 운영하는 방안을 협의하는 일은 기한이 없어 보여요.",
+    "reason": "새로 요청하고 협의하겠다고 답했지만 기한이 언급되지 않았고 보드에도 없어요.",
+    "item_id": "scan@103",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     105,
+     106
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  }
+ ]
+}

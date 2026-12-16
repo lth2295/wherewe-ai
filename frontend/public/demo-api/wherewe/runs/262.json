@@ -1,0 +1,66 @@
+{
+ "id": 262,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 3,
+ "input_tokens": 2457,
+ "output_tokens": 628,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:38:00.240851+00:00",
+ "finished_at": "2026-12-16T07:38:06.195221+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "2023년 성과포인트 실적 34포인트 94명 23개 사업"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "2022년 성과포인트 실적 149명 57포인트"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "성과포인트 중심으로 조직문화를 개선할 수 있도록 챙기는 일에 기한이 발언에 없습니다.",
+    "reason": "새로운 요청에 대한 답변은 있으나 보드에 해당 할 일이 없고 기한도 발언되지 않았습니다.",
+    "item_id": "scan@131",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     131,
+     132
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 11
+   },
+   "error": null
+  }
+ ]
+}

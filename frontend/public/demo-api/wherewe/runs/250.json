@@ -1,0 +1,54 @@
+{
+ "id": 250,
+ "kind": "answer",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 7547,
+ "output_tokens": 365,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:34:51.716506+00:00",
+ "finished_at": "2026-12-16T07:34:54.880060+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797406459206
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 96,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"통합 인센티브 2차 연장을 위해 논리를 다시 발굴하고 협의하려고 하며 [회6][회8], 지역 국회의원들이나 서울사무소와 협의해 적극적으로 추진하자는 말이 나왔어요 [회11][회12]. 법률 개정사항이라고 답했습니다 [회10].\",\"cites\":[6,8,10,11,12]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

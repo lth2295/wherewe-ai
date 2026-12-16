@@ -1,0 +1,79 @@
+{
+ "id": 259,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 2,
+ "input_tokens": 692,
+ "output_tokens": 332,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:37:31.158220+00:00",
+ "finished_at": "2026-12-16T07:37:34.693597+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     68,
+     69,
+     70,
+     71,
+     72
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 68,
+      "text": "정책기획관: 예, 홈페이지에 공개되어 있고, 그것을 정리해서 드리도록 하겠습니다."
+     },
+     {
+      "seq": 69,
+      "text": "마 위원: 예예, 조금 정리해서, 이것 다 나열되어 있거든요."
+     },
+     {
+      "seq": 70,
+      "text": "정책기획관: 예, 알겠습니다."
+     },
+     {
+      "seq": 71,
+      "text": "마 위원: 이것 정리해서 표로 좀 만들어 주시면 좋겠습니다. 그리고 위원회도 우리가 남녀 성비를 맞춰야 한다는 것이 의무조항은 아니고 권고입니까?"
+     },
+     {
+      "seq": 72,
+      "text": "정책기획관: 예, 권고 조항인 것으로 알고 있습니다."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "정책실명제 운영 실적과 사업내용을 표로 정리해 주시기로 한 건, 기한이 아직 언급되지 않았어요.",
+    "reason": "정리해서 제공하겠다는 업무는 분명하지만 기한이 나오지 않았어요.",
+    "item_id": "todo@68",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     68,
+     71
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 8). 같은 일이면 다시 알리지 마세요"
+   },
+   "error": null
+  }
+ ]
+}

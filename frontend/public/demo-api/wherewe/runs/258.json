@@ -1,0 +1,40 @@
+{
+ "id": 258,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 3289,
+ "output_tokens": 899,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:37:10.240544+00:00",
+ "finished_at": "2026-12-16T07:37:18.160015+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "자료 요구에 대한 제공 원칙이 지켜지도록 협조 요청이 있었지만 기한이 발언에 없습니다.",
+    "reason": "자료 제공 원칙을 지키도록 협조해 달라는 구체적 요청이며 보드에 없는 할 일입니다.",
+    "item_id": "scan@119",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     119,
+     120
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  }
+ ]
+}

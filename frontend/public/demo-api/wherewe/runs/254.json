@@ -1,0 +1,53 @@
+{
+ "id": 254,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 2162,
+ "output_tokens": 839,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:35:57.741273+00:00",
+ "finished_at": "2026-12-16T07:36:04.866495+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "연구원 정원을 몇 명으로 정했는지"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "현원과 정원을 사무량에 맞춰 조정하는 방안을 추진하기로 했어요.",
+    "reason": "발언에는 담당과 기한이 없고 보드에도 해당 할 일이 없어요.",
+    "item_id": "scan@97",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     102
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 10
+   },
+   "error": null
+  }
+ ]
+}

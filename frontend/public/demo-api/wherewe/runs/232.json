@@ -1,0 +1,54 @@
+{
+ "id": 232,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 1028,
+ "output_tokens": 649,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:29:55.242915+00:00",
+ "finished_at": "2026-12-16T07:30:01.325753+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "법률 개정이 필요한 사항인가?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "지역 국회의원 및 서울사무소와 적극 협의하는 일의 담당자와 기한이 정해지지 않았어요.",
+    "reason": "새로 요청된 협의가 보드의 기존 논리 발굴·협의 할 일에 포함되어 있지 않고 담당자와 기한이 발언에 없습니다.",
+    "item_id": "scan@7",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     11,
+     12
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "id": 261,
+ "kind": "answer",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 1,
+ "tool_calls": 3,
+ "input_tokens": 10814,
+ "output_tokens": 257,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:37:53.689172+00:00",
+ "finished_at": "2026-12-16T07:37:56.702441+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797406651138
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 141,
+    "pastDocs": 0
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"정책기획관이 확인하기로 했어요.[회135][회136]\",\"cites\":[135,136]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

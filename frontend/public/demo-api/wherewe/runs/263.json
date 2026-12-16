@@ -1,0 +1,40 @@
+{
+ "id": 263,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 2466,
+ "output_tokens": 931,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:38:22.740319+00:00",
+ "finished_at": "2026-12-16T07:38:30.558104+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "수정 PDF 제공 경위를 확인하고 원본 파일이나 엑셀 원본 제공 방안을 보고해 달라는 요청에 기한이 없습니다.",
+    "reason": "담당자는 답변으로 확인되지만 기한은 발언에 없고 보드에 해당 확인·보고 과제가 없습니다.",
+    "item_id": "scan@133",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     135,
+     136
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 12
+   },
+   "error": null
+  }
+ ]
+}

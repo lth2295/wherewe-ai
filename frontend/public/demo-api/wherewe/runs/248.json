@@ -1,0 +1,30 @@
+{
+ "id": 248,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 2071,
+ "output_tokens": 288,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:34:22.305524+00:00",
+ "finished_at": "2026-12-16T07:34:26.394034+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "소상공인연합회는 몇 개 정도인가?"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  }
+ ]
+}

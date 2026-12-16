@@ -1,0 +1,42 @@
+{
+ "id": 239,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 2235,
+ "output_tokens": 1154,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:31:55.241008+00:00",
+ "finished_at": "2026-12-16T07:32:03.918277+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "예산서와 사업 부속 설명서를 집행부가 일괄 취합해 제공하는 체계를 개선하고 예산부서·의회와 논의하겠다는 내용이 나왔지만 담당과 기한이 발언에 없습니다.",
+    "reason": "보드에 없는 새 실행 요청이며 담당과 기한이 제시되지 않았습니다.",
+    "item_id": "scan@37",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     37,
+     38,
+     40
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 담당이 이미 나왔어요(이름 또는 '제가'). 담당이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  }
+ ]
+}

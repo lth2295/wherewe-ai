@@ -291,6 +291,14 @@ function playLine(m: Meeting) {
 }
 
 // ---------- 회의록 ----------
+// 받침에 맞는 조사를 붙인다 ("질의와", "일정과", "질의를"). 한글이 아닌 끝 글자(숫자·괄호)는 받침 있는 쪽(과·을)으로 둔다
+export function josa(word: string, withFinal: string, withoutFinal: string): string {
+  const c = word.trim().replace(/[)\]」』"'\s]+$/u, '').at(-1) ?? ''
+  const code = c.charCodeAt(0) - 0xac00
+  const final = code >= 0 && code <= 11171 ? code % 28 !== 0 : true
+  return word + (final ? withFinal : withoutFinal)
+}
+
 // 회의록에서 끝난 안건: 진행자가 완료로 표시했거나, 팀 서버 보드가 결정됨(DECIDED)으로 본 안건
 export const agendaDone = (live: Live, agendaId: string) => live.done.includes(agendaId) || !!live.decided?.includes(agendaId)
 
@@ -308,7 +316,9 @@ export function buildDraft(id: string) {
         title: '회의 개요',
         items: [{
           id: uid(), cites: firstSeq ? [firstSeq + 1 <= m.utterances.length ? firstSeq + 1 : firstSeq] : [],
-          text: titled.length ? `${m.title} 중 ${titled.slice(0, 2).join('과 ')}을 논의함` : `${m.title}을 진행함`,
+          text: titled.length
+            ? `${m.title} 중 ${josa(titled.length > 1 ? `${josa(titled[0], '과', '와')} ${titled[1]}` : titled[0], '을', '를')} 논의함`
+            : `${josa(m.title, '을', '를')} 진행함`,
         }],
       },
       { title: '결정 사항', items: agendaDecisions.map((d) => ({ id: uid(), text: d.text, cites: [d.mainSeq] })) },

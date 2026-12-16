@@ -1,0 +1,76 @@
+{
+ "id": 238,
+ "kind": "assistant_fixed",
+ "meeting_id": 27,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 3,
+ "input_tokens": 1861,
+ "output_tokens": 1722,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-16T07:31:30.241718+00:00",
+ "finished_at": "2026-12-16T07:31:43.569065+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "도시개발사업소 용역을 통해 창원시 입장을 담은 방향성을 결정하는 시점"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "법무부·기재부와 시의 활용안을 두고 협의를 시작하는 일이 언급됐지만 담당과 기한이 발언에 없습니다.",
+    "reason": "새로 진행할 협의가 언급됐고 보드에 해당 할 일이 없습니다.",
+    "item_id": "scan@34",
+    "missing": [
+     "owner",
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     34
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 3
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "시민 의견을 수렴하겠다고 했지만 기한이 발언에 없습니다.",
+    "reason": "시민 의견 수렴 요청에 담당자가 답했지만 보드에 해당 할 일이 없습니다.",
+    "item_id": "scan@35",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     35,
+     36
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 4
+   },
+   "error": null
+  }
+ ]
+}
