@@ -3,6 +3,7 @@
 // 사용: WEB=http://localhost:5175 API=http://127.0.0.1:8002 GAP_MS=4000 node e2e_real.mjs <결과 폴더> <모임 이름>
 // Chrome 경로: CHROME (없으면 macOS 기본 위치). Linux 는 playwright 가 받은 chromium 의 chrome-linux64/chrome 도 된다
 // 대본 파일: SCRIPT=<json> 이면 그 회의들을 차례로 돈다 (wherewe/data/real/*.json 모양, docs/REAL_MEETING.md). 없으면 아래 해커톤 대본 두 회의
+// 늦은 반영(LATE_TEAM_FINISH.md): LATE_WAIT=<초> 면 회의록 화면에서 늦은 반영 안내를 그만큼 기다린 뒤 확인 목록·확정으로 간다
 // 캡처용(9절): VW=1440 VH=900 FRAMES=1 을 더하면 보이는 부분 캡처와 진행자 탭 2초 간격 그림(frames_m<n>/)을 남긴다
 import { chromium } from 'playwright-core'
 import fs from 'node:fs'
@@ -148,6 +149,15 @@ async function runMeeting(M, n) {
   const t0 = Date.now()
   await host.getByRole('button', { name: '확정', exact: true }).first().waitFor({ timeout: 400000 }) // 화면은 끝난 뒤 최대 330초 기다린다 (12-16, 긴 실제 회의에서 240초로 멈춤)
   log('회의록 작성 화면까지', Math.round((Date.now() - t0) / 1000) + '초')
+  if (process.env.LATE_WAIT) {
+    // 팀 서버 정리가 상한보다 늦으면 화면은 받은 데까지로 초안을 만들고, 팀이 끝나면 다시 만든다 (LATE_TEAM_FINISH.md). 그 안내를 기다린다
+    await host.screenshot({ path: `${OUT}/m${n}_minutes_early.png`, fullPage: true })
+    fs.writeFileSync(`${OUT}/m${n}_minutes_early.txt`, await host.locator('body').innerText())
+    const note = host.getByText('팀 서버 정리가 늦게 끝나', { exact: false })
+    const got = await note.first().waitFor({ timeout: Number(process.env.LATE_WAIT) * 1000 }).then(() => true, () => false)
+    log('늦은 반영 안내', got ? await note.first().innerText() : '안 뜸', Math.round((Date.now() - t0) / 1000) + '초')
+    await sleep(20000)                                       // 서버가 ② 를 다시 도는 동안
+  }
   // ② 확인 목록 (최대 180초)
   const review = host.locator('section[aria-label="확인이 필요해요"]')
   for (let t = 0; t < 90; t++) { if (await review.count()) break; await sleep(2000) }
