@@ -398,7 +398,8 @@ def assistant_record(conn, meeting_id):
     if end["error"] or (end["result"] or {}).get("modelErrors") or any(r["status"] == "failed" for r in runs):
         return {"a1": None, "why": "assistant_errors"}
     real = {r["id"] for r in runs}
-    alerts = [{"kind": a["kind"], "text": a["text"], "reason": a["reason"], "evidenceSeqs": list(a["evidenceSeqs"])}
+    alerts = [{"kind": a["kind"], "text": a["text"], "reason": a["reason"], "evidenceSeqs": list(a["evidenceSeqs"]),
+               "itemId": a["itemId"], "missing": a["missing"]}
               for a in list_alerts(conn, meeting_id) if a["runId"] in real]
     return {"a1": {"alerts": alerts, "held": list(end["result"].get("held") or [])}, "why": "used"}
 

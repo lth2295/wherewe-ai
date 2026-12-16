@@ -37,7 +37,8 @@ MODES = ["S0", "S1", "S1-before", "S1-board"]
 EXTRA_MODES = ["S1-a1fix",   # ① 충돌 막힘 고친 뒤 다시 돌린 ① 기록 (docs/ASSISTANT_CONFLICT_RECHECK.md, 참고)
                "S1-dec",     # ① 이 결정을 되풀이한 보드 할 일에 낸 빈 담당·기한 알림을 막은 뒤 (docs/REVIEW_DECISION_NOISE.md)
                "S1-carry",   # S1-dec + 같은 줄의 빈 담당·지난 할 일 이어서 묶기 (docs/REVIEW_CARRY_MERGE.md)
-               "S1-scan"]    # S1-carry + 새 발언 읽기 알림 잡음 막기 규칙 A·B (docs/SCAN_ALERT_NOISE.md)
+               "S1-scan",    # S1-carry + 새 발언 읽기 알림 잡음 막기 규칙 A·B (docs/SCAN_ALERT_NOISE.md)
+               "S1-late"]    # S1-scan + 보드보다 먼저 읽은 창의 알림을 마지막 보드로 다시 맞추기 (docs/SCAN_BEFORE_BOARD.md)
 KINDS = ["open_todo", "conflict", "weak", "carry_over"]
 
 
@@ -65,9 +66,9 @@ def run_one(meeting, mode, llm, sample=0):
     a1 = load(DATA / (f"a1_recheck/{meeting}.s{sample}.json" if mode == "S1-a1fix"
                       else f"a1_f/{meeting}.s{sample}.json" if meeting.startswith("F") else f"a1/{meeting}.json"))
     a1 = None if a1["modelErrors"] else {"alerts": a1["alerts"], "held": a1["held"]}   # 서버와 같음: 모델 오류가 있으면 안 넘김
-    if mode in ("S1-dec", "S1-carry", "S1-scan") and a1:            # 지금 emit_alert 가 막을 알림만 뺀다. 이 ① 기록은 겹침 줄이기(#35) 전 것이라 빼도 풀려나는 알림이 없다
+    if mode in ("S1-dec", "S1-carry", "S1-scan", "S1-late") and a1:            # 지금 emit_alert 가 막을 알림만 뺀다. 이 ① 기록은 겹침 줄이기(#35) 전 것이라 빼도 풀려나는 알림이 없다
         gone = []
-        if mode == "S1-scan":                                         # 규칙 A·B 는 emit_alert 와 같은 순서로 다시 넣어 본다 (scan_noise_check.replay)
+        if mode in ("S1-scan", "S1-late"):                            # 규칙 A·B 는 emit_alert 와 같은 순서로 다시 넣어 본다 (scan_noise_check.replay)
             from wherewe.eval.scan_noise_check import replay
             _, by_a, by_b = replay(a1["alerts"], board, utt)
             gone = by_a + by_b
@@ -77,7 +78,8 @@ def run_one(meeting, mode, llm, sample=0):
         past = board_todos(load(DATA / f"boards/{pm}.json")) if pm else []
     else:
         past = minutes_todos(minutes_doc(prev_minutes_path(meeting)))
-    return review(tb, llm, a1=a1, past_todos=past, merge=True, fixes=(mode != "S1-before"), carry_lines=(mode in ("S1-carry", "S1-scan")))
+    return review(tb, llm, a1=a1, past_todos=past, merge=True, fixes=(mode != "S1-before"), carry_lines=(mode in ("S1-carry", "S1-scan", "S1-late")),
+                  late_board=(mode == "S1-late"))
 
 
 def by_kind(rs):
