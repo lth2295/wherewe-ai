@@ -1,0 +1,375 @@
+{
+ "version": 1797428864892,
+ "basedOnSeq": 19,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6ojfeb6-2",
+     "text": "이번 주엔 눈이 「두 번」이나 왔고 (2회로 읽힘), 지난주 「2센티」 왔을 때 치우지 않아 넘어지는 일이 있었으며 얼어붙으면 「2센티」도 위험하다는 말이 나옴. 제설을 「1센티」부터 시작하고 시작 시각은 새벽 「5시」 그대로 두자는 제안이 나옴.",
+     "evidenceSeqs": [
+      1,
+      9,
+      10,
+      11,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6ojfe49-o1",
+     "text": "제설 기준을 다시 논의하고, 1센티미터만 쌓여도 시작하되 시작 시각은 새벽 5시 그대로 두자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9,
+      11,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6ojfe49-o2",
+     "text": "지난주 2센티미터가 왔을 때 제설하지 않아 101동 앞에서 넘어지신 분이 있었고, 얼어붙으면 2센티미터도 위험하다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6ojfebf-t2",
+     "task": "제설은 「1센티」만 쌓여도 시작해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      11,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "제설 시작 기준을 다시 보고 1센티부터 시작하기로 했어요.",
+     "evidenceSeqs": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxq6ojfeb6-4",
+     "text": "단지 소독 날짜로 「12월 29일」이 언급됐고, 작년에는 소독하는 날 엘리베이터 냄새 때문에 민원이 있었으며 오전에 했을 때 민원이 적었다는 말이 나옴. 소독 업체에 「수요일까지」 날짜를 확정해 연락하겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      14,
+      15,
+      16,
+      17,
+      18,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxq6ojfe49-o3",
+     "text": "단지 소독을 「12월 29일」에 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6ojfe49-o4",
+     "text": "작년 소독 때 엘리베이터 냄새로 민원이 있었다는 점이 걱정된다는 의견이 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxq6ojfe49-o5",
+     "text": "오전에 소독했을 때 민원이 적었다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxq6ojfebf-t3",
+     "task": "소독 업체에 「12월 29일」로 날짜를 확정해 연락하기로 했어요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": "수요일까지",
+     "evidenceSeqs": [
+      15,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "연말 단지 소독 날짜는 12월 29일로 정했어요.",
+     "evidenceSeqs": [
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": true,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      9,
+      10,
+      11,
+      12,
+      13
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "제설 시작 기준을 다시 보고 1센티부터 시작하기로 했어요.",
+      "evidenceSeqs": [
+       9,
+       10,
+       11,
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6ojfeb6-2",
+      "text": "이번 주엔 눈이 「두 번」이나 왔고 (2회로 읽힘), 지난주 「2센티」 왔을 때 치우지 않아 넘어지는 일이 있었으며 얼어붙으면 「2센티」도 위험하다는 말이 나옴. 제설을 「1센티」부터 시작하고 시작 시각은 새벽 「5시」 그대로 두자는 제안이 나옴.",
+      "evidenceSeqs": [
+       1,
+       9,
+       10,
+       11,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6ojfe49-o1",
+      "text": "제설 기준을 다시 논의하고, 1센티미터만 쌓여도 시작하되 시작 시각은 새벽 5시 그대로 두자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9,
+       11,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6ojfe49-o2",
+      "text": "지난주 2센티미터가 왔을 때 제설하지 않아 101동 앞에서 넘어지신 분이 있었고, 얼어붙으면 2센티미터도 위험하다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6ojfebf-t2",
+      "task": "제설은 「1센티」만 쌓여도 시작해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       11,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "연말 단지 소독 날짜는 12월 29일로 정했어요.",
+      "evidenceSeqs": [
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": true,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxq6ojfeb6-4",
+      "text": "단지 소독 날짜로 「12월 29일」이 언급됐고, 작년에는 소독하는 날 엘리베이터 냄새 때문에 민원이 있었으며 오전에 했을 때 민원이 적었다는 말이 나옴. 소독 업체에 「수요일까지」 날짜를 확정해 연락하겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       14,
+       15,
+       16,
+       17,
+       18,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxq6ojfe49-o3",
+      "text": "단지 소독을 「12월 29일」에 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6ojfe49-o4",
+      "text": "작년 소독 때 엘리베이터 냄새로 민원이 있었다는 점이 걱정된다는 의견이 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxq6ojfe49-o5",
+      "text": "오전에 소독했을 때 민원이 적었다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxq6ojfebf-t3",
+      "task": "소독 업체에 「12월 29일」로 날짜를 확정해 연락하기로 했어요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": "수요일까지",
+      "evidenceSeqs": [
+       15,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}
