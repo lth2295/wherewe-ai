@@ -116,6 +116,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - 실행 기록 종류는 `gap_todos`(마이그레이션 0012)이고, 남긴 것·뺀 것과 이유·모델 답 원문은 마지막 도구 호출 `save_gap_todos` 에 있어요. 읽기는 `GET /wherewe/meetings/{id}/gap-todos` (status none | running | done | failed).
 - 찾는 동안 `/settled` 가 false 라서 화면은 결과를 받은 뒤 회의록 초안을 만들어요. 초안 할 일 칸에 보드 할 일과 발언 순서대로 섞여 들어가고 "AI가 발언에서 찾음" 표시가 붙어요. 확정하면 다음 회의의 지난 할 일로 이어져요.
 - 실패하면 failed 로 남고 화면은 보드 할 일만 써요. 찾는 중 표시는 메모리에만 있어 서버를 다시 켜면 기다리지 않아요.
+- (12-16) 회의 끝 처리(찾기 → ① 마무리 → ②) 중에 서버가 다시 켜지면, 켤 때 끝난 지 `WHEREWE_RECOVER_HOURS`(기본 6, 0 이면 끔) 안의 회의에서 빠진 단계만 이어서 돌려요. 팀 처리는 기다리지 않고 DB 의 마지막 보드로 돌아요 (`AFTER_END_RECOVER.md`).
 
 ## 시험
 - 표·API 시험 (실제 Postgres 필요, LLM 안 씀): `python wherewe/tests/test_api_db.py`

@@ -91,6 +91,23 @@ if review_real or assistant_real or gap_real:
     install(registry, publisher, _mark_ended, _run_review, wait_s=float(os.environ.get("WHEREWE_END_WAIT_S", "300")),   # 실제 회의 기록(50줄)에서 팀 마무리가 141초 (12-15, GAP_TODOS.md)
             before_review=_before_review if (gap_real or live) else None)
 
+    # 끝 처리 중에 서버가 다시 켜졌으면 이어서 돌린다 (docs/AFTER_END_RECOVER.md). 오래된 회의는 건드리지 않는다
+    def _recover():
+        import threading
+        from .on_end import recover
+
+        def _gap(mid):
+            with pool.connection() as conn:
+                ai.gap_todos(conn, mid)
+
+        def _pending(mid, on):
+            (_gap_pending.add if on else _gap_pending.discard)(mid)
+        threading.Thread(target=lambda: recover(pool, float(os.environ.get("WHEREWE_RECOVER_HOURS", "6")),
+                                                gap=_gap if gap_real else None, finish=live.finish if live else None,
+                                                review=_run_review if review_real else None, mark_pending=_pending),
+                         name="wherewe-recover", daemon=True).start()
+    _recover()
+
 
 # 팀 서버가 종료 처리와 결과 전송을 다 끝냈나. 화면은 이것이 true 가 된 뒤에 회의록 초안을 만든다 (마지막 보드를 넣으려고).
 from fastapi.responses import JSONResponse                   # noqa: E402

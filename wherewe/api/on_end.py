@@ -51,3 +51,47 @@ def _after_end(registry, publisher, key, meeting_id, mark_ended, run_review, wai
         run_review(meeting_id)
     except Exception as e:
         log.error("종료 후 ② 실행 실패 meeting=%s error=%s", meeting_id, type(e).__name__)
+
+
+def recover(pool, hours, gap=None, finish=None, review=None, mark_pending=None):
+    """서버가 켜질 때: 끝난 지 hours 안인 회의 중 끝 처리가 덜 된 것을 이어서 돌린다 (docs/AFTER_END_RECOVER.md).
+    gap/finish/review(meeting_id) 는 켜진 단계만 준다. 팀 처리는 기다리지 않는다 (다시 켠 팀 서버는 그 회의를 모른다).
+    mark_pending(meeting_id, on): 찾기를 하는 동안 화면이 기다리게. 돌린 회의와 단계 목록을 돌려준다."""
+    from . import store
+    if not hours or hours <= 0:
+        return []
+    with pool.connection() as conn:
+        rows = store._all(conn, "SELECT id FROM wherewe_meetings WHERE status = 'ended' AND ended_at > now() - make_interval(secs => %s) "
+                                "ORDER BY id", (float(hours) * 3600,))
+        todo = []
+        for r in rows:
+            kinds = {x["kind"] for x in store.list_runs(conn, r["id"])}
+            steps = []
+            if gap is not None and "gap_todos" not in kinds:
+                steps.append("gap")
+            if review is not None and "review" not in kinds:
+                steps.append("review")
+            if steps:
+                todo.append((r["id"], (["gap"] if "gap" in steps else []) + (["finish"] if finish is not None else []) +
+                             (["review"] if "review" in steps else [])))
+    done = []
+    for mid, steps in todo:
+        log.warning("끝 처리 이어서 돌림 meeting=%s steps=%s", mid, steps)
+        for step in steps:
+            try:
+                if step == "gap":
+                    if mark_pending:
+                        mark_pending(mid, True)
+                    try:
+                        gap(mid)
+                    finally:
+                        if mark_pending:
+                            mark_pending(mid, False)
+                elif step == "finish":
+                    finish(mid)
+                else:
+                    review(mid)
+            except Exception as e:                   # 한 단계가 실패해도 다음 단계·다음 회의는 돈다
+                log.error("끝 처리 이어서 돌리기 실패 meeting=%s step=%s error=%s", mid, step, type(e).__name__)
+        done.append((mid, steps))
+    return done
