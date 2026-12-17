@@ -1,0 +1,90 @@
+{
+ "id": 287,
+ "kind": "answer",
+ "meeting_id": 29,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 4,
+ "tool_calls": 4,
+ "input_tokens": 2995,
+ "output_tokens": 2378,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-17T03:46:08.956272+00:00",
+ "finished_at": "2026-12-17T03:46:28.458154+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_board",
+   "input": {},
+   "result": {
+    "found": true,
+    "version": 1797479137407
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "all": true
+   },
+   "result": {
+    "count": 8,
+    "pastDocs": 1
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 5,
+    "query": "지난 회의에서 장소 어디로 정했었지?",
+    "docIds": [
+     1000000028
+    ]
+   },
+   "result": {
+    "via": "meeting",
+    "docs": [
+     1000000028,
+     1000000028,
+     1000000028,
+     1000000028,
+     1000000028
+    ],
+    "count": 5,
+    "scores": [
+     0.774,
+     0.686,
+     0.682,
+     0.67,
+     0.666
+    ],
+    "indexed": 1,
+    "llmCalls": 3,
+    "meetings": 1,
+    "inputTokens": 1768,
+    "outputTokens": 1907
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "check_answer",
+   "input": {
+    "prompt": "v2"
+   },
+   "result": {
+    "raw": "{\"meeting\":{\"text\":\"장소가 달라 보여요. 이번 회의에서는 2층 라운지로 바꾼다고 했어요 [회7].\",\"cites\":[7,1]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+    "kept": [
+     "meeting",
+     "past"
+    ],
+    "dropped": []
+   },
+   "error": null
+  }
+ ]
+}

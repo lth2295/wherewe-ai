@@ -1,0 +1,41 @@
+{
+ "id": 281,
+ "kind": "assistant_fixed",
+ "meeting_id": 28,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 1,
+ "input_tokens": 1132,
+ "output_tokens": 332,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-17T03:43:53.479825+00:00",
+ "finished_at": "2026-12-17T03:43:57.364102+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     11,
+     12
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 11,
+      "text": "지수: 그럼 심사는 참가자 투표 50%, 심사위원 50%로 할게요."
+     },
+     {
+      "seq": 12,
+      "text": "준호: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  }
+ ]
+}

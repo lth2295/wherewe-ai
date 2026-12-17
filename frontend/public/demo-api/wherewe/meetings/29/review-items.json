@@ -1,0 +1,55 @@
+{
+ "items": [
+  {
+   "id": 120,
+   "runId": 293,
+   "kind": "conflict",
+   "target": "지난 회의록에는 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾼다고 해서 달라 보여요.",
+   "why": "①이 회의 중 알림: 이번 발언의 장소가 지난 회의록의 장소와 달라 보여요.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 121,
+   "runId": 293,
+   "kind": "open_todo",
+   "target": "2층 라운지로 장소를 바꾸는 일의 기한이 없습니다.",
+   "why": "①이 회의 중 알림: 보드에 장소 변경 할 일이 있으나 기한이 정해져 있지 않습니다.",
+   "evidenceSeqs": [
+    5,
+    6
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 122,
+   "runId": 293,
+   "kind": "open_todo",
+   "target": "간식 주문 담당이 없어요.",
+   "why": "①이 회의 중 알림: 행사 전날까지 간식을 주문해야 하지만 담당이 발언에 없고 보드에도 없어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "checked": false,
+   "resolution": null
+  },
+  {
+   "id": 123,
+   "runId": 293,
+   "kind": "carry_over",
+   "target": "상품 예산 알아보기",
+   "why": "지난 회의 할 일을 이어서 진행 중",
+   "evidenceSeqs": [
+    3
+   ],
+   "checked": false,
+   "resolution": null
+  }
+ ]
+}

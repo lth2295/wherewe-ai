@@ -1,12 +1,12 @@
 """정적 시연판(GitHub Pages)에 담을 서버 응답을 JSON 파일로 뽑는다. 모델은 부르지 않는다 (0원, 읽기만).
 
-진짜 모델로 돌린 실행(기본: E2E 11차 해커톤 회의 둘 + 긴 실제 회의 151줄 늦은 반영 확인, results/<실행>/ids.json.
-12-15 에 7차 → 8차 → 10차, 12-16 에 11차와 실제 회의를 더함)의 회의를 개발 DB 에서 읽어,
+진짜 모델로 돌린 실행(기본: E2E 12차 해커톤 회의 둘 + 긴 실제 회의 151줄 늦은 반영 확인, results/<실행>/ids.json.
+12-15 에 7차 → 8차 → 10차, 12-16 에 11차와 실제 회의를 더함, 12-17 에 12차로 바꿈)의 회의를 개발 DB 에서 읽어,
 화면이 부르는 GET 응답을 frontend/public/demo-api/ 아래에 그대로 저장한다.
 정적 시연판(VITE_STATIC_DEMO=1)은 서버 대신 이 파일을 읽는다 (frontend/src/data/api.ts 의 staticPath 와 파일 이름 규칙이 같다).
 
 실행: python -m wherewe.eval.export_demo_api            (RAG_DATABASE_URL = 개발 DB)
-      python -m wherewe.eval.export_demo_api --run e2e_real_11 real_changwon_long_late
+      python -m wherewe.eval.export_demo_api --run e2e_real_12 real_changwon_long_late
 """
 import argparse
 import json
@@ -38,7 +38,7 @@ def static_path(path: str) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run", nargs="+", default=["e2e_real_11", "real_changwon_long_late"],
+    ap.add_argument("--run", nargs="+", default=["e2e_real_12", "real_changwon_long_late"],
                     help="results 아래 실행 폴더들 (ids.json 이 있어야 함)")
     args = ap.parse_args(argv)
     runs = [json.loads((ROOT / "wherewe" / "eval" / "results" / r / "ids.json").read_text()) for r in args.run]

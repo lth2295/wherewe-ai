@@ -1,0 +1,102 @@
+{
+ "runs": [
+  {
+   "id": 287,
+   "kind": "answer",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 4,
+   "toolCalls": 4,
+   "inputTokens": 2995,
+   "outputTokens": 2378,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:46:08.956272+00:00",
+   "finishedAt": "2026-12-17T03:46:28.458154+00:00"
+  },
+  {
+   "id": 288,
+   "kind": "answer",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 2,
+   "toolCalls": 4,
+   "inputTokens": 1657,
+   "outputTokens": 393,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:46:29.121300+00:00",
+   "finishedAt": "2026-12-17T03:46:33.240554+00:00"
+  },
+  {
+   "id": 289,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 4,
+   "toolCalls": 7,
+   "inputTokens": 2778,
+   "outputTokens": 2663,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:46:34.299997+00:00",
+   "finishedAt": "2026-12-17T03:46:54.694462+00:00"
+  },
+  {
+   "id": 290,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 2,
+   "toolCalls": 3,
+   "inputTokens": 1302,
+   "outputTokens": 1137,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:47:07.399092+00:00",
+   "finishedAt": "2026-12-17T03:47:16.400917+00:00"
+  },
+  {
+   "id": 291,
+   "kind": "gap_todos",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 1,
+   "toolCalls": 3,
+   "inputTokens": 992,
+   "outputTokens": 162,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:47:53.429494+00:00",
+   "finishedAt": "2026-12-17T03:47:55.297304+00:00"
+  },
+  {
+   "id": 292,
+   "kind": "assistant_fixed",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 1,
+   "toolCalls": 0,
+   "inputTokens": 433,
+   "outputTokens": 62,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:47:55.299156+00:00",
+   "finishedAt": "2026-12-17T03:47:56.612492+00:00"
+  },
+  {
+   "id": 293,
+   "kind": "review",
+   "status": "done",
+   "model": "gpt-6-luna",
+   "llmCalls": 2,
+   "toolCalls": 7,
+   "inputTokens": 854,
+   "outputTokens": 359,
+   "stopReason": "finished",
+   "error": null,
+   "startedAt": "2026-12-17T03:47:56.613825+00:00",
+   "finishedAt": "2026-12-17T03:48:02.058210+00:00"
+  }
+ ]
+}

@@ -1,0 +1,194 @@
+{
+ "id": 289,
+ "kind": "assistant_fixed",
+ "meeting_id": 29,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 4,
+ "tool_calls": 7,
+ "input_tokens": 2778,
+ "output_tokens": 2663,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-17T03:46:34.299997+00:00",
+ "finished_at": "2026-12-17T03:46:54.694462+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 7,
+      "text": "지수: 그럼 장소는 2층 라운지로 바꿀게요."
+     },
+     {
+      "seq": 8,
+      "text": "민지: 좋아요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "장소를 2층 라운지로 바꾸기로 했어요."
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000028,
+      "text": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+      "score": 0.337,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     },
+     {
+      "doc": 1000000028,
+      "text": "해커톤 준비 1차 중 일정과 장소와 심사 방식을 논의함",
+      "score": 0.313,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     },
+     {
+      "doc": 1000000028,
+      "text": "참가자 투표 50%, 심사위원 50%로 하기로 했어요.",
+      "score": 0.249,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "지난 회의록에는 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾼다고 해서 달라 보여요.",
+    "reason": "이번 발언의 장소가 지난 회의록의 장소와 달라 보여요.",
+    "item_id": "dp@21",
+    "missing": [],
+    "past_ref": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+    "evidence_seqs": [
+     7,
+     8
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "2층 라운지 수용 인원은 몇 명인가요?"
+   },
+   "result": {
+    "ok": true,
+    "hits": [
+     {
+      "doc": 1000000028,
+      "text": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+      "score": 0.288,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     },
+     {
+      "doc": 1000000028,
+      "text": "해커톤 준비 1차 중 일정과 장소와 심사 방식을 논의함",
+      "score": 0.247,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     },
+     {
+      "doc": 1000000028,
+      "text": "참가자 투표 50%, 심사위원 50%로 하기로 했어요.",
+      "score": 0.227,
+      "title": "해커톤 준비 1차 (2026-12-17)"
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "conflict",
+    "text": "장소가 3층 대회의실에서 2층 라운지로 바뀌어 달라 보여요.",
+    "reason": "지난 회의록의 장소와 보드에 기록된 변경 장소가 다릅니다.",
+    "item_id": "scan@5",
+    "missing": null,
+    "past_ref": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+    "evidence_seqs": [
+     5,
+     6
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 0)"
+   },
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "2층 라운지로 장소를 바꾸는 일의 기한이 없습니다.",
+    "reason": "보드에 장소 변경 할 일이 있으나 기한이 정해져 있지 않습니다.",
+    "item_id": "scan@5",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     5,
+     6
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,404 @@
+{
+ "version": 1797479273423,
+ "board": {
+  "agendas": [
+   {
+    "todos": [
+     {
+      "id": "mxr0o2ux87-t1",
+      "task": "나머지 견적을 받기로 했어요.",
+      "edited": false,
+      "dueText": "이번 주 안에",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "준호",
+      "evidenceSeqs": [
+       3
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxr0o2ux87-t2",
+      "task": "심사위원 섭외를 맡고 연락하기로 했어요.",
+      "edited": false,
+      "dueText": "다음 주 월요일까지",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "지수",
+      "evidenceSeqs": [
+       4
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "UNDECIDED",
+    "summary": [
+     {
+      "id": "mxr0o2uxe7-1",
+      "text": "지난주 할 일로 참가 신청 폼을 열어 「스무 명」(20명으로 읽힘)이 신청했고, 상품 예산 견적은 「두 곳」 중 「한 곳」만 도착해 「이번 주 안에」 나머지도 받겠다는 말이 나옴. 심사위원 섭외는 맡고 「다음 주 월요일까지」 연락하겠다는 말이 나옴.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4
+      ]
+     }
+    ],
+    "agendaId": 1,
+    "opinions": [],
+    "statusReason": {
+     "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+     "evidenceSeqs": [
+      4
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "UNDECIDED",
+      "needsCheck": false,
+      "decisionText": "지난주 할 일은 진행 상황만 공유됐고, 점검 결과는 아직 정해지지 않았어요.",
+      "evidenceSeqs": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "statusEdited": false,
+      "decisionPointId": 11
+     }
+    ]
+   },
+   {
+    "todos": [
+     {
+      "id": "mxr0o2ux87-t4",
+      "task": "장소를 「2층」 라운지로 바꾸기로 했어요.",
+      "edited": false,
+      "dueText": null,
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "지수",
+      "evidenceSeqs": [
+       7
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     },
+     {
+      "id": "mxr0o2ux87-t5",
+      "task": "라운지를 목요일까지 예약하기로 했어요.",
+      "edited": false,
+      "dueText": "목요일까지",
+      "unclear": false,
+      "needsCheck": false,
+      "assigneeName": "준호",
+      "evidenceSeqs": [
+       9
+      ],
+      "assigneeStatus": null,
+      "assigneeUserId": null
+     }
+    ],
+    "status": "DECIDED",
+    "summary": [
+     {
+      "id": "mxr0o2uxe7-3",
+      "text": "라운지 예약을 목요일까지 해 달라는 요청과 이에 대한 수락이 나옴",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       9,
+       10
+      ]
+     }
+    ],
+    "agendaId": 2,
+    "opinions": [
+     {
+      "id": "mxr0o2ux25-o4",
+      "kind": "EVIDENCE",
+      "text": "3층 대회의실이 그 주에 공사라는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       5
+      ]
+     },
+     {
+      "id": "mxr0o2ux25-o5",
+      "kind": "EVIDENCE",
+      "text": "2층 라운지가 비어 있고 서른 명이 들어간다는 설명이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       6
+      ]
+     },
+     {
+      "id": "mxr0o2ux25-o6",
+      "kind": "OPINION",
+      "text": "장소를 2층 라운지로 바꾸자는 의견이 있었어요.",
+      "edited": false,
+      "needsCheck": false,
+      "evidenceSeqs": [
+       7
+      ]
+     }
+    ],
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7,
+      8
+     ]
+    },
+    "decisionPoints": [
+     {
+      "edited": false,
+      "status": "DECIDED",
+      "needsCheck": false,
+      "decisionText": "장소를 2층 라운지로 바꾸기로 했어요.",
+      "evidenceSeqs": [
+       7,
+       8
+      ],
+      "statusEdited": false,
+      "decisionPointId": 21
+     }
+    ]
+   }
+  ],
+  "version": 1797479273423,
+  "leftover": {
+   "final": true,
+   "agendas": [
+    {
+     "status": "UNDECIDED",
+     "summary": [
+      {
+       "id": "mxr0o2uxe7-1",
+       "text": "지난주 할 일로 참가 신청 폼을 열어 「스무 명」(20명으로 읽힘)이 신청했고, 상품 예산 견적은 「두 곳」 중 「한 곳」만 도착해 「이번 주 안에」 나머지도 받겠다는 말이 나옴. 심사위원 섭외는 맡고 「다음 주 월요일까지」 연락하겠다는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "agendaId": 1,
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+      "evidenceSeqs": [
+       4
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "UNDECIDED",
+       "needsCheck": false,
+       "decisionText": "지난주 할 일은 진행 상황만 공유됐고, 점검 결과는 아직 정해지지 않았어요.",
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "statusEdited": false,
+       "decisionPointId": 11
+      }
+     ]
+    }
+   ],
+   "requestRev": null
+  },
+  "offTopic": null,
+  "basedOnSeq": 10,
+  "todaySummary": {
+   "final": true,
+   "agendas": [
+    {
+     "todos": [
+      {
+       "id": "mxr0o2ux87-t1",
+       "task": "나머지 견적을 받기로 했어요.",
+       "edited": false,
+       "dueText": "이번 주 안에",
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "준호",
+       "evidenceSeqs": [
+        3
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxr0o2ux87-t2",
+       "task": "심사위원 섭외를 맡고 연락하기로 했어요.",
+       "edited": false,
+       "dueText": "다음 주 월요일까지",
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "지수",
+       "evidenceSeqs": [
+        4
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "UNDECIDED",
+     "summary": [
+      {
+       "id": "mxr0o2uxe7-1",
+       "text": "지난주 할 일로 참가 신청 폼을 열어 「스무 명」(20명으로 읽힘)이 신청했고, 상품 예산 견적은 「두 곳」 중 「한 곳」만 도착해 「이번 주 안에」 나머지도 받겠다는 말이 나옴. 심사위원 섭외는 맡고 「다음 주 월요일까지」 연락하겠다는 말이 나옴.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4
+       ]
+      }
+     ],
+     "agendaId": 1,
+     "opinions": [],
+     "statusReason": {
+      "text": "결정할 사항 1개 중 0개가 결정됐어요 (미결 1개)",
+      "evidenceSeqs": [
+       4
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "UNDECIDED",
+       "needsCheck": false,
+       "decisionText": "지난주 할 일은 진행 상황만 공유됐고, 점검 결과는 아직 정해지지 않았어요.",
+       "evidenceSeqs": [
+        1,
+        2,
+        3,
+        4
+       ],
+       "statusEdited": false,
+       "decisionPointId": 11
+      }
+     ]
+    },
+    {
+     "todos": [
+      {
+       "id": "mxr0o2ux87-t4",
+       "task": "장소를 「2층」 라운지로 바꾸기로 했어요.",
+       "edited": false,
+       "dueText": null,
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "지수",
+       "evidenceSeqs": [
+        7
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      },
+      {
+       "id": "mxr0o2ux87-t5",
+       "task": "라운지를 목요일까지 예약하기로 했어요.",
+       "edited": false,
+       "dueText": "목요일까지",
+       "unclear": false,
+       "needsCheck": false,
+       "assigneeName": "준호",
+       "evidenceSeqs": [
+        9
+       ],
+       "assigneeStatus": null,
+       "assigneeUserId": null
+      }
+     ],
+     "status": "DECIDED",
+     "summary": [
+      {
+       "id": "mxr0o2uxe7-3",
+       "text": "라운지 예약을 목요일까지 해 달라는 요청과 이에 대한 수락이 나옴",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        9,
+        10
+       ]
+      }
+     ],
+     "agendaId": 2,
+     "opinions": [
+      {
+       "id": "mxr0o2ux25-o4",
+       "kind": "EVIDENCE",
+       "text": "3층 대회의실이 그 주에 공사라는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        5
+       ]
+      },
+      {
+       "id": "mxr0o2ux25-o5",
+       "kind": "EVIDENCE",
+       "text": "2층 라운지가 비어 있고 서른 명이 들어간다는 설명이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        6
+       ]
+      },
+      {
+       "id": "mxr0o2ux25-o6",
+       "kind": "OPINION",
+       "text": "장소를 2층 라운지로 바꾸자는 의견이 있었어요.",
+       "edited": false,
+       "needsCheck": false,
+       "evidenceSeqs": [
+        7
+       ]
+      }
+     ],
+     "statusReason": {
+      "text": "결정할 사항 1개가 모두 결정됐어요",
+      "evidenceSeqs": [
+       7,
+       8
+      ]
+     },
+     "decisionPoints": [
+      {
+       "edited": false,
+       "status": "DECIDED",
+       "needsCheck": false,
+       "decisionText": "장소를 2층 라운지로 바꾸기로 했어요.",
+       "evidenceSeqs": [
+        7,
+        8
+       ],
+       "statusEdited": false,
+       "decisionPointId": 21
+      }
+     ]
+    }
+   ],
+   "requestRev": null
+  },
+  "currentAgendaId": 2
+ },
+ "updatedAt": "2026-12-17T03:47:53.426082+00:00"
+}

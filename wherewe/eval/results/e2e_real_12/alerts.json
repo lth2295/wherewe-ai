@@ -1,0 +1,93 @@
+{
+ "28": [
+  {
+   "id": 83,
+   "runId": 282,
+   "kind": "missing_owner_or_due",
+   "text": "상품 예산을 알아보는 일에 기한이 없습니다.",
+   "evidenceSeqs": [
+    15,
+    17
+   ],
+   "reason": "담당자는 있지만 발언과 보드에 기한이 없습니다.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-17 03:44:30.940168+00:00"
+  },
+  {
+   "id": 84,
+   "runId": 282,
+   "kind": "missing_owner_or_due",
+   "text": "심사위원 섭외 담당자가 없습니다.",
+   "evidenceSeqs": [
+    18
+   ],
+   "reason": "기한은 있지만 발언과 보드에 담당자가 없습니다.",
+   "itemId": "scan@18",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 18,
+   "createdAt": "2026-12-17 03:44:30.942015+00:00"
+  }
+ ],
+ "29": [
+  {
+   "id": 85,
+   "runId": 289,
+   "kind": "conflict",
+   "text": "지난 회의록에는 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾼다고 해서 달라 보여요.",
+   "evidenceSeqs": [
+    7,
+    8
+   ],
+   "reason": "이번 발언의 장소가 지난 회의록의 장소와 달라 보여요.",
+   "itemId": "dp@21",
+   "pastRef": "해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.",
+   "missing": [],
+   "atSeq": 8,
+   "createdAt": "2026-12-17 03:46:54.687763+00:00"
+  },
+  {
+   "id": 86,
+   "runId": 289,
+   "kind": "missing_owner_or_due",
+   "text": "2층 라운지로 장소를 바꾸는 일의 기한이 없습니다.",
+   "evidenceSeqs": [
+    5,
+    6
+   ],
+   "reason": "보드에 장소 변경 할 일이 있으나 기한이 정해져 있지 않습니다.",
+   "itemId": "scan@5",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 6,
+   "createdAt": "2026-12-17 03:46:54.689344+00:00"
+  },
+  {
+   "id": 87,
+   "runId": 290,
+   "kind": "missing_owner_or_due",
+   "text": "간식 주문 담당이 없어요.",
+   "evidenceSeqs": [
+    11,
+    12
+   ],
+   "reason": "행사 전날까지 간식을 주문해야 하지만 담당이 발언에 없고 보드에도 없어요.",
+   "itemId": "scan@11",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 12,
+   "createdAt": "2026-12-17 03:47:16.399222+00:00"
+  }
+ ]
+}
