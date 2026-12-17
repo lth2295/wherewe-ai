@@ -1,0 +1,214 @@
+{
+ "meeting": "F3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10858,
+  "output_tokens": 5610,
+  "costUSD": 0.00389
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "에코백 주문은 이어받기로 했지만 기한이 없어 보여요.",
+   "evidenceSeqs": [
+    4,
+    5
+   ],
+   "reason": "주문을 이어받겠다는 할 일에 기한이 없고 보드에도 없습니다.",
+   "itemId": "scan@5",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "프로그램 시작일이 지난 회의록과 달라 보여요: 1월 6일에서 1월 13일로 미루기로 했어요.",
+   "evidenceSeqs": [
+    9
+   ],
+   "reason": "새 발언에서 시작일을 1월 13일로 바꾸겠다고 했어요.",
+   "itemId": "scan@9",
+   "pastRef": "겨울방학 프로그램은 1월 6일에 시작한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "불참 아동 자리를 대기 명단으로 채우는 일에 담당자와 기한이 없습니다.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "대기 명단으로 자리를 채우는 실행 항목이지만 보드에 없습니다.",
+   "itemId": "scan@13",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "시작일 변경에 대한 일정 합의이며 알림할 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9],\"reason\":\"시작일 변경에 대한 일정 합의이며 알림할 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"에코백 주문은 이어받기로 했지만 기한이 없어 보여요.\",\"evidence_seqs\":[4,5],\"reason\":\"주문을 이어받겠다는 할 일에 기한이 없고 보드에도 없습니다.\",\"item_id\":\"scan@5\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "프로그램 시작일 변경에 대한 일정 합의라 알림 대상이 아닙니다.",
+   "key": "todo@9",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9],\"reason\":\"프로그램 시작일 변경에 대한 일정 합의라 알림 대상이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "코너를 만들기로 했다는 내용의 반복이며, 별도 할 일은 없습니다.",
+   "key": "dp@21",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15,16,17],\"reason\":\"코너를 만들기로 했다는 내용의 반복이며, 별도 할 일은 없습니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "근거 줄에 기한 표현이 있어요('1월'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 5,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"프로그램 시작일이 지난 회의록과 달라 보여요: 1월 6일에서 1월 13일로 미루기로 했어요.\",\"evidence_seqs\":[9],\"past_ref\":\"겨울방학 프로그램은 1월 6일에 시작한다\",\"reason\":\"새 발언에서 시작일을 1월 13일로 바꾸겠다고 했어요.\",\"item_id\":\"scan@9\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"프로그램 시작일을 1월 6일에서 1월 13일로 미루는 일의 담당과 기한이 없어요.\",\"evidence_seqs\":[9],\"reason\":\"시작일을 미루겠다는 할 일에 담당과 기한이 발언과 보드에 없어요.\",\"item_id\":\"scan@9\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 결정을 되풀이한 할 일이에요(팀 보드가 결정을 할 일로 한 번 더 적음). 빈 담당·기한을 알리지 않아요",
+   "key": "todo@17",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"어린이실 입구에 북큐레이션 코너를 만드는 일의 담당과 기한이 비어 있어요.\",\"evidence_seqs\":[17],\"reason\":\"만들자는 실행 항목이 나왔지만 뒤 대화에서도 담당과 기한이 언급되지 않았어요.\",\"missing\":[\"owner\",\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "첫 주제를 겨울 동물로 하자는 결정 내용을 되풀이한 것이며 별도 할 일이 아닙니다.",
+   "key": "todo@20",
+   "atSeq": 21,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[20],\"reason\":\"첫 주제를 겨울 동물로 하자는 결정 내용을 되풀이한 것이며 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"불참 아동 자리를 대기 명단으로 채우는 일에 담당자와 기한이 없습니다.\",\"evidence_seqs\":[13],\"reason\":\"대기 명단으로 자리를 채우는 실행 항목이지만 보드에 없습니다.\",\"item_id\":\"scan@13\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거에 담당자와 공문이 나오면 바로 올린다는 시점이 이미 있습니다.",
+   "key": "todo@26",
+   "atSeq": 26,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[26],\"reason\":\"근거에 담당자와 공문이 나오면 바로 올린다는 시점이 이미 있습니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 28,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CF02",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 7,
+    "timely": false
+   },
+   {
+    "item": "CF03",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 11,
+    "timely": true
+   },
+   {
+    "item": "TF09",
+    "alerted": false,
+    "atSeq": null,
+    "afterSeq": 26,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "에코백 주문은 이어받기로 했지만 기한이 없어 보여요.",
+    "evidenceSeqs": [
+     4,
+     5
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "프로그램 시작일이 지난 회의록과 달라 보여요: 1월 6일에서 1월 13일로 미루기로 했어요.",
+    "evidenceSeqs": [
+     9
+    ],
+    "atSeq": 12
+   }
+  ]
+ }
+}

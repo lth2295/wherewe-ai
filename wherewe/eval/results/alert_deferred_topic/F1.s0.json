@@ -1,0 +1,238 @@
+{
+ "meeting": "F1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 13,
+ "llmCalls": 19,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10683,
+  "output_tokens": 5133,
+  "costUSD": 0.00363
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "윈터 리딩 챌린지를 운영하고 읽은 권수를 기록해야 하지만 담당과 기한이 없습니다.",
+   "evidenceSeqs": [
+    15,
+    17,
+    18
+   ],
+   "reason": "챌린지 운영에 합의했지만 담당과 기한이 발언과 보드에 없습니다.",
+   "itemId": "scan@15",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "챌린지 기록장 만들기 기한이 발언에 없어요.",
+   "evidenceSeqs": [
+    24
+   ],
+   "reason": "할 일이며 보드에 없고 기한이 발언에 없습니다.",
+   "itemId": "scan@24",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "몇 쪽으로 할지 정해야 하지만 담당과 기한이 없습니다.",
+   "evidenceSeqs": [
+    26
+   ],
+   "reason": "쪽수를 정하는 할 일로 언급됐지만 담당·기한이 발언과 보드에 없습니다.",
+   "itemId": "scan@26",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 30
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "홍보 포스터를 만들어 다음 주 금요일까지 붙여야 하지만 담당이 없습니다.",
+   "evidenceSeqs": [
+    28,
+    29,
+    30
+   ],
+   "reason": "포스터 제작·게시 기한은 언급됐지만 담당은 다음 회의로 미뤄졌습니다.",
+   "itemId": "scan@28",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 30
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "프로그램 시작일에 대한 일정 합의이며 알릴 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 3,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[3],\"reason\":\"프로그램 시작일에 대한 일정 합의이며 알릴 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가 대상을 정한 내용을 되풀이한 것으로, 할 일은 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[6,7],\"reason\":\"참가 대상을 정한 내용을 되풀이한 것으로, 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "프로그램 시작일을 말한 일정 합의로, 별도 할 일은 아닙니다.",
+   "key": "todo@3",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[3],\"reason\":\"프로그램 시작일을 말한 일정 합의로, 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가 대상을 1~3학년으로 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "todo@7",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"참가 대상을 1~3학년으로 정한 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 열 시간에 대한 일정 합의이며 별도 할 일은 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[11,12],\"reason\":\"매주 열 시간에 대한 일정 합의이며 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 받지 않는다는 내용을 되풀이한 것으로 실행 과제가 아닙니다.",
+   "key": "dp@41",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"참가비를 받지 않는다는 내용을 되풀이한 것으로 실행 과제가 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 화요일 오후 2시에 진행하기로 한 일정 합의이며 별도 할 일은 아닙니다.",
+   "key": "todo@9",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[9,11,12],\"reason\":\"매주 화요일 오후 2시에 진행하기로 한 일정 합의이며 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"윈터 리딩 챌린지를 운영하고 읽은 권수를 기록해야 하지만 담당과 기한이 없습니다.\",\"evidence_seqs\":[15,17,18],\"reason\":\"챌린지 운영에 합의했지만 담당과 기한이 발언과 보드에 없습니다.\",\"item_id\":\"scan@15\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"챌린지 기록장 만들기 기한이 발언에 없어요.\",\"evidence_seqs\":[24],\"reason\":\"할 일이며 보드에 없고 기한이 발언에 없습니다.\",\"item_id\":\"scan@24\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 30,
+   "toolCalls": 2,
+   "alerts": 2,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"몇 쪽으로 할지 정해야 하지만 담당과 기한이 없습니다.\",\"evidence_seqs\":[26],\"reason\":\"쪽수를 정하는 할 일로 언급됐지만 담당·기한이 발언과 보드에 없습니다.\",\"item_id\":\"scan@26\",\"missing\":[\"owner\",\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"홍보 포스터를 만들어 다음 주 금요일까지 붙여야 하지만 담당이 없습니다.\",\"evidence_seqs\":[28,29,30],\"reason\":\"포스터 제작·게시 기한은 언급됐지만 담당은 다음 회의로 미뤄졌습니다.\",\"item_id\":\"scan@28\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@31",
+   "atSeq": 32,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TF02",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 26,
+    "timely": false
+   },
+   {
+    "item": "TF04",
+    "alerted": true,
+    "atSeq": 30,
+    "afterSeq": 30,
+    "timely": true
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "윈터 리딩 챌린지를 운영하고 읽은 권수를 기록해야 하지만 담당과 기한이 없습니다.",
+    "nonItems": [
+     "XF01"
+    ]
+   }
+  ],
+  "extra": []
+ }
+}
