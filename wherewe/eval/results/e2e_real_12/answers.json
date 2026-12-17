@@ -1,0 +1,178 @@
+[
+ {
+  "run": 278,
+  "meeting": 28,
+  "question": "심사 방식은 어떻게 정했어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "심사는 참가자 투표 50%, 심사위원 50%로 하기로 했고, 준호가 동의했어요. [회11][회12]",
+   "cites": [
+    11,
+    12
+   ]
+  },
+  "past_box": null,
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"심사는 참가자 투표 50%, 심사위원 50%로 하기로 했고, 준호가 동의했어요. [회11][회12]\",\"cites\":[11,12]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 280,
+  "meeting": 28,
+  "question": "해커톤 심사 기준은 보통 어떤 게 있어?",
+  "status": "not_found",
+  "meeting_box": null,
+  "past_box": null,
+  "general_box": {
+   "mark": "회의 내용이 아니라 일반 설명이에요",
+   "text": "해커톤 심사 기준으로는 문제 해결의 적절성, 창의성, 구현 완성도, 사용성, 발표·설명력을 흔히 봅니다. 대회 성격에 따라 기준과 배점을 다르게 정할 수 있습니다."
+  },
+  "notes": [],
+  "error": null,
+  "search": [],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"\",\"cites\":[]},\"past\":{\"text\":\"\",\"cites\":[]},\"general\":{\"text\":\"해커톤 심사 기준으로는 문제 해결의 적절성, 창의성, 구현 완성도, 사용성, 발표·설명력을 흔히 봅니다. 대회 성격에 따라 기준과 배점을 다르게 정할 수 있습니다.\"}}",
+   "kept": [
+    "general"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 287,
+  "meeting": 29,
+  "question": "지난 회의에서 장소 어디로 정했었지?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "장소가 달라 보여요. 이번 회의에서는 2층 라운지로 바꾼다고 했어요 [회7].",
+   "cites": [
+    1,
+    7
+   ]
+  },
+  "past_box": {
+   "text": "지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].",
+   "cites": [
+    1
+   ]
+  },
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [
+   {
+    "input": {
+     "k": 5,
+     "query": "지난 회의에서 장소 어디로 정했었지?",
+     "docIds": [
+      1000000028
+     ]
+    },
+    "result": {
+     "via": "meeting",
+     "docs": [
+      1000000028,
+      1000000028,
+      1000000028,
+      1000000028,
+      1000000028
+     ],
+     "count": 5,
+     "scores": [
+      0.774,
+      0.686,
+      0.682,
+      0.67,
+      0.666
+     ],
+     "indexed": 1,
+     "llmCalls": 3,
+     "meetings": 1,
+     "inputTokens": 1768,
+     "outputTokens": 1907
+    },
+    "error": null
+   }
+  ],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"장소가 달라 보여요. 이번 회의에서는 2층 라운지로 바꾼다고 했어요 [회7].\",\"cites\":[7,1]},\"past\":{\"text\":\"지난 회의에서는 장소를 3층 대회의실로 정했어요 [지1].\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting",
+    "past"
+   ],
+   "dropped": []
+  }
+ },
+ {
+  "run": 288,
+  "meeting": 29,
+  "question": "상품 예산은 누가 알아보고 있어?",
+  "status": "answered",
+  "meeting_box": {
+   "text": "준호가 견적 두 곳 중 한 곳만 왔고, 이번 주 안에 나머지도 받겠다고 했어요. [회3]",
+   "cites": [
+    3
+   ]
+  },
+  "past_box": {
+   "text": "상품 예산 알아보기 담당은 준호였어요. [지1]",
+   "cites": [
+    1
+   ]
+  },
+  "general_box": null,
+  "notes": [],
+  "error": null,
+  "search": [
+   {
+    "input": {
+     "k": 5,
+     "query": "상품 예산은 누가 알아보고 있어?",
+     "docIds": [
+      1000000028
+     ]
+    },
+    "result": {
+     "via": "meeting",
+     "docs": [
+      1000000028,
+      1000000028,
+      1000000028,
+      1000000028,
+      1000000028
+     ],
+     "count": 5,
+     "scores": [
+      0.66,
+      0.517,
+      0.438,
+      0.399,
+      0.387
+     ],
+     "indexed": 0,
+     "llmCalls": 1,
+     "meetings": 1,
+     "inputTokens": 331,
+     "outputTokens": 90
+    },
+    "error": null
+   }
+  ],
+  "check_answer": {
+   "raw": "{\"meeting\":{\"text\":\"준호가 견적 두 곳 중 한 곳만 왔고, 이번 주 안에 나머지도 받겠다고 했어요. [회3]\",\"cites\":[3]},\"past\":{\"text\":\"상품 예산 알아보기 담당은 준호였어요. [지1]\",\"cites\":[1]},\"general\":{\"text\":\"\"}}",
+   "kept": [
+    "meeting",
+    "past"
+   ],
+   "dropped": []
+  }
+ }
+]

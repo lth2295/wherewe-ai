@@ -1,0 +1,158 @@
+{
+ "id": 279,
+ "kind": "assistant_fixed",
+ "meeting_id": 28,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 4,
+ "tool_calls": 7,
+ "input_tokens": 2380,
+ "output_tokens": 1852,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-17T03:43:18.502869+00:00",
+ "finished_at": "2026-12-17T03:43:35.183957+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     3,
+     4,
+     5,
+     6
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 3,
+      "text": "지수: 그럼 해커톤은 12월 19일 금요일에 해요."
+     },
+     {
+      "seq": 4,
+      "text": "준호: 좋아요."
+     },
+     {
+      "seq": 5,
+      "text": "민지: 장소는 3층 대회의실이 서른 명까지 들어가요."
+     },
+     {
+      "seq": 6,
+      "text": "지수: 그럼 장소는 3층 대회의실로 할게요."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "get_utterances",
+   "input": {
+    "seqs": [
+     6,
+     7
+    ]
+   },
+   "result": {
+    "ok": true,
+    "lines": [
+     {
+      "seq": 6,
+      "text": "지수: 그럼 장소는 3층 대회의실로 할게요."
+     },
+     {
+      "seq": 7,
+      "text": "준호: 네."
+     }
+    ]
+   },
+   "error": null
+  },
+  {
+   "step": 3,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "해커톤 일정 후보로 나온 12월 셋째 주 금요일"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 4,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "해커톤 날짜로 정한 12월 19일 금요일"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 5,
+   "tool": "search_past_minutes",
+   "input": {
+    "k": 3,
+    "query": "3층 대회의실의 수용 인원 서른 명"
+   },
+   "result": {
+    "ok": false,
+    "error": "지난 회의록 검색이 연결되지 않았어요"
+   },
+   "error": null
+  },
+  {
+   "step": 6,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "해커톤 진행 할 일의 기한이 발언과 보드에 없어요.",
+    "reason": "보드에 담당은 있지만 기한은 None으로 표시돼 있어요.",
+    "item_id": "scan@3",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     3
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄에 기한 표현이 있어요('12월'). 기한이 비었다고 알릴 수 없어요"
+   },
+   "error": null
+  },
+  {
+   "step": 7,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "장소를 정하는 할 일의 기한이 발언과 보드에 없어요.",
+    "reason": "보드에 담당은 있지만 기한은 None으로 표시돼 있어요.",
+    "item_id": "scan@6",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     6
+    ]
+   },
+   "result": {
+    "ok": false,
+    "error": "근거 줄이 모두 정해진 결정을 말한 줄이에요(팀 보드가 결정으로 적고 할 일은 따로 적지 않음). 빈 담당·기한을 알리지 않아요"
+   },
+   "error": null
+  }
+ ]
+}

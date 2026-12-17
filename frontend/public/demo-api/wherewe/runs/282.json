@@ -1,0 +1,62 @@
+{
+ "id": 282,
+ "kind": "assistant_fixed",
+ "meeting_id": 28,
+ "status": "done",
+ "model": "gpt-6-luna",
+ "llm_calls": 2,
+ "tool_calls": 2,
+ "input_tokens": 1170,
+ "output_tokens": 533,
+ "stop_reason": "finished",
+ "error": null,
+ "started_at": "2026-12-17T03:44:25.401598+00:00",
+ "finished_at": "2026-12-17T03:44:30.944085+00:00",
+ "toolCalls": [
+  {
+   "step": 1,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "상품 예산을 알아보는 일에 기한이 없습니다.",
+    "reason": "담당자는 있지만 발언과 보드에 기한이 없습니다.",
+    "item_id": "scan@15",
+    "missing": [
+     "due"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     15,
+     17
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 0
+   },
+   "error": null
+  },
+  {
+   "step": 2,
+   "tool": "emit_alert",
+   "input": {
+    "kind": "missing_owner_or_due",
+    "text": "심사위원 섭외 담당자가 없습니다.",
+    "reason": "기한은 있지만 발언과 보드에 담당자가 없습니다.",
+    "item_id": "scan@18",
+    "missing": [
+     "owner"
+    ],
+    "past_ref": null,
+    "evidence_seqs": [
+     18
+    ]
+   },
+   "result": {
+    "ok": true,
+    "alertIndex": 1
+   },
+   "error": null
+  }
+ ]
+}

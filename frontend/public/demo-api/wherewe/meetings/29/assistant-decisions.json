@@ -1,0 +1,79 @@
+{
+ "decisions": [
+  {
+   "id": 259,
+   "runId": 289,
+   "itemKey": "todo@7",
+   "itemType": "todo",
+   "itemText": "장소를 「2층 라운지」로 바꾸기로 했어요.",
+   "decision": "안 함",
+   "reason": "장소를 바꾸기로 한 결정 내용을 되풀이한 후보예요.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 1,
+   "modelError": false,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"장소를 바꾸기로 한 결정 내용을 되풀이한 후보예요.\"}",
+   "createdAt": "2026-12-17T03:46:54.690850+00:00"
+  },
+  {
+   "id": 260,
+   "runId": 289,
+   "itemKey": "dp@21",
+   "itemType": "decision",
+   "itemText": "장소를 2층 라운지로 바꾸기로 했어요.",
+   "decision": "알림",
+   "reason": "이번 발언의 장소가 지난 회의록의 장소와 달라 보여요.",
+   "atSeq": 8,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록에는 3층 대회의실로 적혀 있는데, 이번에는 2층 라운지로 바꾼다고 해서 달라 보여요.\",\"evidence_seqs\":[7,8],\"reason\":\"이번 발언의 장소가 지난 회의록의 장소와 달라 보여요.\",\"past_ref\":\"해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.\"}",
+   "createdAt": "2026-12-17T03:46:54.692473+00:00"
+  },
+  {
+   "id": 261,
+   "runId": 289,
+   "itemKey": "scan@1",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "알림",
+   "reason": "같은 지난 회의록 줄과 달라 보인다는 알림을 이미 냈어요 (알림 0)",
+   "atSeq": 6,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소가 3층 대회의실에서 2층 라운지로 바뀌어 달라 보여요.\",\"evidence_seqs\":[5,6],\"past_ref\":\"해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.\",\"reason\":\"지난 회의록의 장소와 보드에 기록된 변경 장소가 다릅니다.\",\"item_id\":\"scan@5\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"2층 라운지로 장소를 바꾸는 일의 기한이 없습니다.\",\"evidence_seqs\":[5,6],\"reason\":\"보드에 장소 변경 할 일이 있으나 기한이 정해져 있지 않습니다.\",\"item_id\":\"scan@5\",\"missing\":[\"due\"]}]}",
+   "createdAt": "2026-12-17T03:46:54.693470+00:00"
+  },
+  {
+   "id": 262,
+   "runId": 290,
+   "itemKey": "scan@7",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "알림",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "atSeq": 12,
+   "final": false,
+   "toolCalls": 3,
+   "modelError": false,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"장소가 달라 보여요.\",\"evidence_seqs\":[7],\"past_ref\":\"해커톤은 12월 19일 금요일에 하고, 장소는 3층 대회의실로 정했어요.\",\"reason\":\"지난 회의록의 장소는 3층 대회의실이고, 새 발언에서는 2층 라운지로 바꾼다고 했어요.\",\"item_id\":\"scan@7\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"간식 주문 담당이 없어요.\",\"evidence_seqs\":[11,12],\"reason\":\"행사 전날까지 간식을 주문해야 하지만 담당이 발언에 없고 보드에도 없어요.\",\"item_id\":\"scan@11\",\"missing\":[\"owner\"]}]}",
+   "createdAt": "2026-12-17T03:47:16.400145+00:00"
+  },
+  {
+   "id": 263,
+   "runId": 292,
+   "itemKey": "scan@13",
+   "itemType": "scan",
+   "itemText": null,
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "atSeq": 13,
+   "final": false,
+   "toolCalls": 0,
+   "modelError": false,
+   "raw": "{\"claims\": []}",
+   "createdAt": "2026-12-17T03:47:56.610455+00:00"
+  }
+ ]
+}
