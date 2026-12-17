@@ -69,9 +69,14 @@ _PARTICLE = set("까로으입이은는을를에와과부도의가라야예께쯤
 _ISO_DATE = re.compile(r"(\d{4})-(\d{1,2})-(\d{1,2})")
 
 
+_SHORT_YEAR = re.compile(r"(?<![\d.])(\d{2})년")
+
+
 def _with_date_forms(blob):
-    """근거 글의 2026-11-27 을 '2026년 11월 27일'로도 읽게 덧붙인다 (팀 회의록 조각과 회의 날짜가 이 꼴이다)."""
+    """근거 글의 2026-11-27 을 '2026년 11월 27일'로도 읽게 덧붙인다 (팀 회의록 조각과 회의 날짜가 이 꼴이다).
+    두 자리 연도 '22년'은 '2022년'으로도 읽는다 (실제 회의 발언 꼴, docs/LONG_MEETING_ASK.md)."""
     extra = [f"{y}년 {int(m)}월 {int(d)}일" for y, m, d in _ISO_DATE.findall(blob)]
+    extra += [f"20{y}년" for y in _SHORT_YEAR.findall(blob)]
     return blob + (" " + " ".join(extra) if extra else "")
 
 

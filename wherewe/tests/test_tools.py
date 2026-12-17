@@ -221,3 +221,11 @@ assert not _r["ok"] and "담당이 이미" in _r["error"], ("말 안에 이름�
 assert _tb.emit_alert("missing_owner_or_due", "스티커 재발급 담당·기한이 비어 있어요", [4], "담당·기한 없음",
                       item_id="scan@4", missing=["owner", "due"])["ok"], "'금요일부터'는 기한이 아니다"
 print("알림 도구 말한 사람 이름·'부터' 시험 통과")
+
+# 근거의 두 자리 연도 '22년'은 '2022년'으로도 읽는다 (긴 실제 회의, docs/LONG_MEETING_ASK.md)
+from wherewe.agents.tools import unsupported_tokens as _ut
+assert _ut("2022년에 시위가 있었어요", "22년 이전에 노조에서 집회와 시위가 있었고")[1] == []
+assert _ut("23년도에 개편했어요", "23년도에 전반적인 호봉 개편")[1] == []
+assert _ut("2021년에 시위가 있었어요", "22년 이전에 노조에서 시위")[1] == ["2021년"], "다른 해는 그대로 막는다"
+assert _ut("2022년", "1.22년 계획")[1] == ["2022년"], "소수 뒤 두 자리는 연도로 읽지 않는다"
+print("두 자리 연도 시험 통과")
