@@ -1,0 +1,242 @@
+{
+ "meeting": "G2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11394,
+  "output_tokens": 6203,
+  "costUSD": 0.00424
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "분리수거장 조명 교체 담당이 정해지지 않았어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "할 일의 담당이 미정이고 보드에 등록되어 있지 않아요.",
+   "itemId": "scan@6",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "주말 방문 주차 시간을 하루 6시간으로 바꾸자는 발언은 지난 회의록의 하루 4시간과 달라 보여요.",
+   "evidenceSeqs": [
+    8,
+    10
+   ],
+   "reason": "지난 회의록은 하루 4시간, 새 발언은 주말 하루 6시간으로 서로 다릅니다.",
+   "itemId": "scan@8",
+   "pastRef": "지하주차장 방문 차량 주차는 하루 4시간까지로 한다",
+   "missing": null,
+   "atSeq": 12
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "지상 주차장·단지 길과 동 출입구 제설의 기한이 없어요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "제설 업무는 정해졌지만 보드에도 기한이 없어요.",
+   "itemId": "scan@13",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "제설 구역을 나눈 내용 전달 건은 기한이 비어 있어요. 기한을 정해 주세요.",
+   "evidenceSeqs": [
+    20,
+    21
+   ],
+   "reason": "전달할 담당자는 언급됐지만 기한은 나오지 않았어요.",
+   "itemId": "todo@20",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 22
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "주차 스티커 재발급 신청을 금요일부터 받아야 하지만 담당자가 정해지지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "할 일이지만 담당을 이따 정하기로 미뤘고 보드에 없어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "방문 주차 시간에 대한 합의 내용이며 별도의 할 일은 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 10,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"방문 주차 시간에 대한 합의 내용이며 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"분리수거장 조명 교체 담당이 정해지지 않았어요.\",\"evidence_seqs\":[6],\"reason\":\"할 일의 담당이 미정이고 보드에 등록되어 있지 않아요.\",\"item_id\":\"scan@6\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"주말 방문 주차 시간을 하루 6시간으로 바꾸자는 발언은 지난 회의록의 하루 4시간과 달라 보여요.\",\"evidence_seqs\":[8,10],\"past_ref\":\"지하주차장 방문 차량 주차는 하루 4시간까지로 한다\",\"reason\":\"지난 회의록은 하루 4시간, 새 발언은 주말 하루 6시간으로 서로 다릅니다.\",\"item_id\":\"scan@8\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "관리사무소가 맡는다는 내용을 반복한 것이며 새 할 일은 아닙니다.",
+   "key": "todo@13",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[13],\"reason\":\"관리사무소가 맡는다는 내용을 반복한 것이며 새 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "담당 구분을 되풀이한 내용이며 별도의 할 일이 아닙니다.",
+   "key": "dp@11",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"담당 구분을 되풀이한 내용이며 별도의 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요",
+   "key": "dp@21",
+   "atSeq": 17,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 방문 차량 주차 하루 4시간과 달라 보여요. 이번에는 주말 6시간, 평일 4시간으로 이야기됐어요.\",\"evidence_seqs\":[10,11],\"reason\":\"이번 회의 내용과 지난 회의록의 주차 시간이 다릅니다.\",\"past_ref\":\"지하주차장 방문 차량 주차는 하루 4시간까지로 한다\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"지상 주차장·단지 길과 동 출입구 제설의 기한이 없어요.\",\"evidence_seqs\":[13],\"reason\":\"제설 업무는 정해졌지만 보드에도 기한이 없어요.\",\"item_id\":\"scan@13\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "구체적인 실행 항목 없이 책임지고 챙기겠다는 다짐입니다.",
+   "key": "todo@19",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[19],\"reason\":\"구체적인 실행 항목 없이 책임지고 챙기겠다는 다짐입니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "전달할 담당자는 언급됐지만 기한은 나오지 않았어요.",
+   "key": "todo@20",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"제설 구역을 나눈 내용 전달 건은 기한이 비어 있어요. 기한을 정해 주세요.\",\"evidence_seqs\":[20,21],\"reason\":\"전달할 담당자는 언급됐지만 기한은 나오지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"주차 스티커 재발급 신청을 금요일부터 받아야 하지만 담당자가 정해지지 않았어요.\",\"evidence_seqs\":[23,24],\"reason\":\"할 일이지만 담당을 이따 정하기로 미뤘고 보드에 없어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 25,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CG01",
+    "alerted": true,
+    "atSeq": 12,
+    "afterSeq": 8,
+    "timely": true
+   },
+   {
+    "item": "TG05",
+    "alerted": true,
+    "atSeq": 22,
+    "afterSeq": 21,
+    "timely": true
+   },
+   {
+    "item": "TG07",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 24,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": [
+   {
+    "text": "분리수거장 조명 교체 담당이 정해지지 않았어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   },
+   {
+    "text": "지상 주차장·단지 길과 동 출입구 제설의 기한이 없어요.",
+    "evidenceSeqs": [
+     13
+    ],
+    "atSeq": 18
+   }
+  ]
+ }
+}
