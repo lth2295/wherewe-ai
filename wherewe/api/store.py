@@ -318,12 +318,21 @@ def add_alert(conn, meeting_id, run_id, a):
                  a.get("pastRef"), a.get("missing"), a.get("atSeq")))["id"]
 
 
+QUIET_AFTER = 2      # 한 회의에서 진행자가 같은 종류 알림 이만큼에 [도움 안 됨]을 누르면, 그 뒤 그 종류는 회의 중 카드로 안 띄움 (docs/ALERT_FEEDBACK.md)
+
+
 def list_alerts(conn, meeting_id):
-    """notHelpful: [도움 안 됨]을 누른 사람 수 (0010)."""
+    """notHelpful: [도움 안 됨]을 누른 사람 수 (0010). notHelpfulHost: 그중 진행자.
+    quiet: 이 알림이 생기기 전에 진행자가 같은 종류 알림 QUIET_AFTER 개에 [도움 안 됨]을 눌렀음 → 회의 중 카드로 안 띄우고 확인 목록으로만.
+    누른 시각과 알림이 생긴 시각으로 읽을 때 정하므로, 이미 떠 있던 알림은 바뀌지 않는다."""
     return _all(conn, "SELECT a.id, a.run_id AS \"runId\", a.kind, a.text, a.evidence_seqs AS \"evidenceSeqs\", a.reason, "
                       "a.item_id AS \"itemId\", a.past_ref AS \"pastRef\", a.missing, a.at_seq AS \"atSeq\", a.created_at AS \"createdAt\", "
-                      "(SELECT count(*) FROM wherewe_alert_feedback f WHERE f.alert_id = a.id)::int AS \"notHelpful\" "
-                      "FROM wherewe_alerts a WHERE a.meeting_id = %s ORDER BY a.id", (meeting_id,))
+                      "(SELECT count(*) FROM wherewe_alert_feedback f WHERE f.alert_id = a.id)::int AS \"notHelpful\", "
+                      "(SELECT count(*) FROM wherewe_alert_feedback f WHERE f.alert_id = a.id AND f.role = 'host')::int AS \"notHelpfulHost\", "
+                      "(SELECT count(DISTINCT f.alert_id) FROM wherewe_alert_feedback f JOIN wherewe_alerts b ON b.id = f.alert_id "
+                      " WHERE b.meeting_id = a.meeting_id AND b.kind = a.kind AND b.id <> a.id AND f.role = 'host' "
+                      " AND f.created_at < a.created_at) >= %s AS quiet "
+                      "FROM wherewe_alerts a WHERE a.meeting_id = %s ORDER BY a.id", (QUIET_AFTER, meeting_id))
 
 
 def add_alert_feedback(conn, meeting_id, alert_id, role, viewer):
@@ -384,6 +393,7 @@ def list_runs(conn, meeting_id):
 
 def assistant_record(conn, meeting_id):
     """② 에 넘길 ① 의 기록 (agents/agent2.review 의 a1 모양: alerts, held). 믿을 수 없으면 a1 은 None.
+    진행자가 [도움 안 됨]을 누른 알림은 빼고 그 수를 notHelpfulDropped 로, 회의 중 카드로 안 띄운 알림 수를 quiet 로 돌려준다.
     ① 이 회의를 끝까지 깨끗이 마쳤을 때만 넘긴다: 마무리 표시(end_of_meeting)가 있고, 모델 오류도 실패한 실행도 없어야 한다.
     ① 은 '안 함'으로 거른 후보를 DB 에 남기지 않으므로, ① 이 중간에 멈췄다면 ② 는 빈 담당·기한을 전부 다시 본다.
     시험용 가짜 ① (stop_reason 'fake') 의 실행과 알림은 보지 않는다."""
@@ -398,10 +408,12 @@ def assistant_record(conn, meeting_id):
     if end["error"] or (end["result"] or {}).get("modelErrors") or any(r["status"] == "failed" for r in runs):
         return {"a1": None, "why": "assistant_errors"}
     real = {r["id"] for r in runs}
+    mine = [a for a in list_alerts(conn, meeting_id) if a["runId"] in real]
     alerts = [{"kind": a["kind"], "text": a["text"], "reason": a["reason"], "evidenceSeqs": list(a["evidenceSeqs"]),
                "itemId": a["itemId"], "missing": a["missing"]}
-              for a in list_alerts(conn, meeting_id) if a["runId"] in real]
-    return {"a1": {"alerts": alerts, "held": list(end["result"].get("held") or [])}, "why": "used"}
+              for a in mine if not a["notHelpfulHost"]]          # 진행자가 [도움 안 됨]을 누른 알림은 확인 목록에 다시 올리지 않는다 (ALERT_FEEDBACK.md)
+    return {"a1": {"alerts": alerts, "held": list(end["result"].get("held") or [])}, "why": "used",
+            "notHelpfulDropped": len(mine) - len(alerts), "quiet": sum(1 for a in mine if a["quiet"] and not a["notHelpfulHost"])}
 
 
 def replace_review(conn, meeting_id, run_id, items):

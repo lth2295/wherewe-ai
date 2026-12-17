@@ -52,6 +52,7 @@ export interface Notice {
   evidence?: number[] // 근거 발언 줄 (없으면 seq 한 줄)
   pastRef?: string // 지난 결정과 달라 보일 때 근거가 된 지난 회의록 줄
   alertId?: number // 서버 ① 알림 번호 ([도움 안 됨]을 서버에 남길 때)
+  quiet?: boolean // 진행자가 같은 종류 알림 둘에 [도움 안 됨]을 누른 뒤 생긴 알림: 카드로 안 띄우고 회의 끝 확인 목록으로만
 }
 
 export interface Live {

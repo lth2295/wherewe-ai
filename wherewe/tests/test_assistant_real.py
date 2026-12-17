@@ -213,7 +213,35 @@ assert live61.wait_idle(20) and runs(pool61, m61) == []
 out61 = live61.finish(m61)
 assert out61 and out61["alerts"] == 0 and out61["error"] is None, out61
 with pool61.connection() as conn:
-    assert store.assistant_record(conn, m61) == {"a1": {"alerts": [], "held": []}, "why": "used"}
+    assert store.assistant_record(conn, m61) == {"a1": {"alerts": [], "held": []}, "why": "used", "notHelpfulDropped": 0, "quiet": 0}
+
+# ---- 6-2) [도움 안 됨] 반영 (docs/ALERT_FEEDBACK.md): 진행자가 누른 알림은 ② 에 안 넘기고,
+#      같은 종류 2개를 누른 뒤에 생긴 같은 종류 알림만 회의 중 카드로 안 띄운다(quiet). 시각은 직접 박아 순서를 정한다 ----
+with pool6.connection() as conn:
+    r62 = store.start_run(conn, "assistant_fixed", m6, "scripted")
+    store.finish_run(conn, r62, "done", "finished")
+    a0 = alerts(cl6, m6)["alerts"][0]["id"]                  # 6) 에서 생긴 담당·기한 알림
+    mk = lambda kind, seq: store.add_alert(conn, m6, r62, {"kind": kind, "text": f"{kind} {seq}", "evidenceSeqs": [seq],
+                                                          "reason": "시험", "itemId": f"scan@{seq}", "atSeq": seq})
+    a1, a2, a5, a4, a3 = mk("missing_owner_or_due", 1), mk("missing_owner_or_due", 2), mk("missing_owner_or_due", 5), \
+        mk("missing_owner_or_due", 4), mk("conflict", 3)
+    at = lambda sec: f"2026-12-17 10:00:{sec:02d}+09"
+    for aid, sec in ((a0, 0), (a1, 1), (a2, 2), (a5, 35), (a4, 50), (a3, 55)):
+        conn.execute("UPDATE wherewe_alerts SET created_at = %s WHERE id = %s", (at(sec), aid))
+    for aid, role, who, sec in ((a0, "host", "h", 30), (a2, "guest", "g", 31), (a1, "host", "h", 40), (a1, "guest", "g", 41)):
+        assert store.add_alert_feedback(conn, m6, aid, role, who) >= 1
+        conn.execute("UPDATE wherewe_alert_feedback SET created_at = %s WHERE alert_id = %s AND viewer = %s", (at(sec), aid, who))
+    got = {a["id"]: a for a in store.list_alerts(conn, m6)}
+    assert [aid for aid, a in got.items() if a["quiet"]] == [a4], "진행자가 같은 종류 둘을 누른 뒤(40초) 생긴 같은 종류만 조용히"
+    assert not got[a5]["quiet"], "하나만 누른 뒤(35초)에 생긴 알림은 그대로 띄운다"
+    assert not got[a3]["quiet"], "다른 종류(충돌)는 그대로"
+    assert (got[a1]["notHelpful"], got[a1]["notHelpfulHost"], got[a2]["notHelpfulHost"]) == (2, 1, 0)
+    rec62 = store.assistant_record(conn, m6)
+    kept = sorted(a["text"] for a in rec62["a1"]["alerts"])
+    assert rec62["notHelpfulDropped"] == 2 and rec62["quiet"] == 1, rec62
+    assert kept == sorted(["conflict 3", "missing_owner_or_due 2", "missing_owner_or_due 4", "missing_owner_or_due 5"]), \
+        "진행자가 누른 a0·a1 만 빠지고, 참석자만 누른 a2·조용히 둔 a4 는 ② 에 넘긴다"
+assert {a["id"]: a["quiet"] for a in alerts(cl6, m6)["alerts"]}[a4] is True, "API 도 quiet 를 돌려준다"
 
 # ---- 7) 모델이 터져도 서버는 계속 돌고 실행이 failed 로 남는다 ----
 cl7, pool7, live7, _ = make(Scripted(RuntimeError("총 호출 상한")))

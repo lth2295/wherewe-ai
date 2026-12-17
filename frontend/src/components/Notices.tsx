@@ -1,5 +1,7 @@
 // ① 먼저 알려드려요 (A5-1·B4-1). 가장 최근 알림과 "챙길 것"·"지난 결정과 달라 보여요"는 카드로, 나머지는 아래 목록으로 보여 준다.
-// "챙길 것"(담당·기한 없음)은 진행자에게만 보인다. 카드마다 근거 발언을 펼쳐 볼 수 있고, [도움 안 됨]은 누른 사실만 남긴다.
+// "챙길 것"(담당·기한 없음)은 진행자에게만 보인다. 카드마다 근거 발언을 펼쳐 볼 수 있다.
+// [도움 안 됨]: 진행자가 누른 알림은 회의 끝 확인 목록에 다시 안 올라가고, 같은 종류 둘을 누르면 그 뒤 그 종류는 카드 대신
+// 확인 목록으로만 간다(quiet, 서버가 정함. wherewe/docs/ALERT_FEEDBACK.md).
 import { useState } from 'react'
 import type { Meeting, Notice } from '../data/types'
 import { markNotHelpful, useDB, useRole } from '../data/store'
@@ -57,7 +59,9 @@ export function Notices({ m, notices, onAsk, asking }: {
 }) {
   const role = useRole()
   const [on, setOn] = useState(true)
-  const shown = role === 'host' ? notices : notices.filter((n) => !hostOnly(n))
+  const mine = role === 'host' ? notices : notices.filter((n) => !hostOnly(n))
+  const shown = mine.filter((n) => !n.quiet)
+  const quiet = mine.length - shown.length
   const [top, ...rest] = shown
   return (
     <div className="side panel soft col" style={{ gap: 10 }}>
@@ -88,6 +92,9 @@ export function Notices({ m, notices, onAsk, asking }: {
               </div>
             )))}
         </>
+      )}
+      {on && quiet > 0 && (
+        <p className="tiny muted">조용히 둔 알림 {quiet}개 · [도움 안 됨]을 두 번 누른 종류라 회의 끝 확인 목록에서 봐요</p>
       )}
     </div>
   )

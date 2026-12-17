@@ -150,7 +150,7 @@ assert [t["tool"] for t in rn["toolCalls"]] == ["get_board", "get_utterances", "
 vc = rn["toolCalls"][4]
 assert vc["input"]["sentences"] >= 1 and 0 <= vc["result"]["supported"] <= vc["input"]["sentences"], vc
 assert all(set(w) == {"evidenceSeqs", "missingCount"} for w in vc["result"]["weak"]), "근거 확인 기록에도 글은 안 남긴다"
-assert rn["toolCalls"][2]["result"] == {"used": False, "why": "no_assistant", "alerts": 0, "held": 0}, "① 이 안 돌았으면 넘기지 않는다"
+assert rn["toolCalls"][2]["result"] == {"used": False, "why": "no_assistant", "alerts": 0, "held": 0, "notHelpfulDropped": 0, "quiet": 0}, "① 이 안 돌았으면 넘기지 않는다"
 assert rn["status"] == "done" and rn["llm_calls"] == 1 and rn["input_tokens"] == 100 and rn["output_tokens"] == 20
 assert "정원은 50명" not in json.dumps(rn["toolCalls"], ensure_ascii=False), "검색 기록에 본문은 안 남긴다"
 assert not any(i["target"].startswith("[시험용]") for i in items)
@@ -204,7 +204,7 @@ def record(rn):
 
 m61 = with_assistant("① 끝까지", alerts=[ALERT], held=["dp@2"])
 out61, items61, rn61 = run(cl_e, m61)
-assert record(rn61) == {"used": True, "why": "used", "alerts": 1, "held": 1}, record(rn61)
+assert record(rn61) == {"used": True, "why": "used", "alerts": 1, "held": 1, "notHelpfulDropped": 0, "quiet": 0}, record(rn61)
 by61 = {i["kind"]: i for i in items61}
 assert sorted(i["kind"] for i in items61) == ["citation", "held", "open_todo", "weak"], items61
 assert by61["open_todo"]["target"] == ALERT["text"] and by61["open_todo"]["why"].startswith("①이 회의 중 알림"), "빈 담당은 ① 의 알림 글로 올라간다"
@@ -219,7 +219,7 @@ for title, kw, why in [("① 마무리 전", {"end": False}, "not_finished"),
                        ("① 실행 실패", {"failed": True}, "assistant_errors")]:
     mx = with_assistant(title, alerts=[ALERT], **kw)
     _, itx, rnx = run(cl_e, mx)
-    assert record(rnx) == {"used": False, "why": why, "alerts": 0, "held": 0}, (title, record(rnx))
+    assert record(rnx) == {"used": False, "why": why, "alerts": 0, "held": 0, "notHelpfulDropped": 0, "quiet": 0}, (title, record(rnx))
     ot = [i for i in itx if i["kind"] == "open_todo"]
     assert len(ot) == 1 and ot[0]["target"] == "포스터 제작", f"{title}: 빈 담당·기한을 전부 다시 본다"
 

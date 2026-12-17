@@ -225,7 +225,8 @@ class RealAI(FakeAI):
             rec = store.assistant_record(conn, meeting_id)
             a1 = rec["a1"]
             log_tool("get_assistant_record", {}, {"used": a1 is not None, "why": rec["why"],
-                                                  "alerts": len(a1["alerts"]) if a1 else 0, "held": len(a1["held"]) if a1 else 0})
+                                                  "alerts": len(a1["alerts"]) if a1 else 0, "held": len(a1["held"]) if a1 else 0,
+                                                  "notHelpfulDropped": rec.get("notHelpfulDropped", 0), "quiet": rec.get("quiet", 0)})
             prev = store.carry_todos(conn, meeting_id)
             log_tool("get_previous_todos", {}, {"meetingId": prev["meetingId"] if prev else None,
                                                 "source": prev["source"] if prev else None,

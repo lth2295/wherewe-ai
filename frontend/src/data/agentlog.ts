@@ -36,6 +36,8 @@ export function stepText(c: ToolCall): string {
       break
     case 'get_assistant_record':
       s = r.used ? `①이 남긴 기록을 넘겨받았어요 (알림 ${num(r.alerts)} · 보류 ${num(r.held)})` : `①의 기록은 쓰지 않았어요 · ${RECORD_WHY[String(r.why)] ?? String(r.why ?? '')}`
+      if (r.used && num(r.notHelpfulDropped) > 0) s += ` · 진행자가 [도움 안 됨]을 누른 알림 ${num(r.notHelpfulDropped)}개는 뺐어요`
+      if (r.used && num(r.quiet) > 0) s += ` · 회의 중 조용히 둔 알림 ${num(r.quiet)}개도 넘겨받았어요`
       break
     case 'get_previous_todos':
       s = r.meetingId ? `앞 회의의 할 일 ${num(r.count)}개를 가져왔어요 (${r.source === 'minutes' ? '확정 회의록' : '안건 보드'})` : '이어 볼 앞 회의가 없어요'

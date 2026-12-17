@@ -110,6 +110,7 @@ function Review({ review, summary }: { review: RunDetail | null; summary: RunSum
 function Assistant({ runs, decisions, alerts, at }: { runs: RunSummary[]; decisions: AssistantDecision[]; alerts: ServerAlert[]; at: (s: number | null) => string }) {
   const c = decisionCounts(decisions)
   const flagged = alerts.filter((a) => (a.notHelpful ?? 0) > 0).length // [도움 안 됨]을 한 사람이라도 누른 알림
+  const quiet = alerts.filter((a) => a.quiet).length // 진행자가 같은 종류 둘을 누른 뒤 카드로 안 띄운 알림
   const mode = runs.some((r) => r.kind === 'assistant_agent') ? '에이전트 방식 (도구를 스스로 골라 씀)' : '고정 순서 방식'
   const llm = runs.reduce((n, r) => n + r.llmCalls, 0)
   return (
@@ -144,8 +145,9 @@ function Assistant({ runs, decisions, alerts, at }: { runs: RunSummary[]; decisi
         <Stat k="보류" v={String(c['보류'])} />
         <Stat k="안 함" v={String(c['안 함'])} />
         <Stat k="도움 안 됨이 눌린 알림" v={alerts.length ? `${flagged}개 / 알림 ${alerts.length}개` : '-'} />
+        {quiet > 0 && <Stat k="조용히 둔 알림" v={`${quiet}개 (확인 목록으로만)`} />}
       </div>
-      <p className="small muted">"안 함"과 "보류"는 회의 화면에는 보이지 않는 판단이에요. 너무 자주 끼어드는지, 놓치는지를 이 기록으로 재요. 회의 중 카드의 [도움 안 됨]은 누른 사실만 남아요</p>
+      <p className="small muted">"안 함"과 "보류"는 회의 화면에는 보이지 않는 판단이에요. 너무 자주 끼어드는지, 놓치는지를 이 기록으로 재요. 진행자가 [도움 안 됨]을 누른 알림은 확인 목록에 다시 올리지 않고, 같은 종류 둘을 누르면 그 뒤 그 종류는 확인 목록으로만 보내요</p>
     </section>
   )
 }
