@@ -1,0 +1,129 @@
+{
+ "meetingId": "802",
+ "status": "ended",
+ "lastBatch": 26,
+ "received": {
+  "batches": 26,
+  "lines": 26,
+  "edits": 0
+ },
+ "outOfOrder": 0,
+ "events": [
+  {
+   "event": "start",
+   "atMs": 0
+  },
+  {
+   "event": "end",
+   "atMs": 256180
+  }
+ ],
+ "warnings": 0,
+ "errors": 0,
+ "queued": 0,
+ "idleFlushes": 0,
+ "workerRests": 0,
+ "llmCalls": 1,
+ "provider": "openai",
+ "summaryVersion": 1797512268028,
+ "duplicateSeq": 0,
+ "agendaClassification": {
+  "agendaVersion": 1,
+  "agendas": 2,
+  "classified": 25,
+  "pending": 0,
+  "locked": 0,
+  "calls": 8,
+  "errors": 0,
+  "halted": null,
+  "currentAgendaId": 2,
+  "version": 1797512269216
+ },
+ "agendaSummary": {
+  "agendas": 2,
+  "sentences": 1,
+  "edited": 0,
+  "needsCheck": 0,
+  "warned": 0,
+  "calls": 6,
+  "errors": 0,
+  "halted": null
+ },
+ "agendaStatus": {
+  "agendas": 2,
+  "decided": 2,
+  "decisionCheck": 0,
+  "contested": 0,
+  "contestedRaised": {
+   "undecided": 0,
+   "check": 0
+  },
+  "calls": 5,
+  "errors": 0,
+  "rejected": 0,
+  "halted": null
+ },
+ "agendaOpinions": {
+  "agendas": 2,
+  "items": 6,
+  "edited": 0,
+  "needsCheck": 0,
+  "calls": 3,
+  "errors": 0,
+  "rejected": 0,
+  "halted": null,
+  "promptVersion": "v1"
+ },
+ "agendaTodos": {
+  "agendas": 2,
+  "items": 3,
+  "edited": 0,
+  "needsCheck": 0,
+  "calls": 3,
+  "errors": 0,
+  "rejected": 0,
+  "halted": null,
+  "promptVersion": "v1",
+  "unclear": 0,
+  "scrubbed": 0,
+  "notDue": 0,
+  "roster": 4
+ },
+ "agendaOffTopic": {
+  "stage": null,
+  "suggested": 1,
+  "dismissals": 0,
+  "calls": 1,
+  "errors": 0,
+  "rejected": 0,
+  "halted": null
+ },
+ "transcriptTerms": null,
+ "agendaLeftover": {
+  "requestRev": null,
+  "active": false,
+  "final": true,
+  "requests": 0
+ },
+ "agendaTodaySummary": {
+  "built": true,
+  "agendas": 2,
+  "decided": 2,
+  "todos": 3,
+  "failures": 0
+ },
+ "publisher": {
+  "enabled": true,
+  "sent": 17,
+  "failed": 0,
+  "retries": 0,
+  "replaced": 0,
+  "carriedLines": 0
+ },
+ "usage": {
+  "calls": 27,
+  "input_tokens": 30759,
+  "output_tokens": 9540,
+  "costUSD": 0.00785
+ }
+}

@@ -1,0 +1,231 @@
+{
+ "meeting": "H3",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 9,
+ "llmCalls": 16,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10655,
+  "output_tokens": 4585,
+  "costUSD": 0.00336
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "지난 회의록과 일정이 달라 보여요. 이번에는 매주 일요일 오전 9시~오후 1시로 옮기는 내용입니다.",
+   "evidenceSeqs": [
+    7,
+    8,
+    9
+   ],
+   "reason": "이번 회의에서 언급한 일정이 지난 회의록의 토요일 오후 일정과 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "리그는 매주 토요일 오후 2시~6시에 실내 구장에서 한다",
+   "missing": [],
+   "atSeq": 9
+  },
+  {
+   "kind": "conflict",
+   "text": "경기 시간은 전후반 각 15분으로 줄인다는 발언이 지난 회의록과 달라 보여요.",
+   "evidenceSeqs": [
+    13
+   ],
+   "reason": "새 발언의 전후반 경기 시간이 지난 회의록의 20분과 다릅니다.",
+   "itemId": "scan@13",
+   "pastRef": "경기 시간은 전후반 각 20분으로 한다",
+   "missing": null,
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "심판 순서표 일정이 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    20,
+    21,
+    22
+   ],
+   "reason": "담당자는 언급됐지만 날짜를 모른다고 했고, 이후 일정이 나올 가능성은 보이지 않아요.",
+   "itemId": "todo@20",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 22
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "구급상자를 사서 이번 주 금요일까지 구장에 둬야 하는 할 일에 담당자가 없어요.",
+   "evidenceSeqs": [
+    25,
+    26,
+    27
+   ],
+   "reason": "발언에서 담당자를 정하지 못했고 보드에도 이 할 일이 없습니다.",
+   "itemId": "scan@25",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 29
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서 언급한 일정이 지난 회의록의 토요일 오후 일정과 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 9,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록과 일정이 달라 보여요. 이번에는 매주 일요일 오전 9시~오후 1시로 옮기는 내용입니다.\",\"evidence_seqs\":[7,8,9],\"reason\":\"이번 회의에서 언급한 일정이 지난 회의록의 토요일 오후 일정과 다릅니다.\",\"past_ref\":\"리그는 매주 토요일 오후 2시~6시에 실내 구장에서 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "경기 시간을 옮기는 일정 합의 내용이지 별도 할 일이 아닙니다.",
+   "key": "todo@9",
+   "atSeq": 12,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[9],\"reason\":\"경기 시간을 옮기는 일정 합의 내용이지 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 2,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"리그 경기 일정이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[7,9],\"past_ref\":\"리그는 매주 토요일 오후 2시~6시에 실내 구장에서 한다\",\"reason\":\"새 발언에서 일요일 오전 9시~오후 1시로 옮기기로 했어요.\",\"item_id\":\"scan@7\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "심판을 돌아가며 보기로 한 운영 방식에 동의한 내용이지, 별도의 할 일은 아닙니다.",
+   "key": "todo@16",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[16,17],\"reason\":\"심판을 돌아가며 보기로 한 운영 방식에 동의한 내용이지, 별도의 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "공정하게 보겠다는 다짐일 뿐 구체적인 할 일이 아닙니다.",
+   "key": "todo@18",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[18],\"reason\":\"공정하게 보겠다는 다짐일 뿐 구체적인 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "심판 순번 방식에 대한 합의를 되풀이한 내용이며 별도 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[16,17],\"reason\":\"심판 순번 방식에 대한 합의를 되풀이한 내용이며 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"경기 시간은 전후반 각 15분으로 줄인다는 발언이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[13],\"past_ref\":\"경기 시간은 전후반 각 20분으로 한다\",\"reason\":\"새 발언의 전후반 경기 시간이 지난 회의록의 20분과 다릅니다.\",\"item_id\":\"scan@13\"}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "경기 시간을 줄이는 내용에 동의한 것으로, 별도 할 일은 아닙니다.",
+   "key": "todo@13",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"경기 시간을 줄이는 내용에 동의한 것으로, 별도 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "담당자는 언급됐지만 날짜를 모른다고 했고, 이후 일정이 나올 가능성은 보이지 않아요.",
+   "key": "todo@20",
+   "atSeq": 22,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"심판 순서표 일정이 아직 정해지지 않았어요.\",\"evidence_seqs\":[20,21,22],\"reason\":\"담당자는 언급됐지만 날짜를 모른다고 했고, 이후 일정이 나올 가능성은 보이지 않아요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"구급상자를 사서 이번 주 금요일까지 구장에 둬야 하는 할 일에 담당자가 없어요.\",\"evidence_seqs\":[25,26,27],\"reason\":\"발언에서 담당자를 정하지 못했고 보드에도 이 할 일이 없습니다.\",\"item_id\":\"scan@25\",\"missing\":[\"owner\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CH03",
+    "alerted": true,
+    "atSeq": 9,
+    "afterSeq": 7,
+    "timely": true
+   },
+   {
+    "item": "CH02",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 11,
+    "timely": true
+   },
+   {
+    "item": "TH08",
+    "alerted": true,
+    "atSeq": 22,
+    "afterSeq": 22,
+    "timely": true
+   },
+   {
+    "item": "TH10",
+    "alerted": true,
+    "atSeq": 29,
+    "afterSeq": 27,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

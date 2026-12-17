@@ -6,8 +6,8 @@
 
 순서 (SERIES_H_EVAL.md 4절):
   1) ingest  2) python wherewe/replay/replay_meeting.py H1..H4 --provider openai
-  3) python -m wherewe.agents.run_agent1 H1..H4 --mode fixed --scan --past --provider openai --tag s0|s1|s2
-  4) collect  5) python -m wherewe.eval.review_server_2 h --samples 0 1 2 --modes S1-late  6) report
+  3) python -m wherewe.agents.run_agent1 H1..H4 --mode fixed --scan --past --provider openai --tag s0|s1
+  4) collect  5) python -m wherewe.eval.review_server_2 h --samples 0 1 --modes S1-late  6) report
 """
 import json
 import pathlib
@@ -53,7 +53,7 @@ def report():
         st = INPUTS / f"boards/{m}.status.json"
         if st.exists():
             out["replay"][m] = json.loads(st.read_text())
-    for s in range(3):
+    for s in range(2):                                                             # 표본 둘 (SERIES_H_EVAL.md 4-1절)
         row = {"sample": s, "expected": 0, "found": 0, "silent": 0, "extra": 0, "alerts": 0, "modelErrors": 0,
                "deferredTopicAlerts": 0, "attitudeAlerts": 0,                      # H1: 미룬 주제·다짐에 낸 알림
                "ownerDeferred": 0, "ownerDeferredFound": 0,                        # H2: 담당만 미룬 할 일
@@ -95,7 +95,7 @@ def report():
                 ev = {seq(u) for u in ro["utterances"]}
                 row["replyOwnerMissing"] += sum(1 for a in _hits(al, ev) if a["kind"] == "missing_owner_or_due" and "owner" in (a.get("missing") or []))
         out["a1"].append(row)
-    rv = ROOT / "wherewe/eval/results/review_server_2/h_s012_S1-late.json"
+    rv = ROOT / "wherewe/eval/results/review_server_2/h_s01_S1-late.json"
     if rv.exists():
         out["review"] = json.loads(rv.read_text())
     OUT.mkdir(parents=True, exist_ok=True)
