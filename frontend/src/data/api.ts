@@ -89,7 +89,10 @@ export interface BoardAgenda {
 export interface Board { basedOnSeq?: number; currentAgendaId: number | string | null; agendas: BoardAgenda[] }
 export interface BoardResponse { version: number; board: Board; updatedAt: string }
 
-export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string; pastRef?: string | null; notHelpful?: number }
+export interface ServerAlert { id: number; kind: string; text: string; evidenceSeqs: number[]; atSeq: number | null; createdAt: string; pastRef?: string | null; notHelpful?: number
+  notHelpfulHost?: number // 그중 진행자가 누른 수 (진행자가 누르면 ② 확인 목록에 다시 안 올라감)
+  quiet?: boolean // 진행자가 같은 종류 둘에 [도움 안 됨]을 누른 뒤 생김 → 회의 중 카드로 안 띄움 (wherewe/docs/ALERT_FEEDBACK.md)
+}
 export interface ReviewItem { id: number; kind: string; target: string; why: string; evidenceSeqs: number[]; checked: boolean; resolution: string | null }
 export interface PreviousTodos { meetingId: number | null; title: string | null; source: 'minutes' | 'board' | null; todos: string[] }
 export interface ServerBox { text: string; cites?: number[]; mark?: string }

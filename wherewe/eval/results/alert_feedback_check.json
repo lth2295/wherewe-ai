@@ -1,0 +1,100 @@
+[
+ {
+  "scenario": "27 S-a 처음 나온 담당·기한 알림 둘",
+  "pressed": [
+   67,
+   68
+  ],
+  "alerts": 16,
+  "cards": 3,
+  "quiet": [
+   70,
+   71,
+   72,
+   73,
+   74,
+   75,
+   76,
+   77,
+   78,
+   79,
+   80,
+   81,
+   82
+  ],
+  "quietByLabel": {
+   "구체": 8,
+   "애매": 2,
+   "태도": 3
+  },
+  "toReview": 14,
+  "droppedFromReview": [
+   67,
+   68
+  ],
+  "droppedByLabel": [
+   "구체",
+   "구체"
+  ]
+ },
+ {
+  "scenario": "27 S-b 태도 표현 중 처음 둘",
+  "pressed": [
+   80,
+   81
+  ],
+  "alerts": 16,
+  "cards": 15,
+  "quiet": [
+   82
+  ],
+  "quietByLabel": {
+   "구체": 0,
+   "애매": 0,
+   "태도": 1
+  },
+  "toReview": 14,
+  "droppedFromReview": [
+   80,
+   81
+  ],
+  "droppedByLabel": [
+   "태도",
+   "태도"
+  ]
+ },
+ {
+  "scenario": "28 처음 나온 담당·기한 알림 둘 (E2E 12회째)",
+  "pressed": [
+   83,
+   84
+  ],
+  "alerts": 2,
+  "cards": 2,
+  "quiet": [],
+  "quietByLabel": null,
+  "toReview": 0,
+  "droppedFromReview": [
+   83,
+   84
+  ],
+  "droppedByLabel": null
+ },
+ {
+  "scenario": "29 처음 나온 담당·기한 알림 둘 (E2E 12회째)",
+  "pressed": [
+   86,
+   87
+  ],
+  "alerts": 3,
+  "cards": 3,
+  "quiet": [],
+  "quietByLabel": null,
+  "toReview": 1,
+  "droppedFromReview": [
+   86,
+   87
+  ],
+  "droppedByLabel": null
+ }
+]

@@ -79,7 +79,7 @@ export function alertsToNotices(m: Meeting, alerts: ServerAlert[]): Notice[] {
   return [...alerts].sort((a, b) => b.id - a.id).map((a) => {
     const seq = a.atSeq ?? a.evidenceSeqs.at(-1) ?? 0
     return { id: `al-${a.id}`, kind: NOTICE_KIND[a.kind] ?? 'check', at: atOf(m, seq) || hhmm(a.createdAt), text: a.text, seq,
-      evidence: a.evidenceSeqs, ...(a.pastRef ? { pastRef: a.pastRef } : {}), alertId: a.id }
+      evidence: a.evidenceSeqs, ...(a.pastRef ? { pastRef: a.pastRef } : {}), alertId: a.id, ...(a.quiet ? { quiet: true } : {}) }
   })
 }
 
