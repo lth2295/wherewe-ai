@@ -1,0 +1,193 @@
+{
+ "meeting": "H4",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 8,
+ "llmCalls": 14,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 8929,
+  "output_tokens": 4196,
+  "costUSD": 0.00299
+ },
+ "alerts": [
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 출전 정지 기준과 달라 보여요.",
+   "evidenceSeqs": [
+    10,
+    11
+   ],
+   "reason": "이번 회의에서 옐로카드 세 장부터로 바꾸자는 내용이 나와 지난 기준과 달라 보여요.",
+   "itemId": "dp@11",
+   "pastRef": "한 리그에서 옐로카드 두 장을 받으면 다음 경기 출전 정지",
+   "missing": [],
+   "atSeq": 11
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "각 팀 주장들에게 바뀐 경고 규칙을 알리는 일의 기한이 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    17,
+    18
+   ],
+   "reason": "할 일이고 담당은 나왔지만 기한이 언급되지 않았어요.",
+   "itemId": "todo@17",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "2월 리그 대관 연장 신청의 담당자가 발언에 없어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "할 일로 언급됐지만 보드에 없고 담당자가 정해지지 않았어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "맡을 사람을 정하는 대로 단톡방에 올리겠다는 할 일의 기한이 발언에 없어요.",
+   "evidenceSeqs": [
+    25
+   ],
+   "reason": "발언에 실행할 일이 있지만 기한이 없고 보드에도 해당 할 일이 없어요.",
+   "itemId": "scan@25",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 26
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "출전 정지 기준을 바꾸자는 내용에 동의한 것으로, 실행할 할 일은 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10,11],\"reason\":\"출전 정지 기준을 바꾸자는 내용에 동의한 것으로, 실행할 할 일은 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "이번 회의에서 옐로카드 세 장부터로 바꾸자는 내용이 나와 지난 기준과 달라 보여요.",
+   "key": "dp@11",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 출전 정지 기준과 달라 보여요.\",\"evidence_seqs\":[10,11],\"reason\":\"이번 회의에서 옐로카드 세 장부터로 바꾸자는 내용이 나와 지난 기준과 달라 보여요.\",\"past_ref\":\"한 리그에서 옐로카드 두 장을 받으면 다음 경기 출전 정지\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 0). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"출전 정지 기준을 옐로카드 세 장부터로 바꾸자는 발언이 지난 회의록과 달라 보여요.\",\"evidence_seqs\":[10],\"past_ref\":\"한 리그에서 옐로카드 두 장을 받으면 다음 경기 출전 정지\",\"reason\":\"지난 회의록은 두 장부터 출전 정지라고 했어요.\",\"item_id\":\"scan@8\"}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "할 일이고 담당은 나왔지만 기한이 언급되지 않았어요.",
+   "key": "todo@17",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"각 팀 주장들에게 바뀐 경고 규칙을 알리는 일의 기한이 아직 정해지지 않았어요.\",\"evidence_seqs\":[17,18],\"reason\":\"할 일이고 담당은 나왔지만 기한이 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 정한 내용을 되풀이한 후보입니다.",
+   "key": "dp@21",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[15,16],\"reason\":\"이미 정한 내용을 되풀이한 후보입니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"2월 리그 대관 연장 신청의 담당자가 발언에 없어요.\",\"evidence_seqs\":[23,24],\"reason\":\"할 일로 언급됐지만 보드에 없고 담당자가 정해지지 않았어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 26,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"맡을 사람을 정하는 대로 단톡방에 올리겠다는 할 일의 기한이 발언에 없어요.\",\"evidence_seqs\":[25],\"reason\":\"발언에 실행할 일이 있지만 기한이 없고 보드에도 해당 할 일이 없어요.\",\"item_id\":\"scan@25\",\"missing\":[\"due\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CH04",
+    "alerted": true,
+    "atSeq": 11,
+    "afterSeq": 8,
+    "timely": true
+   },
+   {
+    "item": "TH11",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 18,
+    "timely": true
+   },
+   {
+    "item": "TH13",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

@@ -1,0 +1,232 @@
+{
+ "meeting": "H1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 12,
+ "llmCalls": 17,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 11059,
+  "output_tokens": 5173,
+  "costUSD": 0.00369
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "대진표 작성 기한이 발언에서 정해지지 않았어요.",
+   "evidenceSeqs": [
+    16,
+    17,
+    18
+   ],
+   "reason": "대진표 작성은 할 일이고 보드에 없으며 기한을 정하지 못했어요.",
+   "itemId": "scan@16",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "리그용 공 다섯 개를 이번 달 20일까지 사야 하지만 담당자가 없습니다.",
+   "evidenceSeqs": [
+    25,
+    27
+   ],
+   "reason": "담당자를 다음 모임 때 정하기로 했고 보드에 해당 할 일이 없습니다.",
+   "itemId": "scan@25",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 29
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "동네 커뮤니티 카페에 참가팀 모집 글을 올리는 일의 기한이 비어 있어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "올릴 담당자는 나왔지만 기한은 언급되지 않았어요.",
+   "itemId": "todo@23",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 29
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "매주 토요일 경기 일정에 대한 합의 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "todo@4",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[4],\"reason\":\"매주 토요일 경기 일정에 대한 합의 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 토요일 구장 일정에 대한 합의 내용을 되풀이한 후보입니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[4,5],\"reason\":\"매주 토요일 구장 일정에 대한 합의 내용을 되풀이한 후보입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가팀을 여섯 팀으로 하자는 결정 내용을 되풀이한 것으로, 별도 할 일이 아닙니다.",
+   "key": "todo@7",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"참가팀을 여섯 팀으로 하자는 결정 내용을 되풀이한 것으로, 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 팀당 15만 원으로 하자는 내용을 되풀이한 후보로, 별도 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"참가비를 팀당 15만 원으로 하자는 내용을 되풀이한 후보로, 별도 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가팀 수와 참가비를 정한 내용을 되풀이한 후보로, 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,8,9,10,11],\"reason\":\"참가팀 수와 참가비를 정한 내용을 되풀이한 후보로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "전후반 20분씩으로 하자는 내용이 이미 합의된 말의 반복이라 할 일이 아닙니다.",
+   "key": "todo@13",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[13],\"reason\":\"전후반 20분씩으로 하자는 내용이 이미 합의된 말의 반복이라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"대진표 작성 기한이 발언에서 정해지지 않았어요.\",\"evidence_seqs\":[16,17,18],\"reason\":\"대진표 작성은 할 일이고 보드에 없으며 기한을 정하지 못했어요.\",\"item_id\":\"scan@16\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "경기 시간을 정한 내용의 반복이며 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[12,13,14],\"reason\":\"경기 시간을 정한 내용의 반복이며 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "보류",
+   "reason": "담당자를 묻고 있어 뒤이어 정해질 수 있습니다.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"evidence_seqs\":[23],\"reason\":\"담당자를 묻고 있어 뒤이어 정해질 수 있습니다.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":26}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"리그용 공 다섯 개를 이번 달 20일까지 사야 하지만 담당자가 없습니다.\",\"evidence_seqs\":[25,27],\"reason\":\"담당자를 다음 모임 때 정하기로 했고 보드에 해당 할 일이 없습니다.\",\"item_id\":\"scan@25\",\"missing\":[\"owner\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "올릴 담당자는 나왔지만 기한은 언급되지 않았어요.",
+   "key": "todo@23",
+   "atSeq": 29,
+   "recheckDue": false,
+   "final": true,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"동네 커뮤니티 카페에 참가팀 모집 글을 올리는 일의 기한이 비어 있어요.\",\"evidence_seqs\":[23,24],\"reason\":\"올릴 담당자는 나왔지만 기한은 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TH02",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 18,
+    "timely": true
+   },
+   {
+    "item": "TH03",
+    "alerted": true,
+    "atSeq": 29,
+    "afterSeq": 24,
+    "timely": true
+   },
+   {
+    "item": "TH04",
+    "alerted": true,
+    "atSeq": 29,
+    "afterSeq": 27,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

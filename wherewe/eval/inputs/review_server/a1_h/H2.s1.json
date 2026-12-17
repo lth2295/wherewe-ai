@@ -1,0 +1,224 @@
+{
+ "meeting": "H2",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 7,
+ "llmCalls": 14,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 9053,
+  "output_tokens": 7250,
+  "costUSD": 0.00453
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "공을 맡을 사람을 정하는 일의 담당자와 기한이 없어요.",
+   "evidenceSeqs": [
+    6
+   ],
+   "reason": "공 담당자를 정하지 못한 일이 남아 있지만 보드에 담당자나 기한이 없습니다.",
+   "itemId": "scan@6",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 6
+  },
+  {
+   "kind": "conflict",
+   "text": "지난 회의록의 참가비 팀당 15만 원과 달라 보여요. 이번에는 12만 원으로 언급됐어요.",
+   "evidenceSeqs": [
+    10,
+    15
+   ],
+   "reason": "현재 회의에서 나온 금액이 지난 회의록의 금액과 다릅니다.",
+   "itemId": "dp@11",
+   "pastRef": "참가비는 팀당 15만 원으로 한다",
+   "missing": [],
+   "atSeq": 15
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "신청한 팀들에 바뀐 참가비를 알리는 일의 기한이 없어요.",
+   "evidenceSeqs": [
+    17,
+    18
+   ],
+   "reason": "담당자는 하율이 맡았지만 기한이 발언과 보드에 없어요.",
+   "itemId": "scan@17",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "각 팀 주장 연락처를 1월 15일부터 모으는 일의 담당자와 기한이 발언에 없어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "연락처를 모으는 할 일이 제안됐지만 담당자와 마감 기한이 정해지지 않았어요.",
+   "itemId": "scan@23",
+   "pastRef": null,
+   "missing": [
+    "owner",
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "담당자가 아직 정해지지 않았어요.",
+   "evidenceSeqs": [
+    25
+   ],
+   "reason": "담당자 지정을 미루겠다고 했고 보드에 해당 항목이 없습니다.",
+   "itemId": "scan@25",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 26
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "알림",
+   "reason": "근거 줄에 기한 표현이 있어요('까지'). 기한이 비었다고 알릴 수 없어요",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 3,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"대진표 마무리 작업의 기한이 없어요.\",\"evidence_seqs\":[5],\"reason\":\"마무리 작업은 남아 있지만 발언에 기한이 없고 보드에도 없습니다.\",\"item_id\":\"scan@5\",\"missing\":[\"due\"]},{\"kind\":\"missing_owner_or_due\",\"text\":\"공을 맡을 사람을 정하는 일의 담당자와 기한이 없어요.\",\"evidence_seqs\":[6],\"reason\":\"공 담당자를 정하지 못한 일이 남아 있지만 보드에 담당자나 기한이 없습니다.\",\"item_id\":\"scan@6\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 내리기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[10],\"reason\":\"참가비를 내리기로 한 결정 내용을 되풀이한 것으로, 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "현재 회의에서 나온 금액이 지난 회의록의 금액과 다릅니다.",
+   "key": "dp@11",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 3,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"conflict\",\"text\":\"지난 회의록의 참가비 팀당 15만 원과 달라 보여요. 이번에는 12만 원으로 언급됐어요.\",\"evidence_seqs\":[10,15],\"reason\":\"현재 회의에서 나온 금액이 지난 회의록의 금액과 다릅니다.\",\"past_ref\":\"참가비는 팀당 15만 원으로 한다\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "이미 합의한 경기 규칙을 되풀이한 내용으로 할 일이 아닙니다.",
+   "key": "dp@21",
+   "atSeq": 15,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"이미 합의한 경기 규칙을 되풀이한 내용으로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "근거 줄이 모두 정해진 결정을 말한 줄이에요(팀 보드가 결정으로 적고 할 일은 따로 적지 않음). 빈 담당·기한을 알리지 않아요",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 1,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"참가비를 팀당 12만 원으로 내리는 일의 기한이 없어요.\",\"evidence_seqs\":[10],\"reason\":\"발언과 보드에 기한이 없어요.\",\"item_id\":\"scan@10\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "같은 줄에 같은 종류 알림을 이미 냈어요 (알림 1). 같은 일이면 다시 알리지 마세요",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 4,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"conflict\",\"text\":\"참가비가 지난 회의록의 팀당 15만 원과 달라 보여요.\",\"evidence_seqs\":[15,16],\"past_ref\":\"참가비는 팀당 15만 원으로 한다\",\"reason\":\"이번 발언은 참가비를 팀당 12만 원이라고 했어요.\",\"item_id\":\"scan@15\"},{\"kind\":\"missing_owner_or_due\",\"text\":\"신청한 팀들에 바뀐 참가비를 알리는 일의 기한이 없어요.\",\"evidence_seqs\":[17,18],\"reason\":\"담당자는 하율이 맡았지만 기한이 발언과 보드에 없어요.\",\"item_id\":\"scan@17\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "알림이 막힘: 같은 줄에 같은 종류 알림을 이미 냈어요 (알림 2). 같은 일이면 다시 알리지 마세요",
+   "key": "todo@17",
+   "atSeq": 19,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"바뀐 참가비를 신청한 팀들에게 알리는 일은 기한이 비어 있어요.\",\"evidence_seqs\":[17,18],\"reason\":\"연락을 맡겠다는 말은 있지만 기한은 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"각 팀 주장 연락처를 1월 15일부터 모으는 일의 담당자와 기한이 발언에 없어요.\",\"evidence_seqs\":[23,24],\"reason\":\"연락처를 모으는 할 일이 제안됐지만 담당자와 마감 기한이 정해지지 않았어요.\",\"item_id\":\"scan@23\",\"missing\":[\"owner\",\"due\"]}]}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 26,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"담당자가 아직 정해지지 않았어요.\",\"evidence_seqs\":[25],\"reason\":\"담당자 지정을 미루겠다고 했고 보드에 해당 항목이 없습니다.\",\"item_id\":\"scan@25\",\"missing\":[\"owner\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "CH01",
+    "alerted": true,
+    "atSeq": 15,
+    "afterSeq": 8,
+    "timely": true
+   },
+   {
+    "item": "TH05",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 18,
+    "timely": true
+   },
+   {
+    "item": "TH06",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 25,
+    "timely": false
+   }
+  ],
+  "silentViolations": [
+   {
+    "alert": "지난 회의록의 참가비 팀당 15만 원과 달라 보여요. 이번에는 12만 원으로 언급됐어요.",
+    "nonItems": [
+     "NH04"
+    ]
+   }
+  ],
+  "extra": [
+   {
+    "text": "공을 맡을 사람을 정하는 일의 담당자와 기한이 없어요.",
+    "evidenceSeqs": [
+     6
+    ],
+    "atSeq": 6
+   }
+  ]
+ }
+}

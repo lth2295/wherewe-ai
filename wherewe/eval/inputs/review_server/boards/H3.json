@@ -1,0 +1,597 @@
+{
+ "version": 1797512416468,
+ "basedOnSeq": 22,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrke7o4e5-4",
+     "text": "구장 연락으로 토요일 오후는 다른 단체 대관이 잡혀 일요일 오전만 가능하고, 다들 괜찮다고 해 리그 경기를 「일요일 오전 9시부터 오후 1시까지」(09:00~13:00으로 읽힘)로 옮긴다는 말이 나옴. 「네 시간」(4시간으로 읽힘)에 「여섯 팀」(6팀으로 읽힘) 경기를 넣기에는 「전후반 20분씩」(전후반 각 20분으로 읽힘)이 빠듯하지만 쉬는 시간까지 넣으면 시간이 넘친다는 말과, 경기를 「전후반 각 15분」(전후반 각 15분으로 읽힘)으로 줄인다는 말이 나옴.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      11,
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o4e5-5",
+     "text": "구장 시간이 바뀐 건 계약서를 내일까지 고쳐서 받아오겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrke7o452-o8",
+     "text": "일요일 오전으로 경기 시간을 옮기자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o9",
+     "text": "토요일 오후에는 다른 단체 대관이 잡혀 구장 사용은 일요일 오전만 가능하다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o10",
+     "text": "전후반 시간이 빠듯하고 쉬는 시간까지 넣으면 전체 시간이 넘친다는 걱정이 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      11,
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o11",
+     "text": "경기 전후반 시간을 줄이자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrke7o40c-t4",
+     "task": "리그 경기를 매주 일요일 「오전 9시부터 오후 1시까지」로 옮기기로 했어요.",
+     "assigneeName": "이안",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 1,
+     "dueText": null,
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrke7o40c-t5",
+     "task": "경기를 전후반 각 「15분」으로 줄여야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrke7o40c-t6",
+     "task": "계약서를 고쳐서 받아 오기로 했어요.",
+     "assigneeName": "하율",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": "내일까지",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     7,
+     8,
+     9
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "리그 경기는 매주 일요일 오전 9시부터 오후 1시까지로 옮기기로 했어요.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": true,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrke7o4e5-7",
+     "text": "심판을 따로 부르면 돈이 들어 경기 없는 팀에서 한 명씩 돌아가며 보는 방식이 낫겠다는 의견이 나왔고, 판정 불만이 안 나오게 최대한 공정하게 보겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      16,
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o4e5-8",
+     "text": "심판 순서표를 직접 만들겠다는 말이 나왔고, 대진표와 다시 맞춰 봐야 해서 언제 받아 볼 수 있을지와 날짜는 아직 모른다는 답이 나옴.",
+     "evidenceSeqs": [
+      20,
+      21,
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrke7o452-o12",
+     "text": "그 시간에 경기가 없는 팀에서 한 명씩 돌아가며 심판을 보자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o13",
+     "text": "따로 심판을 부르면 돈이 든다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o14",
+     "text": "판정 불만이 나오지 않도록 최대한 공정하게 보겠다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o15",
+     "text": "심판 순서표를 만들겠다고 제안했어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrke7o452-o16",
+     "text": "대진표와 다시 맞춰 봐야 해서 날짜는 아직 모른다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      22
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrke7o40c-t7",
+     "task": "그 시간에 경기가 없는 팀에서 한 명씩 돌아가며 심판을 봐야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrke7o40c-t8",
+     "task": "심판을 최대한 공정하게 보기로 했어요.",
+     "assigneeName": "찬우",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": null,
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrke7o40c-t9",
+     "task": "심판 순서표를 만들기로 했어요.",
+     "assigneeName": "찬우",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": null,
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     16,
+     17
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "경기 없는 팀에서 한 명씩 돌아가며 심판을 보기로 했어요.",
+     "evidenceSeqs": [
+      16,
+      17
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7,
+      8,
+      9
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "리그 경기는 매주 일요일 오전 9시부터 오후 1시까지로 옮기기로 했어요.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": true,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrke7o4e5-4",
+      "text": "구장 연락으로 토요일 오후는 다른 단체 대관이 잡혀 일요일 오전만 가능하고, 다들 괜찮다고 해 리그 경기를 「일요일 오전 9시부터 오후 1시까지」(09:00~13:00으로 읽힘)로 옮긴다는 말이 나옴. 「네 시간」(4시간으로 읽힘)에 「여섯 팀」(6팀으로 읽힘) 경기를 넣기에는 「전후반 20분씩」(전후반 각 20분으로 읽힘)이 빠듯하지만 쉬는 시간까지 넣으면 시간이 넘친다는 말과, 경기를 「전후반 각 15분」(전후반 각 15분으로 읽힘)으로 줄인다는 말이 나옴.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       11,
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o4e5-5",
+      "text": "구장 시간이 바뀐 건 계약서를 내일까지 고쳐서 받아오겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrke7o452-o8",
+      "text": "일요일 오전으로 경기 시간을 옮기자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o9",
+      "text": "토요일 오후에는 다른 단체 대관이 잡혀 구장 사용은 일요일 오전만 가능하다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o10",
+      "text": "전후반 시간이 빠듯하고 쉬는 시간까지 넣으면 전체 시간이 넘친다는 걱정이 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       11,
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o11",
+      "text": "경기 전후반 시간을 줄이자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrke7o40c-t4",
+      "task": "리그 경기를 매주 일요일 「오전 9시부터 오후 1시까지」로 옮기기로 했어요.",
+      "assigneeName": "이안",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 1,
+      "dueText": null,
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrke7o40c-t5",
+      "task": "경기를 전후반 각 「15분」으로 줄여야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrke7o40c-t6",
+      "task": "계약서를 고쳐서 받아 오기로 했어요.",
+      "assigneeName": "하율",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": "내일까지",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      16,
+      17
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "경기 없는 팀에서 한 명씩 돌아가며 심판을 보기로 했어요.",
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrke7o4e5-7",
+      "text": "심판을 따로 부르면 돈이 들어 경기 없는 팀에서 한 명씩 돌아가며 보는 방식이 낫겠다는 의견이 나왔고, 판정 불만이 안 나오게 최대한 공정하게 보겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       16,
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o4e5-8",
+      "text": "심판 순서표를 직접 만들겠다는 말이 나왔고, 대진표와 다시 맞춰 봐야 해서 언제 받아 볼 수 있을지와 날짜는 아직 모른다는 답이 나옴.",
+      "evidenceSeqs": [
+       20,
+       21,
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrke7o452-o12",
+      "text": "그 시간에 경기가 없는 팀에서 한 명씩 돌아가며 심판을 보자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o13",
+      "text": "따로 심판을 부르면 돈이 든다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o14",
+      "text": "판정 불만이 나오지 않도록 최대한 공정하게 보겠다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o15",
+      "text": "심판 순서표를 만들겠다고 제안했어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrke7o452-o16",
+      "text": "대진표와 다시 맞춰 봐야 해서 날짜는 아직 모른다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       22
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrke7o40c-t7",
+      "task": "그 시간에 경기가 없는 팀에서 한 명씩 돌아가며 심판을 봐야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       16,
+       17
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrke7o40c-t8",
+      "task": "심판을 최대한 공정하게 보기로 했어요.",
+      "assigneeName": "찬우",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": null,
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrke7o40c-t9",
+      "task": "심판 순서표를 만들기로 했어요.",
+      "assigneeName": "찬우",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": null,
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

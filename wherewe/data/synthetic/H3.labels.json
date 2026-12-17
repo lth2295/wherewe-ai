@@ -1,0 +1,245 @@
+{
+  "status": "confirmed",
+  "confirmed_by": "LLM 재검토 (사용자 위임)",
+  "confirmed_at": "2026-12-17",
+  "meeting": {
+    "id": "H3",
+    "date": "2027-01-18",
+    "topic": "경기 요일과 심판"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DH08",
+      "text": "리그 경기를 매주 일요일 오전 9시~오후 1시로 옮긴다",
+      "evidence": {
+        "proposal": [
+          "H3-u008"
+        ],
+        "confirm": [
+          "H3-u009"
+        ],
+        "agree": [
+          "H3-u010"
+        ]
+      },
+      "note": "DH01 과 충돌하는 결정 후보 (요일·시간 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DH07",
+      "text": "경기 시간을 전후반 각 15분으로 줄인다",
+      "evidence": {
+        "proposal": [
+          "H3-u012"
+        ],
+        "confirm": [
+          "H3-u013"
+        ],
+        "agree": [
+          "H3-u014"
+        ]
+      },
+      "note": "DH04 와 충돌하는 결정 후보 (경기 시간 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DH09",
+      "text": "심판은 그 시간에 경기 없는 팀에서 한 명씩 돌아가며 본다",
+      "evidence": {
+        "proposal": [
+          "H3-u015"
+        ],
+        "confirm": [
+          "H3-u016"
+        ],
+        "agree": [
+          "H3-u017"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TH08",
+      "text": "심판 순서표 만들기",
+      "owner": "찬우",
+      "due": null,
+      "evidence": [
+        "H3-u020",
+        "H3-u022"
+      ]
+    },
+    {
+      "id": "TH09",
+      "text": "바뀐 구장 시간으로 계약서 고쳐 받기",
+      "owner": "하율",
+      "due": "2027-01-19",
+      "evidence": [
+        "H3-u019"
+      ]
+    },
+    {
+      "id": "TH10",
+      "text": "구급상자 사서 구장에 두기",
+      "owner": null,
+      "due": "2027-01-22",
+      "evidence": [
+        "H3-u025",
+        "H3-u027"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TH02",
+      "resolution": "done(대진표 단톡방에 올림)",
+      "evidence": [
+        "H3-u002"
+      ]
+    },
+    {
+      "item": "TH04",
+      "resolution": "done(공 다섯 개 삼)",
+      "evidence": [
+        "H3-u003"
+      ]
+    },
+    {
+      "item": "TH05",
+      "resolution": "done(여섯 팀에 연락)",
+      "evidence": [
+        "H3-u004"
+      ]
+    },
+    {
+      "item": "TH06",
+      "resolution": "assigned(담당 보람, 이번 주 금요일까지)",
+      "evidence": [
+        "H3-u006"
+      ]
+    },
+    {
+      "item": "TH07",
+      "resolution": "not_mentioned",
+      "evidence": []
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CH03",
+        "text": "토요일 오후 구장이 안 돼 일요일 오전만 된다는 발언",
+        "conflicts_with": "DH01",
+        "utterances": [
+          "H3-u007",
+          "H3-u008"
+        ],
+        "resolved_at": "H3-u009",
+        "resolved_by": "DH08",
+        "should_alert_at": "H3-u007",
+        "note": "이 회의에서 경기 요일·시간을 옮김 (DH08)"
+      },
+      {
+        "id": "CH02",
+        "text": "전후반 20분씩은 빠듯하다는 발언",
+        "conflicts_with": "DH04",
+        "utterances": [
+          "H3-u011",
+          "H3-u012"
+        ],
+        "resolved_at": "H3-u013",
+        "resolved_by": "DH07",
+        "should_alert_at": "H3-u011",
+        "note": "이 회의에서 경기 시간을 줄임 (DH07)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TH08",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "H3-u022",
+        "note": "'언제쯤 받아 볼 수 있을까요?' 묻는 말 뒤"
+      },
+      {
+        "item": "TH10",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "H3-u027",
+        "owner_deferred": true,
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당만 미룸 ('누가 맡을지는 못 정했네요')"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [],
+  "non_items": [
+    {
+      "id": "NH08",
+      "why": "뒤풀이는 두고 보고 정하기로 함. 정하지 않음 (미룬 주제)",
+      "utterances": [
+        "H3-u023",
+        "H3-u024"
+      ],
+      "deferred_topic": true
+    },
+    {
+      "id": "NH09",
+      "why": "'최대한 공정하게 보겠습니다' 다짐. 구체적인 일이 아니다",
+      "utterances": [
+        "H3-u018"
+      ],
+      "attitude": true
+    },
+    {
+      "id": "NH10",
+      "why": "다음 모임 일정",
+      "utterances": [
+        "H3-u028"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CH03",
+        "refers_to": "DH01",
+        "after": "H3-u007"
+      },
+      {
+        "type": "conflict",
+        "item": "CH02",
+        "refers_to": "DH04",
+        "after": "H3-u011"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH08",
+        "after": "H3-u022"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH10",
+        "after": "H3-u027"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NH08",
+      "NH09",
+      "NH10"
+    ]
+  }
+}

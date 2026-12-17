@@ -1,0 +1,321 @@
+{
+ "version": 1797512516119,
+ "basedOnSeq": 18,
+ "currentAgendaId": 1,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrkhdc8a0-4",
+     "text": "바뀐 경고 규칙을 각 팀 주장들한테 알려야 한다는 말에, 전달하겠다는 응답이 나옴.",
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrkhdc862-o4",
+     "text": "두 장이면 정지인 규칙을 따르면 다음 경기에 사람이 모자란 팀이 생길 수 있다는 걱정이 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      8
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkhdc862-o5",
+     "text": "실내라 몸싸움 경고가 많이 나오는 것 같다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkhdc862-o6",
+     "text": "출전 정지를 옐로카드 세 장부터로 바꾸자는 제안이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkhdc862-o7",
+     "text": "바뀐 경고 규칙을 각 팀 주장들에게 알려야 한다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrkhdc808-t2",
+     "task": "출전 정지는 옐로카드 「세 장」부터로 바꿔야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrkhdc808-t3",
+     "task": "바뀐 경고 규칙을 각 팀 주장들에게 알리기로 했어요.",
+     "assigneeName": "보람",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     10,
+     11
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "경고 규칙을 다시 보고 출전 정지를 옐로카드 세 장부터로 바꾸기로 했어요.",
+     "evidenceSeqs": [
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrkhdc8a0-3",
+     "text": "교체 횟수도 정해야 한다는 말이 있었고, 횟수 제한 없이 자유롭게 하자는 제안이 나옴.",
+     "evidenceSeqs": [
+      14,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     15,
+     16
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "교체 횟수 제한 없이 자유롭게 하기로 정했어요.",
+     "evidenceSeqs": [
+      15,
+      16
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      10,
+      11
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "경고 규칙을 다시 보고 출전 정지를 옐로카드 세 장부터로 바꾸기로 했어요.",
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrkhdc8a0-4",
+      "text": "바뀐 경고 규칙을 각 팀 주장들한테 알려야 한다는 말에, 전달하겠다는 응답이 나옴.",
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrkhdc862-o4",
+      "text": "두 장이면 정지인 규칙을 따르면 다음 경기에 사람이 모자란 팀이 생길 수 있다는 걱정이 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       8
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkhdc862-o5",
+      "text": "실내라 몸싸움 경고가 많이 나오는 것 같다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkhdc862-o6",
+      "text": "출전 정지를 옐로카드 세 장부터로 바꾸자는 제안이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkhdc862-o7",
+      "text": "바뀐 경고 규칙을 각 팀 주장들에게 알려야 한다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrkhdc808-t2",
+      "task": "출전 정지는 옐로카드 「세 장」부터로 바꿔야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrkhdc808-t3",
+      "task": "바뀐 경고 규칙을 각 팀 주장들에게 알리기로 했어요.",
+      "assigneeName": "보람",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      15,
+      16
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "교체 횟수 제한 없이 자유롭게 하기로 정했어요.",
+      "evidenceSeqs": [
+       15,
+       16
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrkhdc8a0-3",
+      "text": "교체 횟수도 정해야 한다는 말이 있었고, 횟수 제한 없이 자유롭게 하자는 제안이 나옴.",
+      "evidenceSeqs": [
+       14,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": []
+   }
+  ]
+ }
+}

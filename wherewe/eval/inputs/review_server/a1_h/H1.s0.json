@@ -1,0 +1,232 @@
+{
+ "meeting": "H1",
+ "mode": "fixed",
+ "provider": "openai",
+ "boards": 12,
+ "llmCalls": 17,
+ "modelErrors": 0,
+ "usage": {
+  "input_tokens": 10931,
+  "output_tokens": 4420,
+  "costUSD": 0.0033
+ },
+ "alerts": [
+  {
+   "kind": "missing_owner_or_due",
+   "text": "대진표를 짜는 일의 기한이 발언에 없습니다.",
+   "evidenceSeqs": [
+    16,
+    17,
+    18
+   ],
+   "reason": "대진표 작성은 할 일이고 담당자는 말했지만 날짜는 정하지 않았습니다.",
+   "itemId": "scan@16",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 18
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "모집 글 게시 기한이 아직 언급되지 않았어요.",
+   "evidenceSeqs": [
+    23,
+    24
+   ],
+   "reason": "게시할 담당자는 나왔지만 기한은 언급되지 않았어요.",
+   "itemId": "todo@23",
+   "pastRef": null,
+   "missing": [
+    "due"
+   ],
+   "atSeq": 24
+  },
+  {
+   "kind": "missing_owner_or_due",
+   "text": "리그용 공 다섯 개 구매는 담당자가 발언에 없어요.",
+   "evidenceSeqs": [
+    25,
+    27
+   ],
+   "reason": "담당자를 다음 모임 때 정하기로 미뤘어요.",
+   "itemId": "scan@25",
+   "pastRef": null,
+   "missing": [
+    "owner"
+   ],
+   "atSeq": 29
+  }
+ ],
+ "rechecks": [],
+ "held": [],
+ "log": [
+  {
+   "decision": "안 함",
+   "reason": "매주 토요일 진행 시간과 장소에 대한 일정 합의이며 할 일이 아닙니다.",
+   "key": "todo@4",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"evidence_seqs\":[4],\"reason\":\"매주 토요일 진행 시간과 장소에 대한 일정 합의이며 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "매주 토요일 구장 이용 시간에 대한 일정 합의입니다.",
+   "key": "dp@11",
+   "atSeq": 7,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[4,5],\"reason\":\"매주 토요일 구장 이용 시간에 대한 일정 합의입니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@1",
+   "atSeq": 6,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가팀을 여섯 팀으로 하자는 결정 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "todo@7",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7],\"reason\":\"참가팀을 여섯 팀으로 하자는 결정 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가비를 팀당 15만 원으로 정하자는 내용을 되풀이한 것이므로 할 일이 아닙니다.",
+   "key": "todo@10",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[10],\"reason\":\"참가비를 팀당 15만 원으로 정하자는 내용을 되풀이한 것이므로 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "참가팀 수와 참가비는 이미 정한 내용을 되풀이한 후보예요.",
+   "key": "dp@21",
+   "atSeq": 11,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[7,10],\"reason\":\"참가팀 수와 참가비는 이미 정한 내용을 되풀이한 후보예요.\"}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "판정 완료",
+   "key": "scan@7",
+   "atSeq": 12,
+   "toolCalls": 3,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"alerts\": []}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "전후반 20분씩으로 하자는 일정 합의이며, 뒤에서 동의가 확인됩니다.",
+   "key": "todo@13",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 1,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[13,14],\"reason\":\"전후반 20분씩으로 하자는 일정 합의이며, 뒤에서 동의가 확인됩니다.\"}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@13",
+   "atSeq": 18,
+   "toolCalls": 2,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"대진표를 짜는 일의 기한이 발언에 없습니다.\",\"evidence_seqs\":[16,17,18],\"reason\":\"대진표 작성은 할 일이고 담당자는 말했지만 날짜는 정하지 않았습니다.\",\"item_id\":\"scan@16\",\"missing\":[\"due\"]}]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "경기 시간을 정한 내용을 되풀이한 후보라 할 일이 아닙니다.",
+   "key": "dp@31",
+   "atSeq": 18,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"안 함\",\"kind\":\"weak_evidence\",\"text\":\"\",\"evidence_seqs\":[12,13,14],\"reason\":\"경기 시간을 정한 내용을 되풀이한 후보라 할 일이 아닙니다.\"}"
+  },
+  {
+   "decision": "보류",
+   "reason": "담당자를 구하는 질문이라 다음 발언에서 담당이나 기한이 나올 수 있어요.",
+   "key": "todo@23",
+   "atSeq": 23,
+   "recheckDue": false,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"보류\",\"kind\":\"missing_owner_or_due\",\"text\":\"\",\"evidence_seqs\":[23],\"reason\":\"담당자를 구하는 질문이라 다음 발언에서 담당이나 기한이 나올 수 있어요.\",\"missing\":[\"owner\",\"due\"],\"recheck_after_seq\":24}"
+  },
+  {
+   "decision": "알림",
+   "reason": "게시할 담당자는 나왔지만 기한은 언급되지 않았어요.",
+   "key": "todo@23",
+   "atSeq": 24,
+   "recheckDue": true,
+   "final": false,
+   "toolCalls": 2,
+   "raw": "{\"decision\":\"알림\",\"kind\":\"missing_owner_or_due\",\"text\":\"모집 글 게시 기한이 아직 언급되지 않았어요.\",\"evidence_seqs\":[23,24],\"reason\":\"게시할 담당자는 나왔지만 기한은 언급되지 않았어요.\",\"missing\":[\"due\"]}"
+  },
+  {
+   "decision": "안 함",
+   "reason": "비교하거나 알릴 줄이 없음",
+   "key": "scan@19",
+   "atSeq": 24,
+   "toolCalls": 0,
+   "alerts": 0,
+   "scan": true,
+   "raw": "{\"claims\": []}"
+  },
+  {
+   "decision": "알림",
+   "reason": "판정 완료",
+   "key": "scan@25",
+   "atSeq": 29,
+   "toolCalls": 1,
+   "alerts": 1,
+   "scan": true,
+   "raw": "{\"alerts\":[{\"kind\":\"missing_owner_or_due\",\"text\":\"리그용 공 다섯 개 구매는 담당자가 발언에 없어요.\",\"evidence_seqs\":[25,27],\"reason\":\"담당자를 다음 모임 때 정하기로 미뤘어요.\",\"item_id\":\"scan@25\",\"missing\":[\"owner\"]}]}"
+  }
+ ],
+ "score": {
+  "expected": [
+   {
+    "item": "TH02",
+    "alerted": true,
+    "atSeq": 18,
+    "afterSeq": 18,
+    "timely": true
+   },
+   {
+    "item": "TH03",
+    "alerted": true,
+    "atSeq": 24,
+    "afterSeq": 24,
+    "timely": true
+   },
+   {
+    "item": "TH04",
+    "alerted": true,
+    "atSeq": 29,
+    "afterSeq": 27,
+    "timely": true
+   }
+  ],
+  "silentViolations": [],
+  "extra": []
+ }
+}

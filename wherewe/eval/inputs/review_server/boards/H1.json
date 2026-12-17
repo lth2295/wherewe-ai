@@ -1,0 +1,619 @@
+{
+ "version": 1797512168143,
+ "basedOnSeq": 24,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrk7j22cf-6",
+     "text": "작년 겨울엔 운동장이 얼어 「두 달 넘게」 공을 못 찼다는 말이 나왔고, 실내 구장을 빌려 토요일 오후에 몰아서 하자는 제안에 이어 매주 토요일 「오후 2시부터 6시까지」 실내 구장에서 리그를 한다는 말이 나옴 (오후 14시부터 18시까지로 읽힘).",
+     "evidenceSeqs": [
+      2,
+      3,
+      4
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j22cf-7",
+     "text": "구장 대관 계약은 「금요일까지」 하겠다는 말이 나왔고, 구장 쪽 시간표를 받아 봐야 해서 날짜는 아직 못 정하겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      15,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrk7j2229-o7",
+     "text": "토요일 오후에 실내 구장을 빌려 리그를 진행하고, 매주 토요일 오후 2시부터 6시까지 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      3,
+      4
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o8",
+     "text": "작년 겨울에는 운동장이 얼어 두 달 넘게 공을 못 찼다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      2
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o9",
+     "text": "구장 쪽 시간표를 받아야 날짜를 정할 수 있어 날짜 확정이 아직 어렵다는 우려가 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      18
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrk7j227b-t5",
+     "task": "리그를 매주 「토요일」 「오후 2시부터 6시까지」 실내 구장에서 진행해야 해요.",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      4
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrk7j227b-t6",
+     "task": "구장 대관 계약을 하기로 했어요.",
+     "assigneeName": "하율",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": "금요일까지",
+     "evidenceSeqs": [
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     4,
+     5
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "매주 토요일 오후 2시부터 6시까지 실내 구장에서 하기로 했어요.",
+     "evidenceSeqs": [
+      4,
+      5
+     ],
+     "edited": false,
+     "needsCheck": true,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrk7j22cf-10",
+     "text": "문의는 「여덟 팀」(8팀으로 읽힘) 정도 왔고, 구장 시간을 생각하면 「여섯 팀」(6팀으로 읽힘)이 맞겠다는 의견과 참가팀을 「여섯 팀」(6팀으로 읽힘)으로 하자는 말이 나옴.",
+     "evidenceSeqs": [
+      6,
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j22cf-11",
+     "text": "동네 커뮤니티 카페에 참가팀 모집 글을 올려야 한다는 말과 올릴 사람을 묻는 말이 나왔고, 직접 올리겠다는 응답이 나옴.",
+     "evidenceSeqs": [
+      23,
+      24
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrk7j2229-o17",
+     "text": "참가팀은 「여섯 팀」으로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o18",
+     "text": "구장 시간을 고려해야 한다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      7
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o19",
+     "text": "참가비는 팀당 「15만 원」으로 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      9,
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o20",
+     "text": "구장비를 나누면 팀당 「15만 원」이면 된다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o21",
+     "text": "참가비에서 얼마가 남을지 확인해야 한다는 점이 걱정된다는 의견이 있었어요.",
+     "kind": "CONCERN",
+     "evidenceSeqs": [
+      20
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrk7j2229-o22",
+     "text": "참가팀 모집 글을 동네 커뮤니티 카페에 올리자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      23
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrk7j227b-t10",
+     "task": "동네 커뮤니티 카페에 참가팀 모집 글을 올리기로 했어요.",
+     "assigneeName": "보람",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 2,
+     "dueText": null,
+     "evidenceSeqs": [
+      23,
+      24
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     7,
+     8,
+     9,
+     10,
+     11
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "참가팀은 여섯 팀, 참가비는 팀당 15만 원으로 정하기로 했어요.",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 3,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrk7j22cf-5",
+     "text": "경기 시간은 전후반 각 「20분」이면 어떠냐는 제안이 나오고, 전후반 「20분」씩으로 가자는 의견이 나옴 (각각 20분으로 읽힘).",
+     "evidenceSeqs": [
+      12,
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [],
+   "todos": [
+    {
+     "id": "mxrk7j227b-t4",
+     "task": "경기 시간을 전후반 「20분」씩으로 정해야 해요",
+     "assigneeName": null,
+     "assigneeStatus": "UNASSIGNED",
+     "assigneeUserId": null,
+     "dueText": null,
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     12,
+     13,
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 31,
+     "status": "DECIDED",
+     "decisionText": "「전후반 20분씩」으로 경기 시간을 정했어요.",
+     "evidenceSeqs": [
+      12,
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      4,
+      5
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "매주 토요일 오후 2시부터 6시까지 실내 구장에서 하기로 했어요.",
+      "evidenceSeqs": [
+       4,
+       5
+      ],
+      "edited": false,
+      "needsCheck": true,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrk7j22cf-6",
+      "text": "작년 겨울엔 운동장이 얼어 「두 달 넘게」 공을 못 찼다는 말이 나왔고, 실내 구장을 빌려 토요일 오후에 몰아서 하자는 제안에 이어 매주 토요일 「오후 2시부터 6시까지」 실내 구장에서 리그를 한다는 말이 나옴 (오후 14시부터 18시까지로 읽힘).",
+      "evidenceSeqs": [
+       2,
+       3,
+       4
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j22cf-7",
+      "text": "구장 대관 계약은 「금요일까지」 하겠다는 말이 나왔고, 구장 쪽 시간표를 받아 봐야 해서 날짜는 아직 못 정하겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       15,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrk7j2229-o7",
+      "text": "토요일 오후에 실내 구장을 빌려 리그를 진행하고, 매주 토요일 오후 2시부터 6시까지 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       3,
+       4
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o8",
+      "text": "작년 겨울에는 운동장이 얼어 두 달 넘게 공을 못 찼다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       2
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o9",
+      "text": "구장 쪽 시간표를 받아야 날짜를 정할 수 있어 날짜 확정이 아직 어렵다는 우려가 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       18
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrk7j227b-t5",
+      "task": "리그를 매주 「토요일」 「오후 2시부터 6시까지」 실내 구장에서 진행해야 해요.",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       4
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrk7j227b-t6",
+      "task": "구장 대관 계약을 하기로 했어요.",
+      "assigneeName": "하율",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": "금요일까지",
+      "evidenceSeqs": [
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      7,
+      8,
+      9,
+      10,
+      11
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "참가팀은 여섯 팀, 참가비는 팀당 15만 원으로 정하기로 했어요.",
+      "evidenceSeqs": [
+       7,
+       8,
+       9,
+       10,
+       11
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrk7j22cf-10",
+      "text": "문의는 「여덟 팀」(8팀으로 읽힘) 정도 왔고, 구장 시간을 생각하면 「여섯 팀」(6팀으로 읽힘)이 맞겠다는 의견과 참가팀을 「여섯 팀」(6팀으로 읽힘)으로 하자는 말이 나옴.",
+      "evidenceSeqs": [
+       6,
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j22cf-11",
+      "text": "동네 커뮤니티 카페에 참가팀 모집 글을 올려야 한다는 말과 올릴 사람을 묻는 말이 나왔고, 직접 올리겠다는 응답이 나옴.",
+      "evidenceSeqs": [
+       23,
+       24
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrk7j2229-o17",
+      "text": "참가팀은 「여섯 팀」으로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o18",
+      "text": "구장 시간을 고려해야 한다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       7
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o19",
+      "text": "참가비는 팀당 「15만 원」으로 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       9,
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o20",
+      "text": "구장비를 나누면 팀당 「15만 원」이면 된다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o21",
+      "text": "참가비에서 얼마가 남을지 확인해야 한다는 점이 걱정된다는 의견이 있었어요.",
+      "kind": "CONCERN",
+      "evidenceSeqs": [
+       20
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrk7j2229-o22",
+      "text": "참가팀 모집 글을 동네 커뮤니티 카페에 올리자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       23
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrk7j227b-t10",
+      "task": "동네 커뮤니티 카페에 참가팀 모집 글을 올리기로 했어요.",
+      "assigneeName": "보람",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 2,
+      "dueText": null,
+      "evidenceSeqs": [
+       23,
+       24
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 3,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      12,
+      13,
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 31,
+      "status": "DECIDED",
+      "decisionText": "「전후반 20분씩」으로 경기 시간을 정했어요.",
+      "evidenceSeqs": [
+       12,
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrk7j22cf-5",
+      "text": "경기 시간은 전후반 각 「20분」이면 어떠냐는 제안이 나오고, 전후반 「20분」씩으로 가자는 의견이 나옴 (각각 20분으로 읽힘).",
+      "evidenceSeqs": [
+       12,
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [],
+    "todos": [
+     {
+      "id": "mxrk7j227b-t4",
+      "task": "경기 시간을 전후반 「20분」씩으로 정해야 해요",
+      "assigneeName": null,
+      "assigneeStatus": "UNASSIGNED",
+      "assigneeUserId": null,
+      "dueText": null,
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}

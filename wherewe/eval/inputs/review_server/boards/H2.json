@@ -1,0 +1,377 @@
+{
+ "version": 1797512269217,
+ "basedOnSeq": 19,
+ "currentAgendaId": 2,
+ "agendas": [
+  {
+   "agendaId": 1,
+   "status": "DECIDED",
+   "summary": [],
+   "opinions": [
+    {
+     "id": "mxrkc50pd9-o7",
+     "text": "참가비를 팀당 「12만 원」으로 내리자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkc50pd9-o8",
+     "text": "신청한 팀들이 참가비를 부담스러워하고 대관비가 생각보다 싸게 나왔다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      8,
+      9
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkc50pd9-o9",
+     "text": "변경된 참가비를 신청한 팀들에 알려야 한다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      17
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrkc50pff-t3",
+     "task": "참가비를 팀당 「12만 원」으로 내리기로 했어요.",
+     "assigneeName": "이안",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 1,
+     "dueText": null,
+     "evidenceSeqs": [
+      10
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    },
+    {
+     "id": "mxrkc50pff-t4",
+     "task": "바뀐 참가비를 신청한 팀들에게 알리기로 했어요.",
+     "assigneeName": "하율",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 4,
+     "dueText": null,
+     "evidenceSeqs": [
+      17,
+      18
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     10,
+     11,
+     15
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 11,
+     "status": "DECIDED",
+     "decisionText": "참가비를 팀당 12만 원으로 내리기로 했어요.",
+     "evidenceSeqs": [
+      10,
+      11,
+      15
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  },
+  {
+   "agendaId": 2,
+   "status": "DECIDED",
+   "summary": [
+    {
+     "id": "mxrkc50p62-2",
+     "text": "작년에 거친 플레이가 많았다는 말과, 한 리그에서 옐로카드를 「두 장」(2장으로 읽힘) 받으면 다음 경기를 못 뛰게 하자는 말에 동의하는 반응이 나옴. 경고 규칙은 수요일까지 단톡방에 올리겠다는 말이 나옴.",
+     "evidenceSeqs": [
+      12,
+      13,
+      14,
+      19
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "opinions": [
+    {
+     "id": "mxrkc50pd9-o4",
+     "text": "경고 규칙을 정해야 한다는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkc50pd9-o5",
+     "text": "작년에 거친 플레이가 많았다는 설명이 있었어요.",
+     "kind": "EVIDENCE",
+     "evidenceSeqs": [
+      12
+     ],
+     "edited": false,
+     "needsCheck": false
+    },
+    {
+     "id": "mxrkc50pd9-o6",
+     "text": "한 리그에서 옐로카드를 「두 장」 받으면 다음 경기는 못 뛰게 하자는 의견이 있었어요.",
+     "kind": "OPINION",
+     "evidenceSeqs": [
+      13
+     ],
+     "edited": false,
+     "needsCheck": false
+    }
+   ],
+   "todos": [
+    {
+     "id": "mxrkc50pff-t2",
+     "task": "경고 규칙을 단톡방에 올리기로 했어요.",
+     "assigneeName": "찬우",
+     "assigneeStatus": "MATCHED",
+     "assigneeUserId": 3,
+     "dueText": "수요일까지",
+     "evidenceSeqs": [
+      19
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "unclear": false
+    }
+   ],
+   "statusReason": {
+    "text": "결정할 사항 1개가 모두 결정됐어요",
+    "evidenceSeqs": [
+     13,
+     14
+    ]
+   },
+   "decisionPoints": [
+    {
+     "decisionPointId": 21,
+     "status": "DECIDED",
+     "decisionText": "한 리그에서 옐로카드를 두 장 받으면 다음 경기는 못 뛰는 것으로 정했어요.",
+     "evidenceSeqs": [
+      13,
+      14
+     ],
+     "edited": false,
+     "needsCheck": false,
+     "statusEdited": false
+    }
+   ]
+  }
+ ],
+ "offTopic": null,
+ "leftover": {
+  "requestRev": null,
+  "final": true,
+  "agendas": []
+ },
+ "todaySummary": {
+  "requestRev": null,
+  "final": true,
+  "agendas": [
+   {
+    "agendaId": 1,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      10,
+      11,
+      15
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 11,
+      "status": "DECIDED",
+      "decisionText": "참가비를 팀당 12만 원으로 내리기로 했어요.",
+      "evidenceSeqs": [
+       10,
+       11,
+       15
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [],
+    "opinions": [
+     {
+      "id": "mxrkc50pd9-o7",
+      "text": "참가비를 팀당 「12만 원」으로 내리자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkc50pd9-o8",
+      "text": "신청한 팀들이 참가비를 부담스러워하고 대관비가 생각보다 싸게 나왔다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       8,
+       9
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkc50pd9-o9",
+      "text": "변경된 참가비를 신청한 팀들에 알려야 한다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       17
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrkc50pff-t3",
+      "task": "참가비를 팀당 「12만 원」으로 내리기로 했어요.",
+      "assigneeName": "이안",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 1,
+      "dueText": null,
+      "evidenceSeqs": [
+       10
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     },
+     {
+      "id": "mxrkc50pff-t4",
+      "task": "바뀐 참가비를 신청한 팀들에게 알리기로 했어요.",
+      "assigneeName": "하율",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 4,
+      "dueText": null,
+      "evidenceSeqs": [
+       17,
+       18
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   },
+   {
+    "agendaId": 2,
+    "status": "DECIDED",
+    "statusReason": {
+     "text": "결정할 사항 1개가 모두 결정됐어요",
+     "evidenceSeqs": [
+      13,
+      14
+     ]
+    },
+    "decisionPoints": [
+     {
+      "decisionPointId": 21,
+      "status": "DECIDED",
+      "decisionText": "한 리그에서 옐로카드를 두 장 받으면 다음 경기는 못 뛰는 것으로 정했어요.",
+      "evidenceSeqs": [
+       13,
+       14
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "statusEdited": false
+     }
+    ],
+    "summary": [
+     {
+      "id": "mxrkc50p62-2",
+      "text": "작년에 거친 플레이가 많았다는 말과, 한 리그에서 옐로카드를 「두 장」(2장으로 읽힘) 받으면 다음 경기를 못 뛰게 하자는 말에 동의하는 반응이 나옴. 경고 규칙은 수요일까지 단톡방에 올리겠다는 말이 나옴.",
+      "evidenceSeqs": [
+       12,
+       13,
+       14,
+       19
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "opinions": [
+     {
+      "id": "mxrkc50pd9-o4",
+      "text": "경고 규칙을 정해야 한다는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkc50pd9-o5",
+      "text": "작년에 거친 플레이가 많았다는 설명이 있었어요.",
+      "kind": "EVIDENCE",
+      "evidenceSeqs": [
+       12
+      ],
+      "edited": false,
+      "needsCheck": false
+     },
+     {
+      "id": "mxrkc50pd9-o6",
+      "text": "한 리그에서 옐로카드를 「두 장」 받으면 다음 경기는 못 뛰게 하자는 의견이 있었어요.",
+      "kind": "OPINION",
+      "evidenceSeqs": [
+       13
+      ],
+      "edited": false,
+      "needsCheck": false
+     }
+    ],
+    "todos": [
+     {
+      "id": "mxrkc50pff-t2",
+      "task": "경고 규칙을 단톡방에 올리기로 했어요.",
+      "assigneeName": "찬우",
+      "assigneeStatus": "MATCHED",
+      "assigneeUserId": 3,
+      "dueText": "수요일까지",
+      "evidenceSeqs": [
+       19
+      ],
+      "edited": false,
+      "needsCheck": false,
+      "unclear": false
+     }
+    ]
+   }
+  ]
+ }
+}
