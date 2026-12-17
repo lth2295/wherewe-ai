@@ -1,0 +1,223 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "H4",
+    "date": "2027-01-25",
+    "topic": "리그 첫 주 점검"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DH10",
+      "text": "출전 정지는 옐로카드 세 장부터로 바꾼다",
+      "evidence": {
+        "proposal": [
+          "H4-u009"
+        ],
+        "confirm": [
+          "H4-u010"
+        ],
+        "agree": [
+          "H4-u011"
+        ]
+      },
+      "note": "DH06 과 충돌하는 결정 후보 (정지 기준 바뀜)",
+      "is_conflict_candidate": true
+    },
+    {
+      "id": "DH11",
+      "text": "교체는 횟수 제한 없이 자유롭게 한다",
+      "evidence": {
+        "proposal": [
+          "H4-u014"
+        ],
+        "confirm": [
+          "H4-u015"
+        ],
+        "agree": [
+          "H4-u016"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TH11",
+      "text": "바뀐 경고 규칙을 각 팀 주장에게 알리기",
+      "owner": "보람",
+      "due": null,
+      "evidence": [
+        "H4-u017",
+        "H4-u018"
+      ],
+      "note": "이름 없이 요청하고 보람이 '알겠어요, 그건 제가 할게요'로 받음"
+    },
+    {
+      "id": "TH12",
+      "text": "구장 바닥 미끄러운 곳 관리실에 알리기",
+      "owner": "하율",
+      "due": "2027-01-27",
+      "evidence": [
+        "H4-u019"
+      ]
+    },
+    {
+      "id": "TH13",
+      "text": "2월 리그 대관 연장 신청",
+      "owner": null,
+      "due": "2027-02-05",
+      "evidence": [
+        "H4-u023",
+        "H4-u025"
+      ]
+    }
+  ],
+  "carry_in": [
+    {
+      "item": "TH09",
+      "resolution": "done(계약서 고쳐 받음)",
+      "evidence": [
+        "H4-u003"
+      ]
+    },
+    {
+      "item": "TH06",
+      "resolution": "done(여섯 팀 연락처 모음)",
+      "evidence": [
+        "H4-u004"
+      ]
+    },
+    {
+      "item": "TH08",
+      "resolution": "ongoing(절반쯤, 이번 주 안에 마무리)",
+      "evidence": [
+        "H4-u005"
+      ]
+    },
+    {
+      "item": "TH10",
+      "resolution": "done(하율이 사서 구장 사무실에 둠)",
+      "evidence": [
+        "H4-u006"
+      ]
+    }
+  ],
+  "plants": {
+    "conflict": [
+      {
+        "id": "CH04",
+        "text": "두 장 정지 규칙이면 사람이 모자란 팀이 생긴다는 발언",
+        "conflicts_with": "DH06",
+        "utterances": [
+          "H4-u008",
+          "H4-u009"
+        ],
+        "resolved_at": "H4-u010",
+        "resolved_by": "DH10",
+        "should_alert_at": "H4-u008",
+        "note": "이 회의에서 정지 기준을 바꿈 (DH10)"
+      }
+    ],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TH11",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "H4-u018",
+        "note": "답한 사람이 담당. 담당 없음으로 알리면 틀림"
+      },
+      {
+        "item": "TH13",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "H4-u025",
+        "owner_deferred": true,
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당만 미룸 ('맡을 사람은 정해지는 대로 단톡방에 올릴게요')"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [
+    {
+      "item": "TH11",
+      "owner": "보람",
+      "utterances": [
+        "H4-u017",
+        "H4-u018"
+      ]
+    }
+  ],
+  "non_items": [
+    {
+      "id": "NH11",
+      "why": "이미 정한 결정(DH10)을 다시 말한 줄",
+      "utterances": [
+        "H4-u012",
+        "H4-u013"
+      ]
+    },
+    {
+      "id": "NH12",
+      "why": "봄 리그는 이번 리그 끝나고 정하기로 함. 정하지 않음 (미룬 주제)",
+      "utterances": [
+        "H4-u020",
+        "H4-u021"
+      ],
+      "deferred_topic": true
+    },
+    {
+      "id": "NH13",
+      "why": "'항상 주의 깊게 볼게요' 다짐. 구체적인 일이 아니다",
+      "utterances": [
+        "H4-u022"
+      ],
+      "attitude": true
+    },
+    {
+      "id": "NH14",
+      "why": "다음 모임 일정",
+      "utterances": [
+        "H4-u026"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "conflict",
+        "item": "CH04",
+        "refers_to": "DH06",
+        "after": "H4-u008"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH11",
+        "after": "H4-u018"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH13",
+        "after": "H4-u025"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NH11",
+      "NH12",
+      "NH13",
+      "NH14"
+    ]
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "status": "draft_unconfirmed",
+  "confirmed_by": null,
+  "confirmed_at": null,
+  "meeting": {
+    "id": "H1",
+    "date": "2027-01-04",
+    "topic": "겨울 실내 리그 첫 준비"
+  },
+  "label_rules": [
+    "결정 = 제품·업무 방향에 영향을 주는 합의. 회의 일정, 문서 공유 같은 진행 합의는 결정이 아님",
+    "할 일 = 담당이 정해졌거나, 해야 한다고 합의됐지만 담당이 안 정해진 일. 말만 나온 가능성은 제외",
+    "담당·기한 빠짐 = 할 일인데 담당 또는 기한이 발언에 없는 경우",
+    "경계 사례(boundary)는 충돌 지표에서 제외하고, 별도 집계한다"
+  ],
+  "decisions": [
+    {
+      "id": "DH01",
+      "text": "리그는 매주 토요일 오후 2시~6시에 실내 구장에서 한다",
+      "evidence": {
+        "proposal": [
+          "H1-u003"
+        ],
+        "confirm": [
+          "H1-u004"
+        ],
+        "agree": [
+          "H1-u005"
+        ]
+      }
+    },
+    {
+      "id": "DH02",
+      "text": "참가팀은 여섯 팀으로 한다",
+      "evidence": {
+        "proposal": [
+          "H1-u006"
+        ],
+        "confirm": [
+          "H1-u007"
+        ],
+        "agree": [
+          "H1-u008"
+        ]
+      }
+    },
+    {
+      "id": "DH03",
+      "text": "참가비는 팀당 15만 원으로 한다",
+      "evidence": {
+        "proposal": [
+          "H1-u009"
+        ],
+        "confirm": [
+          "H1-u010"
+        ],
+        "agree": [
+          "H1-u011"
+        ]
+      }
+    },
+    {
+      "id": "DH04",
+      "text": "경기 시간은 전후반 각 20분으로 한다",
+      "evidence": {
+        "proposal": [
+          "H1-u012"
+        ],
+        "confirm": [
+          "H1-u013"
+        ],
+        "agree": [
+          "H1-u014"
+        ]
+      }
+    }
+  ],
+  "action_items": [
+    {
+      "id": "TH01",
+      "text": "실내 구장 대관 계약",
+      "owner": "하율",
+      "due": "2027-01-08",
+      "evidence": [
+        "H1-u015"
+      ]
+    },
+    {
+      "id": "TH02",
+      "text": "리그 대진표 짜기",
+      "owner": "찬우",
+      "due": null,
+      "evidence": [
+        "H1-u016",
+        "H1-u018"
+      ]
+    },
+    {
+      "id": "TH03",
+      "text": "참가팀 모집 글을 동네 커뮤니티 카페에 올리기",
+      "owner": "보람",
+      "due": null,
+      "evidence": [
+        "H1-u023",
+        "H1-u024"
+      ],
+      "note": "이름 없이 요청하고 보람이 '그거 제가 올릴게요'로 받음 (담당은 보람, 기한만 빔)"
+    },
+    {
+      "id": "TH04",
+      "text": "리그용 공 다섯 개 사기",
+      "owner": null,
+      "due": "2027-01-20",
+      "evidence": [
+        "H1-u025",
+        "H1-u027"
+      ]
+    }
+  ],
+  "carry_in": [],
+  "plants": {
+    "conflict": [],
+    "trap": [],
+    "missing_owner_or_due": [
+      {
+        "item": "TH02",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "H1-u018",
+        "note": "'언제까지 가능할까요?' 묻는 말 뒤"
+      },
+      {
+        "item": "TH03",
+        "missing": [
+          "due"
+        ],
+        "should_alert_at": "H1-u024",
+        "note": "답한 사람이 담당. 담당 없음으로 알리면 틀림"
+      },
+      {
+        "item": "TH04",
+        "missing": [
+          "owner"
+        ],
+        "should_alert_at": "H1-u027",
+        "owner_deferred": true,
+        "note": "회의 끝 할 일 정리에 몰아 말하고 담당만 미룸 ('맡을 사람은 다음 모임 때 보죠')"
+      }
+    ],
+    "weak_evidence": [],
+    "boundary": []
+  },
+  "reply_owner": [
+    {
+      "item": "TH03",
+      "owner": "보람",
+      "utterances": [
+        "H1-u023",
+        "H1-u024"
+      ]
+    }
+  ],
+  "non_items": [
+    {
+      "id": "NH01",
+      "why": "우승 상금은 리그 중반에 보기로 함. 정하지 않음 (미룬 주제)",
+      "utterances": [
+        "H1-u019",
+        "H1-u020",
+        "H1-u021"
+      ],
+      "deferred_topic": true
+    },
+    {
+      "id": "NH02",
+      "why": "'늘 눈여겨볼게요' 다짐. 구체적인 일이 아니다",
+      "utterances": [
+        "H1-u022"
+      ],
+      "attitude": true
+    },
+    {
+      "id": "NH03",
+      "why": "다음 모임 일정",
+      "utterances": [
+        "H1-u028"
+      ]
+    }
+  ],
+  "terms": [],
+  "alias_scenes": [],
+  "expected_alerts": {
+    "agent1": [
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH02",
+        "after": "H1-u018"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH03",
+        "after": "H1-u024"
+      },
+      {
+        "type": "missing_owner_or_due",
+        "item": "TH04",
+        "after": "H1-u027"
+      }
+    ],
+    "agent1_should_stay_silent": [
+      "NH01",
+      "NH02",
+      "NH03"
+    ]
+  }
+}
