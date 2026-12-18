@@ -1,0 +1,2444 @@
+{
+ "note": "모델 호출 0번. 기준 wherewe/docs/ALERT_OWNER_DEFER_DUP.md. 각 [전, 후] 는 규칙 C 를 끈 것과 켠 것",
+ "개발 H (a1_h)": {
+  "total": {
+   "alerts": [
+    32,
+    28
+   ],
+   "hit": [
+    26,
+    26
+   ],
+   "extra": [
+    2,
+    2
+   ],
+   "silent": [
+    2,
+    2
+   ],
+   "expected": 26,
+   "blockedByC": 4,
+   "lostMeetings": []
+  },
+  "records": [
+   {
+    "file": "H1.s0.json",
+    "meeting": "H1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "H1.s1.json",
+    "meeting": "H1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "H2.s0.json",
+    "meeting": "H2",
+    "alerts": [
+     5,
+     4
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": [
+     {
+      "blocked": "scan@25 [25] ['owner'] 담당자가 아직 정해지지 않은 할 일이 있습니다.",
+      "blockedLines": "[25] 이안: 아직 맡을 사람이 없네요. 담당자는 비워 두고 정해지면 채울게요.",
+      "previous": "scan@23 [23, 24] 각 팀 주장 연락처를 1월 15일부터 모으는 일의 담당자와 기한이 없습니다.",
+      "previousLines": "[23] 이안: 그리고 각 팀 주장 연락처를 1월 15일부터 모아야 해요. / [24] 찬우: 그건 누가 모아요?"
+     }
+    ]
+   },
+   {
+    "file": "H2.s1.json",
+    "meeting": "H2",
+    "alerts": [
+     5,
+     4
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": [
+     {
+      "blocked": "scan@25 [25] ['owner'] 담당자가 아직 정해지지 않았어요.",
+      "blockedLines": "[25] 이안: 아직 맡을 사람이 없네요. 담당자는 비워 두고 정해지면 채울게요.",
+      "previous": "scan@23 [23, 24] 각 팀 주장 연락처를 1월 15일부터 모으는 일의 담당자와 기한이 발언에 없어요.",
+      "previousLines": "[23] 이안: 그리고 각 팀 주장 연락처를 1월 15일부터 모아야 해요. / [24] 찬우: 그건 누가 모아요?"
+     }
+    ]
+   },
+   {
+    "file": "H3.s0.json",
+    "meeting": "H3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     4,
+     4
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "H3.s1.json",
+    "meeting": "H3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     4,
+     4
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "H4.s0.json",
+    "meeting": "H4",
+    "alerts": [
+     4,
+     3
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": [
+     {
+      "blocked": "scan@25 [25] ['due'] 맡을 사람을 정하는 대로 단톡방에 올리겠다는 할 일의 기한이 발언에 없어요.",
+      "blockedLines": "[25] 이안: 맡을 사람은 정해지는 대로 단톡방에 올릴게요.",
+      "previous": "scan@23 [23, 24] 2월 리그 대관 연장 신청의 담당자가 발언에 없어요.",
+      "previousLines": "[23] 이안: 할 일 정리하면, 2월 리그 대관도 2월 5일까지 연장 신청해야 해요. / [24] 찬우: 그건 누가 해요?"
+     }
+    ]
+   },
+   {
+    "file": "H4.s1.json",
+    "meeting": "H4",
+    "alerts": [
+     4,
+     3
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": [
+     {
+      "blocked": "scan@25 [25] ['owner'] 맡을 사람을 정해 단톡방에 올리는 할 일이 있으나, 맡을 사람이 아직 정해지지 않았어요.",
+      "blockedLines": "[25] 이안: 맡을 사람은 정해지는 대로 단톡방에 올릴게요.",
+      "previous": "scan@23 [23, 24] 2월 리그 대관 연장 신청의 담당자가 없습니다.",
+      "previousLines": "[23] 이안: 할 일 정리하면, 2월 리그 대관도 2월 5일까지 연장 신청해야 해요. / [24] 찬우: 그건 누가 해요?"
+     }
+    ]
+   }
+  ]
+ },
+ "확인 A~E (a1, 한 번)": {
+  "total": {
+   "alerts": [
+    75,
+    75
+   ],
+   "hit": [
+    31,
+    31
+   ],
+   "extra": [
+    30,
+    30
+   ],
+   "silent": [
+    11,
+    11
+   ],
+   "expected": 42,
+   "blockedByC": 0,
+   "lostMeetings": []
+  },
+  "records": [
+   {
+    "file": "A1.json",
+    "meeting": "A1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "A2.json",
+    "meeting": "A2",
+    "alerts": [
+     7,
+     7
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     3,
+     3
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "A3.json",
+    "meeting": "A3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "A4.json",
+    "meeting": "A4",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "A5.json",
+    "meeting": "A5",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 0,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "A6.json",
+    "meeting": "A6",
+    "alerts": [
+     7,
+     7
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     2,
+     2
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "B1.json",
+    "meeting": "B1",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "B2.json",
+    "meeting": "B2",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 0,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "B3.json",
+    "meeting": "B3",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "B4.json",
+    "meeting": "B4",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 0,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C1.json",
+    "meeting": "C1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C2.json",
+    "meeting": "C2",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C3.json",
+    "meeting": "C3",
+    "alerts": [
+     6,
+     6
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C4.json",
+    "meeting": "C4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D1.json",
+    "meeting": "D1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D2.json",
+    "meeting": "D2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D3.json",
+    "meeting": "D3",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D4.json",
+    "meeting": "D4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E1.json",
+    "meeting": "E1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E2.json",
+    "meeting": "E2",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E3.json",
+    "meeting": "E3",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E4.json",
+    "meeting": "E4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   }
+  ]
+ },
+ "확인 C~E (a1_recheck)": {
+  "total": {
+   "alerts": [
+    116,
+    116
+   ],
+   "hit": [
+    49,
+    49
+   ],
+   "extra": [
+    52,
+    52
+   ],
+   "silent": [
+    12,
+    12
+   ],
+   "expected": 84,
+   "blockedByC": 0,
+   "lostMeetings": []
+  },
+  "records": [
+   {
+    "file": "C1.s0.json",
+    "meeting": "C1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C1.s1.json",
+    "meeting": "C1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C1.s2.json",
+    "meeting": "C1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C2.s0.json",
+    "meeting": "C2",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C2.s1.json",
+    "meeting": "C2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     2,
+     2
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C2.s2.json",
+    "meeting": "C2",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     2,
+     2
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C3.s0.json",
+    "meeting": "C3",
+    "alerts": [
+     7,
+     7
+    ],
+    "hit": [
+     4,
+     4
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C3.s1.json",
+    "meeting": "C3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C3.s2.json",
+    "meeting": "C3",
+    "alerts": [
+     6,
+     6
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C4.s0.json",
+    "meeting": "C4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C4.s1.json",
+    "meeting": "C4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "C4.s2.json",
+    "meeting": "C4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D1.s0.json",
+    "meeting": "D1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D1.s1.json",
+    "meeting": "D1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D1.s2.json",
+    "meeting": "D1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D2.s0.json",
+    "meeting": "D2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D2.s1.json",
+    "meeting": "D2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D2.s2.json",
+    "meeting": "D2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D3.s0.json",
+    "meeting": "D3",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D3.s1.json",
+    "meeting": "D3",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D3.s2.json",
+    "meeting": "D3",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 1,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D4.s0.json",
+    "meeting": "D4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D4.s1.json",
+    "meeting": "D4",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "D4.s2.json",
+    "meeting": "D4",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E1.s0.json",
+    "meeting": "E1",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E1.s1.json",
+    "meeting": "E1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E1.s2.json",
+    "meeting": "E1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E2.s0.json",
+    "meeting": "E2",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E2.s1.json",
+    "meeting": "E2",
+    "alerts": [
+     6,
+     6
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     5,
+     5
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E2.s2.json",
+    "meeting": "E2",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E3.s0.json",
+    "meeting": "E3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     3,
+     3
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E3.s1.json",
+    "meeting": "E3",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E3.s2.json",
+    "meeting": "E3",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E4.s0.json",
+    "meeting": "E4",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E4.s1.json",
+    "meeting": "E4",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "E4.s2.json",
+    "meeting": "E4",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   }
+  ]
+ },
+ "확인 F (a1_f)": {
+  "total": {
+   "alerts": [
+    36,
+    36
+   ],
+   "hit": [
+    12,
+    12
+   ],
+   "extra": [
+    20,
+    20
+   ],
+   "silent": [
+    4,
+    4
+   ],
+   "expected": 33,
+   "blockedByC": 0,
+   "lostMeetings": []
+  },
+  "records": [
+   {
+    "file": "F1.s0.json",
+    "meeting": "F1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F1.s1.json",
+    "meeting": "F1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F1.s2.json",
+    "meeting": "F1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F2.s0.json",
+    "meeting": "F2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F2.s1.json",
+    "meeting": "F2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F2.s2.json",
+    "meeting": "F2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F3.s0.json",
+    "meeting": "F3",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F3.s1.json",
+    "meeting": "F3",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     2,
+     2
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F3.s2.json",
+    "meeting": "F3",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     0,
+     0
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     1,
+     1
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F4.s0.json",
+    "meeting": "F4",
+    "alerts": [
+     7,
+     7
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     5,
+     5
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F4.s1.json",
+    "meeting": "F4",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "F4.s2.json",
+    "meeting": "F4",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     4,
+     4
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   }
+  ]
+ },
+ "확인 G (a1_g)": {
+  "total": {
+   "alerts": [
+    30,
+    30
+   ],
+   "hit": [
+    25,
+    25
+   ],
+   "extra": [
+    0,
+    0
+   ],
+   "silent": [
+    8,
+    8
+   ],
+   "expected": 36,
+   "blockedByC": 0,
+   "lostMeetings": []
+  },
+  "records": [
+   {
+    "file": "G1.s0.json",
+    "meeting": "G1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G1.s1.json",
+    "meeting": "G1",
+    "alerts": [
+     3,
+     3
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G1.s2.json",
+    "meeting": "G1",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G2.s0.json",
+    "meeting": "G2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G2.s1.json",
+    "meeting": "G2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G2.s2.json",
+    "meeting": "G2",
+    "alerts": [
+     2,
+     2
+    ],
+    "hit": [
+     2,
+     2
+    ],
+    "expected": 3,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     0,
+     0
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G3.s0.json",
+    "meeting": "G3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G3.s1.json",
+    "meeting": "G3",
+    "alerts": [
+     4,
+     4
+    ],
+    "hit": [
+     3,
+     3
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G3.s2.json",
+    "meeting": "G3",
+    "alerts": [
+     5,
+     5
+    ],
+    "hit": [
+     4,
+     4
+    ],
+    "expected": 4,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G4.s0.json",
+    "meeting": "G4",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G4.s1.json",
+    "meeting": "G4",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   },
+   {
+    "file": "G4.s2.json",
+    "meeting": "G4",
+    "alerts": [
+     1,
+     1
+    ],
+    "hit": [
+     1,
+     1
+    ],
+    "expected": 2,
+    "lost": [],
+    "extra": [
+     0,
+     0
+    ],
+    "silent": [
+     1,
+     1
+    ],
+    "blockedByC": []
+   }
+  ]
+ },
+ "개발 DB (E2E·실제 회의)": [
+  {
+   "meeting": 1,
+   "alerts": [
+    1,
+    1
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 3,
+   "alerts": [
+    1,
+    1
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 5,
+   "alerts": [
+    1,
+    1
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 6,
+   "alerts": [
+    3,
+    3
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 7,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 8,
+   "alerts": [
+    3,
+    3
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 9,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 10,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 11,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 12,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 13,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 14,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 15,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 16,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 17,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 18,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 19,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 20,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 21,
+   "alerts": [
+    3,
+    3
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 22,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 23,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 24,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 25,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 26,
+   "alerts": [
+    12,
+    12
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 27,
+   "alerts": [
+    15,
+    15
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 28,
+   "alerts": [
+    2,
+    2
+   ],
+   "blockedByC": []
+  },
+  {
+   "meeting": 29,
+   "alerts": [
+    3,
+    3
+   ],
+   "blockedByC": []
+  }
+ ]
+}

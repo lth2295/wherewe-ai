@@ -112,7 +112,26 @@ r = m([7], "scan@7", "scan@7")
 assert not r["ok"] and "앞 줄의 일을 가리켜요" in r["error"], "'그건'으로 시작하는 줄의 바로 앞 줄에 같은 종류 알림이 있으면 막는다 (SCAN_ALERT_NOISE.md 규칙 B)"
 assert m([8], "scan@7", "scan@7")["ok"], "'그건' 없이 이웃한 줄은 막지 않는다 (위치만 보는 창 경계 규칙은 처음 보는 회의에서 진짜 할 일을 지워 넣지 않음)"
 assert len(tb.alerts) == 6, tb.alerts
-print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말)")
+
+# 창 첫 줄이 담당 미룸 말("맡을 사람은 …")이면 앞 줄 알림과 같은 할 일 (ALERT_OWNER_DEFER_DUP.md 규칙 C, 시리즈 H 창 경계 겹침)
+U2 = [{"seq": i, "text": t} for i, t in enumerate(["", "이안: 대관 연장 신청해야 해요", "찬우: 그건 누가 해요?",
+                                                   "이안: 맡을 사람은 정해지는 대로 단톡방에 올릴게요.", "보람: 조끼도 맞춰야 해요",
+                                                   "이안: 아직 맡을 사람이 없네요.", "하율: 담당자 명단도 새로 만들어야 해요"], 0) if i]
+tb2 = Toolbox({}, U2)
+m2 = lambda ev, iid, miss=("owner",): (setattr(tb2, "scope", iid), tb2.call("emit_alert", kind="missing_owner_or_due", text="담당이 비어 있어요",
+                                       evidence_seqs=ev, reason="r", item_id=iid, missing=list(miss)))[1]
+assert m2([1, 2], "scan@1")["ok"]
+r = m2([3], "scan@3", ("due",))
+assert not r["ok"] and "앞 줄의 일을 가리켜요" in r["error"], "담당 미룸 말로 시작하는 줄의 바로 앞 줄에 같은 종류 알림이 있으면 막는다 (빈 칸이 달라도)"
+assert m2([5], "scan@5")["ok"], "바로 앞 줄(4)에 알림이 없으면 담당 미룸 말이어도 막지 않는다"
+assert m2([6], "scan@6")["ok"], "'담당자 명단도 …'처럼 '담당자' 뒤에 은·는·가가 없으면 할 일이라 바로 앞 줄에 알림이 있어도 막지 않는다"
+import wherewe.agents.tools as T
+tb3 = Toolbox({}, U2); T.OWNER_DEFER_RULE = False
+tb3.scope = "a"; tb3.call("emit_alert", kind="missing_owner_or_due", text="담당이 비어 있어요", evidence_seqs=[1, 2], reason="r", item_id="scan@1", missing=["owner"])
+tb3.scope = "b"
+assert tb3.call("emit_alert", kind="missing_owner_or_due", text="기한이 비어 있어요", evidence_seqs=[3], reason="r", item_id="scan@3", missing=["due"])["ok"], "규칙 C 를 끄면 고치기 전처럼 통과"
+T.OWNER_DEFER_RULE = True
+print("도구 층 시험 통과 (9개, 한도, 확정·공유 도구 없음, 알림 규칙, 인용 확인, 검토 목록, 알림 겹침, 기한 묻는 말, 담당 미룸 창 경계)")
 
 # 근거의 고유어 수 + 단위는 숫자 + 단위로도 읽는다 (CITATION_NUMBER_WORDS.md). P4 ② 확인 목록 잡음 사례
 from wherewe.agents.tools import unsupported_tokens
