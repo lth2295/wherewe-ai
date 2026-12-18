@@ -56,6 +56,9 @@ def reply_owner(utterances, seqs):
                     return who, r, reply.strip()[:30]
     return None
 REFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(그건|그거|그것|그 일)")     # 앞 줄의 일을 가리키며 시작하는 말 (앞에 붙은 "이름: " 은 건너뜀)
+# 담당을 아직 안 정했다는 말로 시작하는 줄: 자기 할 일 없이 앞 줄의 할 일을 받는다 (규칙 C, docs/ALERT_OWNER_DEFER_DUP.md. 시리즈 H 창 경계 겹침)
+OWNER_DEFER_START = re.compile(r"^(?:[^:\s]{1,10}:\s*)?(?:(?:아직|그럼|일단|근데)\s*)?(맡을 사람|담당자?[은는가]|누가 맡을지|누가 할지)")
+OWNER_DEFER_RULE = True     # 평가 재생에서 고치기 전과 견줄 때만 False (eval/owner_defer_dup_check.py)
 
 
 def due_word(text):
@@ -253,7 +256,7 @@ class Toolbox:
                 return {"ok": False, "error": "근거 줄이 모두 정해진 결정을 말한 줄이에요(팀 보드가 결정으로 적고 할 일은 따로 적지 않음). 빈 담당·기한을 알리지 않아요"}
             prev = self.refers_back(kind, evidence_seqs)
             if prev is not None:
-                return {"ok": False, "error": f"첫 근거 줄이 앞 줄의 일을 가리켜요('그건' 등). 바로 앞 줄에 같은 종류 알림을 이미 냈어요 (알림 {prev})"}
+                return {"ok": False, "error": f"첫 근거 줄이 앞 줄의 일을 가리켜요('그건'·'맡을 사람은' 등). 바로 앞 줄에 같은 종류 알림을 이미 냈어요 (알림 {prev})"}
         if any(a["kind"] == kind and a.get("itemId") == item_id and item_id for a in self.alerts):
             return {"ok": False, "error": "같은 항목에 같은 알림을 이미 냈어요"}
         dup = self._same_as_earlier(kind, evidence_seqs, past_ref)
@@ -288,12 +291,15 @@ class Toolbox:
 
     def refers_back(self, kind, evidence_seqs):
         """첫 근거 줄이 '그건·그거·그것·그 일'로 시작하고, 바로 앞 줄로 끝나는 같은 종류 알림이 이미 있으면 그 알림 번호
-        (6줄 창 경계에서 잘린 같은 일, wherewe/docs/SCAN_ALERT_NOISE.md 규칙 B). 없으면 None."""
+        (6줄 창 경계에서 잘린 같은 일, wherewe/docs/SCAN_ALERT_NOISE.md 규칙 B). 없으면 None.
+        담당·기한 알림은 첫 줄이 '맡을 사람·담당자는·담당은·누가 맡을지'처럼 담당을 아직 안 정했다는 말로 시작해도 같다 (규칙 C, ALERT_OWNER_DEFER_DUP.md)."""
         if not evidence_seqs:
             return None
         first = min(evidence_seqs)
         u = self._seq_map().get(first)
-        if not u or not REFER_START.search(u["text"]):
+        if not u:
+            return None
+        if not (REFER_START.search(u["text"]) or (OWNER_DEFER_RULE and kind == "missing_owner_or_due" and OWNER_DEFER_START.search(u["text"]))):
             return None
         return next((i for i, a in enumerate(self.alerts) if a["kind"] == kind and max(a["evidenceSeqs"]) == first - 1), None)
 
