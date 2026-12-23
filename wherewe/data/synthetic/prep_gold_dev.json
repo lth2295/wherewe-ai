@@ -1,0 +1,354 @@
+{
+ "status": "dev-draft",
+ "note": "개발용(PREP_AGENT.md 5절). carry_in·non_items 라벨을 마지막(4번) 회의가 끝난 때의 상태로 옮긴 LLM 초안. 대표 숫자로 쓰지 않는다. also: 이렇게 읽어도 맞는 것으로 본다",
+ "series": [
+  "C",
+  "D",
+  "E",
+  "F"
+ ],
+ "items": [
+  {
+   "id": "TC01",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC02",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC03",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC06",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC07",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC08",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC10",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC11",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC13",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TC04",
+   "kind": "todo",
+   "status": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "why": "TC07 로 이어져 견적까지 받음(C3-u003). 그 뒤 천막은 안 빌리기로 함(C3-u017)"
+  },
+  {
+   "id": "TC05",
+   "kind": "todo",
+   "status": "바뀜"
+  },
+  {
+   "id": "TC09",
+   "kind": "todo",
+   "status": "말 없음"
+  },
+  {
+   "id": "TC12",
+   "kind": "todo",
+   "status": "안 끝남",
+   "why": "시안까지, 인쇄 남음(C4-u005, u028)"
+  },
+  {
+   "id": "C1-N01",
+   "kind": "topic",
+   "name": "푸드트럭",
+   "meeting": "C1",
+   "lines": [
+    24,
+    25,
+    26
+   ],
+   "status": "안 끝남"
+  },
+  {
+   "id": "C2-N01",
+   "kind": "topic",
+   "name": "행사 이름",
+   "meeting": "C2",
+   "lines": [
+    18,
+    19,
+    20,
+    21
+   ],
+   "status": "끝남"
+  },
+  {
+   "id": "C2-N02",
+   "kind": "topic",
+   "name": "홍보·포스터는 나중에. C3 에서 재민의 할 일이 됨",
+   "meeting": "C2",
+   "lines": [
+    28,
+    29
+   ],
+   "status": "끝남"
+  },
+  {
+   "id": "TD01",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD02",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD03",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD04",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD05",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD07",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TD06",
+   "kind": "todo",
+   "status": "말 없음"
+  },
+  {
+   "id": "TD08",
+   "kind": "todo",
+   "status": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "why": "뽑았지만 과제가 빠짐(D4-u003, u006)"
+  },
+  {
+   "id": "TD09",
+   "kind": "todo",
+   "status": "안 끝남",
+   "why": "6주로 짰으나 5주로 다시 고쳐야 함(D4-u013)"
+  },
+  {
+   "id": "TD10",
+   "kind": "todo",
+   "status": "바뀜"
+  },
+  {
+   "id": "D1-N01",
+   "kind": "topic",
+   "name": "신입 발표회",
+   "meeting": "D1",
+   "lines": [
+    18,
+    19,
+    20
+   ],
+   "status": "안 끝남"
+  },
+  {
+   "id": "D2-N01",
+   "kind": "topic",
+   "name": "웰컴 키트. 이번엔 만들지 않기로 정함(D4-u014)",
+   "meeting": "D2",
+   "lines": [
+    20,
+    21
+   ],
+   "status": "끝남",
+   "also": [
+    "바뀜"
+   ]
+  },
+  {
+   "id": "TE01",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE03",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE05",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE07",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE08",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE09",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE10",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TE02",
+   "kind": "todo",
+   "status": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "why": "견적은 다 받음(E3-u003). 그 뒤 유자차를 빼기로 함(E3-u017)"
+  },
+  {
+   "id": "TE04",
+   "kind": "todo",
+   "status": "바뀜"
+  },
+  {
+   "id": "TE06",
+   "kind": "todo",
+   "status": "안 끝남",
+   "why": "새로 뽑아 걸기로 다시 맡김(E4-u020)"
+  },
+  {
+   "id": "E1-NE01",
+   "kind": "topic",
+   "name": "크리스마스 이벤트",
+   "meeting": "E1",
+   "lines": [
+    19,
+    20,
+    21
+   ],
+   "status": "안 끝남"
+  },
+  {
+   "id": "E2-NE03",
+   "kind": "topic",
+   "name": "케이크 예약. 이번엔 하지 않기로 정함(E4-u016)",
+   "meeting": "E2",
+   "lines": [
+    22,
+    23,
+    24
+   ],
+   "status": "끝남",
+   "also": [
+    "바뀜"
+   ]
+  },
+  {
+   "id": "TF01",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF02",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF03",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF04",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF05",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF07",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF09",
+   "kind": "todo",
+   "status": "끝남"
+  },
+  {
+   "id": "TF06",
+   "kind": "todo",
+   "status": "말 없음"
+  },
+  {
+   "id": "TF08",
+   "kind": "todo",
+   "status": "안 끝남"
+  },
+  {
+   "id": "TF10",
+   "kind": "todo",
+   "status": "바뀜"
+  },
+  {
+   "id": "F1-NF01",
+   "kind": "topic",
+   "name": "코딩 수업",
+   "meeting": "F1",
+   "lines": [
+    19,
+    20,
+    21
+   ],
+   "status": "안 끝남"
+  },
+  {
+   "id": "F3-NF05",
+   "kind": "topic",
+   "name": "가족 영화 상영",
+   "meeting": "F3",
+   "lines": [
+    22,
+    23
+   ],
+   "status": "말 없음"
+  }
+ ]
+}

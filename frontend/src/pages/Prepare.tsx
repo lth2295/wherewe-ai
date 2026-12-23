@@ -5,6 +5,7 @@ import { createMeeting, saveAgendas, seriesNames, startMeeting, useDB, useServer
 import { api, STATIC_DEMO } from '../data/api'
 import type { CarryOver, Meeting, InputMode } from '../data/types'
 import { IconClose, IconMic } from '../components/ui'
+import { PrepResearch } from '../components/PrepResearch'
 
 type Mic = 'idle' | 'asking' | 'ok' | 'quiet' | 'denied'
 
@@ -84,6 +85,11 @@ export function Prepare({ m }: { m?: Meeting }) {
   const choose = (todo: string, isDone: boolean) => setDone((d) => (isDone ? [...d.filter((x) => x !== todo), todo] : d.filter((x) => x !== todo)))
 
   const set = (i: number, t: string) => setAgendas(agendas.map((a, j) => (j === i ? { ...a, title: t } : a)))
+  // 조사에서 고른 안건: 비어 있는 칸이 있으면 거기에, 없으면 끝에 넣는다
+  const addAgenda = (t: string) => setAgendas((list) => {
+    const i = list.findIndex((a) => !a.title.trim())
+    return i >= 0 ? list.map((a, j) => (j === i ? { ...a, title: t } : a)) : [...list, { id: `n${Date.now()}`, title: t }]
+  })
   const start = () => {
     const list = agendas.map((a) => ({ ...a, title: a.title.trim() })).filter((a) => a.title)
     if (!title.trim()) return setErr('회의 이름을 넣어 주세요')
@@ -140,6 +146,7 @@ export function Prepare({ m }: { m?: Meeting }) {
               })}
             </section>
           )}
+          <PrepResearch series={series} on={serverOn || STATIC_DEMO} added={agendas.map((a) => a.title.trim())} onAdd={addAgenda} />
           <div className="grow col" style={{ gap: 8 }}>
             <p className="label">안건 · 1개 이상 · 순서대로 진행</p>
             {agendas.map((a, i) => (

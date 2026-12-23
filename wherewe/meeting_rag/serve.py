@@ -10,6 +10,7 @@
 검색: v5 설정(V5). 질문 읽기 LLM 1번. 질문 읽기가 실패하면 규칙만으로 읽는다
 실패: 색인·검색이 실패하면 fallback(팀 RAG 검색)으로 찾는다. 돌려주는 목록의 info.via 로 어느 쪽인지 남긴다
 """
+import contextlib
 import logging
 import threading
 from datetime import date
@@ -136,6 +137,7 @@ class MeetingRagSearch:
         self.fallback, self.cfg, self.caches = fallback, cfg, caches or {}
         self._lock = threading.Lock()
         self._reader = self._qreader = self._reports = self._supersede = self._aliases = None
+        self.last_usage = (0, 0, 0)
 
     def _model(self):
         if self.llm is None:
@@ -180,15 +182,33 @@ class MeetingRagSearch:
                 raise
             return Hits(self.fallback(workspace_id, docs, query, k), via="team", fallbackFrom=type(e).__name__)
 
+    @contextlib.contextmanager
+    def locked(self):
+        """연결을 잠깐 빌려준다 (history.py 가 단위·연결·발언을 읽을 때)"""
+        with self._lock:
+            yield self._connect()
+
+    def prepare(self, workspace_id, docs) -> list[int]:
+        """찾지 않고 색인만 한다. 색인이 있는 회의 번호. 쓴 LLM 은 last_usage (호출, 입력, 출력)"""
+        with self._lock:
+            conn = self._connect()
+            before = self._usage()
+            ids, _ = self._ensure(conn, workspace_id, docs)
+            self.last_usage = tuple(a - b for a, b in zip(self._usage(), before))
+            return ids
+
+    def _ensure(self, conn, workspace_id, docs):
+        conn.execute("SELECT pg_advisory_lock(%s, %s)", (LOCK_KEY, workspace_id))
+        try:
+            return ensure_indexed(conn, self.emb, self._llms(), workspace_id, docs, self.cfg)
+        finally:
+            conn.execute("SELECT pg_advisory_unlock(%s, %s)", (LOCK_KEY, workspace_id))
+
     def _search(self, workspace_id, docs, query, k):
         from .rewrite import QueryReader
         conn = self._connect()
         before = self._usage()
-        conn.execute("SELECT pg_advisory_lock(%s, %s)", (LOCK_KEY, workspace_id))
-        try:
-            ids, fresh = ensure_indexed(conn, self.emb, self._llms(), workspace_id, docs, self.cfg)
-        finally:
-            conn.execute("SELECT pg_advisory_unlock(%s, %s)", (LOCK_KEY, workspace_id))
+        ids, fresh = self._ensure(conn, workspace_id, docs)
         rewrites, flags, read_error = (), None, None
         if ids and self.cfg.read:
             try:

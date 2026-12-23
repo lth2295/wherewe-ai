@@ -1,6 +1,6 @@
 // E1 AI가 한 일 보기: 서버 실행 기록(도구 호출)과 ① 판단 기록을 사람이 읽는 문장으로 바꾼다. 부수 효과 없음.
 // 도구 이름과 기록 모양은 wherewe/api/real_ai.py(②), live_assistant.py(①), slots.py(시험용 가짜)를 따른다.
-import type { AssistantDecision, RunSummary, ToolCall } from './api'
+import type { AssistantDecision, PrepStep, RunSummary, ToolCall } from './api'
 
 type Obj = Record<string, unknown>
 const num = (v: unknown) => (typeof v === 'number' ? v : 0)
@@ -79,6 +79,25 @@ export function stepText(c: ToolCall): string {
       s = c.tool
   }
   return c.error ? `${s} · 오류: ${c.error}` : s
+}
+
+// 회의 준비 조사 한 항목의 단계 (wherewe/agents/prep_agent.py). where: 회의 번호 → 회의 이름
+export function prepSteps(steps: PrepStep[], where: (n: number) => string): string[] {
+  return steps.map((c) => {
+    const i = c.input, r = c.result ?? {}
+    switch (c.tool) {
+      case 'search_meetings':
+        return c.error ? `"${String(i.query ?? '')}"로 찾아보려 했지만 실패했어요` : `"${String(i.query ?? '')}"로 찾아봤어요 → ${num(r.count)}건`
+      case 'read_lines':
+        return `${where(num(i.meeting))} ${num(i.from)}~${num(i.to)}번 줄을 읽었어요`
+      case 'get_minutes':
+        return `${where(num(i.meeting))} 회의록을 읽었어요`
+      case 'conclude':
+        return c.error ? `'${String(i.status ?? '')}' 결론을 돌려보냈어요 · ${c.error}` : `'${String(i.status ?? '')}'으로 결론 냈어요`
+      default:
+        return c.tool
+    }
+  })
 }
 
 export function stopText(run: Pick<RunSummary, 'status' | 'stopReason'>): string {

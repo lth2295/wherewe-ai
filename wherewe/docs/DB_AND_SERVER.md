@@ -119,6 +119,13 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - (12-16) 팀 처리가 상한(`WHEREWE_END_WAIT_S`, 300초) 안에 안 끝나면 끝 처리를 받은 데까지로 돌린 뒤에도 `WHEREWE_LATE_WAIT_S`(1800초)까지 더 기다려, 끝나면 마지막 보드의 새 후보만 ① 이 마무리 판단하고 ② 를 다시 돌려요. 화면은 안 고친 초안을 다시 만들어요 (`LATE_TEAM_FINISH.md`).
 - (12-16) 회의 끝 처리(찾기 → ① 마무리 → ②) 중에 서버가 다시 켜지면, 켤 때 끝난 지 `WHEREWE_RECOVER_HOURS`(기본 6, 0 이면 끔) 안의 회의에서 빠진 단계만 이어서 돌려요. 팀 처리는 기다리지 않고 DB 의 마지막 보드로 돌아요 (`AFTER_END_RECOVER.md`).
 
+### 회의 준비 조사 (12-23, `WHEREWE_PREP=real`, 기준·평가 `PREP_AGENT.md`)
+- 같은 모임의 지난 할 일과 미룬 주제가 지금 어떻게 됐는지 하나씩 조사하고 다음 회의 안건을 제안해요. 안건에 넣는 것은 사람이 눌러요.
+- 방식 고르기: `WHEREWE_PREP_MODE=fixed`(기본, 항목당 모델 1번) 또는 `agent`(항목당 최대 7번, 모델이 찾기·줄 읽기·회의록 읽기를 골라 써요). 켜지 않으면 시험용 가짜 응답이에요.
+- `POST /wherewe/prep/run {"series"}` 는 조사를 시작하고 바로 돌아와요(202, `runId`, `started`). `GET /wherewe/prep?series=` 로 진행과 결과를 읽어요 (status none | running | done | failed).
+- 실행 기록 종류는 `prep_agent`·`prep_fixed`(마이그레이션 0013)이고, 회의가 아직 없어서 `meeting_id` 대신 `series` 에 모임 이름을 남겨요. 결과는 마지막 도구 호출 `save_prep` 에 있어요.
+- 회의 RAG 색인을 쓰므로 회의록이 팀 RAG 에 들어간(ready) 회의만 봐요. `WHEREWE_PAST_SEARCH=team` 이어도 이 기능은 회의 RAG 를 써요.
+
 ## 시험
 - 표·API 시험 (실제 Postgres 필요, LLM 안 씀): `python wherewe/tests/test_api_db.py`
 - 확정 회의록 RAG 넣기 시험 (실제 Postgres 필요, 모델·임베딩 안 씀): `python wherewe/tests/test_minutes_rag.py`

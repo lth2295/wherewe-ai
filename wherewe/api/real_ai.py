@@ -1,6 +1,7 @@
 """진짜 AI 자리. 켠 것만 진짜로 하고 나머지는 FakeAI 그대로다.
   ask    세 칸 답변   (WHEREWE_ASK=real)
   review ② 마무리 확인 (WHEREWE_REVIEW=real). ① 은 아직 가짜
+  prep   회의 준비 조사 (WHEREWE_PREP=real, 방식 WHEREWE_PREP_MODE=fixed|agent)
 
 흐름 (고정 순서):
   1. 지금까지의 발언과 최신 안건 보드를 DB 에서 읽는다
@@ -16,6 +17,7 @@
 """
 import logging
 import os
+import threading
 
 from . import store
 from .slots import FakeAI
@@ -24,6 +26,7 @@ from ..agents.answer_agent import answer_agent
 from ..agents.agent1 import _board_brief
 from ..agents.agent2 import review as agent2_review
 from ..agents.gap_todos import PROMPT_VERSION as GAP_PROMPT, find_gap_todos
+from ..agents.prep_agent import PROMPT_VERSION as PREP_PROMPT, Prep, agenda, pick
 from ..agents.tools import Toolbox
 
 log = logging.getLogger("wherewe.ask")
@@ -34,13 +37,15 @@ class _Counting:
     """모델 호출 수와 토큰을 센다. answer3 는 글만 받으므로 실행 기록에 쓸 숫자를 여기서 모은다."""
 
     def __init__(self, llm):
-        self.llm, self.calls, self.input_tokens, self.output_tokens = llm, 0, 0, 0
+        self.llm, self.calls, self.input_tokens, self.output_tokens, self._n = llm, 0, 0, 0, threading.Lock()
 
     def generate(self, system, user, timeout_s):
-        self.calls += 1
+        with self._n:
+            self.calls += 1
         r = self.llm.generate(system, user, timeout_s)
-        self.input_tokens += getattr(r, "input_tokens", None) or 0
-        self.output_tokens += getattr(r, "output_tokens", None) or 0
+        with self._n:                                    # 회의 준비 조사는 여러 개를 같이 부른다
+            self.input_tokens += getattr(r, "input_tokens", None) or 0
+            self.output_tokens += getattr(r, "output_tokens", None) or 0
         return r
 
 
@@ -71,8 +76,10 @@ class RagSearch:
 class RealAI(FakeAI):
     """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
-    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed", ask_search=None):
-        assert ask_mode in ("fixed", "agent")
+    def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed", ask_search=None,
+                 real_prep=False, prep_mode="fixed", prep_rag=None):
+        assert ask_mode in ("fixed", "agent") and prep_mode in ("fixed", "agent")
+        self.real_prep, self.prep_mode, self.prep_rag, self.prep_kind = real_prep, prep_mode, prep_rag, f"prep_{prep_mode}" if real_prep else "prep_fixed"
         self.ask_mode = ask_mode
         self._llm, self._timeout, self.search = llm, timeout_s, search or RagSearch()
         self.ask_search = ask_search or self.search
@@ -165,6 +172,37 @@ class RealAI(FakeAI):
                          input_tokens=(counter.input_tokens if counter else 0) + used["in"] if counter or used["calls"] else None,
                          output_tokens=(counter.output_tokens if counter else 0) + used["out"] if counter or used["calls"] else None)
         return {"answerId": answer_id, "runId": run_id, "status": result["status"]}
+
+    def prep(self, conn, run_id, series, today, workspace_id=1):
+        """회의 준비 조사 (docs/PREP_AGENT.md). 실행은 store.start_prep 이 이미 시작해 두었다. 실패하면 failed 로 남긴다."""
+        if not self.real_prep:
+            return super().prep(conn, run_id, series, today, workspace_id)
+        from ..meeting_rag.history import History
+        step, counter, hist, lock = 0, None, None, threading.Lock()
+
+        def log_tool(tool, inp, res=None, error=None):      # 항목 여러 개를 같이 조사하므로 순서를 잠그고 적는다
+            nonlocal step
+            with lock:
+                step += 1
+                store.log_tool_call(conn, run_id, step, tool, inp, res, error)
+
+        def total(key):
+            return (getattr(counter, {"calls": "calls", "in": "input_tokens", "out": "output_tokens"}[key]) if counter else 0) + (hist.usage[key] if hist else 0)
+
+        try:
+            hist = History(self.prep_rag, workspace_id, store.series_minutes(conn, series, workspace_id), store.series_done_todos(conn, series, workspace_id))
+            items, left = pick(hist.items())
+            log_tool("list_items", {"series": series}, {"meetings": hist.last, "items": len(items), "look": sum(i.meeting < hist.last for i in items), "left": left})
+            llm, timeout = self._model()
+            counter = _Counting(llm)
+            res = Prep(counter, hist, self.prep_mode, timeout, log=log_tool).run(items)
+            log_tool("save_prep", {"prompt": PREP_PROMPT, "mode": self.prep_mode},
+                     {"items": res, "agendas": agenda(res, today), "left": left, "meetings": hist.meetings})
+            store.finish_run(conn, run_id, "done", "finished", llm_calls=total("calls"), tool_calls=step, input_tokens=total("in"), output_tokens=total("out"))
+        except Exception as e:
+            log.error("회의 준비 조사 실패 run=%s error=%s", run_id, type(e).__name__)
+            store.finish_run(conn, run_id, "failed", "error", llm_calls=total("calls"), tool_calls=step, error=type(e).__name__,
+                             input_tokens=total("in"), output_tokens=total("out"))
 
     def gap_todos(self, conn, meeting_id):
         """팀 보드에 없는 할 일 찾기 (회의 끝 한 번, wherewe/docs/GAP_TODOS.md). 마지막 안건 보드와 전체 발언을 읽고 모델을 한 번 부른다.

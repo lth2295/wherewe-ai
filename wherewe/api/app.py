@@ -28,15 +28,24 @@ past_search = os.environ.get("WHEREWE_PAST_SEARCH", "meeting")   # 세 칸 답�
 if past_search not in ("team", "meeting"):
     raise RuntimeError("WHEREWE_PAST_SEARCH 는 team 이나 meeting 이어야 함")
 gap_real = os.environ.get("WHEREWE_GAP_TODOS") == "real"   # 회의 끝에 보드에 없는 할 일 찾기 (팀 보드 빈틈 메우기 2단계, docs/GAP_TODOS.md)
+prep_real = os.environ.get("WHEREWE_PREP") == "real"        # 회의 준비 조사를 진짜로 (docs/PREP_AGENT.md)
+prep_mode = os.environ.get("WHEREWE_PREP_MODE", "fixed")    # fixed(기본) | agent
+if prep_mode not in ("fixed", "agent"):
+    raise RuntimeError("WHEREWE_PREP_MODE 는 fixed 나 agent 여야 함")
 ai = None                                                   # None 이면 시험용 가짜(FakeAI)
-if ask_real or review_real or gap_real:                     # 모델·검색은 팀 rag 설정을 따른다
+if ask_real or review_real or gap_real or prep_real:        # 모델·검색은 팀 rag 설정을 따른다
     from .real_ai import RagSearch, RealAI
     team_search = RagSearch()
     ask_search = None
     if past_search == "meeting":                            # 회의 RAG 가 실패하면 팀 RAG 로 찾는다
         from wherewe.meeting_rag.serve import MeetingRagSearch
         ask_search = MeetingRagSearch(fallback=team_search)
-    ai = RealAI(real_ask=ask_real, real_review=review_real, ask_mode=ask_mode, search=team_search, ask_search=ask_search)
+    prep_rag = ask_search                                   # 회의 준비 조사는 늘 회의 RAG 를 쓴다 (할 일 → 뒤 회의 보고 연결이 필요)
+    if prep_real and prep_rag is None:
+        from wherewe.meeting_rag.serve import MeetingRagSearch
+        prep_rag = MeetingRagSearch()
+    ai = RealAI(real_ask=ask_real, real_review=review_real, ask_mode=ask_mode, search=team_search, ask_search=ask_search,
+                real_prep=prep_real, prep_mode=prep_mode, prep_rag=prep_rag)
 
 live = None
 if assistant_real:

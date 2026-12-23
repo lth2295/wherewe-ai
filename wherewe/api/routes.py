@@ -13,6 +13,7 @@
 import datetime
 import functools
 import logging
+import threading
 from typing import Any
 
 from fastapi import APIRouter, Body
@@ -270,6 +271,41 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None, on_utterances=Non
         with pool.connection() as conn:
             prev = store.latest_series_todos(conn, series)
         return prev or {"meetingId": None, "title": None, "source": None, "todos": []}
+
+    def series_name(v):
+        v = v.strip() if isinstance(v, str) else ""
+        if not v or len(v) > 100:
+            raise InvalidInput("series 가 필요함 (100자까지)")
+        return v
+
+    @router.post("/wherewe/prep/run", tags=["회의 준비 조사"], status_code=202)
+    @guarded
+    def run_prep(body: Any = Body(...)):
+        """그 모임의 지난 할 일·미룬 주제가 지금 어떻게 됐는지 조사를 시작한다 (docs/PREP_AGENT.md). 몇 분 걸릴 수 있어 바로 돌아온다.
+        진행과 결과는 GET /wherewe/prep?series= 로 읽는다. 이미 조사 중이면 새로 시작하지 않는다."""
+        series, today = series_name(need_dict(body).get("series")), datetime.date.today()
+        with pool.connection() as conn:
+            run_id, fresh = store.start_prep(conn, ai.prep_kind, series, ai.model)
+
+        def work():
+            try:
+                with pool.connection() as conn:
+                    ai.prep(conn, run_id, series, today)
+            except Exception as e:                       # DB 가 끊긴 때. 화면은 오래된 running 을 실패로 본다
+                log.error("회의 준비 조사 중단 run=%s error=%s", run_id, type(e).__name__)
+        if fresh:
+            threading.Thread(target=work, name=f"wherewe-prep-{run_id}", daemon=True).start()
+        log.info("회의 준비 조사 run=%s 새로=%s", run_id, fresh)
+        return {"runId": run_id, "started": fresh}
+
+    @router.get("/wherewe/prep", tags=["회의 준비 조사"])
+    @guarded
+    def get_prep(series: str = ""):
+        """그 모임을 마지막으로 조사한 것. status: none | running(progress) | done(items·agendas·left·stale) | failed.
+        항목 상태: 끝남 | 안 끝남 | 바뀜 | 말 없음 | 확인 필요 | 처음 확인. 안건에 넣는 것은 사람이 한다."""
+        series = series_name(series)
+        with pool.connection() as conn:
+            return store.latest_prep(conn, series)
 
     @router.get("/wherewe/meetings", tags=["회의"])
     @guarded

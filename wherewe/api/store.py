@@ -309,6 +309,56 @@ def gap_todos(conn, meeting_id):
             **({"droppedLate": len(late)} if late and run["status"] == "done" else {})}
 
 
+# ---- 회의 준비 조사 (docs/PREP_AGENT.md) ----
+PREP_STUCK = "10 minutes"      # 이보다 오래 running 이면 서버가 다시 켜져 끊긴 것으로 본다
+
+
+def series_minutes(conn, series, workspace_id=1):
+    """그 모임에서 회의록 문서가 이어진 회의 전부 (회의 순서대로, earlier_minutes 와 같은 모양). 아직 안 만든 회의를 준비할 때 쓴다."""
+    return _all(conn, "SELECT id, title, meeting_date AS \"meetingDate\", minutes_doc_id AS \"docId\" FROM wherewe_meetings "
+                      "WHERE workspace_id = %s AND series = %s AND minutes_doc_id IS NOT NULL ORDER BY meeting_date NULLS LAST, id",
+                (workspace_id, series))
+
+
+def series_done_todos(conn, series, workspace_id=1):
+    """그 모임의 회의 준비에서 사람이 [끝남]으로 고른 할 일 글 전부"""
+    rows = _all(conn, "SELECT carry_over->'done' AS done FROM wherewe_meetings WHERE workspace_id = %s AND series = %s "
+                      "AND jsonb_typeof(carry_over->'done') = 'array'", (workspace_id, series))
+    return [t for r in rows for t in r["done"] if isinstance(t, str)]
+
+
+def start_prep(conn, kind, series, model=None):
+    """(실행 번호, 새로 시작했는지). 같은 모임을 이미 조사 중이면 그 실행을 돌려준다 (두 사람이 같이 눌러도 한 번만)."""
+    with conn.transaction():
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('wherewe-prep'), hashtext(%s))", (series,))
+        now = _one(conn, "SELECT id FROM wherewe_agent_runs WHERE series = %s AND status = 'running' "
+                         f"AND started_at > now() - interval '{PREP_STUCK}' ORDER BY id DESC LIMIT 1", (series,))
+        if now:
+            return now["id"], False
+        return _one(conn, "INSERT INTO wherewe_agent_runs (kind, series, model) VALUES (%s, %s, %s) RETURNING id", (kind, series, model))["id"], True
+
+
+def latest_prep(conn, series, workspace_id=1):
+    """그 모임을 마지막으로 조사한 결과. status: none | running | done | failed.
+    running 이면 progress {done, total}, done 이면 결과(items·agendas·left)와 stale(그 뒤에 회의록이 더 생겼는지)."""
+    run = _one(conn, "SELECT id, kind, status, llm_calls AS \"llmCalls\", finished_at AS \"finishedAt\", "
+                     f"started_at < now() - interval '{PREP_STUCK}' AS old FROM wherewe_agent_runs WHERE series = %s ORDER BY id DESC LIMIT 1", (series,))
+    if run is None:
+        return {"status": "none", "runId": None}
+    status = "failed" if run["status"] == "running" and run["old"] else run["status"]
+    out = {"status": status, "runId": run["id"], "mode": run["kind"].split("_", 1)[1], "llmCalls": run["llmCalls"], "finishedAt": run["finishedAt"]}
+    if status == "running":
+        p = _one(conn, "SELECT (SELECT (result->>'look')::int FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'list_items') AS total, "
+                       "(SELECT count(DISTINCT input->>'item') FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'conclude' AND error IS NULL) AS done",
+                 (run["id"], run["id"]))
+        out["progress"] = {"done": p["done"], "total": p["total"]}
+    if status == "done":
+        saved = _one(conn, "SELECT result FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'save_prep' ORDER BY step DESC LIMIT 1", (run["id"],))
+        out.update((saved or {}).get("result") or {"items": [], "agendas": [], "left": 0, "meetings": []})
+        out["stale"] = [m["id"] for m in out["meetings"]] != [m["id"] for m in series_minutes(conn, series, workspace_id)]
+    return out
+
+
 # ---- ① 알림·보류, ② 확인 목록 ----
 def add_alert(conn, meeting_id, run_id, a):
     """a 는 tools.emit_alert 가 쌓는 모양 (kind, text, evidenceSeqs, reason, itemId, pastRef, missing, atSeq)."""
