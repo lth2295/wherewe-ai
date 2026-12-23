@@ -314,9 +314,32 @@ def run():
     print("합계 $", round(meter.usd(), 5))
 
 
+def replay():
+    """0원: 받아 둔 답을 그대로 두고, 할 일을 번호 대신 이름으로 적은 것도 받아 다시 채점한다 (지시문이 번호로 쓰라고 분명히 말하지 않은 탓을 상대에게 물리지 않게)."""
+    doc, ms = json.loads(OUT.read_text(encoding="utf-8")), load()
+    for mode, d in doc["modes"].items():
+        oks, slips = [], 0
+        for t, r in zip(TASKS, d["rows"]):
+            desk = Desk(ms)
+            for raw in r["raw"]:
+                a = _parse(raw) or {}
+                for c in a.get("actions") or a.get("calls") or []:
+                    args = dict(c.get("args") or {})
+                    if c.get("tool") == "edit_todo":
+                        same = [x["id"] for x in desk.m.get(args.get("meeting"), {"todos": []})["todos"] if x["text"] == args.get("todo")]
+                        slips += bool(same)
+                        args["todo"] = same[0] if same else args.get("todo")
+                    desk.call(c.get("tool"), args, Desk.READ + Desk.WRITE)
+            oks.append(bool(t[2](desk.changes)))
+        d["ok_names_accepted"], d["name_slips"] = sum(oks), slips
+        print(mode, "그대로", d["ok"], "/ 이름도 받으면", sum(oks), "/ 이름으로 적은 횟수", slips, [t[0] for t, o in zip(TASKS, oks) if not o])
+    OUT.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--run", action="store_true")
+    ap.add_argument("--replay", action="store_true")
     a = ap.parse_args()
-    check() if a.check else run() if a.run else ap.error("--check 또는 --run")
+    check() if a.check else run() if a.run else replay() if a.replay else ap.error("--check, --run, --replay 중 하나")
