@@ -1,0 +1,2353 @@
+{
+ "mode": "fixed",
+ "sample": 0,
+ "provider": "openai",
+ "model": "gpt-6-luna",
+ "prompt": "p1",
+ "ran_at": "2026-12-23T21:58:24",
+ "seconds": 136,
+ "series_seconds": {
+  "C": 57.2,
+  "D": 58.1,
+  "E": 44.6,
+  "F": 46.4
+ },
+ "score": {
+  "all": {
+   "n": 52,
+   "status": 46,
+   "open_closed": 46,
+   "wrong_close": 0,
+   "check": 2,
+   "missing": 0
+  },
+  "todo": {
+   "n": 43,
+   "status": 40,
+   "open_closed": 40,
+   "wrong_close": 0,
+   "check": 1,
+   "missing": 0
+  },
+  "topic": {
+   "n": 9,
+   "status": 6,
+   "open_closed": 6,
+   "wrong_close": 0,
+   "check": 1,
+   "missing": 0
+  }
+ },
+ "llm": {
+  "calls": 52,
+  "new": 52,
+  "in": 51581,
+  "out": 14001,
+  "per_item": 1.0
+ },
+ "search_llm": {
+  "calls": 51,
+  "in": 16793,
+  "out": 7940
+ },
+ "query_read_errors": 0,
+ "cost_usd": 0.01781,
+ "cost_if_new_usd": 0.01216,
+ "rows": [
+  {
+   "id": "TC01",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "구청에 공원 사용 허가 방법 문의",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     2
+    ]
+   ],
+   "reason": "현우가 구청에 공원 사용 허가 방법을 물어봤다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "구청에 공원 사용 허가 방법 문의"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC02",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "셀러 모집 글 초안 작성",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     3
+    ]
+   ],
+   "reason": "다은이 모집 글 초안을 단체방에 올렸다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "셀러 모집 글 초안 작성"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC03",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "작년 옆 동네 장터 예산 자료 구하기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     5
+    ]
+   ],
+   "reason": "3번 회의에서 재민이 예산 자료를 받았다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "작년 옆 동네 장터 예산 자료 구하기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        5
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC06",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "셀러 신청서 양식 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     2
+    ]
+   ],
+   "reason": "신청서 양식을 열어 두었고 이미 열다섯 팀이 냈다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "셀러 신청서 양식 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC07",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "천막·테이블 대여 견적 받기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     3
+    ],
+    [
+     3,
+     17
+    ]
+   ],
+   "reason": "천막 견적을 두 곳에서 받았다고 했고, 이후 천막은 빌리지 않기로 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "천막·테이블 대여 견적 받기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        3
+       ],
+       [
+        3,
+        17
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC08",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "행사 이름 투표 올리기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     7
+    ]
+   ],
+   "reason": "재민이 이름 투표를 마감했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "행사 이름 투표 올리기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        7
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC10",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "주민센터 강당 대관 신청",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     2
+    ]
+   ],
+   "reason": "현우가 강당 대관 승인이 났다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "주민센터 강당 대관 신청"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC11",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "셀러들에게 장소 변경 안내",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     3
+    ]
+   ],
+   "reason": "셀러들에게 장소가 바뀐 것을 모두 알렸다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "셀러들에게 장소 변경 안내"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC13",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "보증금 받을 계좌 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     4
+    ]
+   ],
+   "reason": "보증금 계좌를 만들고 번호를 단체방에 올렸다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "보증금 받을 계좌 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC04",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "tag": null,
+   "got": "바뀜",
+   "text": "천막·테이블 대여처 알아보기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     16
+    ],
+    [
+     3,
+     17
+    ]
+   ],
+   "reason": "강당에 접이식 테이블이 있고 천막은 빌리지 않기로 했다는 말이 나왔어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "천막·테이블 대여처 알아보기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        3,
+        16
+       ],
+       [
+        3,
+        17
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC05",
+   "kind": "todo",
+   "gold": "바뀜",
+   "also": [],
+   "tag": null,
+   "got": "바뀜",
+   "text": "공원 사용 허가 서류 제출",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     13
+    ],
+    [
+     3,
+     14
+    ]
+   ],
+   "reason": "주민센터 강당으로 장소를 바꾸면서 공원 허가 서류는 내지 않고 접기로 했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "공원 사용 허가 서류 제출"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        3,
+        13
+       ],
+       [
+        3,
+        14
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC09",
+   "kind": "todo",
+   "gold": "말 없음",
+   "also": [],
+   "tag": null,
+   "got": "말 없음",
+   "text": "셀러 공지용 주차 안내 정리",
+   "calls": 1,
+   "evidence": [],
+   "reason": "뒤 회의 기록에는 셀러 공지용 주차 안내를 정리했다거나 진행한다는 말이 나오지 않았어요.",
+   "agenda": "셀러 공지용 주차 안내 정리",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "셀러 공지용 주차 안내 정리"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "말 없음",
+      "evidence": []
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TC12",
+   "kind": "todo",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "홍보 포스터 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     5
+    ],
+    [
+     4,
+     28
+    ]
+   ],
+   "reason": "시안은 만들었지만 마무리하지 못했고, 이름을 넣어 다음 주 수요일까지 인쇄하겠다고 했어요.",
+   "agenda": "홍보 포스터 최종본 인쇄 확인",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "홍보 포스터 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        5
+       ],
+       [
+        4,
+        28
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C1-N01",
+   "kind": "topic",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "푸드트럭 — 음식 판매 허가가 필요할 수도 있어 더 알아보고 다음에 얘기하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     24
+    ],
+    [
+     4,
+     25
+    ]
+   ],
+   "reason": "주차장 사용은 가능하지만 업체를 구한 뒤 정하기로 했고, 안 되면 이번에는 하지 않기로 했다는 말이 나왔어요.",
+   "agenda": "푸드트럭 업체 구했는지",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "푸드트럭"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        24
+       ],
+       [
+        4,
+        25
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "C2-N01",
+   "kind": "topic",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "확인 필요",
+   "text": "행사 이름 — 골목장터와 온기마켓이 후보로 나왔고, 단체방 투표로 정하기로 했다.",
+   "calls": 1,
+   "evidence": [],
+   "reason": "근거를 확인하지 못했어요",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "행사 이름"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": []
+     },
+     "result": {
+      "ok": false
+     },
+     "error": "끝남 이라고 하려면 2번 회의보다 뒤 회의의 발언 줄이 근거로 있어야 해요"
+    }
+   ]
+  },
+  {
+   "id": "C2-N02",
+   "kind": "topic",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "포스터 — 포스터가 필요하다는 말이 나왔지만, 제작에 대한 결정은 없었다.",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     34
+    ]
+   ],
+   "reason": "",
+   "agenda": "홍보 포스터 제작 진행 상황",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "포스터"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        3,
+        34
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD01",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "지난 기수 신입 설문 결과 정리",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     2
+    ]
+   ],
+   "reason": "예린이 설문 정리를 했다고 보고했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "지난 기수 신입 설문 결과 정리"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD02",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "버디 후보 명단 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     4
+    ]
+   ],
+   "reason": "도윤이 버디 후보 명단으로 열두 명을 뽑아 놨다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "버디 후보 명단 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD03",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "위키 온보딩 페이지 틀 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     2
+    ]
+   ],
+   "reason": "성호가 위키 온보딩 페이지를 다 만들고 자료도 옮겨 놨다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "위키 온보딩 페이지 틀 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD04",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "노트북·계정 발급 절차 확인",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     3
+    ]
+   ],
+   "reason": "계정 발급 절차를 확인해 위키에 적어 뒀다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "노트북·계정 발급 절차 확인"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD05",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "버디 매칭표 작성",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     2
+    ]
+   ],
+   "reason": "도윤이 버디 매칭 열 명을 다 끝냈다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "버디 매칭표 작성"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD07",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "말 없음",
+   "text": "팀장들에게 버디 시간 인정 공지",
+   "calls": 1,
+   "evidence": [],
+   "reason": "",
+   "agenda": "버디 시간 인정 공지 확인",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "팀장들에게 버디 시간 인정 공지"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "말 없음",
+      "evidence": []
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD06",
+   "kind": "todo",
+   "gold": "말 없음",
+   "also": [],
+   "tag": null,
+   "got": "말 없음",
+   "text": "버디 가이드 문서 작성",
+   "calls": 1,
+   "evidence": [],
+   "reason": "뒤 회의에서 버디 가이드 문서 작성에 대한 말이 나오지 않았어요.",
+   "agenda": "버디 가이드 문서 작성 확인",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "버디 가이드 문서 작성"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "말 없음",
+      "evidence": []
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD08",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "tag": null,
+   "got": "바뀜",
+   "text": "실습 과제 후보 세 개 뽑기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     6
+    ]
+   ],
+   "reason": "실습 과제는 빼고 팀 코드 리뷰 참여로 바꾸기로 했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "실습 과제 후보 세 개 뽑기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        4,
+        6
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD09",
+   "kind": "todo",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "6주 일정표 다시 짜기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     11
+    ],
+    [
+     4,
+     18
+    ]
+   ],
+   "reason": "온보딩 기간을 5주로 줄이고 예린님이 5주 일정표를 고쳐 올리기로 했다고 했어요.",
+   "agenda": "5주 일정표 수정 진행 상황",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "6주 일정표 다시 짜기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        11
+       ],
+       [
+        4,
+        18
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TD10",
+   "kind": "todo",
+   "gold": "바뀜",
+   "also": [],
+   "tag": null,
+   "got": "바뀜",
+   "text": "수습 평가 날짜를 인사팀과 맞추기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     8
+    ]
+   ],
+   "reason": "인사팀이 평가 날짜를 이미 정해 따로 맞출 일은 없어졌다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "수습 평가 날짜를 인사팀과 맞추기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        4,
+        8
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "D1-N01",
+   "kind": "topic",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "신입 발표 자리 — 신입 발표 자리가 제안됐지만 부담 우려가 있어 다음에 다시 논의하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     17
+    ]
+   ],
+   "reason": "이번 기수가 끝난 뒤 다시 이야기하기로 했어요.",
+   "agenda": "신입 발표회 어떻게 됐는지",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "신입 발표 자리"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        17
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "D2-N01",
+   "kind": "topic",
+   "gold": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "tag": null,
+   "got": "바뀜",
+   "text": "웰컴 키트 — 텀블러나 노트가 제안됐고 예산을 확인한 뒤 다음에 정하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     14
+    ]
+   ],
+   "reason": "예산을 확인한 뒤 이번 기수에는 웰컴 키트를 만들지 않겠다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "웰컴 키트"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        4,
+        14
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE01",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "뱅쇼 레시피 시험",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     2
+    ]
+   ],
+   "reason": "가람이 뱅쇼 레시피 두 가지를 시험해 봤다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "뱅쇼 레시피 시험"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE03",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "영업시간 변경 안내문 붙이기",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     4
+    ]
+   ],
+   "reason": "2번 회의에서 안내문을 붙였다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "영업시간 변경 안내문 붙이기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE05",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "단골 적립 스탬프 카드 디자인·인쇄 맡기기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     4
+    ]
+   ],
+   "reason": "시안을 끝내고 인쇄소에 맡겼다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "단골 적립 스탬프 카드 디자인·인쇄 맡기기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE07",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "무알코올 뱅쇼 원가 계산",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     10
+    ]
+   ],
+   "reason": "원가가 2천1백 원이라는 계산 결과를 바탕으로 판매 가격을 논의했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "무알코올 뱅쇼 원가 계산"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        10
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE08",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "크로플 기계 대여 알아보기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     2
+    ]
+   ],
+   "reason": "크로플 기계 대여 계약을 했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "크로플 기계 대여 알아보기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE09",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "시즌 시작일 변경 인스타 공지",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     3
+    ]
+   ],
+   "reason": "소연이 시작일이 바뀐 내용을 인스타에 올렸다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "시즌 시작일 변경 인스타 공지"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE10",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "크로플 메뉴 사진 촬영",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     4
+    ]
+   ],
+   "reason": "윤서가 시험으로 구운 크로플로 사진을 찍어 놨다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "크로플 메뉴 사진 촬영"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE02",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "tag": null,
+   "got": "확인 필요",
+   "text": "유자청 거래처 알아보기",
+   "calls": 1,
+   "evidence": [],
+   "reason": "근거를 확인하지 못했어요",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "유자청 거래처 알아보기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": []
+     },
+     "result": {
+      "ok": false
+     },
+     "error": "바뀜 이라고 하려면 1번 회의보다 뒤 회의의 발언 줄이 근거로 있어야 해요"
+    }
+   ]
+  },
+  {
+   "id": "TE04",
+   "kind": "todo",
+   "gold": "바뀜",
+   "also": [],
+   "tag": null,
+   "got": "바뀜",
+   "text": "겨울용 컵홀더·포장재 주문",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     6
+    ]
+   ],
+   "reason": "본사 납품 업체가 겨울 디자인 컵홀더를 보내 주기로 해서 따로 주문하지 않기로 했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "겨울용 컵홀더·포장재 주문"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        3,
+        6
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TE06",
+   "kind": "todo",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "메뉴판에 겨울 음료 넣기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     20
+    ]
+   ],
+   "reason": "겨울 메뉴판을 새로 뽑아 걸라는 할 일이 소연님에게 맡겨졌다고 했어요.",
+   "agenda": "겨울 메뉴판 게시 어떻게 됐는지",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "메뉴판에 겨울 음료 넣기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        20
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "E1-NE01",
+   "kind": "topic",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "크리스마스 이벤트 — 이벤트를 제안했지만 바쁠 수 있어 더 보고 정하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     18
+    ],
+    [
+     4,
+     19
+    ]
+   ],
+   "reason": "시즌 시작 후 손님 반응을 보고 12월 초에 다시 얘기하기로 했다는 말이 나왔어요.",
+   "agenda": "크리스마스 이벤트 다시 논의",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "크리스마스 이벤트"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        18
+       ],
+       [
+        4,
+        19
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "E2-NE03",
+   "kind": "topic",
+   "gold": "끝남",
+   "also": [
+    "바뀜"
+   ],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "크리스마스 케이크 예약 — 예약 제안과 문의가 있었다는 말이 나왔지만 쇼케이스가 작아 다음에 다시 얘기하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     16
+    ],
+    [
+     4,
+     19
+    ]
+   ],
+   "reason": "이번에는 케이크 예약 판매를 하지 않고 12월 초에 다시 얘기하자고 했어요.",
+   "agenda": "크리스마스 케이크 예약 재논의",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "크리스마스 케이크 예약"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        16
+       ],
+       [
+        4,
+        19
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF01",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "스토리텔링 클래스 강사 섭외",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     2
+    ]
+   ],
+   "reason": "",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "스토리텔링 클래스 강사 섭외"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF02",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "윈터 리딩 챌린지 기록장 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     2
+    ]
+   ],
+   "reason": "3번 회의에서 챌린지 기록장을 다 만들었다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "윈터 리딩 챌린지 기록장 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF03",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "북스타트 꾸러미 남은 수량 세기",
+   "calls": 1,
+   "evidence": [
+    [
+     2,
+     3
+    ]
+   ],
+   "reason": "규민이 북스타트 꾸러미를 세어 보니 마흔 개 남았다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "북스타트 꾸러미 남은 수량 세기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        2,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF04",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "홍보 포스터 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     3,
+     3
+    ]
+   ],
+   "reason": "나연이 포스터를 목요일에 붙였다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "홍보 포스터 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        3,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF05",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "에코백 견적 받기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     4
+    ]
+   ],
+   "reason": "주문 전 에코백 견적을 다시 확인했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "에코백 견적 받기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        4
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF07",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "프로그램 신청 폼 만들기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     18
+    ]
+   ],
+   "reason": "뒤 회의에서 신청 페이지를 열어야 한다고 했고, 담당을 정하는 일을 미뤘다는 말이 나왔어요.",
+   "agenda": "신청 페이지 열기",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "프로그램 신청 폼 만들기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        18
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF09",
+   "kind": "todo",
+   "gold": "끝남",
+   "also": [],
+   "tag": null,
+   "got": "끝남",
+   "text": "시작일 변경 공지 올리기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     3
+    ]
+   ],
+   "reason": "시작일이 바뀐 공지를 수요일에 올렸다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "시작일 변경 공지 올리기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "끝남",
+      "evidence": [
+       [
+        4,
+        3
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF06",
+   "kind": "todo",
+   "gold": "말 없음",
+   "also": [],
+   "tag": null,
+   "got": "말 없음",
+   "text": "상호대차 안내문 고치기",
+   "calls": 1,
+   "evidence": [],
+   "reason": "뒤 회의 기록에서 상호대차 안내문을 고쳤다는 말이나 다시 해야 한다는 말이 나오지 않았어요.",
+   "agenda": "상호대차 안내문 고쳤는지",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "상호대차 안내문 고치기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "말 없음",
+      "evidence": []
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF08",
+   "kind": "todo",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "북큐레이션 코너 책 고르기",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     2
+    ]
+   ],
+   "reason": "책을 절반쯤 골랐고 나머지는 이번 주에 고르겠다고 했어요.",
+   "agenda": "북큐레이션 코너 책 고르기 진행 상황",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "북큐레이션 코너 책 고르기"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        2
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "TF10",
+   "kind": "todo",
+   "gold": "바뀜",
+   "also": [],
+   "tag": null,
+   "got": "바뀜",
+   "text": "에코백 주문",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     6
+    ]
+   ],
+   "reason": "에코백은 완주 선물에서 빼고 책갈피 세트로 바꾸기로 했다고 했어요.",
+   "agenda": "",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "에코백 주문"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "바뀜",
+      "evidence": [
+       [
+        4,
+        6
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "F1-NF01",
+   "kind": "topic",
+   "gold": "안 끝남",
+   "also": [],
+   "tag": null,
+   "got": "안 끝남",
+   "text": "코딩 수업 — 강사와 노트북이 부족해 더 알아보고 다음에 다시 얘기하기로 했다.",
+   "calls": 1,
+   "evidence": [
+    [
+     4,
+     14
+    ]
+   ],
+   "reason": "강사를 아직 못 구해 이번 겨울은 어렵고 내년 여름방학 때 다시 보기로 했다고 했어요.",
+   "agenda": "코딩 수업 다시 논의",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "코딩 수업"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "안 끝남",
+      "evidence": [
+       [
+        4,
+        14
+       ]
+      ]
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "id": "F3-NF05",
+   "kind": "topic",
+   "gold": "말 없음",
+   "also": [],
+   "tag": null,
+   "got": "말 없음",
+   "text": "가족 영화 상영 — 주말 상영 의견이 나왔지만 저작권 확인이 필요해 오늘은 정하지 않았다.",
+   "calls": 1,
+   "evidence": [],
+   "reason": "",
+   "agenda": "가족 영화 상영 논의",
+   "steps": [
+    {
+     "tool": "search_meetings",
+     "input": {
+      "query": "가족 영화 상영"
+     },
+     "result": {
+      "count": 6
+     }
+    },
+    {
+     "tool": "conclude",
+     "input": {
+      "status": "말 없음",
+      "evidence": []
+     },
+     "result": {
+      "ok": true
+     }
+    }
+   ]
+  }
+ ],
+ "extra": []
+}

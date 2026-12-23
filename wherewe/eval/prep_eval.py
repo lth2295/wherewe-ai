@@ -22,6 +22,7 @@ MINE = CACHE / "prep"
 OUT = A.ROOT / "wherewe/eval/results/prep"
 MODES = ("links", "fixed", "agent", "all")
 CLOSED = ("끝남", "바뀜")
+MAX_USD = 0.10          # 한 번 실행(방식 하나·표본 하나)의 새 호출이 이 비용을 넘으면 멈춘다. 받은 답은 캐시에 남아 다시 돌리면 이어진다
 
 
 class LockedCache(A.CachedLLM):
@@ -38,6 +39,8 @@ class LockedCache(A.CachedLLM):
         with self.lock:
             c = self.cache.get(k)
         if c is None:
+            if (self.new_in * A.PRICE_IN + self.new_out * A.PRICE_OUT) / 1e6 > MAX_USD:
+                raise RuntimeError(f"비용 상한 ${MAX_USD} 에 도달")
             t = time.time()
             r = self.llm.generate(system, user, timeout_s)
             c = {"text": r.text, "in": r.input_tokens or 0, "out": r.output_tokens or 0}
@@ -144,7 +147,7 @@ def run(mode, sample, provider, which):
     llm = LockedCache(raw, None if echo else MINE / f"{mode}.json", sample, f"{raw.model}|{PROMPT_VERSION}")
     index = MeetingRagSearch(url=url, emb=embedder(threads=2), llm=A.NoCallLLM(model) if echo else raw, timeout_s=tmo, caches={
         "reader": CACHE / "meeting_read.json", "reports": CACHE / "report_links.json", "supersede": CACHE / "supersede_links.json",
-        "aliases": CACHE / "alias_read.json", "query": MINE / f"query.s{sample}.json"})
+        "aliases": CACHE / "alias_read.json", "query": MINE / f"query.{mode}.s{sample}.json"})
     MINE.mkdir(parents=True, exist_ok=True)
     rows, extra, t0, errors = [], [], time.time(), 0
     usage = {"calls": 0, "in": 0, "out": 0}
