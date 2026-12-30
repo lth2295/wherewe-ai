@@ -83,9 +83,9 @@ class LLM:
         return Reply(json.dumps(o, ensure_ascii=False), input_tokens=100, output_tokens=10)
 
 
-def real(*outs):
+def real(*outs, mode="agent"):
     llm = LLM(*outs)
-    return client(RealAI(llm=llm, timeout_s=5, search=lambda *a: [], real_ask=False, real_secretary=True)), llm
+    return client(RealAI(llm=llm, timeout_s=5, search=lambda *a: [], real_ask=False, real_secretary=True, secretary_mode=mode)), llm
 
 
 def go(cl, text="부탁"):
@@ -190,6 +190,13 @@ cl, llm = real(ask, {"final": "끝"}, ask, {"final": "끝"})
 go(cl), go(cl)
 assert conn.execute("SELECT count(*) FROM wherewe_agent_runs WHERE kind = 'prep_all' OR kind = 'prep_fixed'").fetchone()[0] == 1
 assert '"status": "처음 확인"' in llm.seen[1] and "포스터 붙이기" in llm.seen[1]
+
+# 기본값인 고정 순서: 고르고 → 읽고 → 한 번에. 제안만 남고 승인 전에는 저장되지 않는다
+assert RealAI(llm=LLM(), timeout_s=5, search=lambda *a: [], real_ask=False).secretary_mode == "fixed"
+cl, llm = real({"meetings": [str(shop)], "open_items": []}, {"actions": [{"tool": "edit_todo", "args": {"meeting": str(shop), "todo": "t1", "due": SOON}}], "final": "기한을 넣자고 제안했어요"}, mode="fixed")
+got = go(cl, "간판 다는 기한을 사흘 뒤로 해 줘")
+assert got["status"] == "done" and got["llmCalls"] == 2 and got["final"] == "기한을 넣자고 제안했어요", got
+assert [c["do"] for c in got["changes"]] == ["edit_todo"] and [x["tool"] for x in got["steps"]] == ["search", "list_meetings", "get_meeting", "edit_todo"] and not got["applied"], got
 
 pool.close()
 conn.close()
