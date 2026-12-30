@@ -20,7 +20,7 @@ from fastapi import APIRouter, Body
 from fastapi.encoders import jsonable_encoder
 from fastapi.responses import JSONResponse
 
-from . import store
+from . import secretary, store
 from .minutes_rag import CALLBACK_PATH, meeting_of
 from .slots import FakeAI, NoUtterances
 
@@ -28,6 +28,7 @@ log = logging.getLogger("wherewe.api")
 
 MAX_TITLE = 300
 MAX_QUESTION = 2000
+MAX_REQUEST = 500
 MAX_LINES = 2000
 MAX_AGENDAS = 50
 MAX_SECTIONS = 50
@@ -306,6 +307,60 @@ def make_router(pool, ai=None, on_board=None, on_confirm=None, on_utterances=Non
         series = series_name(series)
         with pool.connection() as conn:
             return store.latest_prep(conn, series)
+
+    @router.post("/wherewe/secretary/run", tags=["회의 비서"], status_code=202)
+    @guarded
+    def run_secretary(body: Any = Body(...)):
+        """말로 시킨 일을 시작한다 (docs/ASSISTANT_AGENT.md). 바로 돌아오고, 진행과 제안은 GET /wherewe/secretary/{runId} 로 읽는다.
+        제안만 만들고 아무것도 저장하지 않는다. 이미 하고 있는 부탁이 있으면 409 BUSY."""
+        text, today = text_field(need_dict(body), "request", MAX_REQUEST), datetime.date.today()
+        with pool.connection() as conn:
+            run_id = store.start_secretary(conn, text, ai.model)
+        if run_id is None:
+            return err(409, "BUSY", "앞서 시킨 일을 아직 하고 있음")
+
+        def work():
+            try:
+                with pool.connection() as conn:
+                    ai.secretary(conn, run_id, text, today)
+            except Exception as e:                       # DB 가 끊긴 때. 화면은 오래된 running 을 실패로 본다
+                log.error("회의 비서 중단 run=%s error=%s", run_id, type(e).__name__)
+        threading.Thread(target=work, name=f"wherewe-secretary-{run_id}", daemon=True).start()
+        log.info("회의 비서 run=%s", run_id)
+        return {"runId": run_id}
+
+    @router.get("/wherewe/secretary/{run_id}", tags=["회의 비서"])
+    @guarded
+    def get_secretary(run_id: str):
+        """비서 실행 하나. status: running(steps 가 늘어난다) | done(final·changes) | failed. applied: 변경마다 저장한 결과."""
+        rid = path_id(run_id, "runId")
+        with pool.connection() as conn:
+            return store.secretary_run(conn, rid) or not_found("알 수 없는 실행")
+
+    @router.post("/wherewe/secretary/{run_id}/apply", tags=["회의 비서"])
+    @guarded
+    def apply_secretary(run_id: str, body: Any = Body(...)):
+        """사람이 고른 제안만 저장한다. 본문 {"accept": ["c1", …]}. 저장 직전에 지금 값을 다시 보고, 그사이 바뀐 것은 덮어쓰지 않는다."""
+        rid, accept = path_id(run_id, "runId"), need_dict(body).get("accept")
+        if not isinstance(accept, list) or not accept or not all(isinstance(a, str) for a in accept):
+            raise InvalidInput("accept 는 비어 있지 않은 변경 id 목록이어야 함")
+        with pool.connection() as conn:
+            applied = secretary.apply(conn, rid, set(accept))
+        if applied is None:
+            return not_found("제안이 없는 실행")
+        log.info("회의 비서 저장 run=%s 결과=%s", rid, [applied[a]["result"] for a in accept if a in applied])
+        return {"applied": applied}
+
+    @router.put("/wherewe/meetings/{meeting_id}/plan", tags=["회의"])
+    @guarded
+    def put_plan(meeting_id: str, body: Any = Body(...)):
+        """미리 만들어 둔 회의(planned)의 이름·모임·안건을 회의 준비 화면에서 고친 값으로 바꾼다. start=true 면 시작한 회의로 바꾼다.
+        본문 {title, series?, agendas, carryOver?, start?}. 이미 시작한 회의면 409 STARTED."""
+        mid, body = path_id(meeting_id, "meetingId"), need_dict(body)
+        args = (text_field(body, "title", MAX_TITLE), text_field(body, "series", 100, required=False), parse_agendas(body), parse_carry_over(body))
+        with pool.connection() as conn:
+            m = store.update_plan(conn, mid, *args, planned=body.get("start") is not True)
+        return m or err(409, "STARTED", "이미 시작했거나 미리 만든 회의가 아님")
 
     @router.get("/wherewe/meetings", tags=["회의"])
     @guarded

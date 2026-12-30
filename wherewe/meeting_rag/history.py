@@ -67,20 +67,21 @@ def _about_todo(title: str, todos) -> bool:
 
 class History:
     """meetings: store.series_minutes 결과 [{"id", "title", "meetingDate", "docId"}] (회의 순서대로).
+    docId 가 없는 회의(아직 확정 안 함)는 발언만 읽는다. 색인이 없어 search 에 안 나오므로 발언을 다 읽는 "all" 방식에서만 준다.
     rag: MeetingRagSearch. done: 회의 준비에서 사람이 [끝남]으로 고른 할 일 글"""
 
     def __init__(self, rag, workspace_id: int, meetings: list[dict], done=()):
         self.rag, self.ws, self.done = rag, workspace_id, {_plain(t) for t in done}
         self.usage, self.read_errors, self._n = {"calls": 0, "in": 0, "out": 0}, 0, threading.Lock()
-        ids = rag.prepare(workspace_id, meetings)          # 색인하고, 회의록이 들어 있는 회의 번호만 받는다
+        ids = set(rag.prepare(workspace_id, [m for m in meetings if m["docId"] is not None]))   # 색인하고, 회의록이 들어 있는 회의 번호만 받는다
         self._count(rag.last_usage)
-        self.docs = [m for m in meetings if m["id"] in set(ids)]
+        self.docs = [m for m in meetings if m["id"] in ids or m["docId"] is None]
         self.no = {m["id"]: i for i, m in enumerate(self.docs, 1)}
         self._lines = {}
 
     @property
     def meetings(self):
-        return [{"n": i, "id": m["id"], "title": m["title"], "date": str(m["meetingDate"] or "")} for i, m in enumerate(self.docs, 1)]
+        return [{"n": i, "id": m["id"], "title": m["title"], "date": str(m["meetingDate"] or ""), "docId": m["docId"]} for i, m in enumerate(self.docs, 1)]
 
     @property
     def last(self):
@@ -134,7 +135,7 @@ class History:
         return [it for it in out if not (it.kind == "todo" and _plain(it.text) in self.done)]
 
     def search(self, query: str, after: int, k: int = 6) -> list[dict]:
-        docs = self.docs[after:]
+        docs = [m for m in self.docs[after:] if m["docId"] is not None]
         if not docs:
             return []
         hits = self.rag(self.ws, docs, query, k)
@@ -158,7 +159,7 @@ class History:
         return [{"seq": s, "text": t} for s, t in self._all_lines(n) if lo <= s <= hi]
 
     def minutes(self, n: int) -> str:
-        if not 1 <= n <= self.last:
+        if not 1 <= n <= self.last or self.docs[n - 1]["docId"] is None:
             return ""
         with self.rag.locked() as conn:
             got = minutes_from_chunks(conn, self.ws, self.docs[n - 1]["docId"])

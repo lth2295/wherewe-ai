@@ -6,6 +6,7 @@
 
 가짜 규칙: 문구에 [시험용] 을 붙이고, 근거 줄은 실제 있는 줄 번호만 쓰며, 확정·공유 표현은 쓰지 않는다.
 """
+import datetime
 import time
 
 from . import store
@@ -67,9 +68,21 @@ class FakeAI:
         store.log_tool_call(conn, run_id, 1, "list_items", {"series": series}, {"items": len(items), "look": len(items), "left": 0})
         store.log_tool_call(conn, run_id, 2, "save_prep", {}, {
             "items": items, "agendas": [{"key": r["key"], "title": f"{r['text']} 어떻게 됐는지"[:60], "tags": []} for r in items], "left": 0,
-            "meetings": [{"n": i, "id": m["id"], "title": m["title"], "date": str(m["meetingDate"] or "")}
+            "meetings": [{"n": i, "id": m["id"], "title": m["title"], "date": str(m["meetingDate"] or ""), "docId": m["docId"]}
                          for i, m in enumerate(store.series_minutes(conn, series, workspace_id), 1)]})
         store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=2)
+
+    def secretary(self, conn, run_id, request, today, workspace_id=1):
+        """회의 비서 가짜. 부탁과 상관없이, 초안 회의록의 담당 없는 할 일을 모아 일주일 뒤 회의 하나를 제안한다. 없으면 제안하지 않는다."""
+        from .secretary import DbRecords, save
+        from ..agents.desk import DRAFT, Desk
+        desk = Desk(DbRecords(conn, self, today, workspace_id), request, today)
+        todos = [f"{x['series']} {t['text']}".strip() for x in desk.m.values() if x["status"] == DRAFT for t in x["todos"] if not t["owner"]]
+        store.log_tool_call(conn, run_id, 2, "list_meetings", {}, {"rows": desk.list_meetings()})
+        if todos:
+            desk.call("create_meeting", {"title": "[시험용] 담당 정하기", "date": (today + datetime.timedelta(days=7)).isoformat(), "agendas": todos[:20]})
+        save(conn, run_id, 3, desk, "[시험용] 가짜 응답이에요. 부탁을 읽지 않았어요")
+        store.finish_run(conn, run_id, "done", "fake", llm_calls=0, tool_calls=3)
 
     def ask(self, conn, question, meeting_id=None, workspace_id=1):
         """세 칸 답변 가짜. 회의에 줄이 있으면 회의 칸과 일반 설명 칸을, 없으면 '나오지 않았어요'를 남긴다.

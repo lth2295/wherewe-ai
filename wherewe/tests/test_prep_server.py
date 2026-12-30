@@ -97,6 +97,10 @@ def answers(system, user):
         return {"links": [{"todo": t["사은품"], "utterances": ["u1"], "status": "done"}, {"todo": t["간판"], "utterances": ["u2"], "status": "ongoing"}]} if "80개" in user else {}
     if system in (links.SUPERSEDE_SYSTEM, links.ALIAS_SYSTEM, rewrite.READ_SYSTEM):
         return {}
+    if "[항목]" in user:                                      # 한 번에: 풍선만 마지막 회의 발언으로 끝남, 나머지는 말 없음
+        n = re.findall(r"^(\d+)번 회의 \d{4}", user, re.M)[-1]
+        return {"items": [{"id": i, "status": "끝남", "evidence": [[int(n), 1]]} if "풍선" in t else {"id": i, "status": "말 없음", "evidence": []}
+                          for i, t in re.findall(r"^(i\d+)\. (.+)$", user, re.M)]}
     if "[도구]" in system:                                    # 에이전트: 단서가 있으면 바로, 없으면 두 번 찾고 말 없음
         hint = re.search(r"- (\d+)번 회의 (\d+)줄 \((.+?)일 수 있음\)", user)
         if hint:
@@ -164,6 +168,27 @@ assert "전단지 돌리기" not in [i["text"] for i in wait(cl)["items"]]
 m4 = store.create_meeting(conn, "4차 회의", SERIES, date(2027, 2, 22))["id"]
 store.set_minutes_doc(conn, m4, DOC0 + 50)
 assert cl.get("/wherewe/prep", params={"series": SERIES}).json()["stale"] is True
+
+# ---------- 한 번에 묻기(기본): 아직 확정 안 한 마지막 회의의 발언도 본다. 확정돼 문서가 이어지면 stale ----------
+m5 = store.create_meeting(conn, "5차 회의", SERIES, date(2027, 3, 1))["id"]
+store.add_utterances(conn, m5, [{"seq": 1, "text": "민지: 풍선은 다 샀어요"}])
+ai = RealAI(llm=LLM(), timeout_s=5, search=lambda *a: [], real_ask=False, real_prep=True, prep_rag=rag)
+cl = client(ai)
+cl.post("/wherewe/prep/run", json={"series": SERIES})
+assert {i["text"]: i["status"] for i in wait(cl)["items"]}["풍선 사기"] == "처음 확인", "끝나지 않은 회의는 보지 않는다"
+store.mark_ended(conn, m5)
+assert cl.get("/wherewe/prep", params={"series": SERIES}).json()["stale"] is True
+cl.post("/wherewe/prep/run", json={"series": SERIES})
+got = wait(cl)
+by = {i["text"]: i for i in got["items"]}
+assert got["mode"] == "all" and by["풍선 사기"]["status"] == "끝남" and by["풍선 사기"]["evidence"][0]["text"] == "민지: 풍선은 다 샀어요", got
+assert [m["id"] for m in got["meetings"]] == [m1, m2, m5] and got["meetings"][-1]["docId"] is None
+import wherewe.api.real_ai as real_ai_mod
+real_ai_mod.PREP_ALL_CHARS = 10                          # 발언이 너무 길면 고정 방식으로 (확정한 회의만)
+cl.post("/wherewe/prep/run", json={"series": SERIES})
+got = wait(cl)
+assert got["mode"] == "fixed" and [m["id"] for m in got["meetings"]] == [m1, m2], got["mode"]
+real_ai_mod.PREP_ALL_CHARS = 60_000
 
 # ---------- 조사 중이면 새로 시작하지 않는다. 오래 멈춘 실행은 실패로 본다 ----------
 a, fresh = store.start_prep(conn, "prep_fixed", "다른 모임")

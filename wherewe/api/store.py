@@ -7,7 +7,7 @@ from ..agents.tools import decision_echo
 
 BOARD_KINDS = ("live_summary", "agenda_classification", "agenda_board")
 MEETING_COLS = ("id, workspace_id, series, title, meeting_date, status, host, agendas, minutes_doc_id, started_at, ended_at, created_at, "
-                "carry_over AS \"carryOver\"")
+                "carry_over AS \"carryOver\", planned")
 MINUTES_COLS = ("status, template_name AS \"templateName\", doc, version, updated_at AS \"updatedAt\", "
                 "confirmed_at AS \"confirmedAt\", rag_status AS \"ragStatus\", rag_error AS \"ragError\"")
 
@@ -24,12 +24,20 @@ def _one(conn, sql, params=()):
 
 
 # ---- 회의·발언 ----
-def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None, carry_over=None):
-    """carry_over: 회의 준비에서 고른 앞 회의 할 일 {"meetingId", "done": [할 일 글]} (없으면 None = 전부 이어서)."""
-    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas, carry_over) "
-                      f"VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
+def create_meeting(conn, title, series=None, meeting_date=None, workspace_id=1, host=None, agendas=None, carry_over=None, planned=False):
+    """carry_over: 회의 준비에서 고른 앞 회의 할 일 {"meetingId", "done": [할 일 글]} (없으면 None = 전부 이어서).
+    planned: 시작 전에 미리 만들어 둔 회의 (회의 비서)."""
+    return _one(conn, f"INSERT INTO wherewe_meetings (workspace_id, series, title, meeting_date, host, agendas, carry_over, planned) "
+                      f"VALUES (%s, %s, %s, %s, %s, %s, %s, %s) RETURNING {MEETING_COLS}",
                 (workspace_id, series, title, meeting_date, host, Jsonb(agendas or []),
-                 Jsonb(carry_over) if carry_over is not None else None))
+                 Jsonb(carry_over) if carry_over is not None else None, planned))
+
+
+def update_plan(conn, meeting_id, title, series, agendas, carry_over, planned):
+    """미리 만들어 둔 회의를 회의 준비 화면에서 고치거나(planned 그대로) 시작한다(planned=False). 이미 시작했거나 그런 회의가 아니면 None."""
+    return _one(conn, f"UPDATE wherewe_meetings SET title = %s, series = %s, agendas = %s, carry_over = %s, planned = %s "
+                      f"WHERE id = %s AND planned RETURNING {MEETING_COLS}",
+                (title, series, Jsonb(agendas), Jsonb(carry_over) if carry_over is not None else None, planned, meeting_id))
 
 
 def get_meeting(conn, meeting_id):
@@ -313,11 +321,22 @@ def gap_todos(conn, meeting_id):
 PREP_STUCK = "10 minutes"      # 이보다 오래 running 이면 서버가 다시 켜져 끊긴 것으로 본다
 
 
-def series_minutes(conn, series, workspace_id=1):
-    """그 모임에서 회의록 문서가 이어진 회의 전부 (회의 순서대로, earlier_minutes 와 같은 모양). 아직 안 만든 회의를 준비할 때 쓴다."""
-    return _all(conn, "SELECT id, title, meeting_date AS \"meetingDate\", minutes_doc_id AS \"docId\" FROM wherewe_meetings "
-                      "WHERE workspace_id = %s AND series = %s AND minutes_doc_id IS NOT NULL ORDER BY meeting_date NULLS LAST, id",
-                (workspace_id, series))
+_HELD = ("(w.status = 'ended' OR EXISTS (SELECT 1 FROM wherewe_minutes n WHERE n.meeting_id = w.id)) "
+         "AND EXISTS (SELECT 1 FROM wherewe_utterances u WHERE u.meeting_id = w.id)")
+
+
+def series_minutes(conn, series, workspace_id=1, talk=False):
+    """그 모임에서 회의록 문서가 이어진 회의 전부 (회의 순서대로, earlier_minutes 와 같은 모양). 아직 안 만든 회의를 준비할 때 쓴다.
+    talk=True 면 끝났지만 아직 확정·색인하지 않은 회의도 넣는다 (docId 는 null, 발언만 읽을 수 있다)."""
+    return _all(conn, "SELECT w.id, w.title, w.meeting_date AS \"meetingDate\", w.minutes_doc_id AS \"docId\" FROM wherewe_meetings w "
+                      f"WHERE w.workspace_id = %s AND w.series = %s AND (w.minutes_doc_id IS NOT NULL{f' OR ({_HELD})' if talk else ''}) "
+                      "ORDER BY w.meeting_date NULLS LAST, w.id", (workspace_id, series))
+
+
+def series_chars(conn, series, workspace_id=1):
+    """그 모임 회의들의 발언 글자 수 합 (한 번에 다 읽힐 수 있는 크기인지 볼 때)"""
+    return _one(conn, "SELECT COALESCE(sum(length(u.text)), 0)::int AS n FROM wherewe_utterances u JOIN wherewe_meetings w ON w.id = u.meeting_id "
+                      "WHERE w.workspace_id = %s AND w.series = %s", (workspace_id, series))["n"]
 
 
 def series_done_todos(conn, series, workspace_id=1):
@@ -355,8 +374,60 @@ def latest_prep(conn, series, workspace_id=1):
     if status == "done":
         saved = _one(conn, "SELECT result FROM wherewe_tool_calls WHERE run_id = %s AND tool = 'save_prep' ORDER BY step DESC LIMIT 1", (run["id"],))
         out.update((saved or {}).get("result") or {"items": [], "agendas": [], "left": 0, "meetings": []})
-        out["stale"] = [m["id"] for m in out["meetings"]] != [m["id"] for m in series_minutes(conn, series, workspace_id)]
+        now = series_minutes(conn, series, workspace_id, talk=out["mode"] == "all")      # 회의가 늘었거나, 초안이던 회의록이 확정돼 색인됐으면 stale
+        out["stale"] = [(m["id"], m.get("docId")) for m in out["meetings"]] != [(m["id"], m["docId"]) for m in now]
     return out
+
+
+# ---- 회의 비서 (docs/ASSISTANT_AGENT.md) ----
+def desk_meetings(conn, workspace_id=1, limit=200):
+    """비서가 볼 회의 전부 (날짜 순). 회의록이 있으면 doc 과 상태도."""
+    return _all(conn, "SELECT * FROM (SELECT w.id, w.title, COALESCE(w.series, '') AS series, COALESCE(w.meeting_date, w.created_at::date) AS date, "
+                      "w.status, w.planned, w.agendas, n.status AS minutes_status, n.doc FROM wherewe_meetings w "
+                      "LEFT JOIN wherewe_minutes n ON n.meeting_id = w.id WHERE w.workspace_id = %s ORDER BY date DESC, w.id DESC LIMIT %s) x "
+                      "ORDER BY date, id", (workspace_id, limit))
+
+
+def start_secretary(conn, request, model=None):
+    """실행 번호. 이미 하고 있는 부탁이 있으면 None (한 번에 하나: 두 번 눌러 비용이 두 번 드는 것을 막는다)."""
+    with conn.transaction():
+        conn.execute("SELECT pg_advisory_xact_lock(hashtext('wherewe-secretary'))")
+        if _one(conn, f"SELECT 1 AS ok FROM wherewe_agent_runs WHERE kind = 'secretary' AND status = 'running' AND started_at > now() - interval '{PREP_STUCK}' LIMIT 1"):
+            return None
+        run_id = start_run(conn, "secretary", None, model)
+        log_tool_call(conn, run_id, 1, "request", {"text": request})
+        return run_id
+
+
+def secretary_run(conn, run_id, lock=False):
+    """비서 실행 하나: {runId, status, request, steps, final, changes, applied, llmCalls}. 비서 실행이 아니면 None."""
+    run = _one(conn, "SELECT id, status, stop_reason, llm_calls, input_tokens, output_tokens, "
+                     f"started_at < now() - interval '{PREP_STUCK}' AS old FROM wherewe_agent_runs WHERE id = %s AND kind = 'secretary'"
+                     + (" FOR UPDATE" if lock else ""), (run_id,))
+    if run is None:
+        return None
+    calls = _all(conn, "SELECT step, tool, input, result, error FROM wherewe_tool_calls WHERE run_id = %s ORDER BY step", (run_id,))
+    pick = lambda tool: [c for c in calls if c["tool"] == tool]
+    saved, applied = (pick("save_proposal") or [{"result": {}}])[-1]["result"] or {}, {}
+    for c in pick("apply"):
+        applied.update(c["result"] or {})
+    return {"runId": run["id"], "status": "failed" if run["status"] == "running" and run["old"] else run["status"], "stop": run["stop_reason"],
+            "request": (pick("request") or [{"input": {}}])[0]["input"].get("text", ""), "final": saved.get("final"), "changes": saved.get("changes") or [],
+            "meetings": saved.get("meetings") or {}, "applied": applied, "llmCalls": run["llm_calls"],
+            "steps": [c for c in calls if c["tool"] not in ("request", "save_proposal", "apply")]}
+
+
+def last_step(conn, run_id):
+    return _one(conn, "SELECT COALESCE(max(step), 0) AS n FROM wherewe_tool_calls WHERE run_id = %s", (run_id,))["n"]
+
+
+def add_plan_agenda(conn, meeting_id, agenda):
+    """미리 만들어 둔 회의에 안건 하나 {"id", "title"}. 이미 시작했거나 없으면 False."""
+    return bool(conn.execute("UPDATE wherewe_meetings SET agendas = agendas || %s WHERE id = %s AND planned", (Jsonb([agenda]), meeting_id)).rowcount)
+
+
+def same_day_meeting(conn, series, day, workspace_id=1):
+    return _one(conn, "SELECT id FROM wherewe_meetings WHERE workspace_id = %s AND series = %s AND meeting_date = %s LIMIT 1", (workspace_id, series, day))
 
 
 # ---- ① 알림·보류, ② 확인 목록 ----

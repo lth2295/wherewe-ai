@@ -1,7 +1,8 @@
 """진짜 AI 자리. 켠 것만 진짜로 하고 나머지는 FakeAI 그대로다.
   ask    세 칸 답변   (WHEREWE_ASK=real)
   review ② 마무리 확인 (WHEREWE_REVIEW=real). ① 은 아직 가짜
-  prep   회의 준비 조사 (WHEREWE_PREP=real, 방식 WHEREWE_PREP_MODE=fixed|agent)
+  prep   회의 준비 조사 (WHEREWE_PREP=real, 방식 WHEREWE_PREP_MODE=all|fixed|agent)
+  secretary  회의 비서 (WHEREWE_SECRETARY=real, 방식 WHEREWE_SECRETARY_MODE=agent|fixed)
 
 흐름 (고정 순서):
   1. 지금까지의 발언과 최신 안건 보드를 DB 에서 읽는다
@@ -27,10 +28,13 @@ from ..agents.agent1 import _board_brief
 from ..agents.agent2 import review as agent2_review
 from ..agents.gap_todos import PROMPT_VERSION as GAP_PROMPT, find_gap_todos
 from ..agents.prep_agent import PROMPT_VERSION as PREP_PROMPT, Prep, agenda, pick
+from ..agents.desk import Desk
+from ..agents.secretary import PROMPT_VERSION as SECRETARY_PROMPT, Secretary
 from ..agents.tools import Toolbox
 
 log = logging.getLogger("wherewe.ask")
 TOP_K = 5
+PREP_ALL_CHARS = 60_000      # 준비 조사 all 방식이 한 번에 읽는 발언 글자 수 상한 (약 3만 6천 토큰). 넘으면 fixed 로 한다
 
 
 class _Counting:
@@ -77,8 +81,9 @@ class RealAI(FakeAI):
     """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
     def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed", ask_search=None,
-                 real_prep=False, prep_mode="fixed", prep_rag=None):
-        assert ask_mode in ("fixed", "agent") and prep_mode in ("fixed", "agent")
+                 real_prep=False, prep_mode="all", prep_rag=None, real_secretary=False, secretary_mode="agent"):
+        assert ask_mode in ("fixed", "agent") and prep_mode in ("all", "fixed", "agent")
+        self.real_secretary, self.secretary_mode = real_secretary, secretary_mode
         self.real_prep, self.prep_mode, self.prep_rag, self.prep_kind = real_prep, prep_mode, prep_rag, f"prep_{prep_mode}" if real_prep else "prep_fixed"
         self.ask_mode = ask_mode
         self._llm, self._timeout, self.search = llm, timeout_s, search or RagSearch()
@@ -179,6 +184,7 @@ class RealAI(FakeAI):
             return super().prep(conn, run_id, series, today, workspace_id)
         from ..meeting_rag.history import History
         step, counter, hist, lock = 0, None, None, threading.Lock()
+        mode = "fixed" if self.prep_mode == "all" and store.series_chars(conn, series, workspace_id) > PREP_ALL_CHARS else self.prep_mode
 
         def log_tool(tool, inp, res=None, error=None):      # 항목 여러 개를 같이 조사하므로 순서를 잠그고 적는다
             nonlocal step
@@ -190,19 +196,48 @@ class RealAI(FakeAI):
             return (getattr(counter, {"calls": "calls", "in": "input_tokens", "out": "output_tokens"}[key]) if counter else 0) + (hist.usage[key] if hist else 0)
 
         try:
-            hist = History(self.prep_rag, workspace_id, store.series_minutes(conn, series, workspace_id), store.series_done_todos(conn, series, workspace_id))
+            hist = History(self.prep_rag, workspace_id, store.series_minutes(conn, series, workspace_id, talk=mode == "all"), store.series_done_todos(conn, series, workspace_id))
             items, left = pick(hist.items())
             log_tool("list_items", {"series": series}, {"meetings": hist.last, "items": len(items), "look": sum(i.meeting < hist.last for i in items), "left": left})
             llm, timeout = self._model()
             counter = _Counting(llm)
-            res = Prep(counter, hist, self.prep_mode, timeout, log=log_tool).run(items)
-            log_tool("save_prep", {"prompt": PREP_PROMPT, "mode": self.prep_mode},
-                     {"items": res, "agendas": agenda(res, today), "left": left, "meetings": hist.meetings})
+            res = Prep(counter, hist, mode, timeout, log=log_tool).run(items)
+            log_tool("save_prep", {"prompt": PREP_PROMPT, "mode": mode},
+                     {"mode": mode, "items": res, "agendas": agenda(res, today), "left": left, "meetings": hist.meetings})
             store.finish_run(conn, run_id, "done", "finished", llm_calls=total("calls"), tool_calls=step, input_tokens=total("in"), output_tokens=total("out"))
         except Exception as e:
             log.error("회의 준비 조사 실패 run=%s error=%s", run_id, type(e).__name__)
             store.finish_run(conn, run_id, "failed", "error", llm_calls=total("calls"), tool_calls=step, error=type(e).__name__,
                              input_tokens=total("in"), output_tokens=total("out"))
+
+    def secretary(self, conn, run_id, request, today, workspace_id=1):
+        """회의 비서 (docs/ASSISTANT_AGENT.md). 실행은 store.start_secretary 가 이미 시작해 두었다. 제안만 남기고 아무것도 저장하지 않는다.
+        지난 일 조사(open_items)가 쓴 모델 비용은 그 조사의 실행 기록에 남는다."""
+        if not self.real_secretary:
+            return super().secretary(conn, run_id, request, today, workspace_id)
+        from .secretary import DbRecords, save
+        step, counter = 1, None                          # 1 은 request
+
+        def log_tool(tool, inp, res=None, error=None):
+            nonlocal step
+            step += 1
+            store.log_tool_call(conn, run_id, step, tool, inp, res, error)
+
+        def used():
+            return {"llm_calls": counter.calls if counter else 0, "tool_calls": step, "input_tokens": counter.input_tokens if counter else None,
+                    "output_tokens": counter.output_tokens if counter else None}
+
+        try:
+            desk = Desk(DbRecords(conn, self, today, workspace_id), request, today)
+            llm, timeout = self._model()
+            counter = _Counting(llm)
+            res = Secretary(counter, desk, self.secretary_mode, timeout, log=log_tool).run(request)
+            step += 1
+            save(conn, run_id, step, desk, res["final"], {"prompt": SECRETARY_PROMPT, "mode": self.secretary_mode})
+            store.finish_run(conn, run_id, "done", res["stop"], **used())
+        except Exception as e:
+            log.error("회의 비서 실패 run=%s error=%s", run_id, type(e).__name__)
+            store.finish_run(conn, run_id, "failed", "error", error=type(e).__name__, **used())
 
     def gap_todos(self, conn, meeting_id):
         """팀 보드에 없는 할 일 찾기 (회의 끝 한 번, wherewe/docs/GAP_TODOS.md). 마지막 안건 보드와 전체 발언을 읽고 모델을 한 번 부른다.
