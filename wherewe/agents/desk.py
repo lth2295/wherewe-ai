@@ -71,9 +71,9 @@ class Desk:
 
     # ---- 확인 ----
     def _get(self, mid):
-        x = self.m.get(str(mid))
+        x = self.m.get(re.sub(r"\s*번?\s*(회의)?$", "", str(mid).strip()))      # 우리가 "24번 회의"라고 보여 주므로 그대로 써도 받는다
         if x is None:
-            raise ValueError(f"{mid} 번 회의가 없어요. list_meetings 로 번호를 확인하세요")
+            raise ValueError(f"'{mid}' 회의가 없어요. list_meetings 로 번호를 확인하세요")
         return x
 
     def _series(self, name):
@@ -170,7 +170,7 @@ class Desk:
             self._series(series)
             same = next((x for x in self.m.values() if x["series"] == series and x["date"] == day), None)
             if same:
-                raise ValueError(f"{series} 의 {day} 회의는 이미 있어요 ({same['id']}번, {same['status']}). 예정된 회의면 add_agenda 로 안건을 넣으세요")
+                raise ValueError(f"{series} 모임의 {day} 회의는 이미 있어요 ({same['id']}번, {same['status']}). 예정된 회의면 add_agenda 로 안건을 넣으세요")
         names = list(dict.fromkeys(a for a in map(_clean, agendas if isinstance(agendas, list) else []) if a))
         if not names or len(names) > MAX_AGENDAS:
             raise ValueError(f"agendas 는 안건 이름 1~{MAX_AGENDAS}개의 목록이어야 해요")

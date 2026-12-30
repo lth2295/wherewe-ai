@@ -81,6 +81,7 @@ def test_reads():
     assert d.call("search", {"query": "우주선"})[0] == ["찾은 것이 없어요. 다른 말로 찾아보세요"]
     assert d.call("read_lines", {"meeting": "2", "from": 2, "to": 9})[0] == ["2. 준호: 냉장고 소리가 커요", "3. 민지: 수리 기사님은 태오가 불러요"]
     bad(d, "read_lines", "줄 번호", meeting="2")
+    assert all(d.call("get_meeting", {"meeting": x})[0]["id"] == "2" for x in ("2번 회의", "2번", " 2 ", 2)), "찾기 결과에 보이는 이름 그대로 불러도 된다"
     bad(d, "get_meeting", "없어요", meeting="99")
     bad(d, "drop_table", "쓸 수 없는", x=1)
     bad(d, "get_meeting", "인자", wrong=1)
@@ -150,7 +151,20 @@ def test_agent_reacts():
     log = []
     res = Secretary(llm, d, log=lambda *a: log.append(a)).run("부탁")
     assert res == {"final": "예정된 회의에 넣었어요", "stop": "finished"} and [c["do"] for c in d.changes] == ["add_agenda"]
-    assert "거절: 모임 의 2027-02-08 회의는 이미 있어요" in llm.seen[1][1] and log[0][3] and log[1][3] is None
+    assert "거절: 모임 모임의 2027-02-08 회의는 이미 있어요" in llm.seen[1][1] and log[0][3] and log[1][3] is None
+
+
+def test_agent_ends_with_last_change():
+    """바꾸기가 다 되고 final 이 같이 오면 거기서 끝낸다. 읽기나 거절이 섞이면 결과를 보여 주고 다시 묻는다"""
+    both = lambda *cs: {**calls(*cs), "final": "넣었어요"}
+    add = ("add_agenda", {"meeting": "4", "title": "장소 예약"})
+    llm = Script(both(add))
+    assert Secretary(llm, desk()).run("부탁") == {"final": "넣었어요", "stop": "finished"} and len(llm.seen) == 1
+    for extra in (("get_meeting", {"meeting": "2"}), ("add_agenda", {"meeting": "99", "title": "가"})):
+        llm = Script(both(add, extra), {"final": "보고 끝냄"})
+        assert Secretary(llm, desk()).run("부탁")["final"] == "보고 끝냄" and len(llm.seen) == 2
+    llm = Script(both(("create_meeting", NEW), ("create_meeting", {**NEW, "title": "둘"})), {"final": "둘 다 맞아요"})
+    assert Secretary(llm, desk()).run("두 개")["final"] == "둘 다 맞아요" and len(llm.seen) == 2, "새 회의가 둘이면 그래도 한 번 되묻는다"
 
 
 def test_agent_asks_back_once():

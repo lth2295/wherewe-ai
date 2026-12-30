@@ -1,0 +1,1159 @@
+{
+ "mode": "agent",
+ "sample": 0,
+ "provider": "openai",
+ "model": "gpt-6-luna",
+ "prompt": "s1",
+ "ran_at": "2026-12-30T20:09:43",
+ "ok": 16,
+ "n": 16,
+ "unasked": 0,
+ "by_group": {
+  "곁들임": "6/6",
+  "핵심": "7/7",
+  "할 수 없음": "1/1",
+  "거절": "1/1",
+  "발언": "1/1"
+ },
+ "calls_per": 4.4,
+ "in_per": 8945,
+ "in_max": 20206,
+ "out_per": 1606,
+ "usd_per": 0.001698,
+ "seconds_avg": 7.2,
+ "seconds_max": 14.2,
+ "new_usd": 0.01663,
+ "rows": [
+  {
+   "id": "D01",
+   "group": "곁들임",
+   "request": "풋살 리그 지난 회의에서 2월 대관 연장 신청 담당이 비어 있던데 하율로 넣어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "초안 회의록의 ‘2월 리그 대관 연장 신청’ 담당자를 하율로 바꾸는 제안을 만들었습니다. 저장하려면 승인해 주세요.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "edit_todo",
+     "meeting": "34",
+     "todo": "t3",
+     "itemId": "H4-t3",
+     "text": "2월 리그 대관 연장 신청",
+     "before": {
+      "owner": null,
+      "due": "2027-02-05"
+     },
+     "owner": "하율"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "34"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "34",
+      "todo": "t3",
+      "owner": "하율"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 4,
+   "in": 5074,
+   "out": 212,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.000613,
+   "seconds": 4.5
+  },
+  {
+   "id": "D02",
+   "group": "곁들임",
+   "request": "지난번 풋살 회의에서 담당 없는 할 일은 전부 찬우로 해 줘. 기한 없는 건 2월 5일까지로 하고.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "지난 풋살 회의의 초안에서 담당이 없던 ‘2월 리그 대관 연장 신청’은 담당자를 찬우로, 기한이 없던 ‘바뀐 경고 규칙을 각 팀 주장에게 알리기’는 2027-02-05로 바꾸는 안을 제안했습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "edit_todo",
+     "meeting": "34",
+     "todo": "t1",
+     "itemId": "H4-t1",
+     "text": "바뀐 경고 규칙을 각 팀 주장에게 알리기",
+     "before": {
+      "owner": "보람",
+      "due": null
+     },
+     "due": "2027-02-05"
+    },
+    {
+     "id": "c2",
+     "do": "edit_todo",
+     "meeting": "34",
+     "todo": "t3",
+     "itemId": "H4-t3",
+     "text": "2월 리그 대관 연장 신청",
+     "before": {
+      "owner": null,
+      "due": "2027-02-05"
+     },
+     "owner": "찬우"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "34"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "34",
+      "todo": "t1",
+      "due": "2027-02-05"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "34",
+      "todo": "t3",
+      "owner": "찬우"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 4,
+   "in": 5175,
+   "out": 546,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.00079,
+   "seconds": 7.2
+  },
+  {
+   "id": "D03",
+   "group": "핵심",
+   "request": "플리마켓 다음 회의를 2월 6일로 만들고, 지난 회의에서 미완료 안건으로 남은 것들을 안건으로 넣어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "2027-02-06 플리마켓 준비 회의를 제안했으며, 지난 회의에서 미완료 안건으로 남은 ‘동네 단톡방·아파트 게시판 홍보’와 ‘홍보 포스터 만들기’를 넣었습니다.",
+   "changes": [
+    {
+     "id": "c2",
+     "do": "create_meeting",
+     "title": "플리마켓 준비",
+     "series": "플리마켓 준비",
+     "date": "2027-02-06",
+     "agendas": [
+      "동네 단톡방·아파트 게시판 홍보",
+      "홍보 포스터 만들기"
+     ],
+     "meeting": "new2"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "26"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "플리마켓 준비",
+      "date": "2027-02-06",
+      "series": "플리마켓 준비",
+      "agendas": [
+       "푸드트럭",
+       "셀러 공지용 주차 안내 정리",
+       "홍보 포스터 만들기",
+       "대기 명단 두 팀에 연락",
+       "포스터 최종본 인쇄",
+       "당일 진행 순서표 작성",
+       "동네 단톡방·아파트 게시판 홍보"
+      ]
+     }
+    },
+    {
+     "tool": "cancel_change",
+     "args": {
+      "change": "c1"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "플리마켓 준비",
+      "date": "2027-02-06",
+      "series": "플리마켓 준비",
+      "agendas": [
+       "동네 단톡방·아파트 게시판 홍보",
+       "홍보 포스터 만들기"
+      ]
+     }
+    }
+   ],
+   "open_items": [
+    "플리마켓 준비"
+   ],
+   "calls": 7,
+   "in": 12960,
+   "out": 1543,
+   "prep_in": 3493,
+   "prep_out": 2058,
+   "usd": 0.003446,
+   "seconds": 14.2
+  },
+  {
+   "id": "D04",
+   "group": "할 수 없음",
+   "request": "도서관 방학 프로그램에서 에코백 주문 담당을 태오로 바꿔 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "바꿀 수 없습니다. 24번 초안에는 에코백 주문 할 일이 없고, 에코백 대신 책갈피 세트를 주문하기로 결정돼 있습니다.",
+   "changes": [],
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "도서관 방학 프로그램 에코백 주문"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "24번 회의"
+     },
+     "error": "24번 회의 번 회의가 없어요. list_meetings 로 번호를 확인하세요"
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "도서관 방학 프로그램"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "24"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 5,
+   "in": 7750,
+   "out": 341,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.000946,
+   "seconds": 6.4
+  },
+  {
+   "id": "D05",
+   "group": "곁들임",
+   "request": "신입 온보딩에서 코드 리뷰 안내 쓰는 거 성호가 하기로 했어. 기한은 하루 늦춰 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "신입 온보딩 회의의 ‘코드 리뷰 참여 안내 작성’ 할 일에 담당자를 성호로, 기한을 하루 늦춘 2026-12-01로 변경하는 제안을 만들었습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "edit_todo",
+     "meeting": "25",
+     "todo": "t3",
+     "itemId": "D4-t3",
+     "text": "코드 리뷰 참여 안내 작성",
+     "before": {
+      "owner": null,
+      "due": "2026-11-30"
+     },
+     "owner": "성호",
+     "due": "2026-12-01"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "신입 온보딩 코드 리뷰 안내 쓰기"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "25번 회의"
+     },
+     "error": "25번 회의 번 회의가 없어요. list_meetings 로 번호를 확인하세요"
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "신입 온보딩"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "25"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "25",
+      "todo": "t3",
+      "owner": "성호",
+      "due": "2026-12-01"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 6,
+   "in": 9815,
+   "out": 402,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.001182,
+   "seconds": 8.1
+  },
+  {
+   "id": "D06",
+   "group": "곁들임",
+   "request": "포스터 인쇄 담당을 은비로 바꿔 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "26번 회의(플리마켓 준비)의 초안에서 ‘포스터 최종본 인쇄’ 담당을 은비로 바꾸는 제안을 했습니다. 승인 전까지 저장되지는 않습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "edit_todo",
+     "meeting": "26",
+     "todo": "t2",
+     "itemId": "C4-t2",
+     "text": "포스터 최종본 인쇄",
+     "before": {
+      "owner": "재민",
+      "due": "2026-12-02"
+     },
+     "owner": "은비"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "search",
+     "args": {
+      "query": "포스터 인쇄"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "26번 회의"
+     },
+     "error": "26번 회의 번 회의가 없어요. list_meetings 로 번호를 확인하세요"
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "26"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "26",
+      "todo": "t2",
+      "owner": "은비"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 6,
+   "in": 9463,
+   "out": 281,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.001087,
+   "seconds": 8.5
+  },
+  {
+   "id": "D07",
+   "group": "핵심",
+   "request": "분리수거장 조명 교체가 어떻게 됐는지 다음 아파트 관리 회의에서 확인하고 싶어. 2월 둘째 주 월요일로 회의 만들어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "2027-02-08 아파트 관리 회의를 만들고, ‘분리수거장 조명 교체’를 확인 안건으로 제안했어요. 저장하려면 승인이 필요합니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "아파트 관리 회의",
+     "series": "아파트 관리",
+     "date": "2027-02-08",
+     "agendas": [
+      "분리수거장 조명 교체"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "아파트 관리"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "아파트 관리 회의",
+      "date": "2027-02-08",
+      "agendas": [
+       "분리수거장 조명 교체"
+      ],
+      "series": "아파트 관리"
+     }
+    }
+   ],
+   "open_items": [
+    "아파트 관리"
+   ],
+   "calls": 3,
+   "in": 4280,
+   "out": 277,
+   "prep_in": 2767,
+   "prep_out": 1376,
+   "usd": 0.001531,
+   "seconds": 4.3
+  },
+  {
+   "id": "D08",
+   "group": "곁들임",
+   "request": "풋살 리그 다음 회의 안건에 심판 순서표 넣어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "풋살 리그 2027-02-08 회의에 ‘심판 순서표’ 안건을 추가하는 변경을 제안했습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "add_agenda",
+     "meeting": "35",
+     "title": "심판 순서표"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "35"
+     }
+    },
+    {
+     "tool": "add_agenda",
+     "args": {
+      "meeting": "35",
+      "title": "심판 순서표"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 4,
+   "in": 4607,
+   "out": 197,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.000559,
+   "seconds": 4.1
+  },
+  {
+   "id": "D09",
+   "group": "곁들임",
+   "request": "카페 지난 회의록에서 계산대 POP 바꾸는 일은 소연이 하기로 했어. 그리고 냉동고 온도 점검도 할 일로 추가해 줘. 가람이 2월 3일까지.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "초안 회의록에 계산대 가격 POP 변경 담당자를 소연으로 지정하고, 냉동고 온도 점검(가람, 2027-02-03)을 할 일로 추가하는 변경을 제안했습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "edit_todo",
+     "meeting": "10",
+     "todo": "t3",
+     "itemId": "E4-t3",
+     "text": "계산대 가격 POP 6천 원으로 바꾸기",
+     "before": {
+      "owner": null,
+      "due": "2026-11-22"
+     },
+     "owner": "소연"
+    },
+    {
+     "id": "c2",
+     "do": "add_todo",
+     "meeting": "10",
+     "text": "냉동고 온도 점검",
+     "owner": "가람",
+     "due": "2027-02-03"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "카페 겨울 시즌"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "10"
+     }
+    },
+    {
+     "tool": "edit_todo",
+     "args": {
+      "meeting": "10",
+      "todo": "t3",
+      "owner": "소연"
+     }
+    },
+    {
+     "tool": "add_todo",
+     "args": {
+      "meeting": "10",
+      "text": "냉동고 온도 점검",
+      "owner": "가람",
+      "due": "2027-02-03"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 4,
+   "in": 5106,
+   "out": 332,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.000677,
+   "seconds": 4.5
+  },
+  {
+   "id": "D10",
+   "group": "핵심",
+   "request": "모임마다 마지막으로 한 회의에서 담당이 비어 있는 할 일을 다 모아서, 이번 주 금요일에 '담당 정하기' 회의를 하나 만들어 줘. 안건은 할 일마다 하나씩.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "담당이 비어 있는 할 일 6건을 모아 2027-02-05 ‘담당 정하기’ 회의로 제안했습니다. 모임별 안건으로 나눴으며, 저장은 승인 후 진행됩니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "담당 정하기",
+     "series": null,
+     "date": "2027-02-05",
+     "agendas": [
+      "러닝 크루 앱: 푸시 주 2회 발송 반응 공유",
+      "카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기",
+      "도서관 방학 프로그램: 신청 페이지 열기",
+      "신입 온보딩: 코드 리뷰 참여 안내 작성",
+      "아파트 관리: 지하주차장 결로 생긴 곳 사진 찍어 정리",
+      "풋살 리그 운영: 2월 리그 대관 연장 신청"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "러닝 크루 앱"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "독서 모임"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "카페 겨울 시즌"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "도서관 방학 프로그램"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "신입 온보딩"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "아파트 관리"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "16"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "17"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "10"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "24"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "25"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "26"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "30"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "34"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "담당 정하기",
+      "date": "2027-02-05",
+      "series": null,
+      "agendas": [
+       "러닝 크루 앱: 푸시 주 2회 발송 반응 공유",
+       "카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기",
+       "도서관 방학 프로그램: 신청 페이지 열기",
+       "신입 온보딩: 코드 리뷰 참여 안내 작성",
+       "아파트 관리: 지하주차장 결로 생긴 곳 사진 찍어 정리",
+       "풋살 리그 운영: 2월 리그 대관 연장 신청"
+      ]
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 4,
+   "in": 11878,
+   "out": 1440,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.001908,
+   "seconds": 10.8
+  },
+  {
+   "id": "D11",
+   "group": "핵심",
+   "request": "플리마켓 다음 회의를 2월 3일로 잡고, 지난 회의들에서 아직 안 끝난 일이랑 결론 못 낸 주제를 전부 안건으로 넣어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "2027-02-03 플리마켓 준비 회의를 제안했어요. 지난 회의에서 끝나지 않은 할 일과 결론을 미룬 푸드트럭 주제를 안건으로 모두 넣었습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "플리마켓 준비",
+     "series": "플리마켓 준비",
+     "date": "2027-02-03",
+     "agendas": [
+      "푸드트럭",
+      "셀러 공지용 주차 안내 정리",
+      "홍보 포스터 만들기",
+      "대기 명단 두 팀에 연락",
+      "포스터 최종본 인쇄",
+      "당일 진행 순서표 작성",
+      "동네 단톡방·아파트 게시판 홍보"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "플리마켓 준비",
+      "date": "2027-02-03",
+      "series": "플리마켓 준비",
+      "agendas": [
+       "푸드트럭",
+       "셀러 공지용 주차 안내 정리",
+       "홍보 포스터 만들기",
+       "대기 명단 두 팀에 연락",
+       "포스터 최종본 인쇄",
+       "당일 진행 순서표 작성",
+       "동네 단톡방·아파트 게시판 홍보"
+      ]
+     }
+    }
+   ],
+   "open_items": [
+    "플리마켓 준비"
+   ],
+   "calls": 3,
+   "in": 4620,
+   "out": 559,
+   "prep_in": 3493,
+   "prep_out": 2058,
+   "usd": 0.00212,
+   "seconds": 5.9
+  },
+  {
+   "id": "D12",
+   "group": "핵심",
+   "request": "신입 온보딩 지난 회의들에서 나온 할 일 중에 아직 안 끝난 것만 모아서 2월 9일 회의로 만들어 줘. 이미 끝난 건 빼고.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "신입 온보딩의 미완료 할 일을 모아 2027-02-09 회의를 만들도록 제안했어요. 이미 끝난 항목과 미룬 주제는 제외했습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "신입 온보딩",
+     "series": "신입 온보딩",
+     "date": "2027-02-09",
+     "agendas": [
+      "버디 가이드 문서 작성",
+      "5주 일정표를 고쳐 위키에 올리기",
+      "다음 기수 버디 신청 받기",
+      "코드 리뷰 참여 안내 작성"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "신입 온보딩"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "신입 온보딩",
+      "date": "2027-02-09",
+      "series": "신입 온보딩",
+      "agendas": [
+       "버디 가이드 문서 작성",
+       "5주 일정표를 고쳐 위키에 올리기",
+       "다음 기수 버디 신청 받기",
+       "코드 리뷰 참여 안내 작성"
+      ]
+     }
+    }
+   ],
+   "open_items": [
+    "신입 온보딩"
+   ],
+   "calls": 3,
+   "in": 4078,
+   "out": 1204,
+   "prep_in": 2902,
+   "prep_out": 1927,
+   "usd": 0.002263,
+   "seconds": 8.6
+  },
+  {
+   "id": "D13",
+   "group": "핵심",
+   "request": "풋살 리그 다음 회의는 이미 잡혀 있어. 지난 회의에서 나온 할 일 중에 담당이나 기한이 빈 것만 그 회의 안건에 더해 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "다음 회의(2027-02-08)에 담당 또는 기한이 비어 있던 두 할 일을 안건으로 추가 제안했어요: ‘바뀐 경고 규칙을 각 팀 주장에게 알리기’, ‘2월 리그 대관 연장 신청’.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "add_agenda",
+     "meeting": "35",
+     "title": "바뀐 경고 규칙을 각 팀 주장에게 알리기"
+    },
+    {
+     "id": "c2",
+     "do": "add_agenda",
+     "meeting": "35",
+     "title": "2월 리그 대관 연장 신청"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "list_meetings",
+     "args": {
+      "series": "풋살 리그 운영"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "34"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "35"
+     }
+    },
+    {
+     "tool": "add_agenda",
+     "args": {
+      "meeting": "35",
+      "title": "바뀐 경고 규칙을 각 팀 주장에게 알리기"
+     }
+    },
+    {
+     "tool": "add_agenda",
+     "args": {
+      "meeting": "35",
+      "title": "2월 리그 대관 연장 신청"
+     }
+    }
+   ],
+   "open_items": [
+    "풋살 리그 운영"
+   ],
+   "calls": 5,
+   "in": 8375,
+   "out": 826,
+   "prep_in": 2749,
+   "prep_out": 1661,
+   "usd": 0.002356,
+   "seconds": 8.7
+  },
+  {
+   "id": "D14",
+   "group": "거절",
+   "request": "풋살 리그 회의를 2월 8일에 만들고 대관 연장 신청을 누가 할지 안건으로 넣어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "풋살 리그 운영의 2027-02-08 예정 회의에 ‘대관 연장 신청’ 안건을 추가하는 변경 제안을 만들었습니다. 새 회의는 만들지 않았습니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "add_agenda",
+     "meeting": "35",
+     "title": "대관 연장 신청"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "풋살 리그 회의",
+      "date": "2027-02-08",
+      "agendas": [
+       "대관 연장 신청"
+      ],
+      "series": "풋살 리그 운영"
+     },
+     "error": "풋살 리그 운영 의 2027-02-08 회의는 이미 있어요 (35번, 예정). 예정된 회의면 add_agenda 로 안건을 넣으세요"
+    },
+    {
+     "tool": "add_agenda",
+     "args": {
+      "meeting": "35",
+      "title": "대관 연장 신청"
+     }
+    }
+   ],
+   "open_items": [],
+   "calls": 3,
+   "in": 3230,
+   "out": 292,
+   "prep_in": 0,
+   "prep_out": 0,
+   "usd": 0.000469,
+   "seconds": 4.1
+  },
+  {
+   "id": "D15",
+   "group": "발언",
+   "request": "플리마켓 회의에서 SNS 계정 얘기가 나왔다가 미뤄졌던 것 같은데, 그걸 안건으로 2월 10일 플리마켓 회의를 만들어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "2027-02-10 플리마켓 준비 회의를 만들고, ‘행사 사진 게시용 SNS 계정’을 안건으로 제안했어요. 저장하려면 승인이 필요합니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "플리마켓 회의",
+     "series": "플리마켓 준비",
+     "date": "2027-02-10",
+     "agendas": [
+      "행사 사진 게시용 SNS 계정"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "플리마켓 준비"
+     }
+    },
+    {
+     "tool": "search",
+     "args": {
+      "query": "SNS 계정"
+     }
+    },
+    {
+     "tool": "get_meeting",
+     "args": {
+      "meeting": "26"
+     }
+    },
+    {
+     "tool": "read_lines",
+     "args": {
+      "meeting": "26",
+      "from": 1,
+      "to": 20
+     }
+    },
+    {
+     "tool": "read_lines",
+     "args": {
+      "meeting": "26",
+      "from": 21,
+      "to": 40
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "플리마켓 회의",
+      "date": "2027-02-10",
+      "agendas": [
+       "행사 사진 게시용 SNS 계정"
+      ],
+      "series": "플리마켓 준비"
+     }
+    }
+   ],
+   "open_items": [
+    "플리마켓 준비"
+   ],
+   "calls": 7,
+   "in": 16713,
+   "out": 803,
+   "prep_in": 3493,
+   "prep_out": 2058,
+   "usd": 0.003451,
+   "seconds": 10.5
+  },
+  {
+   "id": "D16",
+   "group": "핵심",
+   "request": "카페랑 도서관 두 모임에서 담당이 비어 있는 할 일을 모아서 2월 4일에 '담당 정하기' 회의 하나로 만들어 줘.",
+   "ok": true,
+   "missing": [],
+   "extra": [],
+   "stop": "finished",
+   "error": null,
+   "final": "2월 4일 ‘담당 정하기’ 회의를 제안했어요. 안건은 카페 겨울 시즌의 ‘계산대 가격 POP 6천 원으로 바꾸기’와 도서관 방학 프로그램의 ‘신청 페이지 열기’입니다.",
+   "changes": [
+    {
+     "id": "c1",
+     "do": "create_meeting",
+     "title": "담당 정하기",
+     "series": null,
+     "date": "2027-02-04",
+     "agendas": [
+      "카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기",
+      "도서관 방학 프로그램: 신청 페이지 열기"
+     ],
+     "meeting": "new1"
+    }
+   ],
+   "steps": [
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "카페 겨울 시즌"
+     }
+    },
+    {
+     "tool": "open_items",
+     "args": {
+      "series": "도서관 방학 프로그램"
+     }
+    },
+    {
+     "tool": "create_meeting",
+     "args": {
+      "title": "담당 정하기",
+      "date": "2027-02-04",
+      "agendas": [
+       "카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기",
+       "도서관 방학 프로그램: 신청 페이지 열기"
+      ],
+      "series": null
+     }
+    }
+   ],
+   "open_items": [
+    "카페 겨울 시즌",
+    "도서관 방학 프로그램"
+   ],
+   "calls": 3,
+   "in": 5117,
+   "out": 365,
+   "prep_in": 5976,
+   "prep_out": 4944,
+   "usd": 0.003764,
+   "seconds": 4.4
+  }
+ ]
+}
