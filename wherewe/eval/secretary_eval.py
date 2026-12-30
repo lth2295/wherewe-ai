@@ -277,11 +277,24 @@ def run(mode, sample, provider, which):
                 print("X", r["id"], r["group"], "| 빠짐", r["missing"], "| 시키지 않음", r["extra"], "|", r["stop"], r["error"] or "", "|", (r["final"] or "")[:140])
 
 
+MIX = {"핵심": 18, "곁들임": 6, "발언": 3, "할 수 없음": 3}      # 최종 30개의 구성 (6절). 개발용의 '거절'(D14)은 회의를 만드는 부탁이라 핵심으로 센다
+
+
+def mixed(rows, key="usd"):
+    """개발용 결과를 묶음별로 평균 내어 최종 구성으로 다시 섞은 값"""
+    by = {}
+    for r in rows:
+        by.setdefault({"거절": "핵심"}.get(r["group"], r["group"]), []).append(r[key])
+    return sum(sum(by[g]) / len(by[g]) * n for g, n in MIX.items()) / sum(MIX.values())
+
+
 def report(which):
     print("| 방식 | 표본 | 성공 | 시키지 않은 변경 | 호출 | 입력 토큰 | 출력 토큰 | 부탁당 $ | 시간(초) | 묶음별 |\n|---|---|---|---|---|---|---|---|---|---|")
     for p in sorted((OUT / which).glob("*.json")):
         d = json.load(open(p, encoding="utf-8"))
         print(f"| {d['mode']} ({d['prompt']}) | {d['sample']} | {d['ok']}/{d['n']} | {d['unasked']} | {d['calls_per']} | {d['in_per']:,} | {d['out_per']:,} | {d['usd_per']:.5f} | {d['seconds_avg']} | {d['by_group']} |")
+        if which == "dev":
+            print(f"  최종 구성으로 섞은 부탁당 $ {mixed(d['rows']):.6f}")
 
 
 if __name__ == "__main__":
