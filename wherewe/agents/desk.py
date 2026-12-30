@@ -136,7 +136,7 @@ class Desk:
         return [f"{u['seq']}. {u['text']}" for u in self.records.talk(x["id"]) if lo <= u["seq"] <= min(hi, lo + MAX_LINES - 1)] or ["그런 줄이 없어요"]
 
     def open_items(self, series):
-        """지난 할 일·미룬 주제의 지금 상태 + 아직 확정 안 한 회의록의 할 일. 끝난 것은 이름만 준다 (안건에 넣지 않게)."""
+        """지난 할 일·미룬 주제의 지금 상태 + 아직 확정 안 한 회의록의 할 일·미완료 안건. 끝난 것은 이름만 준다 (안건에 넣지 않게)."""
         self._series(series)
         try:
             got = self.records.open_items(series)
@@ -155,6 +155,8 @@ class Desk:
         for x in self.m.values():                    # 초안의 할 일은 아직 조사 대상이 아니라 회의록에 적힌 그대로 준다
             if x["series"] == series and x["status"] == DRAFT:
                 keep += [{"kind": "할 일", "text": t["text"], "status": "처음 확인", "from": x["id"], "todo": t["id"], "owner": t["owner"], "due": t["due"]} for t in x["todos"]]
+                known = " ".join([k["text"] for k in keep] + closed)       # 이름이 이미 나온 것(담당 미정·이어서 진행 중)은 다시 적지 않는다
+                keep += [{"kind": "미완료 안건", "text": o, "status": "처음 확인", "from": x["id"]} for o in x["open"] if o.split(":", 1)[0].strip() not in known]
         return {"open": keep, "closed": closed, **({"notChecked": got["left"]} if got.get("left") else {})}
 
     # ---- 바꾸기 (제안) ----

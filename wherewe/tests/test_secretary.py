@@ -22,7 +22,7 @@ class Records:
     def __init__(self, boom=False):
         self.boom = boom
         self.meetings = [m(1, "가게", "2027-01-10", "확정", todos=[todo("a", "전단지 돌리기", "민지")], decisions=["2월에 문을 연다"]),
-                         m(2, "가게", "2027-01-24", "초안", todos=[todo("b", "간판 달기", "준호", "2027-02-05"), todo("c", "포스터 붙이기")]),
+                         m(2, "가게", "2027-01-24", "초안", todos=[todo("b", "간판 달기", "준호", "2027-02-05"), todo("c", "포스터 붙이기")], open=["포스터 붙이기: 담당 미정", "주차: 다루지 못함"]),
                          m(3, "모임", "2027-01-20", "초안", todos=[todo("d", "장소 예약")]), m(4, "모임", "2027-02-08", "예정", agendas=["회비"])]
 
     def talk(self, mid):
@@ -90,7 +90,7 @@ def test_reads():
 def test_open_items():
     got = desk().call("open_items", {"series": "가게"})[0]
     assert got["closed"] == ["전단지 돌리기"], "끝난 것은 이름만"
-    assert [(o["text"], o["status"], o["from"]) for o in got["open"]] == [("포스터", "말 없음", "1"), ("간판 달기", "처음 확인", "2"), ("포스터 붙이기", "처음 확인", "2")], got
+    assert [(o["text"], o["status"], o["from"]) for o in got["open"]] == [("포스터", "말 없음", "1"), ("간판 달기", "처음 확인", "2"), ("포스터 붙이기", "처음 확인", "2"), ("주차: 다루지 못함", "처음 확인", "2")], got
     bad(desk(), "open_items", "모임이 없어요", series="없는 모임")
     bad(desk(boom=True), "open_items", "직접 확인", series="가게")
 
