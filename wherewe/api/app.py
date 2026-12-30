@@ -33,7 +33,7 @@ prep_mode = os.environ.get("WHEREWE_PREP_MODE", "all")      # all(기본, 뒤 �
 if prep_mode not in ("all", "fixed", "agent"):
     raise RuntimeError("WHEREWE_PREP_MODE 는 all, fixed, agent 중 하나여야 함")
 secretary_real = os.environ.get("WHEREWE_SECRETARY") == "real"   # 회의 비서를 진짜로 (docs/ASSISTANT_AGENT.md). 지난 일 조사도 같이 진짜로 돈다
-secretary_mode = os.environ.get("WHEREWE_SECRETARY_MODE", "agent")
+secretary_mode = os.environ.get("WHEREWE_SECRETARY_MODE", "fixed")      # 개발용에서 agent 가 기준만큼 앞서지 못함 (ASSISTANT_AGENT.md 8절)
 if secretary_mode not in ("agent", "fixed"):
     raise RuntimeError("WHEREWE_SECRETARY_MODE 는 agent 나 fixed 여야 함")
 prep_real = prep_real or secretary_real                     # 비서가 가짜 조사 결과로 안건을 만들지 않게

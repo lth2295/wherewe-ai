@@ -81,7 +81,7 @@ class RealAI(FakeAI):
     """real_ask / real_review 로 켠 것만 진짜다. 나머지(assistant 와 꺼 둔 것)는 FakeAI 의 시험용 응답이 그대로 남는다."""
 
     def __init__(self, llm=None, timeout_s=None, search=None, real_ask=True, real_review=False, ask_mode="fixed", ask_search=None,
-                 real_prep=False, prep_mode="all", prep_rag=None, real_secretary=False, secretary_mode="agent"):
+                 real_prep=False, prep_mode="all", prep_rag=None, real_secretary=False, secretary_mode="fixed"):
         assert ask_mode in ("fixed", "agent") and prep_mode in ("all", "fixed", "agent")
         self.real_secretary, self.secretary_mode = real_secretary, secretary_mode
         self.real_prep, self.prep_mode, self.prep_rag, self.prep_kind = real_prep, prep_mode, prep_rag, f"prep_{prep_mode}" if real_prep else "prep_fixed"

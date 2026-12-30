@@ -128,7 +128,7 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 
 ### 회의 비서 (12-30, `WHEREWE_SECRETARY=real`, 설계·평가 `ASSISTANT_AGENT.md`)
 - 말로 시키면 여러 회의에 흩어진 일을 모아 다음 회의를 제안해요. 제안만으로는 아무것도 저장하지 않고, 사람이 고른 것만 저장해요. 켜면 지난 일 조사도 진짜로 돌아요. 켜지 않으면 시험용 가짜 응답이에요.
-- 방식: `WHEREWE_SECRETARY_MODE=agent`(지금 기본, 최종 평가 전) 또는 `fixed`(필요한 회의를 고르고 한 번에 답하기, 모델 2번).
+- 방식: `WHEREWE_SECRETARY_MODE=fixed`(기본. 필요한 회의를 고르고 한 번에 답하기, 모델 2번) 또는 `agent`(도구를 골라 쓰며 결과를 보고 다음을 정함, 최대 12번). 개발용 결과로 정한 기본값이고 최종 평가 숫자는 없음.
 - `POST /wherewe/secretary/run {"request"}` → 202 `runId` (이미 하고 있으면 409 BUSY). `GET /wherewe/secretary/{runId}` → 단계·제안·저장 결과. `POST /wherewe/secretary/{runId}/apply {"accept": ["c1"]}` → 고른 것만 저장.
 - 저장할 때 지금 값을 다시 봐요. 결과는 saved / changed(그사이 바뀜) / confirmed(확정됨) / exists(같은 날 회의가 생김) / started(이미 시작함) / gone(줄이 없어짐)이고, 바뀐 것은 덮어쓰지 않아요.
 - 비서가 만든 회의는 `wherewe_meetings.planned = true`(마이그레이션 0014)예요. 화면이 '예정' 회의로 받아 오고, 시작할 때 `PUT /wherewe/meetings/{id}/plan {…, "start": true}` 로 준비 화면에서 고친 안건을 올려요.
