@@ -668,6 +668,11 @@ async function syncOne(id: string) {
   }
   const sid = m.server!.id!
   if (m.status === 'new') return
+  // 1-1) 비서가 미리 만들어 둔 회의: 준비 화면에서 고친 이름·모임·안건으로 바꾸고 시작한 회의로 표시한다
+  if (m.server!.planned) {
+    await api.startPlanned(sid, { title: m.title, series: m.series, agendas: m.agendas, ...(m.carry ? { carryOver: { meetingId: m.carry.meetingId, done: m.carry.done } } : {}) })
+    patchLink(id, { planned: false })
+  }
   // 2) 시작 알림과 안건 목록
   if (!m.server!.started) {
     await api.event(sid, 'start', 0)
@@ -837,6 +842,7 @@ export async function saveMinutes(id: string) {
 
 // 서버 목록을 이 브라우저에 맞춘다.
 //  - 이 브라우저에 없는 서버 회의 중 회의록이 있는 것은 받아 온다 (다른 브라우저·기기에서 만든 회의)
+//  - 비서가 미리 만들어 둔 회의(planned)는 시작 전인 회의로 받아 온다. 다른 브라우저가 시작했으면 목록에서 뺀다
 //  - 이미 있는 회의는 서버 회의록 version 이 더 새로우면 받아 온다 (이 브라우저에 안 올린 고침이 없을 때만)
 let pulling = false
 async function pullMeetings(list: ServerMeeting[]) {
@@ -844,14 +850,22 @@ async function pullMeetings(list: ServerMeeting[]) {
   pulling = true
   try {
     for (const sm of list) {
-      if (!sm.minutes_status) continue
       const local = cache.meetings.find((m) => m.server?.id === sm.id)
+      if (sm.planned || (local?.server?.planned && local.status === 'new')) {
+        pullPlanned(sm, local)
+        continue
+      }
+      if (!sm.minutes_status) continue
       if (!local) {
         const meeting = await importMeeting(sm)
         update((db) => { if (!db.meetings.some((m) => m.server?.id === sm.id)) db.meetings.push(meeting) })
       } else if ((local.server!.minutesVersion ?? 0) < (sm.minutes_version ?? 0) && !local.server!.minutesDirty) {
         const mn = await api.minutes(sm.id)
-        withMeeting(local.id, (m) => { if (!m.server?.minutesDirty) applyServerMinutes(m, mn) })
+        withMeeting(local.id, (m) => {
+          if (!m.server || m.server.minutesDirty) return
+          applyServerMinutes(m, mn)
+          m.server.docTouched = true // 다른 곳(다른 브라우저·회의 비서)에서 고친 초안: 늦게 온 보드로 다시 만들지 않는다
+        })
       }
     }
   } catch {
@@ -859,6 +873,30 @@ async function pullMeetings(list: ServerMeeting[]) {
   } finally {
     pulling = false
   }
+}
+
+function pullPlanned(sm: ServerMeeting, local: Meeting | undefined) {
+  if (local && local.status !== 'new') return // 이 브라우저에서 막 시작함
+  if (local && !sm.planned) return update((db) => { db.meetings = db.meetings.filter((m) => m.id !== local.id) })
+  const plan = { title: sm.title, date: sm.meeting_date ?? sm.created_at.slice(0, 10), agendas: sm.agendas, series: sm.series ?? undefined }
+  if (local) {
+    if (JSON.stringify([local.title, local.date, local.agendas, local.series]) !== JSON.stringify([plan.title, plan.date, plan.agendas, plan.series])) {
+      withMeeting(local.id, (m) => { Object.assign(m, plan) })
+    }
+    return
+  }
+  update((db) => {
+    db.meetings.unshift({
+      ...plan, id: `s-${sm.id}`, host: sm.host ?? db.user?.name ?? '나', status: 'new', minutes: 'none', startedAt: null, endedAt: null,
+      utterances: [], live: emptyLive(), doc: null, templateName: db.template?.name ?? '기본 양식', server: { ...newLink(), id: sm.id, planned: true },
+    })
+  })
+}
+
+// 회의 비서가 저장한 뒤 바로 목록을 맞춘다
+export async function refreshMeetings() {
+  while (pulling) await new Promise((r) => setTimeout(r, 100))
+  await pullMeetings((await api.listMeetings()).meetings)
 }
 
 async function importMeeting(sm: ServerMeeting): Promise<Meeting> {

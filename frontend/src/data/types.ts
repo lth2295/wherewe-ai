@@ -122,6 +122,7 @@ export interface ServerLink {
   minutesVersion?: number | null // 서버 회의록 version (마지막으로 저장하거나 받아 온 것)
   minutesDirty?: boolean // 아직 서버에 올리지 못한 고침이 있음
   minutesError?: string | null
+  planned?: boolean // 회의 비서가 서버에 미리 만들어 둔 회의 (시작하면 지운다)
   imported?: boolean // 다른 브라우저에서 만든 회의를 서버에서 받아 옴 (회의 중 상태는 없다)
   // 팀 서버 정리가 기다림 상한보다 늦을 때 (12-16, wherewe/docs/LATE_TEAM_FINISH.md)
   lateBoard?: boolean // 받은 데까지로 초안을 만들었고, 팀 서버가 끝나길 계속 기다리는 중

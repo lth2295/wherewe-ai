@@ -1,10 +1,11 @@
 // A3 홈 · 빈 목록 / A11 확정 후 / B2 회의 목록 / B7 회의록 준비 중
 import { useEffect, useState } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
-import { useDB, useRole } from '../data/store'
+import { useDB, useRole, useServerOn } from '../data/store'
 import type { Meeting, Role } from '../data/types'
 import { IconCheck, IconInbox } from '../components/ui'
 import { shortDate } from '../data/format'
+import { Secretary } from '../components/Secretary'
 
 export function Header({ title }: { title?: string }) {
   const nav = useNavigate()
@@ -35,6 +36,7 @@ function Status({ m, role, onOpen }: { m: Meeting; role: Role; onOpen: () => voi
 export function Home() {
   const { meetings } = useDB()
   const role = useRole()
+  const serverOn = useServerOn()
   const nav = useNavigate()
   const loc = useLocation()
   const [toast, setToast] = useState<string | null>((loc.state as { toast?: string } | null)?.toast ?? null)
@@ -55,6 +57,7 @@ export function Home() {
     <div className="page gap16">
       <Header />
       {toast && <div className="toast" role="status"><IconCheck size={20} /><p>{toast}</p></div>}
+      {serverOn && role === 'host' && rows.length > 0 && <Secretary />}
       {rows.length === 0 ? (
         <div className="empty" style={{ gap: 16, padding: '40px 24px' }}>
           <span className="muted"><IconInbox size={48} /></span>
@@ -75,7 +78,7 @@ export function Home() {
                   {m.title}
                   {isLive && (
                     <span style={{ fontWeight: 400, fontSize: 14, color: 'var(--sub)' }}>
-                      {' '}· 진행자 {m.host} · {m.status === 'running' ? '진행 중' : '곧 시작'}
+                      {' '}· 진행자 {m.host} · {m.status === 'running' ? '진행 중' : m.date > new Date().toISOString().slice(0, 10) ? '예정' : '곧 시작'}
                     </span>
                   )}
                 </p>

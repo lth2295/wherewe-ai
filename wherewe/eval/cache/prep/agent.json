@@ -1,0 +1,1072 @@
+{
+ "gpt-6-luna|p1|s0|02dfa37cc680e45180d4f07249861a9912fb6f55": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"위키 온보딩 페이지 틀\"}}\n",
+  "in": 909,
+  "out": 52
+ },
+ "gpt-6-luna|p1|s0|7ac9d57ea15b22c834b37f0601b861003a48dde8": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"지난 기수 신입 설문 결과 정리\"}}\n",
+  "in": 921,
+  "out": 43
+ },
+ "gpt-6-luna|p1|s0|c2abd95b9390f49ac526f4b7b0f1d5c168360fac": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"작년 옆 동네 장터 예산 자료 받았는지\"}}\n",
+  "in": 905,
+  "out": 72
+ },
+ "gpt-6-luna|p1|s0|91dcf23c9ef1c06eb914451ce24104dcefbef845": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 모집 글 초안 수정\"}}\n",
+  "in": 858,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|0b5d71a4600a2cfba376ff2342cab6a3411becd8": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 후보 명단\"}}\n",
+  "in": 852,
+  "out": 53
+ },
+ "gpt-6-luna|p1|s0|7773ae047a70ddd0035eed8318808fb237fa36ec": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막 테이블 대여처 견적 업체\"}}\n",
+  "in": 876,
+  "out": 44
+ },
+ "gpt-6-luna|p1|s0|7f361ecfdd1b40611d4ecfd7175e87932e72b18d": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"구청 공원 사용 허가 문의\"}}\n",
+  "in": 870,
+  "out": 72
+ },
+ "gpt-6-luna|p1|s0|d9e8b11a9d19aa120c5149adf91439a14c74993a": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":1,\"to\":6}}",
+  "in": 918,
+  "out": 83
+ },
+ "gpt-6-luna|p1|s0|91f3237b905e4206ad2bc26a7eacfab11b5b034d": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"노트북 계정 발급 절차 IT팀 신청 위키\"}}",
+  "in": 1112,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|5771731097b484bf27d8fc51edbf823271fd0688": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"위키 온보딩 페이지 자료 옮기기\"}}",
+  "in": 1159,
+  "out": 77
+ },
+ "gpt-6-luna|p1|s0|bd8241b04e9f6b554db69d498eb3e8d8eac1bc18": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"신입 설문 정리 결과 예린 불만\"}}\n",
+  "in": 1153,
+  "out": 107
+ },
+ "gpt-6-luna|p1|s0|05d3e578cc7fc61a24bce382ed040a1c604d0f44": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"작년 옆 동네 장터 예산 자료 구하기 받은 자료 팔십만 원\"} }",
+  "in": 1157,
+  "out": 58
+ },
+ "gpt-6-luna|p1|s0|477958bd519196c8b8c788e0a86c2ad101efe604": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 모집 글 초안\"}}\n",
+  "in": 1089,
+  "out": 46
+ },
+ "gpt-6-luna|p1|s0|06f61253678a4a6743ab035584ff0bc48ffa04a5": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 후보 열두 명 뽑아 놨어요\"}}",
+  "in": 1073,
+  "out": 63
+ },
+ "gpt-6-luna|p1|s0|d17f7c6c1fa74abd8f13e975a8b958576fe54964": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":1,\"to\":8}}",
+  "in": 1110,
+  "out": 69
+ },
+ "gpt-6-luna|p1|s0|df1aae4f6df40b0d0fc8fab9edee89cb315c5b03": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 사용 허가 서류 제출\"} }",
+  "in": 1115,
+  "out": 106
+ },
+ "gpt-6-luna|p1|s0|f320e6c09a6ddf1746f590fa36ee97331c9de7f4": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막 대여하지 않기 천막 테이블 견적\"}}\n",
+  "in": 1341,
+  "out": 205
+ },
+ "gpt-6-luna|p1|s0|b762774f3f360e7d6266310785e0b98d36f9da57": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"노트북 발급 신규 입사 IT팀 계정 신청 절차\"}}\n",
+  "in": 1392,
+  "out": 104
+ },
+ "gpt-6-luna|p1|s0|313c1c3810a0769d35b6bacb22f2976e82805511": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"위키 온보딩 페이지 수정 기간 5주\"}}",
+  "in": 1396,
+  "out": 152
+ },
+ "gpt-6-luna|p1|s0|618a4b17fb6f41df075f66b187ac0eb7414f3e89": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"신입 설문 결과 정리 예린 후속\"} }",
+  "in": 1423,
+  "out": 107
+ },
+ "gpt-6-luna|p1|s0|ffcb7a460fcd90b350ffb43b085958d756a30c53": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"옆 동네 장터 예산 자료 작년 지출 팔십만 원\"}}",
+  "in": 1396,
+  "out": 80
+ },
+ "gpt-6-luna|p1|s0|a4b400e9b681f3b72bdc90a1901ad552941b7a61": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 모집 글 초안 수정\"}}",
+  "in": 1338,
+  "out": 71
+ },
+ "gpt-6-luna|p1|s0|5a0cd6e3457d8b7f15fdf791f7cfedc174ceee4a": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"모집 글 다은 단체방 고칠\"}}\n",
+  "in": 1363,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|3dd93fe1c28a7f15e0925d29a362ce99aa7f2fee": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":4}}",
+  "in": 1304,
+  "out": 136
+ },
+ "gpt-6-luna|p1|s0|5ecdd55bce7ada456488cc7f0005ae42e66ed425": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 허가 서류 제출 현우\"}}",
+  "in": 1346,
+  "out": 77
+ },
+ "gpt-6-luna|p1|s0|092d820dcf084f20f4121e9743ddf0be7bc3911f": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,2]],\"reason\":\"버디 매칭 열 명을 다 끝냈다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1433,
+  "out": 235
+ },
+ "gpt-6-luna|p1|s0|1ddb871f5c0a6a18abe18f6389ce3ddf164d4ec4": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 천막 테이블 빌리지 않기 대여 견적\"}}\n",
+  "in": 1588,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|c6651999c5cbb7cdd5a312a6903b6563168024f0": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":14,\"to\":20}}",
+  "in": 1015,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|bc20c95051525556f2139646b9d509c19dfa1c19": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,17]],\"reason\":\"이번 기수가 끝난 뒤 다시 얘기하자고 했어요.\",\"agenda\":\"신입 발표회 다시 논의\"}}",
+  "in": 1170,
+  "out": 95
+ },
+ "gpt-6-luna|p1|s0|9c55c82bfaac760e77c167a226baa4c731533b33": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"노트북 계정 발급 절차 IT팀 신청\"}}\n",
+  "in": 1668,
+  "out": 77
+ },
+ "gpt-6-luna|p1|s0|3388229c8551984c04b92bfd29717640775097e6": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":4}}",
+  "in": 879,
+  "out": 45
+ },
+ "gpt-6-luna|p1|s0|e8174de2cf1093226d6974e1533200cd68a7e89c": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 위키 온보딩 페이지 수정 5주 일정표\"}}",
+  "in": 1621,
+  "out": 115
+ },
+ "gpt-6-luna|p1|s0|406e9eda6854a00aed6a2b58de4ee4888ba28256": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,2]],\"reason\":\"4번 회의에서 도윤이 버디 매칭 열 명이 다 끝났다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1008,
+  "out": 91
+ },
+ "gpt-6-luna|p1|s0|d2861bb8956ae72ef1ff2e365cdaac0e2528e4cb": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"설문 응답 신입 불만\"} }",
+  "in": 1652,
+  "out": 85
+ },
+ "gpt-6-luna|p1|s0|c679a6b4e3587815bf8dd5644573425c71fe5e20": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 가이드 문서 작성\"}}",
+  "in": 798,
+  "out": 37
+ },
+ "gpt-6-luna|p1|s0|008230dea4e3831dacd26db4dbb3c2a07cc5655d": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 재민 작년 옆 동네 장터 예산 자료 받았는지\"}}",
+  "in": 1635,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|3f3b9c3a8cc1277532f825fee679f9505927746a": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 모집 글 수정 안내 공지 초안\"}}",
+  "in": 1612,
+  "out": 105
+ },
+ "gpt-6-luna|p1|s0|845b61cc8002e0b3fbae9a4353588715aff789e4": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 행사 허가 신청 서류 현우\"}}",
+  "in": 1587,
+  "out": 77
+ },
+ "gpt-6-luna|p1|s0|bd9fa31faeee0a845cd948d3c6bf1cd3fe2c13ac": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 강당 접이식 테이블 천막 대여하지 않기로\"}}",
+  "in": 1830,
+  "out": 122
+ },
+ "gpt-6-luna|p1|s0|9b74f5ecf87b361c4468e305a907122bed3c28fb": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"노트북 지급 계정 발급 온보딩 위키 IT팀\"}}\n",
+  "in": 1947,
+  "out": 100
+ },
+ "gpt-6-luna|p1|s0|817d0b0e6f5d3903320e0543532831759e713bb4": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1838,
+  "out": 139
+ },
+ "gpt-6-luna|p1|s0|6fc58e30579312b6ec32713b63092088d565723e": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"설문 정리 다시 확인 결과 요약 예린\"}}",
+  "in": 1860,
+  "out": 204
+ },
+ "gpt-6-luna|p1|s0|fb9819e934635c4bbbace3d407e2fb8cd517a1c1": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"예린 버디 온보딩 안내 문서\"}}\n",
+  "in": 1023,
+  "out": 70
+ },
+ "gpt-6-luna|p1|s0|df48c0b674507de1ecaab42b54b2abc8bff10564": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1901,
+  "out": 147
+ },
+ "gpt-6-luna|p1|s0|b38c4e0e42a655f7092ff0ec16c4e39e652c7805": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 모집 글 단체방 게시 수정\"}}\n",
+  "in": 1845,
+  "out": 107
+ },
+ "gpt-6-luna|p1|s0|d7d29e8899fb6e9f9151d62ff5747e8ad6c10e3e": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":1,\"to\":12}}",
+  "in": 1834,
+  "out": 255
+ },
+ "gpt-6-luna|p1|s0|da6828e5ca31e17c28dab8e71946fea13f8e03bd": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"주민센터 강당으로 장소 변경 공원 허가\"}}\n",
+  "in": 2150,
+  "out": 87
+ },
+ "gpt-6-luna|p1|s0|09f18b3bf9c343f771836b5d3b34ff0c4b7e7d3f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 주민센터 강당 장소 변경 실내 천막\"}}\n",
+  "in": 2045,
+  "out": 165
+ },
+ "gpt-6-luna|p1|s0|745f6d767aabd5d98f0fca9463a048e2cdd7cd73": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,2]],\"reason\":\"성호가 위키 온보딩 페이지를 다 만들고 자료도 옮겨 놓았다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2040,
+  "out": 222
+ },
+ "gpt-6-luna|p1|s0|6949f2f89e66cc93543babf2a6a030c5ffbba90e": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 시간 인정 공지 팀장\"}}\n",
+  "in": 832,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|a86b92131b483d26dc4bfbee604a67c02c9b0733": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"장비 노트북 지급 컴퓨터 발급 계정 신청 절차\"}}",
+  "in": 2218,
+  "out": 583
+ },
+ "gpt-6-luna|p1|s0|ebaeeee8c4da0b8cfa1b432652641732a3957542": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"지난 기수 설문 신입 온보딩 결과\"}}",
+  "in": 2097,
+  "out": 320
+ },
+ "gpt-6-luna|p1|s0|47057ba3c73ac2ffc3d0ddf36ca24aa9e6fbfbfe": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":12,\"to\":23}}",
+  "in": 1247,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|897240b0a733f03095f0309fcf41817633dff612": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 작년 장터 예산 지출 비용 자료 재민\"}}",
+  "in": 2105,
+  "out": 150
+ },
+ "gpt-6-luna|p1|s0|cb52ef724987861a694c4923ed3a26880f862bda": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 안내 문서 가이드 작성\"}}\n",
+  "in": 1534,
+  "out": 71
+ },
+ "gpt-6-luna|p1|s0|a32db11a85a9a5c5f81be8a15137255958cc3768": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[2,3]],\"reason\":\"다은이 모집 글 초안을 단체방에 올렸다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2091,
+  "out": 307
+ },
+ "gpt-6-luna|p1|s0|5d0b55e74b236569ff5da998b4898064513401dc": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":23,\"to\":25}}",
+  "in": 1092,
+  "out": 95
+ },
+ "gpt-6-luna|p1|s0|c2ba03eb617133d408a5fc2253c65a969981bc7b": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[2,2]],\"reason\":\"현우가 구청에 문의했고 허가 서류 제출 시한을 확인했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2429,
+  "out": 460
+ },
+ "gpt-6-luna|p1|s0|82429698682d76527184c539069c3a168056a637": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,24],[4,25]],\"reason\":\"주차장 사용은 가능하지만 업체를 아직 못 구했고, 업체가 구해지면 정하기로 했다는 말이 나왔어요.\",\"agenda\":\"푸드트럭 업체 구했는지\"}}",
+  "in": 1194,
+  "out": 141
+ },
+ "gpt-6-luna|p1|s0|1fbc2f2bdeca11f9a5e62046d98319cc41239244": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 신청서 양식\"}}\n",
+  "in": 843,
+  "out": 51
+ },
+ "gpt-6-luna|p1|s0|0026f5ed6c765579f81eb35d9dca7ff6ec52410b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 사용 허가 서류 제출 현우\"}}\n",
+  "in": 879,
+  "out": 76
+ },
+ "gpt-6-luna|p1|s0|e83136e7086ba66d3ab81d2dddbe6b3b2d707d1a": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[3,16],[3,17]],\"reason\":\"강당에 접이식 테이블이 있어 테이블만 필요하고 천막은 빌리지 않기로 했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2259,
+  "out": 233
+ },
+ "gpt-6-luna|p1|s0|9700183f897fd54a6c96c91ed22a3af074b21337": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막 테이블 대여 견적\"}}\n",
+  "in": 848,
+  "out": 45
+ },
+ "gpt-6-luna|p1|s0|2516f968af0fddf2b3ab09c926a8d3c322902a22": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"팀장 버디 시간 인정 공지 보냈다 안내\"}}\n",
+  "in": 1088,
+  "out": 94
+ },
+ "gpt-6-luna|p1|s0|3ac8292ccfdd25a8461497d2f9a242db8cd8e186": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[2,2]],\"reason\":\"예린이 설문 정리를 했다고 보고했어요.\",\"agenda\":\"\"}}",
+  "in": 2336,
+  "out": 133
+ },
+ "gpt-6-luna|p1|s0|e3be9b6931066066ebca3ccf5cbe45a93cf0a67f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"웰컴 키트 텀블러 노트 예산\"}}\n",
+  "in": 810,
+  "out": 46
+ },
+ "gpt-6-luna|p1|s0|c905673443d9d3d7a02ca5971ba0aad35b01ca85": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[3,3]],\"reason\":\"계정 발급 절차는 확인해 위키에 적었다고 했지만, 노트북 발급 절차까지 확인했다는 말은 없어요.\",\"agenda\":\"노트북 발급 절차 확인\"}}",
+  "in": 2496,
+  "out": 703
+ },
+ "gpt-6-luna|p1|s0|a721375c8526f6da4f5b5d371427aa5109d03e0b": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[4,6]],\"reason\":\"실습 과제는 빼고 2주 차부터 팀 코드 리뷰에 참여하는 것으로 바꾸겠다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 835,
+  "out": 113
+ },
+ "gpt-6-luna|p1|s0|f8c86010df8ca754a073ba7dfc1f315e3a976784": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,5]],\"reason\":\"3번 회의에서 재민이 예산 자료를 받았다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2357,
+  "out": 261
+ },
+ "gpt-6-luna|p1|s0|55eb7457e604c512aa9ce634842bd74a5aa61195": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"예린 버디 가이드 문서 작성 안내\"}}",
+  "in": 1777,
+  "out": 141
+ },
+ "gpt-6-luna|p1|s0|b57eafd4950a37ba0bd3a7b7a2c88f8ce2729485": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"6주 일정표 다시 짜기 예린\"}}\n",
+  "in": 837,
+  "out": 56
+ },
+ "gpt-6-luna|p1|s0|7c9a7ee51ab802fef7c729ca7b51deceb2374fd9": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"신청서 양식 열어 뒀어요 셀러 신청 팀 연락처 정리\"}}",
+  "in": 1034,
+  "out": 68
+ },
+ "gpt-6-luna|p1|s0|9d7e1430c6444fa58dfca60902fc5dd1ac898a8d": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":7,\"to\":7}}",
+  "in": 882,
+  "out": 162
+ },
+ "gpt-6-luna|p1|s0|85e769f79616b710441db281fd78425c311b3504": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,7]],\"reason\":\"재민이 투표를 마감했고 후보별 득표수를 보고했어요.\",\"agenda\":\"\"}}",
+  "in": 936,
+  "out": 86
+ },
+ "gpt-6-luna|p1|s0|0eafc72f0182b21e4e2a35cb8c07a55ce05fccb6": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 허가 주민센터 강당 장소 변경\"}}",
+  "in": 1117,
+  "out": 136
+ },
+ "gpt-6-luna|p1|s0|59794281f1301c2107419a3f7970f6d467dadeb0": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"셀러 공지용 주차 안내 정리 현우\"}}\n",
+  "in": 802,
+  "out": 67
+ },
+ "gpt-6-luna|p1|s0|a55dd63c5d13de98446570ecf21b86a1d3b2ad91": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막은 빌리지 않는 걸로\"}}\n",
+  "in": 1072,
+  "out": 54
+ },
+ "gpt-6-luna|p1|s0|c6f6e223594b727dbbf2a492e042d6dcd0ce18ab": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 시간 인정 공지 팀장\"}}\n",
+  "in": 1364,
+  "out": 72
+ },
+ "gpt-6-luna|p1|s0|e5961e5ad86254af532211080d0dbe46c6bc2b07": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 인정 팀장 공지 발송 안내\"}}\n",
+  "in": 1389,
+  "out": 51
+ },
+ "gpt-6-luna|p1|s0|c895916e76c8bf2be7197f6a8844d83a0f1df1da": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":14,\"to\":17}}",
+  "in": 1027,
+  "out": 96
+ },
+ "gpt-6-luna|p1|s0|77b674a4887c491755ad49dde71595d7675e55c9": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[4,14]],\"reason\":\"웰컴 키트는 예산상 이번 기수에는 만들지 않기로 했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1123,
+  "out": 99
+ },
+ "gpt-6-luna|p1|s0|728342c5d3d5f36072548ee2494381735627a3e7": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1996,
+  "out": 324
+ },
+ "gpt-6-luna|p1|s0|6bde1c2d8cf285bd8442059bd0cfc39ef4e88f4c": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":6,\"to\":10}}",
+  "in": 837,
+  "out": 154
+ },
+ "gpt-6-luna|p1|s0|8aba4b6e56f4c11b499acc54bc8e4ddf271d2850": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":11,\"to\":18}}",
+  "in": 1058,
+  "out": 59
+ },
+ "gpt-6-luna|p1|s0|6a494645c16708738ffc16d13feee81b9336df76": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[4,11],[4,13],[4,18]],\"reason\":\"온보딩 기간을 5주로 줄이면서 6주 일정표를 5주 일정표로 고쳐 올리기로 했다는 말이 나왔어요.\",\"agenda\":\"\"}}",
+  "in": 1244,
+  "out": 215
+ },
+ "gpt-6-luna|p1|s0|e50a98d249b26fea28ff02234990ed1bb759201f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 셀러 신청서 신청 양식 접수\"}}",
+  "in": 1271,
+  "out": 173
+ },
+ "gpt-6-luna|p1|s0|3436228628dc06f2074020520d52b677068c89c5": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"공원 행사 장소 허가 서류 제출하지 않기로\"}}\n",
+  "in": 1322,
+  "out": 136
+ },
+ "gpt-6-luna|p1|s0|79f8facb89e5871420e487e39c1d03182f6e35cd": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,8],[4,9]],\"reason\":\"인사팀이 6주 차로 정했지만, 뒤이어 6주까지는 필요 없을 수 있다는 말이 나와 날짜 조율이 끝났다고 보기 어려워요.\",\"agenda\":\"수습 평가 날짜 다시 확인\"}}",
+  "in": 1002,
+  "out": 968
+ },
+ "gpt-6-luna|p1|s0|bdfc802c0e4560a4cb1c351db634fee84fda8474": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"주차 안내 주차장 셀러 공지\"}}\n",
+  "in": 1056,
+  "out": 53
+ },
+ "gpt-6-luna|p1|s0|8842529ff8628449d28c283b9f62b02aa6240a3d": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막 대여 견적 테이블 빌리다\"}}\n",
+  "in": 1294,
+  "out": 120
+ },
+ "gpt-6-luna|p1|s0|d4718e1995b8a961d8c3b61896d3b10e0a878272": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"버디 시간 인정 공지 4번 회의\"}}\n",
+  "in": 1642,
+  "out": 95
+ },
+ "gpt-6-luna|p1|s0|5491e36aa9ff49c880e65e0f4cc7999a240383e3": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"뒤 회의에서는 버디 매칭표와 다음 기수 버디 신청을 언급했지만, 버디 가이드 문서 작성에 관한 말은 나오지 않았어요.\",\"agenda\":\"버디 가이드 문서 작성 확인\"}}",
+  "in": 2216,
+  "out": 234
+ },
+ "gpt-6-luna|p1|s0|8386ee336c8a7d76647407b6485f3e3649a4b0fa": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 셀러 신청자 연락처 명단 접수 현황\"}}",
+  "in": 1476,
+  "out": 133
+ },
+ "gpt-6-luna|p1|s0|aa98bf293642cc7e14141492e8c42b813d2eb47f": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[3,13],[3,14]],\"reason\":\"장소를 주민센터 강당으로 바꾸면서 공원 허가 서류는 내지 않고 접기로 했다는 말이 나왔어요.\",\"agenda\":\"\"}}",
+  "in": 1544,
+  "out": 252
+ },
+ "gpt-6-luna|p1|s0|38fe1e68d41dc54b66d2ef6279203f30cb7a70ff": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"주차 공간 주차 방법 안내 셀러 공지\"}}\n",
+  "in": 1262,
+  "out": 101
+ },
+ "gpt-6-luna|p1|s0|7d38b9ec64de4d5556273facf2ca68a05748fb77": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"행사 이름 골목장터 온기마켓 단체방 투표\"}}",
+  "in": 809,
+  "out": 48
+ },
+ "gpt-6-luna|p1|s0|07d7753802592078152eb2b4ea37b5caa297f8ce": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"천막 테이블 대여 여부 4번 회의\"}}",
+  "in": 1532,
+  "out": 113
+ },
+ "gpt-6-luna|p1|s0|20316de05871f69d405f0a7b2105d6cd9e64cdf1": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1853,
+  "out": 136
+ },
+ "gpt-6-luna|p1|s0|679670318431041392c0c69bfb1284bbbbce88e6": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 셀러 신청서 양식 만들기 접수 신청서 제출\"}}\n",
+  "in": 1718,
+  "out": 161
+ },
+ "gpt-6-luna|p1|s0|9e3c7344130f8767b0ab866cd57a2693295d1c05": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"주차 안내 셀러 주차 공지 주차장\"}}\n",
+  "in": 1481,
+  "out": 125
+ },
+ "gpt-6-luna|p1|s0|fcb377d5a9c9a34dbd2d525fb3d9a915e2e4a6ea": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,7],[4,8]],\"reason\":\"온기마켓이 열두 표를 받아 행사 이름으로 정했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1041,
+  "out": 123
+ },
+ "gpt-6-luna|p1|s0|d8972c7281977447217435178d39726065eba287": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"포스터 제작\"}}\n",
+  "in": 802,
+  "out": 42
+ },
+ "gpt-6-luna|p1|s0|aeeaf8e00b56e975f3f99f8883eb6cd351f3adc7": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,5]],\"reason\":\"수빈이 팀장님들께 버디 시간 인정 공지를 보냈다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2074,
+  "out": 229
+ },
+ "gpt-6-luna|p1|s0|80dd65e52b65888bcd59f222dededd57611b62cc": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1927,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|a561b3ab7c8544816a35eefa00581915a0ce62d4": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 1770,
+  "out": 467
+ },
+ "gpt-6-luna|p1|s0|f0dc6a8e3e3c69d352a0af0305ad6b4fe451eeae": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":20,\"to\":27}}",
+  "in": 1721,
+  "out": 133
+ },
+ "gpt-6-luna|p1|s0|6e9b9fea3214e22f4f97a8253bdb1c96d22ac72d": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":12}}",
+  "in": 1016,
+  "out": 83
+ },
+ "gpt-6-luna|p1|s0|2b4508d5170ee8a849a233072ce0118a3e7cdc09": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":24,\"to\":32}}",
+  "in": 1918,
+  "out": 248
+ },
+ "gpt-6-luna|p1|s0|122d983e144cbdbf57846bd0a01c36582fc7694b": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":13,\"to\":24}}",
+  "in": 1323,
+  "out": 244
+ },
+ "gpt-6-luna|p1|s0|9fc43c118f5c999cdd6a8a717137c52042a30839": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"뒤 회의에서 셀러 공지용 주차 안내 정리에 관한 말은 나오지 않았어요.\",\"agenda\":\"셀러 주차 안내 정리 확인\"}}",
+  "in": 2153,
+  "out": 141
+ },
+ "gpt-6-luna|p1|s0|43d48bdf68015820285c018846ac2d000453da9b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"영업시간 변경 안내문 붙이기\"}}\n",
+  "in": 857,
+  "out": 45
+ },
+ "gpt-6-luna|p1|s0|9b33cc43732e136b4e92d3b49bab96b36f42b647": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"유자청 거래처\"}}\n",
+  "in": 899,
+  "out": 43
+ },
+ "gpt-6-luna|p1|s0|aa0a10f4c77c7b611e0d2150acda09f399ea37bb": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"뱅쇼 레시피 시험 시음\"}}\n",
+  "in": 862,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|a4609a099b319b53d73f66ae70c66d3faa0ead92": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"겨울용 컵홀더 포장재 주문\"}}\n",
+  "in": 926,
+  "out": 70
+ },
+ "gpt-6-luna|p1|s0|160bdf082dd6c40ffbfc06c627fdb98ce8948cd3": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,2]],\"reason\":\"현우가 강당 대관 승인이 났다고 보고했어요.\",\"agenda\":\"\"}}",
+  "in": 824,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|ec75e114ed281656a133f20b29bd3dc001d4fbb2": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":25,\"to\":36}}",
+  "in": 1592,
+  "out": 148
+ },
+ "gpt-6-luna|p1|s0|2b2e8a8d068fb4d825c7d22611ef15bb59de1d4a": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"3번 회의에서는 신청서 양식을 열어 두었다는 말이 나왔지만, 4번 회의에서는 이 할 일에 대한 말이 나오지 않았어요.\",\"agenda\":\"셀러 신청서 양식 진행 상황\"}}",
+  "in": 2149,
+  "out": 209
+ },
+ "gpt-6-luna|p1|s0|6b169b7526b6ff9e14e8202d508444c68fc3c720": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":3,\"to\":3}}",
+  "in": 824,
+  "out": 60
+ },
+ "gpt-6-luna|p1|s0|b201c8a71e537812bcf38698b2300642e16705f2": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":25,\"to\":30}}",
+  "in": 863,
+  "out": 65
+ },
+ "gpt-6-luna|p1|s0|c43d53ff3fb4aec5c7332eb2f9c5954f9d3ffb22": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,5],[4,8],[4,28]],\"reason\":\"시안은 두 개 만들었지만 이름이 정해지지 않아 마무리하지 못했다고 했고, 이름을 정한 뒤에도 다음 주 수요일까지 인쇄하겠다고 했어요.\",\"agenda\":\"포스터 인쇄 어떻게 됐는지\"}}",
+  "in": 1823,
+  "out": 173
+ },
+ "gpt-6-luna|p1|s0|c44e1b83dabd9a93604cb5216d67167685df1401": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"영업시간 안내문 붙였어요 문 앞 계산대\"}}",
+  "in": 1097,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|14f78917cfd2465537211850c531c0baf7ff48e5": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,3]],\"reason\":\"다은이 셀러분들께 장소가 바뀐 것을 모두 알렸다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 881,
+  "out": 101
+ },
+ "gpt-6-luna|p1|s0|b082b2daa4bf8812f486cc9db9a31c89084c0403": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":4,\"to\":4}}",
+  "in": 821,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|f43d7ea5e2e1f79c1e710c2cbc228310fd42112a": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,28]],\"reason\":\"포스터를 이름 넣어 다음 주 수요일까지 인쇄하겠다고 했어요.\",\"agenda\":\"홍보 포스터 인쇄 어떻게 됐는지\"}}",
+  "in": 1023,
+  "out": 159
+ },
+ "gpt-6-luna|p1|s0|831ada725cf06408056372c6172b0c0847e09e4f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"유자차 유자청 겨울 음료 거래처\"}}\n",
+  "in": 1128,
+  "out": 54
+ },
+ "gpt-6-luna|p1|s0|8d78168c8618ea177484667f59b621b469639ff3": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":3,\"to\":5}}",
+  "in": 1974,
+  "out": 710
+ },
+ "gpt-6-luna|p1|s0|e122b6ce1681241e8b68548435ad713ac7ec5856": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,4]],\"reason\":\"재민이 보증금 계좌를 만들고 번호를 단체방에 올렸다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 870,
+  "out": 81
+ },
+ "gpt-6-luna|p1|s0|830b5c0db12247a089c1aec5e2179596691943a3": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"뱅쇼 알코올 없는 버전 레시피 시음\"}}\n",
+  "in": 1094,
+  "out": 79
+ },
+ "gpt-6-luna|p1|s0|b07ceefbb70b08e3207491e66bc0a3fd31c81ecf": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,3]],\"reason\":\"천막 견적을 두 곳에서 받았다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2097,
+  "out": 404
+ },
+ "gpt-6-luna|p1|s0|34adb8f608d7b6e88af105880c1949a9b3f9241c": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"컵홀더 포장재 거래처 주문 겨울 디자인\"}}",
+  "in": 1183,
+  "out": 111
+ },
+ "gpt-6-luna|p1|s0|29a1656faf2c04da7214ee504d95e9c11b2f2d34": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"안내문 영업시간 붙였어요\"}}\n",
+  "in": 1330,
+  "out": 128
+ },
+ "gpt-6-luna|p1|s0|fe157be6d863ddcfb3fa771bdd99844c6a32fb8d": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":3}}",
+  "in": 1345,
+  "out": 337
+ },
+ "gpt-6-luna|p1|s0|94ac18d4f1f3c95049796817f38f3499438de2b5": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"뱅쇼 레시피 시험 시음 무알코올\"}}\n",
+  "in": 1355,
+  "out": 103
+ },
+ "gpt-6-luna|p1|s0|94eb34d62829088ac3c4fbcccf47921f020a9c07": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"겨울용 컵홀더 포장재 주문하지 않기로 했다 본사 납품 업체\"} }",
+  "in": 1429,
+  "out": 129
+ },
+ "gpt-6-luna|p1|s0|7bd6469454a11724b070674daba4b624353ad21d": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"유자청 거래처 사장님 견적 유자차\"}}\n",
+  "in": 1533,
+  "out": 112
+ },
+ "gpt-6-luna|p1|s0|a5c5efe043cc1528a845419f260f754b8fc2ec4b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"뱅쇼 레시피 시험 시음 3번 4번 회의\"}}",
+  "in": 1591,
+  "out": 71
+ },
+ "gpt-6-luna|p1|s0|d9da4d7d430f5ab8af5272bb8dcf37001cd6fbd6": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":3}}",
+  "in": 1559,
+  "out": 87
+ },
+ "gpt-6-luna|p1|s0|1e0aef0d3836f863359814eef05ed2410099cf99": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"윈터 리딩 챌린지 기록장\"}}\n",
+  "in": 907,
+  "out": 52
+ },
+ "gpt-6-luna|p1|s0|368903aa86e70b5062bcccb8d12f6479ef47d348": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":7,\"to\":10}}",
+  "in": 986,
+  "out": 80
+ },
+ "gpt-6-luna|p1|s0|e422b98a068cb7e86537d905aebe557ec064ddea": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"북스타트 꾸러미 남은 수량 세기\"}}",
+  "in": 859,
+  "out": 73
+ },
+ "gpt-6-luna|p1|s0|e7daaf3d23748e9470ef4f50d29b76a58eba251b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"본사 납품 업체 겨울 디자인 컵홀더 따로 주문\"}}\n",
+  "in": 1690,
+  "out": 127
+ },
+ "gpt-6-luna|p1|s0|5d8672ae6b3cf2b3abb5e7d7cc5d11286529e138": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":15,\"to\":19}}",
+  "in": 1099,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|488a9284a7fd750314135dd388efe0f99c1746f2": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"홍보 포스터 만들기 붙였는지\"}}\n",
+  "in": 922,
+  "out": 61
+ },
+ "gpt-6-luna|p1|s0|5b2885350e91b3dcfd1b42819eeb55197f39c25e": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,17]],\"reason\":\"4번 회의에서 태오가 강사님께 요일을 다시 물어보고 답을 알려 주겠다고 했어요.\",\"agenda\":\"스토리텔링 클래스 강사 요일 확인\"}}",
+  "in": 1255,
+  "out": 125
+ },
+ "gpt-6-luna|p1|s0|bf5b5aefda7476bcbd0a2c21d36b24400060d478": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"유자청 거래처 유자차 뱅쇼\"}}\n",
+  "in": 1776,
+  "out": 131
+ },
+ "gpt-6-luna|p1|s0|2042dd0af6414363dbe7f0c26385f0ea6f714629": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"뱅쇼 레시피 시음 3번 회의 4번 회의\"}}\n",
+  "in": 1831,
+  "out": 105
+ },
+ "gpt-6-luna|p1|s0|25ae38620f5851325c1814e19f35c392d1d6e89e": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":13,\"to\":14}}",
+  "in": 907,
+  "out": 96
+ },
+ "gpt-6-luna|p1|s0|da8f22e0ae208936e0d987c660f432772dfa07eb": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"영업시간 안내문 다시 붙이기 변경 안내\"}}\n",
+  "in": 1746,
+  "out": 152
+ },
+ "gpt-6-luna|p1|s0|439281341c54f94261caa1bc585cd10d5e0d3a62": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,14]],\"reason\":\"강사를 아직 못 구해 이번 겨울에는 어렵고 내년 여름방학 때 다시 보자고 했어요.\",\"agenda\":\"코딩 수업 다시 논의하기\"}}",
+  "in": 975,
+  "out": 106
+ },
+ "gpt-6-luna|p1|s0|185401986536e714eaf72e81cc65546a6b829562": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"챌린지 기록장 인쇄 주문\"}}\n",
+  "in": 1111,
+  "out": 118
+ },
+ "gpt-6-luna|p1|s0|00eea4a3db40cef160f9deac75f8840f730ec65c": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":8}}",
+  "in": 892,
+  "out": 201
+ },
+ "gpt-6-luna|p1|s0|24750ad39c46a120a41297c2254fa07583f91fbd": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"북스타트 꾸러미 세기 수량 확인\"}}",
+  "in": 1102,
+  "out": 74
+ },
+ "gpt-6-luna|p1|s0|25113c68248261e94307907eb04417eb70830953": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 겨울 컵홀더 포장재 주문 업체\"}}\n",
+  "in": 1947,
+  "out": 240
+ },
+ "gpt-6-luna|p1|s0|374b0ba2897fa8de052641b7e44cecef6696437a": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,4]],\"reason\":\"에코백 주문 전 견적을 다시 확인했고 단가를 알게 됐다는 말이 나왔어요.\",\"agenda\":\"\"}}",
+  "in": 1123,
+  "out": 218
+ },
+ "gpt-6-luna|p1|s0|87c02e8e61df9aebb7a67fd9fa845e8678ac5143": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 포스터 홍보물 게시\"}}\n",
+  "in": 1137,
+  "out": 69
+ },
+ "gpt-6-luna|p1|s0|d11969a2931e1add70d0fd436150c49d518c4317": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"상호대차 안내문 고치기\"}}\n",
+  "in": 800,
+  "out": 52
+ },
+ "gpt-6-luna|p1|s0|4b6b537658ad1c1f8d0cd15bbb966a1ca9c77f67": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 유자차 유자청 겨울 메뉴 거래처\"} }",
+  "in": 2022,
+  "out": 129
+ },
+ "gpt-6-luna|p1|s0|8189ef32879af3210edfc40872ce7c13d322d072": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"3번 4번 회의 뱅쇼 레시피 시험 시음 무알코올\"}}\n",
+  "in": 2064,
+  "out": 93
+ },
+ "gpt-6-luna|p1|s0|3147ceb19477a5c1e5fec5b9603e227bd118234e": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"2번 회의에서는 안내문을 붙였다고 했지만, 뒤 회의에서 두 가지 표현으로 찾아본 결과 3·4번 회의에서 이 일에 대한 언급은 나오지 않았어요.\",\"agenda\":\"영업시간 안내문 부착 확인\"}}",
+  "in": 1966,
+  "out": 253
+ },
+ "gpt-6-luna|p1|s0|8305d24623829b25fefadfe1523319615e6ed166": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"기록장 챌린지 만들기 인쇄\"}}",
+  "in": 1322,
+  "out": 104
+ },
+ "gpt-6-luna|p1|s0|72d537719a34a2647489a03f15dd51b6e8cfbe3a": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":18,\"to\":19}}",
+  "in": 899,
+  "out": 145
+ },
+ "gpt-6-luna|p1|s0|ed081c653b828242ba0d7ae8400d0debafd3eee2": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,18],[4,19]],\"reason\":\"크리스마스 이벤트는 시즌 시작 후 손님 반응을 보고 12월 초에 다시 얘기하기로 했어요.\",\"agenda\":\"크리스마스 이벤트 다시 논의\"}}",
+  "in": 962,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|7620dc33eeae8b5c084d68a8561ace60b6cc9f01": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":3}}",
+  "in": 1351,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|dcf8fa86d0ff71f312b0687132afb5a2886f2cc0": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"스탬프 카드 인쇄소\"}}\n",
+  "in": 851,
+  "out": 75
+ },
+ "gpt-6-luna|p1|s0|d6a4fac2aad7208b4a0c3bed9c3e9fd7ec99a1f1": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":5,\"to\":8}}",
+  "in": 2182,
+  "out": 130
+ },
+ "gpt-6-luna|p1|s0|f81bc37ce245fe3ace875166df4a9a85a989bc8f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"포스터 붙였는지 게시 홍보물\"}}\n",
+  "in": 1350,
+  "out": 80
+ },
+ "gpt-6-luna|p1|s0|537416472c0180bb28d4ce37d062d0e0019f8aec": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"상호대차 안내문\"}}\n",
+  "in": 1038,
+  "out": 70
+ },
+ "gpt-6-luna|p1|s0|6d0803a85762d2ef547502d8fbf3bade30afb812": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[3,2]],\"reason\":\"윤서가 거래처 알아보기를 사장님께 넘겼다는 말이 나왔고, 3번 회의에서 유자차를 빼고 뱅쇼만 하기로 결정해 원래 알아보던 거래처가 필요 없어졌어요.\",\"agenda\":\"\"}}",
+  "in": 2269,
+  "out": 606
+ },
+ "gpt-6-luna|p1|s0|0b70551f2a8b085b2fcdbac7cf123ff6cdc59803": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":16,\"to\":22}}",
+  "in": 848,
+  "out": 76
+ },
+ "gpt-6-luna|p1|s0|f965ee6e4a2e077486240b304f6becbd7ed995da": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[2,2]],\"reason\":\"가람이 뱅쇼 레시피 두 가지를 시험해 봤고 시음하면 된다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2320,
+  "out": 157
+ },
+ "gpt-6-luna|p1|s0|3ffb3029f3187e55040c09de66c88e0b0d1dc9d5": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"윈터 챌린지 기록장 시안 완성 인쇄\"}}",
+  "in": 1540,
+  "out": 114
+ },
+ "gpt-6-luna|p1|s0|9e18798314cf5de50ecdffa4d337c0dffb69378b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"북스타트 꾸러미 수량 남은 개수 세어 봤다\"}}",
+  "in": 1543,
+  "out": 124
+ },
+ "gpt-6-luna|p1|s0|298117543919faf69556fa05f3d599fbb93f84ff": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":7,\"to\":12}}",
+  "in": 908,
+  "out": 64
+ },
+ "gpt-6-luna|p1|s0|5650c69a97289cb41191088ab8c930f630c056b1": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,20],[4,21]],\"reason\":\"겨울 메뉴판을 새로 뽑아 걸어 달라는 할 일이 나왔고 소연님이 하겠다고 했어요.\",\"agenda\":\"겨울 메뉴판 게시 어떻게 됐는지\"}}",
+  "in": 1003,
+  "out": 141
+ },
+ "gpt-6-luna|p1|s0|fa10bb54eca46a0d33424b6d82922760cd95d963": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"스탬프 카드\"}}\n",
+  "in": 1095,
+  "out": 47
+ },
+ "gpt-6-luna|p1|s0|23a7344c895a80908ff8c49704ac28f2999a4243": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[3,6]],\"reason\":\"본사 납품 업체가 겨울 디자인 컵홀더를 보내 주기로 해 따로 주문하지 않기로 했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2368,
+  "out": 240
+ },
+ "gpt-6-luna|p1|s0|0c383e2fc88f532f3c3bfe42e1d506b7a5eb0a5f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"크리스마스 케이크 예약\"}}\n",
+  "in": 817,
+  "out": 49
+ },
+ "gpt-6-luna|p1|s0|cdfabef34dc94c3217f305abe64325b46a407c8a": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 포스터 게시 홍보물 안내문\"}}\n",
+  "in": 1580,
+  "out": 95
+ },
+ "gpt-6-luna|p1|s0|511c21a907426ecd86b4601ad33958cbe5d638d8": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,10]],\"reason\":\"유자차를 빼고 뱅쇼만 할 때 원가가 2천1백 원이라고 말했어요.\",\"agenda\":\"\"}}",
+  "in": 1088,
+  "out": 254
+ },
+ "gpt-6-luna|p1|s0|f9464fe8a22b32ee30097dc057612c92d5c422e0": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"상호대차 안내문 수정 문구 고치기\"}}\n",
+  "in": 1281,
+  "out": 67
+ },
+ "gpt-6-luna|p1|s0|7b198663b5bfa04371f0ca2ce755fc4d42ee11f8": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,2]],\"reason\":\"가람이 크로플 기계를 월 5만 원에 대여 계약했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 830,
+  "out": 256
+ },
+ "gpt-6-luna|p1|s0|5af0214c359f231000d9825ebcae98277536e58a": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":6}}",
+  "in": 823,
+  "out": 112
+ },
+ "gpt-6-luna|p1|s0|5edd6c8e06ba75c8014acf0addc80d18e57575bf": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"기록장 인쇄 챌린지 나연\"}}\n",
+  "in": 1770,
+  "out": 76
+ },
+ "gpt-6-luna|p1|s0|f26e2bf2f37fdbec8358311ff12be4bd2fef2841": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,3]],\"reason\":\"소연이 시작일이 바뀐 것을 인스타에 올렸다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1017,
+  "out": 80
+ },
+ "gpt-6-luna|p1|s0|43dab05fbffe59593b14406b3f9aeccc3fbcae34": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":8}}",
+  "in": 817,
+  "out": 111
+ },
+ "gpt-6-luna|p1|s0|2b9214e1a9dc5af877ce154f57569eac4a8bbb3f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"북스타트 꾸러미 남은 수량 마흔 개\"} }",
+  "in": 1794,
+  "out": 108
+ },
+ "gpt-6-luna|p1|s0|878de840c748521312e2230e3a1eb24603458746": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,4]],\"reason\":\"윤서가 시험으로 구운 크로플 사진을 찍어 놨다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1059,
+  "out": 104
+ },
+ "gpt-6-luna|p1|s0|20dea48abb1d5ce2d81e98afd07fa7b4794c6959": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"윤서 스탬프 카드 시안 인쇄 목요일 나왔어요\"}}\n",
+  "in": 1316,
+  "out": 87
+ },
+ "gpt-6-luna|p1|s0|142df50addd1ef0670bff607c0e88e71cf707386": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":12,\"to\":20}}",
+  "in": 1043,
+  "out": 142
+ },
+ "gpt-6-luna|p1|s0|508cd2fba0daf2d93be7e5cc18cff2a6d6f924a8": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[4,16]],\"reason\":\"이번에는 케이크 예약 판매를 하지 않겠다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1254,
+  "out": 117
+ },
+ "gpt-6-luna|p1|s0|4e56c02a8356255e3729e596ce43b660d5a741a3": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,3]],\"reason\":\"나연이 포스터를 목요일에 붙였다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 1791,
+  "out": 304
+ },
+ "gpt-6-luna|p1|s0|7c1a7cd8ac6833479982ae6e9c3d675015258e1b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"상호대차 안내 게시물 대출\"} }",
+  "in": 1533,
+  "out": 208
+ },
+ "gpt-6-luna|p1|s0|fcb57eca8a6badc060afbb54a39f8dd926933fae": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":15,\"to\":20}}",
+  "in": 892,
+  "out": 91
+ },
+ "gpt-6-luna|p1|s0|cf5ed5ecf57c5630c63c0bd7852aab06b816a4d4": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 2005,
+  "out": 104
+ },
+ "gpt-6-luna|p1|s0|3f8b345e430949bd6a6816cdd4d442bdb73f64ff": {
+  "text": "{\"tool\":\"get_minutes\",\"args\":{\"meeting\":4}}",
+  "in": 2036,
+  "out": 80
+ },
+ "gpt-6-luna|p1|s0|0d192efba7d1e5215d3d31edc8208f20a002c64b": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"스탬프 카드 인쇄 완료 나왔어요\"}}",
+  "in": 1579,
+  "out": 117
+ },
+ "gpt-6-luna|p1|s0|cafb8adfe48366c793fef0b4172d703424377804": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":4,\"to\":8}}",
+  "in": 1060,
+  "out": 368
+ },
+ "gpt-6-luna|p1|s0|47c21d07d11669166ebda40f10d07de82fd52e1f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"상호대차 안내문 수정\"} }",
+  "in": 1768,
+  "out": 124
+ },
+ "gpt-6-luna|p1|s0|84f6e4d3f960130590027bd05c633e8be7c4f4c0": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[3,2]],\"reason\":\"나연이 챌린지 기록장을 다 만들고 인쇄소에 백 부를 맡겼다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 2224,
+  "out": 323
+ },
+ "gpt-6-luna|p1|s0|53c7d7ec2127e261ee0fbf67380ba296d5b7d22f": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,2]],\"reason\":\"나연이 북큐레이션 코너 책을 절반쯤 골랐고 나머지는 이번 주에 고르겠다고 했어요.\",\"agenda\":\"북큐레이션 코너 책 고르기\"}}",
+  "in": 832,
+  "out": 117
+ },
+ "gpt-6-luna|p1|s0|5ff080a496db4e0aa86f6fa412804454849a074c": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[2,3]],\"reason\":\"규민이 북스타트 꾸러미를 세어 마흔 개 남았다고 보고했어요.\",\"agenda\":\"\"}}",
+  "in": 2256,
+  "out": 291
+ },
+ "gpt-6-luna|p1|s0|90958b32bd53e080f88acf8b366f22ccea33ec73": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":3,\"from\":4,\"to\":4}}",
+  "in": 1854,
+  "out": 366
+ },
+ "gpt-6-luna|p1|s0|e8b13bcb7b9784cb3da2b24fe33dab879caf1951": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":1,\"to\":5}}",
+  "in": 817,
+  "out": 66
+ },
+ "gpt-6-luna|p1|s0|6c6b0368313ff6a3e2ce43f69c9bc157adc18b47": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"안 끝남\",\"evidence\":[[4,18]],\"reason\":\"신청 페이지를 12월 1일 아침에 열어야 하고 담당자를 정하지 못해 다음으로 미뤘다는 말이 나왔어요.\",\"agenda\":\"신청 페이지 열기 담당 정하기\"}}",
+  "in": 1219,
+  "out": 419
+ },
+ "gpt-6-luna|p1|s0|e030179cfb19e63b082372c53681fb06c251474f": {
+  "text": "{\"tool\":\"read_lines\",\"args\":{\"meeting\":4,\"from\":4,\"to\":8}}",
+  "in": 823,
+  "out": 54
+ },
+ "gpt-6-luna|p1|s0|2e0ea18adf50e11ec4624bb60a5b51937dd84a13": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"3번과 4번 회의에서 상호대차 안내문을 고쳤다는 말이나 관련 결정·할 일이 나오지 않았어요.\",\"agenda\":\"상호대차 안내문 고쳤는지 확인\"}}",
+  "in": 2011,
+  "out": 259
+ },
+ "gpt-6-luna|p1|s0|e67b96baf4f73b8a078b8bae20329dfaf9f076f4": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"끝남\",\"evidence\":[[4,3]],\"reason\":\"태오가 시작일 변경 공지를 수요일에 올렸다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 972,
+  "out": 75
+ },
+ "gpt-6-luna|p1|s0|e55209204d2d00282497e6709a727510489a32e4": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"가족 영화 상영 저작권 주말 상영\"}}",
+  "in": 788,
+  "out": 43
+ },
+ "gpt-6-luna|p1|s0|4ec948a968b0db21ffc8fd73560d56cd0271b2d7": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"바뀜\",\"evidence\":[[4,6]],\"reason\":\"완주 선물에서 에코백을 빼고 책갈피 세트로 바꾸기로 했다고 했어요.\",\"agenda\":\"\"}}",
+  "in": 973,
+  "out": 91
+ },
+ "gpt-6-luna|p1|s0|8ee23739360c011c42f762688b03eb84fd4d1366": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"4번 회의 스탬프 카드 인쇄 수령\"}}",
+  "in": 1908,
+  "out": 92
+ },
+ "gpt-6-luna|p1|s0|2290cf8094aee666cd5e535c65de2bb9465151dc": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"영화 상영 저작권 확인 가족 관람\"}}\n",
+  "in": 1066,
+  "out": 58
+ },
+ "gpt-6-luna|p1|s0|82aa1075fbe8ca6a19c776e04ad4f3cf8a3bad53": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"3번 회의에서는 인쇄소에 맡겼다는 말이 나왔지만, 4번 회의에서는 스탬프 카드의 인쇄나 수령에 대한 말이 나오지 않았어요.\",\"agenda\":\"스탬프 카드 인쇄 확인\"}}",
+  "in": 2189,
+  "out": 153
+ },
+ "gpt-6-luna|p1|s0|25636721a5632dd07abc6cbb11d65f2ddec7939f": {
+  "text": "{\"tool\":\"search_meetings\",\"args\":{\"query\":\"영화 상영 가족 주말 저작권 라이선스\"}}",
+  "in": 1300,
+  "out": 110
+ },
+ "gpt-6-luna|p1|s0|37b56c54e65e272d9683fff82b6b2f33fe2582ff": {
+  "text": "{\"tool\":\"conclude\",\"args\":{\"status\":\"말 없음\",\"evidence\":[],\"reason\":\"4번 회의에서 가족 영화 상영이나 저작권 확인에 대한 말이 나오지 않았어요.\",\"agenda\":\"가족 영화 상영 진행 확인\"}}",
+  "in": 1563,
+  "out": 180
+ }
+}

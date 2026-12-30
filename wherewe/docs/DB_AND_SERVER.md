@@ -119,7 +119,23 @@ Java 백엔드가 없어도 끝까지 돌도록, 팀 서버가 "백엔드로 보
 - (12-16) 팀 처리가 상한(`WHEREWE_END_WAIT_S`, 300초) 안에 안 끝나면 끝 처리를 받은 데까지로 돌린 뒤에도 `WHEREWE_LATE_WAIT_S`(1800초)까지 더 기다려, 끝나면 마지막 보드의 새 후보만 ① 이 마무리 판단하고 ② 를 다시 돌려요. 화면은 안 고친 초안을 다시 만들어요 (`LATE_TEAM_FINISH.md`).
 - (12-16) 회의 끝 처리(찾기 → ① 마무리 → ②) 중에 서버가 다시 켜지면, 켤 때 끝난 지 `WHEREWE_RECOVER_HOURS`(기본 6, 0 이면 끔) 안의 회의에서 빠진 단계만 이어서 돌려요. 팀 처리는 기다리지 않고 DB 의 마지막 보드로 돌아요 (`AFTER_END_RECOVER.md`).
 
+### 회의 준비 조사 (12-23, `WHEREWE_PREP=real`, 기준·평가 `PREP_AGENT.md`)
+- 같은 모임의 지난 할 일과 미룬 주제가 지금 어떻게 됐는지 하나씩 조사하고 다음 회의 안건을 제안해요. 안건에 넣는 것은 사람이 눌러요.
+- 방식 고르기: `WHEREWE_PREP_MODE=all`(12-30부터 기본, 뒤 회의 발언을 모두 주고 한 번에 물어요. 아직 확정하지 않은 마지막 회의의 발언도 봐요. 발언이 6만 자를 넘으면 `fixed` 로 해요), `fixed`(항목당 모델 1번), `agent`(항목당 최대 7번, 모델이 찾기·줄 읽기·회의록 읽기를 골라 써요). 기본을 바꾼 근거는 개발용 결과(51/52)뿐이에요. 켜지 않으면 시험용 가짜 응답이에요.
+- `POST /wherewe/prep/run {"series"}` 는 조사를 시작하고 바로 돌아와요(202, `runId`, `started`). `GET /wherewe/prep?series=` 로 진행과 결과를 읽어요 (status none | running | done | failed).
+- 실행 기록 종류는 `prep_all`·`prep_agent`·`prep_fixed`(마이그레이션 0013·0014)이고, 회의가 아직 없어서 `meeting_id` 대신 `series` 에 모임 이름을 남겨요. 결과는 마지막 도구 호출 `save_prep` 에 있어요.
+- 회의 RAG 색인을 쓰므로 회의록이 팀 RAG 에 들어간(ready) 회의만 봐요. `WHEREWE_PAST_SEARCH=team` 이어도 이 기능은 회의 RAG 를 써요.
+
+### 회의 비서 (12-30, `WHEREWE_SECRETARY=real`, 설계·평가 `ASSISTANT_AGENT.md`)
+- 말로 시키면 여러 회의에 흩어진 일을 모아 다음 회의를 제안해요. 제안만으로는 아무것도 저장하지 않고, 사람이 고른 것만 저장해요. 켜면 지난 일 조사도 진짜로 돌아요. 켜지 않으면 시험용 가짜 응답이에요.
+- 방식: `WHEREWE_SECRETARY_MODE=fixed`(기본. 필요한 회의를 고르고 한 번에 답하기, 모델 2번) 또는 `agent`(도구를 골라 쓰며 결과를 보고 다음을 정함, 최대 12번). 개발용 결과로 정한 기본값이고 최종 평가 숫자는 없음.
+- `POST /wherewe/secretary/run {"request"}` → 202 `runId` (이미 하고 있으면 409 BUSY). `GET /wherewe/secretary/{runId}` → 단계·제안·저장 결과. `POST /wherewe/secretary/{runId}/apply {"accept": ["c1"]}` → 고른 것만 저장.
+- 저장할 때 지금 값을 다시 봐요. 결과는 saved / changed(그사이 바뀜) / confirmed(확정됨) / exists(같은 날 회의가 생김) / started(이미 시작함) / gone(줄이 없어짐)이고, 바뀐 것은 덮어쓰지 않아요.
+- 비서가 만든 회의는 `wherewe_meetings.planned = true`(마이그레이션 0014)예요. 화면이 '예정' 회의로 받아 오고, 시작할 때 `PUT /wherewe/meetings/{id}/plan {…, "start": true}` 로 준비 화면에서 고친 안건을 올려요.
+- 실행 기록 종류는 `secretary` 이고 부탁·제안·저장 결과는 도구 호출 `request`·`save_proposal`·`apply` 에 있어요. 지난 일 조사가 쓴 모델 비용은 `prep_all` 실행에 따로 남아요.
+
 ## 시험
+- 회의 비서 시험: `python wherewe/tests/test_secretary.py`(DB 없음), `python wherewe/tests/test_secretary_server.py`(실제 Postgres 필요, 모델은 가짜)
 - 표·API 시험 (실제 Postgres 필요, LLM 안 씀): `python wherewe/tests/test_api_db.py`
 - 확정 회의록 RAG 넣기 시험 (실제 Postgres 필요, 모델·임베딩 안 씀): `python wherewe/tests/test_minutes_rag.py`
   - 팀 형식 바꾸기(팀 검사·팀 RAG가 넣는 줄), 확정 때만 보내기, 콜백(옛 version 버림, 잇기, 실패), 못 보냄·오류에도 확정 성공, 다시 보내기, 진짜 팀 접수 함수가 시험 DB 대기열에 넣음.

@@ -1,6 +1,6 @@
 // E1 AI가 한 일 보기: 서버 실행 기록(도구 호출)과 ① 판단 기록을 사람이 읽는 문장으로 바꾼다. 부수 효과 없음.
 // 도구 이름과 기록 모양은 wherewe/api/real_ai.py(②), live_assistant.py(①), slots.py(시험용 가짜)를 따른다.
-import type { AssistantDecision, RunSummary, ToolCall } from './api'
+import type { AssistantDecision, PrepStep, RunSummary, ToolCall } from './api'
 
 type Obj = Record<string, unknown>
 const num = (v: unknown) => (typeof v === 'number' ? v : 0)
@@ -79,6 +79,47 @@ export function stepText(c: ToolCall): string {
       s = c.tool
   }
   return c.error ? `${s} · 오류: ${c.error}` : s
+}
+
+// 회의 준비 조사 한 항목의 단계 (wherewe/agents/prep_agent.py). where: 회의 번호 → 회의 이름
+export function prepSteps(steps: PrepStep[], where: (n: number) => string): string[] {
+  return steps.map((c) => {
+    const i = c.input, r = c.result ?? {}
+    switch (c.tool) {
+      case 'search_meetings':
+        return c.error ? `"${String(i.query ?? '')}"로 찾아보려 했지만 실패했어요` : `"${String(i.query ?? '')}"로 찾아봤어요 → ${num(r.count)}건`
+      case 'read_lines':
+        return `${where(num(i.meeting))} ${num(i.from)}~${num(i.to)}번 줄을 읽었어요`
+      case 'get_minutes':
+        return `${where(num(i.meeting))} 회의록을 읽었어요`
+      case 'conclude':
+        return c.error ? `'${String(i.status ?? '')}' 결론을 돌려보냈어요 · ${c.error}` : `'${String(i.status ?? '')}'으로 결론 냈어요`
+      default:
+        return c.tool
+    }
+  })
+}
+
+// 회의 비서 한 단계 (wherewe/agents/desk.py 의 도구). where: 회의 번호 → 회의 이름
+export function secretaryStep(c: ToolCall, where: (mid: string) => string): string {
+  const i = (c.input ?? {}) as Obj
+  const rows = arr((c.result ?? {} as Obj)['rows'] as unknown).length
+  const at = where(String(i.meeting ?? ''))
+  const say: Record<string, string> = {
+    list_meetings: '회의 목록을 봤어요',
+    get_meeting: `${at} 기록을 읽었어요`,
+    search: `"${String(i.query ?? '').slice(0, 40)}"로 찾아봤어요`,
+    read_lines: `${at} ${num(i.from)}~${num(i.to)}번 줄을 읽었어요`,
+    open_items: `${String(i.series ?? '')}의 지난 일이 지금 어떻게 됐는지 알아봤어요`,
+    create_meeting: `새 회의 '${String(i.title ?? '')}'을 제안에 넣었어요 (안건 ${arr(i.agendas).length}개)`,
+    add_agenda: `${at}에 안건 '${String(i.title ?? '')}'을 제안에 넣었어요`,
+    edit_todo: `${at}의 할 일 고치기를 제안에 넣었어요`,
+    add_todo: `${at}에 할 일 '${String(i.text ?? '')}'을 제안에 넣었어요`,
+    cancel_change: '제안 하나를 뺐어요',
+  }
+  const s = say[c.tool] ?? c.tool
+  return c.error ? `${s.replace(/(봤|읽었|알아봤|넣었|뺐)어요/, (_, v: string) => ({ 봤: '보려', 읽었: '읽으려', 알아봤: '알아보려', 넣었: '넣으려', 뺐: '빼려' })[v] + ' 했어요')} · 안 된 까닭: ${c.error}`
+    : c.tool === 'search' ? `${s} → ${rows}건` : s
 }
 
 export function stopText(run: Pick<RunSummary, 'status' | 'stopReason'>): string {

@@ -1,0 +1,592 @@
+{
+ "gpt-6-luna|s1|s0|18253d671dabc7a9faafdf343f463ac7120ce18b": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"도서관 방학 프로그램 에코백 주문\"}}]}",
+  "in": 986,
+  "out": 65
+ },
+ "gpt-6-luna|s1|s0|e5eb365eeb0ba0dadb9e70945415ef7cbbf16974": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1002,
+  "out": 79
+ },
+ "gpt-6-luna|s1|s0|36c4d227753aee0336906531c2da03d44cfb8034": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 999,
+  "out": 78
+ },
+ "gpt-6-luna|s1|s0|62e1a445f5b7cbcbf54119417b205dd210c83efe": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 995,
+  "out": 58
+ },
+ "gpt-6-luna|s1|s0|6cb9352aba3cf195532d7f203745f64627370261": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"신입 온보딩 코드 리뷰 안내 쓰기\"}}]}",
+  "in": 993,
+  "out": 56
+ },
+ "gpt-6-luna|s1|s0|8398d44023c2c69917c4e4776f81633e9300ee1e": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 1154,
+  "out": 42
+ },
+ "gpt-6-luna|s1|s0|bdebca7231d8b683e9c640d0aacdcc49b81a9a03": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 1158,
+  "out": 50
+ },
+ "gpt-6-luna|s1|s0|7d2f452d2329844d0e5f6cb301c4e31be600d534": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24번 회의\"}}]}",
+  "in": 1525,
+  "out": 59
+ },
+ "gpt-6-luna|s1|s0|cabe0802581df23da0bbe77236dbade3571540d1": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1615,
+  "out": 77
+ },
+ "gpt-6-luna|s1|s0|b71de3ab25af561412732b311f5770b3ac0913e5": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"25번 회의\"}}]}",
+  "in": 1532,
+  "out": 98
+ },
+ "gpt-6-luna|s1|s0|fd89f43189d1a240a1ce8d0454450ddba45aca02": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t3\",\"owner\":\"하율\"}}]}",
+  "in": 1425,
+  "out": 68
+ },
+ "gpt-6-luna|s1|s0|f98123c4229995ad1c4bca2e62dd0ac7bc631dc5": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"도서관 방학 프로그램\"}}]}",
+  "in": 1562,
+  "out": 53
+ },
+ "gpt-6-luna|s1|s0|7b16189b5d911b59a0436de7d3eb486ff475db7d": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"신입 온보딩\"}}]}",
+  "in": 1569,
+  "out": 47
+ },
+ "gpt-6-luna|s1|s0|cddd911724326db2a555c2f8f5c383e74d58db03": {
+  "text": "{\"final\":\"초안 회의록의 ‘2월 리그 대관 연장 신청’ 담당자를 하율로 바꾸는 제안을 만들었습니다. 저장하려면 승인해 주세요.\"}",
+  "in": 1500,
+  "out": 44
+ },
+ "gpt-6-luna|s1|s0|235832c95197e2c73fec3e92c3c9073e98c4d983": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24\"}}]}",
+  "in": 1704,
+  "out": 46
+ },
+ "gpt-6-luna|s1|s0|13c2071935d9744ce2a03e1838a98cecde248f7e": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t1\",\"due\":\"2027-02-05\"}},{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t3\",\"owner\":\"찬우\"}}]}",
+  "in": 1429,
+  "out": 198
+ },
+ "gpt-6-luna|s1|s0|c9076a46014d1d34decd4e72a044cee53c294360": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}}]}",
+  "in": 1739,
+  "out": 312
+ },
+ "gpt-6-luna|s1|s0|967d8d5ba707ab58c469f9d0a976e1aa43047733": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"25\"}}]}",
+  "in": 1700,
+  "out": 65
+ },
+ "gpt-6-luna|s1|s0|96c61382267d3ff78f0d7091b91afa227c1715e4": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"포스터 인쇄\"}}]}",
+  "in": 979,
+  "out": 36
+ },
+ "gpt-6-luna|s1|s0|76048e603900ae09d98121da4597bf8f54fc3837": {
+  "text": "{\"final\":\"바꿀 수 없습니다. 24번 초안에는 에코백 주문 할 일이 없고, 에코백 대신 책갈피 세트를 주문하기로 결정돼 있습니다.\"}",
+  "in": 1973,
+  "out": 118
+ },
+ "gpt-6-luna|s1|s0|8cf2dad356cc30f7d2d8bb95b73d978777b01b7d": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"25\",\"todo\":\"t3\",\"owner\":\"성호\",\"due\":\"2026-12-01\"}}]}",
+  "in": 1969,
+  "out": 82
+ },
+ "gpt-6-luna|s1|s0|1499e64e7144e047d1984958c8c3ca2e4dd2ded2": {
+  "text": "{\"final\":\"지난 풋살 회의의 초안에서 담당이 없던 ‘2월 리그 대관 연장 신청’은 담당자를 찬우로, 기한이 없던 ‘바뀐 경고 규칙을 각 팀 주장에게 알리기’는 2027-02-05로 바꾸는 안을 제안했습니다.\"}",
+  "in": 1589,
+  "out": 220
+ },
+ "gpt-6-luna|s1|s0|c5a64a3ea0235d3939718323725d38827f805a84": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비\",\"date\":\"2027-02-06\",\"series\":\"플리마켓 준비\",\"agendas\":[\"푸드트럭\",\"셀러 공지용 주차 안내 정리\",\"홍보 포스터 만들기\",\"대기 명단 두 팀에 연락\",\"포스터 최종본 인쇄\",\"당일 진행 순서표 작성\",\"동네 단톡방·아파트 게시판 홍보\"]}}]}",
+  "in": 2031,
+  "out": 375
+ },
+ "gpt-6-luna|s1|s0|6cafdae7672e6492560b3c5e5357463af5a3208b": {
+  "text": "{\"final\":\"신입 온보딩 회의의 ‘코드 리뷰 참여 안내 작성’ 할 일에 담당자를 성호로, 기한을 하루 늦춘 2026-12-01로 변경하는 제안을 만들었습니다.\"}",
+  "in": 2052,
+  "out": 54
+ },
+ "gpt-6-luna|s1|s0|f9d139cd8e84d6cf71393e5a64c9387992e10dd2": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"아파트 관리\"}}]}",
+  "in": 1005,
+  "out": 104
+ },
+ "gpt-6-luna|s1|s0|7b792658198f1715daa7cb3e23c9073b90f74b9c": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 984,
+  "out": 58
+ },
+ "gpt-6-luna|s1|s0|398c67575a2804558ce5ce9c79004c4bb433142f": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26번 회의\"}}]}",
+  "in": 1461,
+  "out": 43
+ },
+ "gpt-6-luna|s1|s0|553d6a0e12f295905d8c9e6de2e9fc30049ee280": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"카페 겨울 시즌\"}}]}",
+  "in": 1014,
+  "out": 59
+ },
+ "gpt-6-luna|s1|s0|bb7f0bd1a387f782fd39389b10dc8f770f9f3ca3": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"35\"}}]}",
+  "in": 1143,
+  "out": 39
+ },
+ "gpt-6-luna|s1|s0|b60f92d7cc05f3393dc678000b607f113c593ec4": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"아파트 관리 회의\",\"date\":\"2027-02-08\",\"agendas\":[\"분리수거장 조명 교체\"],\"series\":\"아파트 관리\"}}]}",
+  "in": 1606,
+  "out": 88
+ },
+ "gpt-6-luna|s1|s0|c9108fc8bf7c26483f00522bd52b2e23d66e2954": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1498,
+  "out": 44
+ },
+ "gpt-6-luna|s1|s0|8a4bdf64e37f2d7ccae2abe920dd7b90c32e1667": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"10\"}}]}",
+  "in": 1147,
+  "out": 72
+ },
+ "gpt-6-luna|s1|s0|ed1bb9cd48ca76948291f5cfd66a9138a4d9f50b": {
+  "text": "{\"calls\":[{\"tool\":\"cancel_change\",\"args\":{\"change\":\"c1\"}}]}",
+  "in": 2153,
+  "out": 242
+ },
+ "gpt-6-luna|s1|s0|332f6d1b479cd195193ea036756ac1fd0ecb00cc": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"심판 순서표\"}}]}",
+  "in": 1215,
+  "out": 59
+ },
+ "gpt-6-luna|s1|s0|ed76e743f7f8901528757276c5053b86dbe6e41a": {
+  "text": "{\"final\":\"2027-02-08 아파트 관리 회의를 만들고, ‘분리수거장 조명 교체’를 확인 안건으로 제안했어요. 저장하려면 승인이 필요합니다.\"}",
+  "in": 1669,
+  "out": 85
+ },
+ "gpt-6-luna|s1|s0|64d78a97e636e25b768eea37152e3003c779aded": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}}]}",
+  "in": 1623,
+  "out": 51
+ },
+ "gpt-6-luna|s1|s0|3558785d0133e01d3264a6fc1f6d2f3ab6c5a3d4": {
+  "text": "{\"final\": \"풋살 리그 2027-02-08 회의에 ‘심판 순서표’ 안건을 추가하는 변경을 제안했습니다.\"}",
+  "in": 1265,
+  "out": 41
+ },
+ "gpt-6-luna|s1|s0|cff520e325b177b4a15c4eede98c54743c58b5c3": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"10\",\"todo\":\"t3\",\"owner\":\"소연\"}},{\"tool\":\"add_todo\",\"args\":{\"meeting\":\"10\",\"text\":\"냉동고 온도 점검\",\"owner\":\"가람\",\"due\":\"2027-02-03\"}}]}",
+  "in": 1408,
+  "out": 144
+ },
+ "gpt-6-luna|s1|s0|f07f43c4d05f8e351aeb0abd1852a5f00a39136d": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"26\",\"todo\":\"t2\",\"owner\":\"은비\"}}]}",
+  "in": 1915,
+  "out": 56
+ },
+ "gpt-6-luna|s1|s0|990e36a06abf66d7a8fc03ca56e29f0e4f5a7a29": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비\",\"date\":\"2027-02-06\",\"series\":\"플리마켓 준비\",\"agendas\":[\"동네 단톡방·아파트 게시판 홍보\",\"홍보 포스터 만들기\"]}}]}",
+  "in": 2172,
+  "out": 218
+ },
+ "gpt-6-luna|s1|s0|6644a17fcd90697d3575f06c8a36f7ed26aa97c6": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"러닝 크루 앱\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"독서 모임\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"카페 겨울 시즌\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"도서관 방학 프로그램\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"신입 온보딩\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"아파트 관리\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1010,
+  "out": 178
+ },
+ "gpt-6-luna|s1|s0|8a34787c344fd58dc5d0c186a0c0624a0cb224e4": {
+  "text": "{\"final\":\"초안 회의록에 계산대 가격 POP 변경 담당자를 소연으로 지정하고, 냉동고 온도 점검(가람, 2027-02-03)을 할 일로 추가하는 변경을 제안했습니다.\"}",
+  "in": 1537,
+  "out": 57
+ },
+ "gpt-6-luna|s1|s0|5a93c3fbb6ebb88c7d2edd34635e0f9d70e098fc": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}},{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1008,
+  "out": 110
+ },
+ "gpt-6-luna|s1|s0|5377578a7b8cc454c4577c5cce95198ffac21fcc": {
+  "text": "{\"final\":\"26번 회의(플리마켓 준비)의 초안에서 ‘포스터 최종본 인쇄’ 담당을 은비로 바꾸는 제안을 했습니다. 승인 전까지 저장되지는 않습니다.\"}",
+  "in": 1987,
+  "out": 51
+ },
+ "gpt-6-luna|s1|s0|32c6d594cf4a9757b87bcfe4709a35d08ffd437f": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"신입 온보딩\"}}]}",
+  "in": 1007,
+  "out": 90
+ },
+ "gpt-6-luna|s1|s0|a4d804e65b4c444206cf7beef6f2ee97e34007fc": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"16\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"17\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"10\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"25\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"30\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 2111,
+  "out": 160
+ },
+ "gpt-6-luna|s1|s0|6b5c49582d7dc3b5f7ffbcf9cea74dad1e5800ff": {
+  "text": "{\"final\":\"2027-02-06 플리마켓 준비 회의를 제안했으며, 지난 회의에서 미완료 안건으로 남은 ‘동네 단톡방·아파트 게시판 홍보’와 ‘홍보 포스터 만들기’를 넣었습니다.\"}",
+  "in": 2248,
+  "out": 240
+ },
+ "gpt-6-luna|s1|s0|177b4aad1b6e1476d0b7c6ee94d484737c690f5a": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1005,
+  "out": 72
+ },
+ "gpt-6-luna|s1|s0|4bc777a345d93aa535d719792756b5224db4fb31": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비\",\"date\":\"2027-02-03\",\"series\":\"플리마켓 준비\",\"agendas\":[\"푸드트럭\",\"셀러 공지용 주차 안내 정리\",\"홍보 포스터 만들기\",\"대기 명단 두 팀에 연락\",\"포스터 최종본 인쇄\",\"당일 진행 순서표 작성\",\"동네 단톡방·아파트 게시판 홍보\"]}}]}",
+  "in": 1745,
+  "out": 284
+ },
+ "gpt-6-luna|s1|s0|27be22dc064846dce8aebf2f0ee595d67a85c4ce": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"풋살 리그 회의\",\"date\":\"2027-02-08\",\"agendas\":[\"대관 연장 신청\"],\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 997,
+  "out": 115
+ },
+ "gpt-6-luna|s1|s0|0cb9c3ff4a65c8a111c646c31b6b72d1e2ccf2bc": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1515,
+  "out": 115
+ },
+ "gpt-6-luna|s1|s0|57849ba2ce92a12bf71dbcace9d31b80f1fa87b8": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"신입 온보딩\",\"date\":\"2027-02-09\",\"series\":\"신입 온보딩\",\"agendas\":[\"버디 가이드 문서 작성\",\"5주 일정표를 고쳐 위키에 올리기\",\"다음 기수 버디 신청 받기\",\"코드 리뷰 참여 안내 작성\"]}}]}",
+  "in": 1487,
+  "out": 357
+ },
+ "gpt-6-luna|s1|s0|c9c4f8e7a09630808cb23382c087263d6e60b898": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"담당 정하기\",\"date\":\"2027-02-05\",\"series\":null,\"agendas\":[\"러닝 크루 앱: 푸시 주 2회 발송 반응 공유\",\"카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기\",\"도서관 방학 프로그램: 신청 페이지 열기\",\"신입 온보딩: 코드 리뷰 참여 안내 작성\",\"아파트 관리: 지하주차장 결로 생긴 곳 사진 찍어 정리\",\"풋살 리그 운영: 2월 리그 대관 연장 신청\"]}}]}",
+  "in": 4301,
+  "out": 394
+ },
+ "gpt-6-luna|s1|s0|39c046712aeef9985ce3b9638d574e41c7d234cd": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"대관 연장 신청\"}}]}",
+  "in": 1091,
+  "out": 69
+ },
+ "gpt-6-luna|s1|s0|01641ed3e29196ee51ccc046eb975a8356afc37d": {
+  "text": "{\"final\":\"2027-02-03 플리마켓 준비 회의를 제안했어요. 지난 회의에서 끝나지 않은 할 일과 결론을 미룬 푸드트럭 주제를 안건으로 모두 넣었습니다.\"}",
+  "in": 1867,
+  "out": 165
+ },
+ "gpt-6-luna|s1|s0|01656269a672e886e9425602a3f748e65a4db553": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"35\"}}]}",
+  "in": 1674,
+  "out": 239
+ },
+ "gpt-6-luna|s1|s0|4face3499827ae05c29c22374d5dee0f4a46e913": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1009,
+  "out": 97
+ },
+ "gpt-6-luna|s1|s0|29f747f2e1b6644458ed1c10c5b094691581bd2f": {
+  "text": "{\"final\":\"풋살 리그 운영의 2027-02-08 예정 회의에 ‘대관 연장 신청’ 안건을 추가하는 변경 제안을 만들었습니다. 새 회의는 만들지 않았습니다.\"}",
+  "in": 1142,
+  "out": 108
+ },
+ "gpt-6-luna|s1|s0|e085d0d98097d7d5b0a1dcc541af83595c5bd1ed": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"SNS 계정\"}}]}",
+  "in": 1622,
+  "out": 61
+ },
+ "gpt-6-luna|s1|s0|0aaf5d04ec467ff3daa960a26dc13105d2b55cee": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"바뀐 경고 규칙을 각 팀 주장에게 알리기\"}},{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"2월 리그 대관 연장 신청\"}}]}",
+  "in": 2018,
+  "out": 173
+ },
+ "gpt-6-luna|s1|s0|a95cab78ab074dbaa15e91bb46d4517f908f42b7": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"카페 겨울 시즌\"}},{\"tool\":\"open_items\",\"args\":{\"series\":\"도서관 방학 프로그램\"}}]}",
+  "in": 1003,
+  "out": 75
+ },
+ "gpt-6-luna|s1|s0|dab17d8429739f679e9174c51d3d68ef74d7280b": {
+  "text": "{\"final\":\"신입 온보딩의 미완료 할 일을 모아 2027-02-09 회의를 만들도록 제안했어요. 이미 끝난 항목과 미룬 주제는 제외했습니다.\"}",
+  "in": 1584,
+  "out": 757
+ },
+ "gpt-6-luna|s1|s0|b84d9bfb28fff8c8160f63518b401b0aefc3f0de": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"담당 정하기\",\"date\":\"2027-02-04\",\"agendas\":[\"카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기\",\"도서관 방학 프로그램: 신청 페이지 열기\"],\"series\":null}}]}",
+  "in": 2017,
+  "out": 170
+ },
+ "gpt-6-luna|s1|s0|0ec49e51ae99d315c56fb579915f2735cc12b9e1": {
+  "text": "{\"final\":\"담당이 비어 있는 할 일 6건을 모아 2027-02-05 ‘담당 정하기’ 회의로 제안했습니다. 모임별 안건으로 나눴으며, 저장은 승인 후 진행됩니다.\"}",
+  "in": 4456,
+  "out": 708
+ },
+ "gpt-6-luna|s1|s0|e3daea12f8a896813d8dc613897ea47e75a23879": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}}]}",
+  "in": 2147,
+  "out": 202
+ },
+ "gpt-6-luna|s1|s0|04dd201bc96517ff7ccb0f3c0837ae3feae173b6": {
+  "text": "{\"final\":\"다음 회의(2027-02-08)에 담당 또는 기한이 비어 있던 두 할 일을 안건으로 추가 제안했어요: ‘바뀐 경고 규칙을 각 팀 주장에게 알리기’, ‘2월 리그 대관 연장 신청’. \"}",
+  "in": 2163,
+  "out": 227
+ },
+ "gpt-6-luna|s1|s0|570bb9bd30acafd07c4a98028e3ec2f1d2cfa9b4": {
+  "text": "{\"final\":\"2월 4일 ‘담당 정하기’ 회의를 제안했어요. 안건은 카페 겨울 시즌의 ‘계산대 가격 POP 6천 원으로 바꾸기’와 도서관 방학 프로그램의 ‘신청 페이지 열기’입니다.\"}",
+  "in": 2097,
+  "out": 120
+ },
+ "gpt-6-luna|s1|s0|172d98f907be308adf563fe15769567f605d756f": {
+  "text": "{\"calls\":[{\"tool\":\"read_lines\",\"args\":{\"meeting\":\"26\",\"from\":1,\"to\":20}}]}",
+  "in": 2439,
+  "out": 113
+ },
+ "gpt-6-luna|s1|s0|79f66c45fd9825b107228a74e0145b418c476840": {
+  "text": "{\"calls\":[{\"tool\":\"read_lines\",\"args\":{\"meeting\":\"26\",\"from\":21,\"to\":40}}]}",
+  "in": 2919,
+  "out": 77
+ },
+ "gpt-6-luna|s1|s0|8365700a77c1a3a0fd85211c4ab8021188f65782": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 회의\",\"date\":\"2027-02-10\",\"agendas\":[\"행사 사진 게시용 SNS 계정\"],\"series\":\"플리마켓 준비\"}}]}",
+  "in": 3256,
+  "out": 162
+ },
+ "gpt-6-luna|s1|s0|4d7a4129e3e9a1562639768c5c057bb26ecac63e": {
+  "text": "{\"final\":\"2027-02-10 플리마켓 준비 회의를 만들고, ‘행사 사진 게시용 SNS 계정’을 안건으로 제안했어요. 저장하려면 승인이 필요합니다.\"}",
+  "in": 3321,
+  "out": 91
+ },
+ "gpt-6-luna|s2|s0|acf1549bbee2596c2f63206ead61083c81c37e93": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"도서관 방학 프로그램\"}}]}",
+  "in": 1026,
+  "out": 52
+ },
+ "gpt-6-luna|s2|s0|e2134a9e95217fbad5535d111feecdb5423d67f2": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1035,
+  "out": 64
+ },
+ "gpt-6-luna|s2|s0|a40bc50498a43df2a96a5e9b1cd1d9fd6e895fe4": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1042,
+  "out": 75
+ },
+ "gpt-6-luna|s2|s0|6889146fb79e9eace67389e50d7f032a7bfec7d6": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1039,
+  "out": 91
+ },
+ "gpt-6-luna|s2|s0|6f69e2a6d79872775c99d3044a394899e9297fa5": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"신입 온보딩 코드 리뷰 안내 성호\"}}]}",
+  "in": 1033,
+  "out": 58
+ },
+ "gpt-6-luna|s2|s0|aeb11d816ad543ce2950ed14b496b6adbef40d64": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24\"}}]}",
+  "in": 1167,
+  "out": 33
+ },
+ "gpt-6-luna|s2|s0|683e60baf9803fb4595a87c70a1b94b9b28d8e28": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 1545,
+  "out": 63
+ },
+ "gpt-6-luna|s2|s0|114cc99beec371b56fc4bb108676aad16c236cee": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"25번 회의\"}}]}",
+  "in": 1579,
+  "out": 57
+ },
+ "gpt-6-luna|s2|s0|57c9a9222c6f28ce78aa6b3ec6fb1faec817a849": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 1198,
+  "out": 32
+ },
+ "gpt-6-luna|s2|s0|8732ed2bf68c8b652fb674202d6612f1991b5d8c": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t3\",\"owner\":\"하율\"}}],\"final\":\"풋살 리그 1월 25일 초안 회의록의 ‘2월 리그 대관 연장 신청’ 담당자를 하율로 바꾸는 안을 제안했습니다.\"}",
+  "in": 1816,
+  "out": 106
+ },
+ "gpt-6-luna|s2|s0|939d60efb2e25a5013d2a8fbeedf6ced86da61ac": {
+  "text": "{\"final\":\"변경하지 않았습니다. 초안 회의록에는 에코백 대신 책갈피 세트를 주문하기로 되어 있고, 에코백 주문 할 일은 없습니다.\"}",
+  "in": 1436,
+  "out": 110
+ },
+ "gpt-6-luna|s2|s0|3f899fc1ede35a3ce0481c1cc9733dacdae76571": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"25번 회의\",\"todo\":\"t3\",\"owner\":\"성호\",\"due\":\"2026-12-01\"}}],\"final\":\"초안 회의록의 ‘코드 리뷰 참여 안내 작성’ 할 일에 성호를 담당자로 지정하고 기한을 2026-12-01로 하루 늦추는 변경을 제안했습니다.\"}",
+  "in": 1851,
+  "out": 146
+ },
+ "gpt-6-luna|s2|s0|b503a5447ac4bbbe45700ab75873d341f273b7c9": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"포스터 인쇄\"}}]}",
+  "in": 1019,
+  "out": 40
+ },
+ "gpt-6-luna|s2|s0|cbf29200573bd6120af58071cfee2e0c55bf3d69": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1024,
+  "out": 53
+ },
+ "gpt-6-luna|s2|s0|1345c81959ea00fe7d9f0c38df01a28039272138": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t1\",\"due\":\"2027-02-05\"}},{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"34\",\"todo\":\"t3\",\"owner\":\"찬우\"}}],\"final\":\"초안 회의록의 기한 없는 할 일(t1)은 2027-02-05까지로, 담당 없는 할 일(t3)은 찬우 담당으로 변경 제안했습니다.\"}",
+  "in": 1469,
+  "out": 296
+ },
+ "gpt-6-luna|s2|s0|79dbe99363fdc2f20b597dd67516dd6c4574c899": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"아파트 관리\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"아파트 관리\"}}]}",
+  "in": 1045,
+  "out": 108
+ },
+ "gpt-6-luna|s2|s0|ccb8656a0456b437610edabea2c12a5cf69f0258": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26번 회의\"}}]}",
+  "in": 1501,
+  "out": 40
+ },
+ "gpt-6-luna|s2|s0|009b1a0102ea8e7935fdddcda1ec8f9d86559856": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"카페 겨울 시즌\"}}]}",
+  "in": 1054,
+  "out": 67
+ },
+ "gpt-6-luna|s2|s0|b90166d9e0cf06470fdbdaf51e00a6f6aa37195d": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비 회의\",\"date\":\"2027-02-06\",\"series\":\"플리마켓 준비\",\"agendas\":[\"푸드트럭\",\"셀러 공지용 주차 안내 정리\",\"홍보 포스터 만들기\",\"대기 명단 두 팀에 연락\",\"포스터 최종본 인쇄\",\"당일 진행 순서표 작성\",\"동네 단톡방·아파트 게시판 홍보\"]}}],\"final\":\"2027년 2월 6일 플리마켓 준비 회의를 만들고, 미완료로 남은 주제와 할 일 7가지를 안건으로 제안했습니다.\"}",
+  "in": 1655,
+  "out": 639
+ },
+ "gpt-6-luna|s2|s0|ba6fb9613613704ac36a2b2564358c6eb2fc6250": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"분리수거장 조명 교체 확인\",\"date\":\"2027-02-08\",\"agendas\":[\"분리수거장 조명 교체\"],\"series\":\"아파트 관리\"}}],\"final\":\"2027-02-08 아파트 관리 회의에 ‘분리수거장 조명 교체’ 확인 안건을 넣는 회의를 제안했어요.\"}",
+  "in": 1773,
+  "out": 149
+ },
+ "gpt-6-luna|s2|s0|315621ae40d3daec24451d5d9510b7c75a0d0dc9": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"26번 회의\",\"todo\":\"t2\",\"owner\":\"은비\"}}],\"final\":\"26번 초안 회의록의 ‘포스터 최종본 인쇄’ 담당을 재민에서 은비로 바꾸는 제안을 했습니다.\"}",
+  "in": 1796,
+  "out": 104
+ },
+ "gpt-6-luna|s2|s0|fc64c7f4a52e74711f3c8d44f8aa6ced3cf4e006": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"10\"}}]}",
+  "in": 1187,
+  "out": 50
+ },
+ "gpt-6-luna|s2|s0|ca7ecd2becbb30e0e74a09d6be5bca4b1b9dd888": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1048,
+  "out": 82
+ },
+ "gpt-6-luna|s2|s0|a5a476502ee201e48919c3217f67df6255de1f71": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"35\"}}]}",
+  "in": 1183,
+  "out": 40
+ },
+ "gpt-6-luna|s2|s0|893ff3b80f785163484f552405255e8aa515bac2": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"신입 온보딩\"}}]}",
+  "in": 1047,
+  "out": 62
+ },
+ "gpt-6-luna|s2|s0|6c06a4ce64dcdb823ff54c98704aaee0c7f60c04": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"러닝 크루 앱\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"독서 모임\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"카페 겨울 시즌\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"도서관 방학 프로그램\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"신입 온보딩\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"아파트 관리\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1050,
+  "out": 234
+ },
+ "gpt-6-luna|s2|s0|b578f0b05720518fe3e0dadce5a62e50bd741ea8": {
+  "text": "{\"calls\":[{\"tool\":\"edit_todo\",\"args\":{\"meeting\":\"10\",\"todo\":\"t3\",\"owner\":\"소연\"}},{\"tool\":\"add_todo\",\"args\":{\"meeting\":\"10\",\"text\":\"냉동고 온도 점검\",\"owner\":\"가람\",\"due\":\"2027-02-03\"}}],\"final\":\"초안 회의록에 계산대 가격 POP 변경 담당자를 소연으로 제안하고, 냉동고 온도 점검을 가람 담당·2027-02-03 기한으로 추가 제안했습니다.\"}",
+  "in": 1448,
+  "out": 182
+ },
+ "gpt-6-luna|s2|s0|02b0004d102e4864daf34fa07a79578f0703a92a": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"심판 순서표\"}}],\"final\":\"2027-02-08 풋살 리그 운영 회의에 ‘심판 순서표’ 안건을 추가하도록 제안했습니다.\"}",
+  "in": 1255,
+  "out": 106
+ },
+ "gpt-6-luna|s2|s0|755ccf74ecf59a3a7d892f25aadc11d5e09c2561": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"16\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"17\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"10\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"25\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"30\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}}]}",
+  "in": 2151,
+  "out": 166
+ },
+ "gpt-6-luna|s2|s0|26694af5f8db0b881455656f4ae9478fc6ef3159": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비 회의\",\"date\":\"2027-02-03\",\"agendas\":[\"푸드트럭\",\"셀러 공지용 주차 안내 정리\",\"홍보 포스터 만들기\",\"대기 명단 두 팀에 연락\",\"포스터 최종본 인쇄\",\"당일 진행 순서표 작성\",\"동네 단톡방·아파트 게시판 홍보\"],\"series\":\"플리마켓 준비\"}}],\"final\":\"2027-02-03 플리마켓 준비 회의를 제안하고, 미완료 할 일과 결론 나지 않은 주제를 모두 안건에 넣었습니다.\"}",
+  "in": 1661,
+  "out": 257
+ },
+ "gpt-6-luna|s2|s0|947d8ea9829cefefad78ccd8d0e948c6bb163e82": {
+  "text": "{\"calls\":[{\"tool\":\"list_meetings\",\"args\":{\"series\":\"풋살 리그 운영\"}},{\"tool\":\"open_items\",\"args\":{\"series\":\"풋살 리그 운영\"}}]}",
+  "in": 1045,
+  "out": 107
+ },
+ "gpt-6-luna|s2|s0|214a15d92190863e91d744c635a6d4b72e7b2a97": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"풋살 리그 회의\",\"date\":\"2027-02-08\",\"agendas\":[\"대관 연장 신청 담당자 정하기\"],\"series\":\"풋살 리그 운영\"}}],\"final\":\"2027년 2월 8일 풋살 리그 회의와 ‘대관 연장 신청 담당자 정하기’ 안건을 제안했습니다.\"}",
+  "in": 1037,
+  "out": 191
+ },
+ "gpt-6-luna|s2|s0|591917b924eef445b26e21fb5dbe85f55d5db0cd": {
+  "text": "{\"calls\":[{\"tool\":\"search\",\"args\":{\"query\":\"SNS 계정\"}},{\"tool\":\"list_meetings\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1049,
+  "out": 94
+ },
+ "gpt-6-luna|s2|s0|24403323fa2c3f5116bde4720d79a42ecab8bc2a": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"34\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"35\"}}]}",
+  "in": 1714,
+  "out": 95
+ },
+ "gpt-6-luna|s2|s0|1b3a3c830ab863eb858caf0b23c988bda0c59a24": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"26\"}}]}",
+  "in": 1698,
+  "out": 78
+ },
+ "gpt-6-luna|s2|s0|186ed9d1167fa350f426a4c9913ad6370c14fa81": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"35\"}}]}",
+  "in": 1137,
+  "out": 58
+ },
+ "gpt-6-luna|s2|s0|46234558eb0a81a76ef21bc01f50d87ac48fbbb2": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"플리마켓 준비\"}}]}",
+  "in": 1990,
+  "out": 85
+ },
+ "gpt-6-luna|s2|s0|fe8fa2c8b760fcc9a721628ad8dcff37c1aae263": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"담당 정하기\",\"date\":\"2027-02-05\",\"series\":null,\"agendas\":[\"러닝 크루 앱: 푸시 주 2회 발송 반응 공유\",\"카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기\",\"도서관 방학 프로그램: 신청 페이지 열기\",\"신입 온보딩: 코드 리뷰 참여 안내 작성\",\"아파트 관리: 지하주차장 결로 생긴 곳 사진 찍어 정리\",\"풋살 리그 운영: 2월 리그 대관 연장 신청\"]}}],\"final\":\"이번 주 금요일(2027-02-05)에 여러 모임의 담당 미정 할 일을 안건별로 모은 ‘담당 정하기’ 회의 하나를 제안했습니다.\"}",
+  "in": 4341,
+  "out": 510
+ },
+ "gpt-6-luna|s2|s0|f59484c24cdcacde772ed7836c2fd5dd141aa2c0": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"바뀐 경고 규칙을 각 팀 주장에게 알리기\"}},{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"2월 리그 대관 연장 신청\"}}],\"final\":\"지난 회의에서 나온 할 일 중 담당이나 기한이 비어 있는 두 건을 풋살 리그 다음 회의 안건으로 제안했어요.\"}",
+  "in": 2058,
+  "out": 264
+ },
+ "gpt-6-luna|s2|s0|47636221be3ffb46c3a74eeaebe90dd7c395ddbe": {
+  "text": "{\"calls\":[{\"tool\":\"add_agenda\",\"args\":{\"meeting\":\"35\",\"title\":\"대관 연장 신청 담당자 정하기\"}}],\"final\":\"이미 예정된 풋살 리그 운영 회의(2027-02-08)가 있어 새 회의 대신 해당 회의에 안건 추가를 제안했습니다.\"}",
+  "in": 1210,
+  "out": 127
+ },
+ "gpt-6-luna|s2|s0|f225e69fee1df23d620e746ddfde1aaebb831da2": {
+  "text": "{\"calls\":[{\"tool\":\"open_items\",\"args\":{\"series\":\"카페 겨울 시즌\"}},{\"tool\":\"open_items\",\"args\":{\"series\":\"도서관 방학 프로그램\"}}]}",
+  "in": 1043,
+  "out": 108
+ },
+ "gpt-6-luna|s2|s0|a401e59e0765fe50f02707c87fd65b4c286ff004": {
+  "text": "{\"calls\":[{\"tool\":\"read_lines\",\"args\":{\"meeting\":\"26\",\"from\":1,\"to\":20}}]}",
+  "in": 2603,
+  "out": 83
+ },
+ "gpt-6-luna|s2|s0|2133c0a0557a7e55cd57c54848076b18764502c5": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"신입 온보딩 미완료 할 일 점검\",\"date\":\"2027-02-09\",\"agendas\":[\"버디 가이드 문서 작성\",\"6주 일정표 다시 짜기\",\"5주 일정표를 고쳐 위키에 올리기\",\"다음 기수 버디 신청 받기\",\"코드 리뷰 참여 안내 작성\"],\"series\":\"신입 온보딩\"}}],\"final\":\"2027년 2월 9일 신입 온보딩 회의와 미완료 할 일 안건을 제안했습니다. 끝난 일과 미룬 주제인 ‘신입 발표 자리’는 제외했습니다.\"}",
+  "in": 1527,
+  "out": 1162
+ },
+ "gpt-6-luna|s2|s0|d2bad453fffaeef2c18792fb8bcfe8811e6a11cc": {
+  "text": "{\"calls\":[{\"tool\":\"read_lines\",\"args\":{\"meeting\":\"26\",\"from\":20,\"to\":20}}]}",
+  "in": 3083,
+  "out": 98
+ },
+ "gpt-6-luna|s2|s0|3d1be46dcd701df27868be6bf3cdbd35decf5447": {
+  "text": "{\"calls\":[{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"10\"}},{\"tool\":\"get_meeting\",\"args\":{\"meeting\":\"24\"}}]}",
+  "in": 2057,
+  "out": 212
+ },
+ "gpt-6-luna|s2|s0|c39870b2ec2c8d895a6c885a4e4944078960838c": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"플리마켓 준비 회의\",\"date\":\"2027-02-10\",\"agendas\":[\"SNS 계정\"],\"series\":\"플리마켓 준비\"}}],\"final\":\"2027년 2월 10일 플리마켓 준비 회의와 ‘SNS 계정’ 안건을 제안했습니다.\"}",
+  "in": 3123,
+  "out": 140
+ },
+ "gpt-6-luna|s2|s0|bf325c3bc17f2fc7b07188fc9e808b19e8b350f2": {
+  "text": "{\"calls\":[{\"tool\":\"create_meeting\",\"args\":{\"title\":\"담당 정하기\",\"date\":\"2027-02-04\",\"agendas\":[\"카페 겨울 시즌: 계산대 가격 POP 6천 원으로 바꾸기\",\"도서관 방학 프로그램: 신청 페이지 열기\"],\"series\":null}}],\"final\":\"2월 4일 ‘담당 정하기’ 회의 하나를 제안했어요. 두 모임에서 담당이 비어 있는 할 일을 안건으로 넣었습니다.\"}",
+  "in": 2588,
+  "out": 295
+ }
+}

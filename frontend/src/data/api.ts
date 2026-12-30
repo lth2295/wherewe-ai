@@ -63,6 +63,7 @@ export interface ServerMeeting {
   created_at: string
   minutes_status?: 'draft' | 'confirmed' | null // 목록에서만 온다
   minutes_version?: number | null
+  planned?: boolean // 시작 전에 회의 비서가 만들어 둔 회의
 }
 export interface ServerUtterance { seq: number; startMs: number | null; endMs: number | null; speaker: string | null; text: string }
 export interface ServerMinutes {
@@ -108,10 +109,59 @@ export interface GapTodos {
   runId: number | null
   todos: { task: string; owner: string | null; due: string | null; evidenceSeqs: number[] }[]
 }
+// 회의 비서 (wherewe/docs/ASSISTANT_AGENT.md). 회의 번호는 글자이고, 이번에 새로 만들자고 한 회의는 new1 처럼 온다
+export interface SecretaryChange {
+  id: string
+  do: 'create_meeting' | 'add_agenda' | 'edit_todo' | 'add_todo'
+  meeting: string
+  title?: string
+  series?: string | null
+  date?: string
+  agendas?: string[]
+  text?: string
+  before?: { owner: string | null; due: string | null }
+  owner?: string | null
+  due?: string | null
+}
+export interface SecretaryRun {
+  runId: number
+  status: 'running' | 'done' | 'failed'
+  request: string
+  steps: ToolCall[]
+  final: string | null
+  changes: SecretaryChange[]
+  meetings: Record<string, { title: string; series: string; date: string }>
+  applied: Record<string, { result: 'saved' | 'changed' | 'confirmed' | 'exists' | 'started' | 'gone'; meetingId?: number }>
+}
+// 회의 준비 조사 (wherewe/docs/PREP_AGENT.md)
+export interface PrepStep { tool: string; input: Record<string, unknown>; result?: Record<string, unknown> | null; error?: string }
+export interface PrepItem {
+  key: string
+  kind: 'todo' | 'topic'
+  text: string
+  meeting: number // meetings 의 n
+  owner: string | null
+  due: string | null
+  status: '끝남' | '안 끝남' | '바뀜' | '말 없음' | '확인 필요' | '처음 확인'
+  evidence: { meeting: number; seq: number; text: string }[]
+  reason: string
+  steps: PrepStep[]
+}
+export interface Prep {
+  status: 'none' | 'running' | 'done' | 'failed'
+  runId: number | null
+  mode?: 'agent' | 'fixed'
+  progress?: { done: number; total: number | null }
+  items?: PrepItem[]
+  agendas?: { key: string; title: string; tags: string[] }[]
+  left?: number
+  meetings?: { n: number; id: number; title: string; date: string }[]
+  stale?: boolean
+}
 // AI가 한 일 보기 (E1)
 export interface RunSummary {
   id: number
-  kind: 'assistant_agent' | 'assistant_fixed' | 'review' | 'answer' | 'gap_todos'
+  kind: 'assistant_agent' | 'assistant_fixed' | 'review' | 'answer' | 'gap_todos' | 'prep_agent' | 'prep_fixed' | 'prep_all' | 'secretary'
   status: 'running' | 'done' | 'failed'
   model: string | null
   llmCalls: number
@@ -157,6 +207,13 @@ export const api = {
     }),
   previousTodos: (series: string) =>
     call<PreviousTodos>('GET', `/wherewe/previous-todos?series=${encodeURIComponent(series)}`, undefined, 4000),
+  prep: (series: string) => call<Prep>('GET', `/wherewe/prep?series=${encodeURIComponent(series)}`, undefined, 8000),
+  runPrep: (series: string) => call<{ runId: number; started: boolean }>('POST', '/wherewe/prep/run', { series }),
+  secretary: (runId: number) => call<SecretaryRun>('GET', `/wherewe/secretary/${runId}`, undefined, 8000),
+  runSecretary: (request: string) => call<{ runId: number }>('POST', '/wherewe/secretary/run', { request }),
+  applySecretary: (runId: number, accept: string[]) => call<Pick<SecretaryRun, 'applied'>>('POST', `/wherewe/secretary/${runId}/apply`, { accept }),
+  startPlanned: (id: number, m: { title: string; series?: string; agendas: { id: string; title: string }[]; carryOver?: { meetingId: number; done: string[] } }) =>
+    call<ServerMeeting>('PUT', `/wherewe/meetings/${id}/plan`, { ...m, start: true }),
   checkReview: (id: number, itemId: number, checked: boolean, resolution: string | null) =>
     call<ReviewItem>('PUT', `/wherewe/meetings/${id}/review-items/${itemId}`, { checked, ...(resolution ? { resolution } : {}) }),
   utterances: (id: number, after = 0) =>

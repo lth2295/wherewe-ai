@@ -1,0 +1,2482 @@
+{
+ "prompt": "p2",
+ "model": "gpt-6-luna",
+ "ran_at": "2026-12-30T20:09:09",
+ "series": {
+  "러닝 크루 앱": {
+   "items": [
+    {
+     "key": "todo-141",
+     "kind": "todo",
+     "text": "푸시 발송 주기 후보 정리",
+     "meeting": 3,
+     "owner": "태화",
+     "due": "2026-10-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 5,
+       "text": "태화: 저는 푸시 발송 주기 후보 정리를 끝냈어요. 세 안 정도로 나왔어요. 주 1회, 주 2회, 이벤트 있을 때만."
+      }
+     ],
+     "reason": "푸시 발송 주기 후보 세 안을 정리했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-142",
+     "kind": "todo",
+     "text": "네이버 지도 SDK 적용 검토",
+     "meeting": 3,
+     "owner": "준호",
+     "due": "2026-10-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "준호: 지도 SDK 적용 검토는 끝났어요. 문제없이 붙어요."
+      }
+     ],
+     "reason": "네이버 지도 SDK 적용 검토를 끝냈고 문제없이 붙는다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-143",
+     "kind": "todo",
+     "text": "알림 문구 초안",
+     "meeting": 3,
+     "owner": "민지",
+     "due": "2026-10-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "민지: 알림 문구 초안 올렸어요. 모임 알림 두 개만 우선 썼어요."
+      }
+     ],
+     "reason": "알림 문구 초안을 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-144",
+     "kind": "todo",
+     "text": "정원 설정 화면 시안",
+     "meeting": 3,
+     "owner": "민지",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 6,
+       "text": "민지: 정원 설정 화면 시안도 어제 만들었어요. 기본값 20명으로 보여요."
+      }
+     ],
+     "reason": "정원 설정 화면 시안을 만들었다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-145",
+     "kind": "todo",
+     "text": "출석 데이터 저장 구조 설계",
+     "meeting": 3,
+     "owner": "서연",
+     "due": "2026-10-30",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "서연: 출석 데이터 저장 구조도 초안 나왔어요. 다음 주에 마무리할게요."
+      }
+     ],
+     "reason": "출석 데이터 저장 구조 초안은 나왔지만 다음 주에 마무리하겠다고 했어요.",
+     "agenda": "출석 데이터 저장 구조 마무리",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-192",
+     "kind": "topic",
+     "text": "하루 전 알림 시각 — 오전 발송이 제안됐지만 나중에 정하기로 남았다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 5,
+       "seq": 21,
+       "text": "태화: 알림 시간도 정해요. 모임 알림은 지난번에 정한 대로 하루 전, 1시간 전이잖아요."
+      }
+     ],
+     "reason": "모임 알림은 하루 전과 1시간 전이라고 했지만 하루 전 알림의 오전 발송 시각을 정했다는 말은 없어요.",
+     "agenda": "하루 전 알림 시각 정하기",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-193",
+     "kind": "topic",
+     "text": "안내성 푸시 주기 — 빈도 후보가 없어 태화가 정리하기로 했다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 26,
+       "text": "태화: 푸시 얘기도 해요. 지난번에 후보 세 안 공유했잖아요. 이번 베타에서 어떻게 해볼까요?"
+      },
+      {
+       "meeting": 6,
+       "seq": 29,
+       "text": "태화: 그럼 푸시는 주 2회로 줄여서 반응을 보는 걸로 할게요."
+      }
+     ],
+     "reason": "공유된 후보를 놓고 푸시를 주 2회 보내기로 정했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-198",
+     "kind": "todo",
+     "text": "컬러 토큰 정리",
+     "meeting": 4,
+     "owner": "민지",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 5,
+       "seq": 2,
+       "text": "민지: 컬러 토큰 정리 끝났어요. 색 열두 개로 정리했어요."
+      }
+     ],
+     "reason": "컬러 토큰 정리를 끝냈다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-199",
+     "kind": "todo",
+     "text": "첫 화면 시안",
+     "meeting": 4,
+     "owner": "민지",
+     "due": "2026-10-30",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 3,
+       "text": "민지: B안 시안도 마무리했어요. 개발 쪽에 넘겼어요."
+      }
+     ],
+     "reason": "B안 시안을 마무리해 개발 쪽에 넘겼다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-200",
+     "kind": "todo",
+     "text": "공개 범위 설정 API",
+     "meeting": 4,
+     "owner": "서연",
+     "due": "2026-10-30",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 5,
+       "seq": 5,
+       "text": "서연: 공개 범위 설정 API는 끝났어요. 테스트도 통과했고요."
+      }
+     ],
+     "reason": "공개 범위 설정 API를 끝냈고 테스트도 통과했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-201",
+     "kind": "todo",
+     "text": "가입 이탈 지표 정의",
+     "meeting": 4,
+     "owner": "서연",
+     "due": "2026-11-06",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 4,
+       "text": "서연: 가입 이탈 지표 정의 끝냈어요. 가입 시작 대비 완료 비율로 보기로 했어요."
+      }
+     ],
+     "reason": "가입 이탈 지표 정의를 끝냈고 가입 시작 대비 완료 비율로 보기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-202",
+     "kind": "todo",
+     "text": "푸시 발송 주기 후보 공유",
+     "meeting": 4,
+     "owner": "태화",
+     "due": "2026-10-30",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 5,
+       "seq": 6,
+       "text": "태화: 저도 푸시 후보 세 안, 공유 문서에 올렸어요."
+      }
+     ],
+     "reason": "푸시 발송 후보 세 안을 공유 문서에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-244",
+     "kind": "topic",
+     "text": "첫 화면 시안 비교 — 시안을 두 안으로 만들어 다음에 비교하기로 했다.",
+     "meeting": 4,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 5,
+       "seq": 8,
+       "text": "태화: 다들 잘 진행됐네요. 그럼 시안부터 볼까요? A안, B안 중에요."
+      },
+      {
+       "meeting": 5,
+       "seq": 12,
+       "text": "태화: 그럼 첫 화면 시안은 B안으로 가는 걸로 할게요."
+      }
+     ],
+     "reason": "첫 화면 시안 두 안을 비교한 뒤 B안으로 가기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-246",
+     "kind": "topic",
+     "text": "푸시 발송 주기 — 주 1회, 주 2회, 이벤트 때만 발송하는 세 안을 공유해 함께 보기로 했다.",
+     "meeting": 4,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 26,
+       "text": "태화: 푸시 얘기도 해요. 지난번에 후보 세 안 공유했잖아요. 이번 베타에서 어떻게 해볼까요?"
+      },
+      {
+       "meeting": 6,
+       "seq": 29,
+       "text": "태화: 그럼 푸시는 주 2회로 줄여서 반응을 보는 걸로 할게요."
+      }
+     ],
+     "reason": "후보 세 안을 검토한 뒤 푸시는 주 2회로 하기로 정했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-250",
+     "kind": "todo",
+     "text": "수동 확인 버튼 구현",
+     "meeting": 5,
+     "owner": "준호",
+     "due": "2026-11-06",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 2,
+       "text": "준호: 수동 확인 버튼은 구현 끝났어요. 내부 테스트에서 잘 돼요."
+      }
+     ],
+     "reason": "수동 확인 버튼 구현을 끝냈고 내부 테스트에서도 잘 된다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-251",
+     "kind": "todo",
+     "text": "푸시 발송 반응 공유 방식 정리",
+     "meeting": 5,
+     "owner": "태화",
+     "due": "2026-11-06",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 5,
+       "text": "태화: 저는 푸시 반응 공유 방식 정리를 아직 반밖에 못 했어요. 이어서 할게요."
+      },
+      {
+       "meeting": 6,
+       "seq": 32,
+       "text": "태화: 반응은 누가 정리해서 공유하죠?"
+      },
+      {
+       "meeting": 6,
+       "seq": 34,
+       "text": "태화: 일단 할 일에 올려두고 나중에 정해요."
+      }
+     ],
+     "reason": "푸시 반응 공유 방식 정리는 반밖에 못 했고 누가 정리할지는 나중에 정하기로 했어요.",
+     "agenda": "푸시 반응 공유 방식 정리",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-252",
+     "kind": "todo",
+     "text": "B안 시안 마무리",
+     "meeting": 5,
+     "owner": "민지",
+     "due": "2026-11-06",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 3,
+       "text": "민지: B안 시안도 마무리했어요. 개발 쪽에 넘겼어요."
+      }
+     ],
+     "reason": "B안 시안을 마무리해 개발 쪽에 넘겼다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-295",
+     "kind": "topic",
+     "text": "가입 이탈 지표 정의 — 이탈 지표 정의가 필요하고, 서버 로그를 보는 방식과 함께 살펴보기로 했다.",
+     "meeting": 5,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 4,
+       "text": "서연: 가입 이탈 지표 정의 끝냈어요. 가입 시작 대비 완료 비율로 보기로 했어요."
+      }
+     ],
+     "reason": "서연이 맡기로 했고 가입 시작 대비 완료 비율로 지표 정의를 끝냈다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-296",
+     "kind": "topic",
+     "text": "푸시 반응 공유 방식 — 푸시 발송 반응을 어떻게 공유할지 방식을 정리하기로 했다.",
+     "meeting": 5,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 32,
+       "text": "태화: 반응은 누가 정리해서 공유하죠?"
+      },
+      {
+       "meeting": 6,
+       "seq": 34,
+       "text": "태화: 일단 할 일에 올려두고 나중에 정해요."
+      }
+     ],
+     "reason": "푸시 반응을 누가 정리할지는 정해지지 않아 나중에 정하기로 했어요.",
+     "agenda": "푸시 반응 공유 방식 정하기",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-297",
+     "kind": "topic",
+     "text": "베타 계획 — 다음 주에 베타 계획을 이야기하기로 했다.",
+     "meeting": 5,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 6,
+       "seq": 6,
+       "text": "태화: 그럼 베타부터 얘기해요. 몇 곳이랑 얼마나 해볼지요."
+      },
+      {
+       "meeting": 6,
+       "seq": 14,
+       "text": "태화: 그럼 베타는 크루 5곳을 초대해서 2주간 하는 걸로 정할게요."
+      }
+     ],
+     "reason": "베타는 크루 다섯 곳을 초대해 2주간 하기로 정했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 15,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 1,
+     "title": "서비스 방향과 MVP 범위"
+    },
+    {
+     "n": 2,
+     "id": 4,
+     "title": "로그인과 출석 방식"
+    },
+    {
+     "n": 3,
+     "id": 6,
+     "title": "알림과 지도"
+    },
+    {
+     "n": 4,
+     "id": 9,
+     "title": "첫 화면과 디자인 기준"
+    },
+    {
+     "n": 5,
+     "id": 11,
+     "title": "점검 회의"
+    },
+    {
+     "n": 6,
+     "id": 16,
+     "title": "베타 준비"
+    }
+   ],
+   "in": 4977,
+   "out": 2722,
+   "seconds": 30.6
+  },
+  "독서 모임": {
+   "items": [
+    {
+     "key": "todo-301",
+     "kind": "todo",
+     "text": "모임 장소 섭외",
+     "meeting": 1,
+     "owner": "지우",
+     "due": "2026-10-10",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 2,
+       "text": "지우: 모임 장소는 섭외했어요. 역 근처 카페인데 토요일 오후에 조용해요."
+      }
+     ],
+     "reason": "모임 장소를 섭외했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-302",
+     "kind": "todo",
+     "text": "회비 계좌 개설",
+     "meeting": 1,
+     "owner": "도윤",
+     "due": "2026-10-10",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 3,
+       "text": "도윤: 계좌도 개설했어요. 번호는 단톡방에 올려놨어요."
+      }
+     ],
+     "reason": "계좌를 개설했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-303",
+     "kind": "todo",
+     "text": "투표 양식 만들기",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 5,
+       "text": "도윤: 제가 만들어서 투표 돌렸어요. 후보 세 권에 열한 명이 참여했어요."
+      }
+     ],
+     "reason": "투표 양식을 만들고 투표를 돌렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-334",
+     "kind": "topic",
+     "text": "모임 장소 — 장소 후보와 대관 비용이 언급됐고 지우가 섭외하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "지우: 장소 예약은 확정했어요. 카페 사장님이 토요일 오후는 자리 비워주신대요."
+      }
+     ],
+     "reason": "장소 예약을 확정했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-338",
+     "kind": "todo",
+     "text": "후기 양식 정리",
+     "meeting": 2,
+     "owner": "소라",
+     "due": "2026-10-24",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "소라: 후기 양식은 만들어서 올렸어요. 사진, 한 줄 감상, 별점 세 가지예요."
+      }
+     ],
+     "reason": "후기 양식을 만들어 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-339",
+     "kind": "todo",
+     "text": "장소 예약 확정",
+     "meeting": 2,
+     "owner": "지우",
+     "due": "2026-10-24",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "지우: 장소 예약은 확정했어요. 카페 사장님이 토요일 오후는 자리 비워주신대요."
+      }
+     ],
+     "reason": "장소 예약을 확정했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-367",
+     "kind": "topic",
+     "text": "명찰 준비 — 도윤이 첫 모임 명찰을 사볼까 했지만 확정되지 않았다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 명찰 준비에 대한 말이 나오지 않았어요.",
+     "agenda": "명찰 준비 여부 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-368",
+     "kind": "topic",
+     "text": "자기소개 방식 — 모임 때 분위기를 보고 정하기로 했다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 자기소개 방식에 대한 말이 나오지 않았어요.",
+     "agenda": "자기소개 방식 정하기",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-369",
+     "kind": "topic",
+     "text": "간식 준비 — 각자 하나씩 가져오는 의견이 나왔고 다음에 얘기하기로 했다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 간식 준비에 대한 말이 나오지 않았어요.",
+     "agenda": "간식 준비 여부 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-373",
+     "kind": "todo",
+     "text": "신입 모집 공지 작성",
+     "meeting": 3,
+     "owner": null,
+     "due": "2026-11-13",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 21,
+       "text": "하늘: 그럼 할 일 정리해요. 지난번에 담당이 없었던 신입 모집 공지 작성은 제가 쓸게요. 이번 주 금요일까지요."
+      }
+     ],
+     "reason": "신입 모집 공지를 작성하겠다고 했지만, 작성 완료했다는 말은 나오지 않았어요.",
+     "agenda": "신입 모집 공지 작성 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-374",
+     "kind": "todo",
+     "text": "증정 도서 예산 확인",
+     "meeting": 3,
+     "owner": "도윤",
+     "due": "2026-11-07",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "도윤: 증정 도서 예산 확인했어요. 단체 할인 받으면 한 권에 만 이천 원쯤이에요."
+      }
+     ],
+     "reason": "증정 도서 예산을 확인했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-375",
+     "kind": "todo",
+     "text": "후기 모음 정리",
+     "meeting": 3,
+     "owner": "소라",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "소라: 후기 모음도 정리해서 올렸어요. 지금까지 스무 개쯤 쌓였어요."
+      }
+     ],
+     "reason": "후기 모음을 정리해 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-410",
+     "kind": "topic",
+     "text": "다음 책 투표 — 다음 책 투표가 필요하다는 말이 나왔지만 정하지 않고 넘어갔다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 다음 책 투표에 대한 말이 나오지 않았어요.",
+     "agenda": "다음 책 투표 진행 여부",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-412",
+     "kind": "topic",
+     "text": "회장 SNS 계정 — 계정 만들기는 아직 고민 중이라 나중에 다시 얘기하기로 했다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 29,
+       "text": "지우: 인스타 계정은 제 걸로 일단 올려도 돼요."
+      },
+      {
+       "meeting": 4,
+       "seq": 30,
+       "text": "하늘: 고마워요. 계정 만드는 건 다음에 해요."
+      }
+     ],
+     "reason": "다른 계정으로 공지를 올릴 수 있다고 했고, 계정 만드는 일은 다음에 하기로 했어요.",
+     "agenda": "회장 SNS 계정 만들지",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 2,
+     "title": "모임 방식과 회비"
+    },
+    {
+     "n": 2,
+     "id": 7,
+     "title": "첫 책과 후기 방식"
+    },
+    {
+     "n": 3,
+     "id": 12,
+     "title": "신입 모집과 모임 빈도"
+    },
+    {
+     "n": 4,
+     "id": 17,
+     "title": "신입 모집 구체화"
+    }
+   ],
+   "in": 3280,
+   "out": 1831,
+   "seconds": 16.8
+  },
+  "플리마켓 준비": {
+   "items": [
+    {
+     "key": "todo-417",
+     "kind": "todo",
+     "text": "구청에 공원 사용 허가 방법 문의",
+     "meeting": 1,
+     "owner": "현우",
+     "due": "2026-11-11",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 2,
+       "text": "현우: 구청에 물어봤어요. 공원은 사용 허가가 나는데 행사 2주 전까지 서류를 내야 한대요."
+      }
+     ],
+     "reason": "구청에 문의했고 공원 사용 허가와 서류 제출 시한을 확인했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-418",
+     "kind": "todo",
+     "text": "셀러 모집 글 초안 작성",
+     "meeting": 1,
+     "owner": "다은",
+     "due": "2026-11-09",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 3,
+       "text": "다은: 모집 글 초안은 단체방에 올렸어요. 고칠 데 있으면 말해 주세요."
+      }
+     ],
+     "reason": "모집 글 초안을 단체방에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-419",
+     "kind": "todo",
+     "text": "작년 옆 동네 장터 예산 자료 구하기",
+     "meeting": 1,
+     "owner": "재민",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 5,
+       "text": "재민: 그리고 예산 자료도 받았어요. 작년엔 팔십만 원 정도 썼더라고요."
+      }
+     ],
+     "reason": "작년 예산 자료를 받았다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-420",
+     "kind": "todo",
+     "text": "천막·테이블 대여처 알아보기",
+     "meeting": 1,
+     "owner": null,
+     "due": "2026-11-12",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 16,
+       "text": "다은: 네, 테이블만 있으면 돼요. 강당에 접이식 테이블이 있대요."
+      },
+      {
+       "meeting": 3,
+       "seq": 17,
+       "text": "은비: 그럼 천막은 빌리지 않는 걸로 할게요."
+      }
+     ],
+     "reason": "강당에 접이식 테이블이 있고 천막은 빌리지 않기로 해서 대여처를 알아볼 필요가 없어졌다는 말이 나왔어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-452",
+     "kind": "topic",
+     "text": "푸드트럭 — 음식 판매 허가가 필요할 수도 있어 더 알아보고 다음에 얘기하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 24,
+       "text": "현우: 주민센터에 물어봤는데 건물 앞 주차장에 세우는 건 된대요. 다만 업체를 아직 못 구했어요."
+      },
+      {
+       "meeting": 4,
+       "seq": 25,
+       "text": "은비: 업체가 구해지면 그때 정해요. 안 되면 이번엔 없이 가요."
+      }
+     ],
+     "reason": "주차장에 푸드트럭을 세울 수 있지만 업체를 못 구했고, 업체가 구해지면 정하기로 했어요.",
+     "agenda": "푸드트럭 업체와 진행 여부",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-456",
+     "kind": "todo",
+     "text": "공원 사용 허가 서류 제출",
+     "meeting": 2,
+     "owner": "현우",
+     "due": "2026-11-28",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 13,
+       "text": "은비: 그럼 장소는 주민센터 강당으로 바꿀게요. 공원 허가 서류는 안 내도 되겠네요."
+      },
+      {
+       "meeting": 3,
+       "seq": 14,
+       "text": "현우: 네, 그건 접을게요."
+      }
+     ],
+     "reason": "장소를 강당으로 바꾸면서 공원 허가 서류는 내지 않기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-457",
+     "kind": "todo",
+     "text": "셀러 신청서 양식 만들기",
+     "meeting": 2,
+     "owner": "다은",
+     "due": "2026-11-15",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "다은: 신청서 양식은 열어 뒀어요. 벌써 열다섯 팀이 냈어요."
+      }
+     ],
+     "reason": "셀러 신청서 양식을 열어 뒀다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-458",
+     "kind": "todo",
+     "text": "천막·테이블 대여 견적 받기",
+     "meeting": 2,
+     "owner": "은비",
+     "due": "2026-11-19",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "은비: 천막 견적은 두 곳에서 받았어요. 천막 열 동에 삼십만 원쯤이에요."
+      }
+     ],
+     "reason": "천막 견적을 두 곳에서 받았다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-459",
+     "kind": "todo",
+     "text": "행사 이름 투표 올리기",
+     "meeting": 2,
+     "owner": "재민",
+     "due": "2026-11-18",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 7,
+       "text": "재민: 마감했어요. 온기마켓이 열두 표, 골목장터가 일곱 표예요."
+      }
+     ],
+     "reason": "이름 투표가 마감됐다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-460",
+     "kind": "todo",
+     "text": "셀러 공지용 주차 안내 정리",
+     "meeting": 2,
+     "owner": "현우",
+     "due": "2026-11-17",
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "뒤 회의에서 셀러 공지용 주차 안내를 정리했는지에 대한 말이 나오지 않았어요.",
+     "agenda": "셀러 주차 안내 정리 여부",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-490",
+     "kind": "topic",
+     "text": "행사 이름 — 골목장터와 온기마켓이 후보로 나왔고, 단체방 투표로 정하기로 했다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 8,
+       "text": "은비: 그럼 행사 이름은 온기마켓으로 정할게요."
+      }
+     ],
+     "reason": "행사 이름을 온기마켓으로 정했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-491",
+     "kind": "topic",
+     "text": "포스터 — 포스터가 필요하다는 말이 나왔지만, 제작에 대한 결정은 없었다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 31,
+       "text": "재민: 홍보 포스터는 제가 만들게요. 다음 주 금요일까지요."
+      }
+     ],
+     "reason": "포스터가 필요하다는 주제가 재민이 맡는 포스터 제작 할 일로 넘어갔어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-495",
+     "kind": "todo",
+     "text": "주민센터 강당 대관 신청",
+     "meeting": 3,
+     "owner": "현우",
+     "due": "2026-11-20",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "현우: 강당 대관 승인 났어요. 오전 10시부터 오후 5시까지 쓸 수 있어요."
+      }
+     ],
+     "reason": "강당 대관 승인이 났다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-496",
+     "kind": "todo",
+     "text": "셀러들에게 장소 변경 안내",
+     "meeting": 3,
+     "owner": "다은",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "다은: 셀러분들께 장소 바뀐 거 다 알렸어요. 두 팀이 강당은 좁다고 빠졌어요."
+      }
+     ],
+     "reason": "셀러들에게 장소가 바뀐 사실을 모두 알렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-497",
+     "kind": "todo",
+     "text": "홍보 포스터 만들기",
+     "meeting": 3,
+     "owner": "재민",
+     "due": "2026-11-27",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 28,
+       "text": "재민: 포스터는 이름 넣어서 다음 주 수요일까지 인쇄할게요."
+      }
+     ],
+     "reason": "이름을 넣어 다음 주 수요일까지 포스터를 인쇄하겠다고 했어요.",
+     "agenda": "홍보 포스터 인쇄 진행 상황",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-498",
+     "kind": "todo",
+     "text": "보증금 받을 계좌 만들기",
+     "meeting": 3,
+     "owner": null,
+     "due": "2026-11-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "재민: 보증금 계좌는 제가 만들었어요. 번호는 단체방에 올렸어요."
+      }
+     ],
+     "reason": "보증금 계좌를 만들고 번호를 단체방에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 15,
+     "title": "플리마켓 첫 기획"
+    },
+    {
+     "n": 2,
+     "id": 20,
+     "title": "셀러 모집과 선정 방식"
+    },
+    {
+     "n": 3,
+     "id": 23,
+     "title": "장소와 참가비 다시 보기"
+    },
+    {
+     "n": 4,
+     "id": 26,
+     "title": "마무리 점검"
+    }
+   ],
+   "in": 3493,
+   "out": 2058,
+   "seconds": 18.1
+  },
+  "신입 온보딩": {
+   "items": [
+    {
+     "key": "todo-538",
+     "kind": "todo",
+     "text": "지난 기수 신입 설문 결과 정리",
+     "meeting": 1,
+     "owner": "예린",
+     "due": "2026-11-09",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 2,
+       "text": "예린: 설문 정리했어요. 제일 많은 불만이 누구한테 물어봐야 할지 모르겠다는 거였어요."
+      }
+     ],
+     "reason": "설문 결과를 정리했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-539",
+     "kind": "todo",
+     "text": "버디 후보 명단 만들기",
+     "meeting": 1,
+     "owner": "도윤",
+     "due": "2026-11-06",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 4,
+       "text": "도윤: 버디 후보 명단은 열두 명 뽑아 놨어요."
+      }
+     ],
+     "reason": "버디 후보 명단을 열두 명 뽑아 놨다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-540",
+     "kind": "todo",
+     "text": "위키 온보딩 페이지 틀 만들기",
+     "meeting": 1,
+     "owner": "성호",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "성호: 위키 온보딩 페이지 다 만들었어요. 메일이랑 드라이브에 있던 자료 옮겨 놨어요."
+      }
+     ],
+     "reason": "위키 온보딩 페이지를 다 만들었다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-541",
+     "kind": "todo",
+     "text": "노트북·계정 발급 절차 확인",
+     "meeting": 1,
+     "owner": null,
+     "due": "2026-11-05",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "성호: 계정 발급은 입사 사흘 전까지 IT팀에 신청해야 한대요. 그것도 위키에 적어 뒀어요."
+      }
+     ],
+     "reason": "계정 발급 신청 시점을 확인했고 그 내용을 위키에 적어 뒀다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-567",
+     "kind": "topic",
+     "text": "신입 발표 자리 — 신입 발표 자리가 제안됐지만 부담 우려가 있어 다음에 다시 논의하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 17,
+       "text": "수빈: 이번 기수가 끝나 보고 다시 얘기해요."
+      }
+     ],
+     "reason": "신입 발표회는 이번 기수가 끝난 뒤 다시 얘기하기로 했어요.",
+     "agenda": "신입 발표회 다시 논의",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-571",
+     "kind": "todo",
+     "text": "버디 매칭표 작성",
+     "meeting": 2,
+     "owner": "도윤",
+     "due": "2026-11-13",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "도윤: 버디 매칭 열 명 다 끝났어요."
+      }
+     ],
+     "reason": "버디 매칭 열 명을 다 끝냈다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-572",
+     "kind": "todo",
+     "text": "버디 가이드 문서 작성",
+     "meeting": 2,
+     "owner": "예린",
+     "due": "2026-11-16",
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "",
+     "agenda": "버디 가이드 문서 확인",
+     "notes": [
+      "이유에 근거 줄에 없는 숫자나 확정 표현이 있어 뺌"
+     ],
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-573",
+     "kind": "todo",
+     "text": "팀장들에게 버디 시간 인정 공지",
+     "meeting": 2,
+     "owner": "수빈",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 5,
+       "text": "수빈: 버디 시간 인정 공지는 어제 팀장님들께 보냈어요."
+      }
+     ],
+     "reason": "팀장님들께 버디 시간 인정 공지를 보냈다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-598",
+     "kind": "topic",
+     "text": "웰컴 키트 — 텀블러나 노트가 제안됐고 예산을 확인한 뒤 다음에 정하기로 했다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 14,
+       "text": "수빈: 웰컴 키트는 예산을 보니 이번 기수엔 어렵겠어요. 이번엔 만들지 않을게요."
+      }
+     ],
+     "reason": "예산 때문에 이번 기수에는 웰컴 키트를 만들지 않기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-603",
+     "kind": "todo",
+     "text": "실습 과제 후보 세 개 뽑기",
+     "meeting": 3,
+     "owner": "도윤",
+     "due": "2026-11-20",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "도윤: 실습 과제 후보도 세 개 뽑았는데요, 걱정이 하나 있어요."
+      }
+     ],
+     "reason": "실습 과제 후보를 세 개 뽑았다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-604",
+     "kind": "todo",
+     "text": "6주 일정표 다시 짜기",
+     "meeting": 3,
+     "owner": "예린",
+     "due": "2026-11-23",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 13,
+       "text": "예린: 일정표는 6주로 짜 놨는데 5주로 다시 고칠게요."
+      },
+      {
+       "meeting": 4,
+       "seq": 18,
+       "text": "수빈: 할 일 정리할게요. 5주 일정표는 예린님이 고쳐서 금요일까지 위키에 올려 주세요."
+      }
+     ],
+     "reason": "6주 일정표를 5주로 다시 고쳐 위키에 올리기로 했어요.",
+     "agenda": "5주 일정표 수정 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-605",
+     "kind": "todo",
+     "text": "수습 평가 날짜를 인사팀과 맞추기",
+     "meeting": 3,
+     "owner": "수빈",
+     "due": "2026-11-19",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 8,
+       "text": "수빈: 수습 평가 날짜는 인사팀이 이미 6주 차로 정해 둬서, 제가 따로 맞출 일은 없어졌어요."
+      }
+     ],
+     "reason": "인사팀이 수습 평가 날짜를 이미 정해 따로 맞출 일은 없어졌다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 14,
+     "title": "신입 온보딩 개편 첫 회의"
+    },
+    {
+     "n": 2,
+     "id": 19,
+     "title": "설문 결과와 버디 운영"
+    },
+    {
+     "n": 3,
+     "id": 22,
+     "title": "온보딩 일정과 실습"
+    },
+    {
+     "n": 4,
+     "id": 25,
+     "title": "새 기수 전 마무리"
+    }
+   ],
+   "in": 2902,
+   "out": 1927,
+   "seconds": 17.7
+  },
+  "카페 겨울 시즌": {
+   "items": [
+    {
+     "key": "todo-633",
+     "kind": "todo",
+     "text": "뱅쇼 레시피 시험",
+     "meeting": 1,
+     "owner": "가람",
+     "due": "2026-10-09",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 2,
+       "text": "가람: 뱅쇼 레시피 두 가지로 시험해 봤어요. 오늘 시음해 보시면 돼요."
+      }
+     ],
+     "reason": "뱅쇼 레시피 두 가지를 시험해 봤다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-634",
+     "kind": "todo",
+     "text": "유자청 거래처 알아보기",
+     "meeting": 1,
+     "owner": "윤서",
+     "due": null,
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 15,
+       "text": "지훈: 아까 유자청 얘기요. 단가가 비싸서 6천5백 원에 팔아도 남는 게 별로 없어요."
+      },
+      {
+       "meeting": 3,
+       "seq": 17,
+       "text": "지훈: 그럼 유자차는 빼고 겨울 음료는 뱅쇼 하나만 할게요."
+      }
+     ],
+     "reason": "거래처 견적을 받아 봤지만 단가가 높아 유자차를 메뉴에서 빼기로 했다는 말이 나왔어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-635",
+     "kind": "todo",
+     "text": "영업시간 변경 안내문 붙이기",
+     "meeting": 1,
+     "owner": "소연",
+     "due": "2026-10-10",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 4,
+       "text": "소연: 영업시간 안내문은 토요일에 문 앞이랑 계산대에 붙였어요."
+      },
+      {
+       "meeting": 3,
+       "seq": 10,
+       "text": "지훈: 그래서 평일 마감은 그대로 9시로 갈게요."
+      }
+     ],
+     "reason": "안내문을 붙였다고 했고, 뒤 회의에서도 평일 9시 마감을 유지하기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-636",
+     "kind": "todo",
+     "text": "겨울용 컵홀더·포장재 주문",
+     "meeting": 1,
+     "owner": null,
+     "due": "2026-10-16",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 6,
+       "text": "지훈: 포장재는 본사 납품 업체가 겨울 디자인 컵홀더를 그냥 보내 준다고 해서 따로 주문 안 하기로 했어요."
+      }
+     ],
+     "reason": "겨울 디자인 컵홀더를 업체에서 보내 주기로 해 따로 주문하지 않기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-662",
+     "kind": "topic",
+     "text": "크리스마스 이벤트 — 이벤트를 제안했지만 바쁠 수 있어 더 보고 정하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 19,
+       "text": "지훈: 시즌 시작하고 손님 반응 보고 12월 초에 다시 얘기해요."
+      }
+     ],
+     "reason": "시즌 시작 후 손님 반응을 보고 12월 초에 다시 얘기하기로 했어요.",
+     "agenda": "크리스마스 이벤트 다시 논의",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-668",
+     "kind": "todo",
+     "text": "단골 적립 스탬프 카드 디자인·인쇄 맡기기",
+     "meeting": 2,
+     "owner": "윤서",
+     "due": "2026-10-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 4,
+       "text": "윤서: 스탬프 카드 시안 끝내서 인쇄소에 맡겼어요. 목요일에 나와요."
+      }
+     ],
+     "reason": "스탬프 카드 시안을 끝내 인쇄소에 맡겼다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-669",
+     "kind": "todo",
+     "text": "메뉴판에 겨울 음료 넣기",
+     "meeting": 2,
+     "owner": "소연",
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 20,
+       "text": "지훈: 할 일이요. 겨울 메뉴판은 소연님이 새로 뽑아서 다음 주 금요일까지 걸어 주세요."
+      }
+     ],
+     "reason": "겨울 메뉴판을 새로 뽑아 걸기로 했지만 완료했다는 말은 없었어요.",
+     "agenda": "겨울 메뉴판 교체 진행 상황",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-670",
+     "kind": "todo",
+     "text": "무알코올 뱅쇼 원가 계산",
+     "meeting": 2,
+     "owner": "가람",
+     "due": "2026-10-14",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 5,
+       "text": "가람: 무알코올 뱅쇼 원가는 한 잔에 2천1백 원 정도 나와요."
+      },
+      {
+       "meeting": 4,
+       "seq": 10,
+       "text": "가람: 가격 말인데요, 유자차가 빠지고 뱅쇼만 하니까 원가가 2천1백 원이면 6천 원에 팔아도 충분히 남아요."
+      }
+     ],
+     "reason": "무알코올 뱅쇼 원가가 한 잔에 2천1백 원 정도라고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-697",
+     "kind": "topic",
+     "text": "크리스마스 케이크 예약 — 예약 제안과 문의가 있었다는 말이 나왔지만 쇼케이스가 작아 다음에 다시 얘기하기로 했다.",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 16,
+       "text": "지훈: 그럼 케이크 예약 판매는 이번엔 하지 않을게요."
+      }
+     ],
+     "reason": "이번에는 크리스마스 케이크 예약 판매를 하지 않기로 정했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-701",
+     "kind": "todo",
+     "text": "크로플 기계 대여 알아보기",
+     "meeting": 3,
+     "owner": "가람",
+     "due": "2026-10-23",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "가람: 크로플 기계는 한 달에 5만 원짜리로 대여 계약했어요. 다음 주에 들어와요."
+      }
+     ],
+     "reason": "크로플 기계를 대여 계약했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-702",
+     "kind": "todo",
+     "text": "시즌 시작일 변경 인스타 공지",
+     "meeting": 3,
+     "owner": "소연",
+     "due": "2026-10-22",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "소연: 시작일 바뀐 거 인스타에 올렸어요. 댓글 반응도 괜찮았어요."
+      }
+     ],
+     "reason": "시작일이 바뀐 내용을 인스타에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-703",
+     "kind": "todo",
+     "text": "크로플 메뉴 사진 촬영",
+     "meeting": 3,
+     "owner": null,
+     "due": "2026-10-24",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "윤서: 크로플 사진은 제가 시험으로 구운 걸로 찍어 놨어요."
+      }
+     ],
+     "reason": "크로플 사진을 찍어 두었다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 3,
+     "title": "겨울 시즌 준비 첫 회의"
+    },
+    {
+     "n": 2,
+     "id": 5,
+     "title": "뱅쇼 시음과 단골 적립"
+    },
+    {
+     "n": 3,
+     "id": 8,
+     "title": "영업시간 다시 보기와 디저트"
+    },
+    {
+     "n": 4,
+     "id": 10,
+     "title": "시즌 오픈 전 마무리"
+    }
+   ],
+   "in": 3175,
+   "out": 2422,
+   "seconds": 21.9
+  },
+  "도서관 방학 프로그램": {
+   "items": [
+    {
+     "key": "todo-734",
+     "kind": "todo",
+     "text": "스토리텔링 클래스 강사 섭외",
+     "meeting": 1,
+     "owner": "태오",
+     "due": "2026-11-06",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 2,
+       "text": "태오: 스토리텔링 클래스 강사님 두 분 섭외 끝났어요. 두 분 다 화요일 오후 괜찮으시대요."
+      }
+     ],
+     "reason": "강사 두 분 섭외를 끝냈다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-735",
+     "kind": "todo",
+     "text": "윈터 리딩 챌린지 기록장 만들기",
+     "meeting": 1,
+     "owner": "나연",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "나연: 챌린지 기록장 다 만들었어요. 인쇄소에 백 부 맡겼어요."
+      }
+     ],
+     "reason": "챌린지 기록장을 다 만들었다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-736",
+     "kind": "todo",
+     "text": "북스타트 꾸러미 남은 수량 세기",
+     "meeting": 1,
+     "owner": "규민",
+     "due": "2026-11-05",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 3,
+       "text": "규민: 북스타트 꾸러미는 세어 보니 마흔 개 남았어요."
+      }
+     ],
+     "reason": "꾸러미를 세어 마흔 개 남았다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-737",
+     "kind": "todo",
+     "text": "홍보 포스터 만들기",
+     "meeting": 1,
+     "owner": null,
+     "due": "2026-11-13",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "나연: 포스터도 목요일에 붙였어요."
+      }
+     ],
+     "reason": "포스터를 목요일에 붙였다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-764",
+     "kind": "topic",
+     "text": "코딩 수업 — 강사와 노트북이 부족해 더 알아보고 다음에 다시 얘기하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 14,
+       "text": "정희: 강사를 아직 못 구해서 이번 겨울엔 어렵고, 내년 여름방학 때 다시 봐요."
+      }
+     ],
+     "reason": "강사를 아직 못 구해 이번 겨울에는 어렵고 내년 여름방학 때 다시 보자고 했어요.",
+     "agenda": "코딩 수업 내년 여름 검토",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-771",
+     "kind": "todo",
+     "text": "에코백 견적 받기",
+     "meeting": 2,
+     "owner": "규민",
+     "due": "2026-11-13",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 4,
+       "text": "규민: 에코백 견적은 두 군데 받았어요. 그런데 제가 다음 주부터 시험이라 주문은 못 할 것 같아요."
+      },
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "나연: 에코백은 주문 넣기 전에 다시 견적을 봤는데 단가가 올라서 예산을 넘어요."
+      }
+     ],
+     "reason": "두 군데에서 견적을 받았고 이후 다시 살펴봤다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-772",
+     "kind": "todo",
+     "text": "상호대차 안내문 고치기",
+     "meeting": 2,
+     "owner": "태오",
+     "due": "2026-11-10",
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "뒤 회의에서 이 항목에 대한 말이 나오지 않았어요.",
+     "agenda": "상호대차 안내문 수정 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-773",
+     "kind": "todo",
+     "text": "프로그램 신청 폼 만들기",
+     "meeting": 2,
+     "owner": null,
+     "due": "2026-11-16",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 6,
+       "text": "태오: 신청 폼은 제가 만들어서 금요일에 열어 뒀어요."
+      }
+     ],
+     "reason": "신청 폼을 만들어 금요일에 열어 뒀다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-803",
+     "kind": "todo",
+     "text": "북큐레이션 코너 책 고르기",
+     "meeting": 3,
+     "owner": "나연",
+     "due": "2026-11-20",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 2,
+       "text": "나연: 북큐레이션 코너 책은 절반쯤 골랐어요. 나머지는 이번 주에 고를게요."
+      }
+     ],
+     "reason": "책을 절반쯤 골랐고 나머지는 이번 주에 고르겠다고 했어요.",
+     "agenda": "북큐레이션 책 선정 마무리",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-804",
+     "kind": "todo",
+     "text": "시작일 변경 공지 올리기",
+     "meeting": 3,
+     "owner": "태오",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "태오: 학교 공문이 나와서 시작일 바뀐 공지는 수요일에 올렸어요."
+      }
+     ],
+     "reason": "시작일 변경 공지를 수요일에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-805",
+     "kind": "todo",
+     "text": "에코백 주문",
+     "meeting": 3,
+     "owner": "나연",
+     "due": "2026-11-27",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "나연: 에코백은 주문 넣기 전에 다시 견적을 봤는데 단가가 올라서 예산을 넘어요."
+      },
+      {
+       "meeting": 4,
+       "seq": 6,
+       "text": "정희: 그럼 완주 선물에서 에코백은 빼고 책갈피 세트로 바꿔요."
+      }
+     ],
+     "reason": "에코백은 예산을 넘어서 완주 선물에서 빼고 책갈피 세트로 바꾸기로 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-830",
+     "kind": "topic",
+     "text": "가족 영화 상영 — 주말 상영 의견이 나왔지만 저작권 확인이 필요해 오늘은 정하지 않았다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "뒤 회의에서 이 항목에 대한 말이 나오지 않았어요.",
+     "agenda": "가족 영화 상영 저작권 확인",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 13,
+     "title": "겨울방학 어린이 프로그램 첫 기획"
+    },
+    {
+     "n": 2,
+     "id": 18,
+     "title": "참가 대상과 챌린지 보상"
+    },
+    {
+     "n": 3,
+     "id": 21,
+     "title": "시작일 다시 보기와 북큐레이션"
+    },
+    {
+     "n": 4,
+     "id": 24,
+     "title": "신청 열기 전 마무리 점검"
+    }
+   ],
+   "in": 2801,
+   "out": 2522,
+   "seconds": 22.0
+  },
+  "아파트 관리": {
+   "items": [
+    {
+     "key": "todo-835",
+     "kind": "todo",
+     "text": "염화칼슘 20포대 주문",
+     "meeting": 1,
+     "owner": "유진",
+     "due": "2026-12-04",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 3,
+       "text": "유진: 염화칼슘 20포대 어제 들어왔어요. 지하주차장 입구 창고에 쌓아 뒀어요."
+      }
+     ],
+     "reason": "염화칼슘 20포대가 들어와 창고에 두었다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-836",
+     "kind": "todo",
+     "text": "방문 주차 안내문 엘리베이터에 붙이기",
+     "meeting": 1,
+     "owner": "경민",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 4,
+       "text": "경민: 방문 주차 안내문은 엘리베이터마다 다 붙였어요."
+      }
+     ],
+     "reason": "방문 주차 안내문을 엘리베이터마다 붙였다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-837",
+     "kind": "todo",
+     "text": "제설용 송풍기 업체 점검",
+     "meeting": 1,
+     "owner": "동하",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "동하: 송풍기는 화요일에 점검 끝났고, 이상 없대요."
+      }
+     ],
+     "reason": "송풍기 업체 점검이 끝났고 이상이 없다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-838",
+     "kind": "todo",
+     "text": "분리수거장 조명 교체",
+     "meeting": 1,
+     "owner": null,
+     "due": "2026-12-09",
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 7,
+       "text": "유진: 제가 할게요. 수요일까지 바꿔 놓을게요."
+      }
+     ],
+     "reason": "담당자가 정해지고 수요일까지 바꾸겠다고 했지만, 이후 완료했다는 말은 없었어요.",
+     "agenda": "분리수거장 조명 교체 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-864",
+     "kind": "topic",
+     "text": "놀이터 바닥 교체 — 장기수선충당금으로 가능한지 확인한 뒤 다음에 다시 얘기하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 놀이터 바닥 교체에 관한 말이 나오지 않았어요.",
+     "agenda": "놀이터 바닥 교체 논의",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-868",
+     "kind": "todo",
+     "text": "경비실에 제설 구역 나눈 것 전달",
+     "meeting": 2,
+     "owner": "유진",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "유진: 경비실 세 곳에 제설 구역 나눈 표 전달했어요."
+      }
+     ],
+     "reason": "경비실 세 곳에 제설 구역을 나눈 표를 전달했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-869",
+     "kind": "todo",
+     "text": "주말 방문 주차 변경 단지 앱에 공지",
+     "meeting": 2,
+     "owner": "경민",
+     "due": "2026-12-08",
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 주말 방문 주차 변경을 단지 앱에 공지하는 일에 관한 말이 나오지 않았어요.",
+     "agenda": "주말 방문 주차 공지 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-870",
+     "kind": "todo",
+     "text": "주차 스티커 재발급 신청 받기",
+     "meeting": 2,
+     "owner": null,
+     "due": "2026-12-11",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 6,
+       "text": "경민: 주차 스티커 재발급 신청은 마흔두 집이 했어요."
+      }
+     ],
+     "reason": "주차 스티커 재발급 신청을 마흔두 집이 했다고 보고했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-899",
+     "kind": "todo",
+     "text": "분리수거 요일 변경 방송·게시",
+     "meeting": 3,
+     "owner": "동하",
+     "due": "2026-12-18",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "동하: 분리수거 요일 바뀐 건 방송하고 게시판에 붙였어요."
+      }
+     ],
+     "reason": "분리수거 요일 변경을 방송하고 게시판에 붙였다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-900",
+     "kind": "todo",
+     "text": "경로당 난방 타이머를 밤 8시로 바꾸기",
+     "meeting": 3,
+     "owner": "동하",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "동하: 경로당 난방 타이머도 8시로 바꿨습니다."
+      }
+     ],
+     "reason": "경로당 난방 타이머를 8시로 바꿨다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-901",
+     "kind": "todo",
+     "text": "헬스장 운영 시간 안내판 새로 만들기",
+     "meeting": 3,
+     "owner": "유진",
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 5,
+       "text": "유진: 헬스장 안내판은 시안이 나왔고, 다음 주에 붙일 수 있을 것 같아요."
+      }
+     ],
+     "reason": "안내판 시안은 나왔지만 다음 주에 붙일 수 있을 것 같다고 했어요.",
+     "agenda": "헬스장 안내판 부착 확인",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-925",
+     "kind": "topic",
+     "text": "택배 보관함 추가 — 보관함이 모자라 추가 의견이 나왔지만 자리와 비용을 알아본 뒤 다시 논의하기로 했다.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 택배 보관함 추가에 관한 말이 나오지 않았어요.",
+     "agenda": "택배 보관함 추가 논의",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 27,
+     "title": "겨울철 단지 관리 첫 회의"
+    },
+    {
+     "n": 2,
+     "id": 28,
+     "title": "제설 구역과 주말 방문 주차"
+    },
+    {
+     "n": 3,
+     "id": 29,
+     "title": "분리수거 요일과 경로당 난방"
+    },
+    {
+     "n": 4,
+     "id": 30,
+     "title": "겨울 관리 중간 점검"
+    }
+   ],
+   "in": 2767,
+   "out": 1376,
+   "seconds": 61.0
+  },
+  "풋살 리그 운영": {
+   "items": [
+    {
+     "key": "todo-930",
+     "kind": "todo",
+     "text": "실내 구장 대관 계약",
+     "meeting": 1,
+     "owner": "하율",
+     "due": "2027-01-08",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 3,
+       "text": "하율: 구장 대관 계약은 금요일에 마쳤어요. 토요일 오후 네 시간으로요."
+      }
+     ],
+     "reason": "구장 대관 계약을 마쳤다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-931",
+     "kind": "todo",
+     "text": "리그 대진표 짜기",
+     "meeting": 1,
+     "owner": "찬우",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 2,
+       "text": "찬우: 대진표는 다 만들어서 단톡방에 올렸어요."
+      }
+     ],
+     "reason": "대진표를 다 만들어 단톡방에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-932",
+     "kind": "todo",
+     "text": "참가팀 모집 글을 동네 커뮤니티 카페에 올리기",
+     "meeting": 1,
+     "owner": "보람",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 2,
+       "seq": 4,
+       "text": "보람: 모집 글은 카페에 올렸고 벌써 일곱 팀이 신청했어요."
+      }
+     ],
+     "reason": "모집 글을 카페에 올렸다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-933",
+     "kind": "todo",
+     "text": "리그용 공 다섯 개 사기",
+     "meeting": 1,
+     "owner": null,
+     "due": "2027-01-20",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 3,
+       "text": "찬우: 공 다섯 개도 샀어요. 창고에 넣어 뒀어요."
+      }
+     ],
+     "reason": "공 다섯 개를 사서 창고에 넣어 뒀다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-957",
+     "kind": "topic",
+     "text": "우승팀 상금 — 참가비에서 남는 금액을 보고 리그 중반쯤 정하기로 했다.",
+     "meeting": 1,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 우승팀 상금에 관한 말이 없었어요.",
+     "agenda": "우승팀 상금 정하기",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-962",
+     "kind": "todo",
+     "text": "바뀐 참가비를 신청 팀들에 알리기",
+     "meeting": 2,
+     "owner": "하율",
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 3,
+       "seq": 4,
+       "text": "하율: 참가비 바뀐 건 여섯 팀 모두한테 연락했어요."
+      }
+     ],
+     "reason": "바뀐 참가비를 여섯 팀 모두에게 연락했다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-963",
+     "kind": "todo",
+     "text": "각 팀 주장 연락처 모으기",
+     "meeting": 2,
+     "owner": null,
+     "due": null,
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 4,
+       "text": "보람: 주장 연락처는 여섯 팀 다 모았어요."
+      }
+     ],
+     "reason": "주장 연락처를 여섯 팀 모두에게서 모았다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-964",
+     "kind": "todo",
+     "text": "경고 규칙 단톡방에 올리기",
+     "meeting": 2,
+     "owner": "찬우",
+     "due": "2027-01-13",
+     "status": "바뀜",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 8,
+       "text": "찬우: 첫 주에 경고가 너무 많이 나와서, 두 장이면 정지인 규칙대로 하면 다음 경기에 사람이 모자란 팀이 생겨요."
+      },
+      {
+       "meeting": 4,
+       "seq": 10,
+       "text": "이안: 그럼 출전 정지는 옐로카드 세 장부터로 바꿔요."
+      },
+      {
+       "meeting": 4,
+       "seq": 17,
+       "text": "이안: 바뀐 경고 규칙을 각 팀 주장들한테 알려야 해요."
+      },
+      {
+       "meeting": 4,
+       "seq": 18,
+       "text": "보람: 알겠어요, 그건 제가 할게요."
+      }
+     ],
+     "reason": "경고 규칙이 바뀌었고, 새 규칙은 단톡방 게시 대신 각 팀 주장들에게 알리는 일로 정해졌다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-995",
+     "kind": "todo",
+     "text": "심판 순서표 만들기",
+     "meeting": 3,
+     "owner": "찬우",
+     "due": null,
+     "status": "안 끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 5,
+       "text": "찬우: 심판 순서표는 절반쯤 했어요. 이번 주 안에 마무리할게요."
+      }
+     ],
+     "reason": "심판 순서표는 절반쯤 했고 이번 주 안에 마무리하겠다고 했어요.",
+     "agenda": "심판 순서표 마무리",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-996",
+     "kind": "todo",
+     "text": "바뀐 구장 시간으로 계약서 고쳐 받기",
+     "meeting": 3,
+     "owner": "하율",
+     "due": "2027-01-19",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 3,
+       "text": "하율: 구장 계약서는 일요일 오전으로 고쳐서 받아 왔어요."
+      }
+     ],
+     "reason": "구장 계약서를 일요일 오전으로 고쳐서 받아 왔다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "todo-997",
+     "kind": "todo",
+     "text": "구급상자 사서 구장에 두기",
+     "meeting": 3,
+     "owner": null,
+     "due": "2027-01-22",
+     "status": "끝남",
+     "evidence": [
+      {
+       "meeting": 4,
+       "seq": 6,
+       "text": "하율: 구급상자는 제가 사서 구장 사무실에 맡겨 뒀어요."
+      }
+     ],
+     "reason": "구급상자를 사서 구장 사무실에 맡겨 뒀다고 했어요.",
+     "agenda": "",
+     "calls": 0,
+     "steps": []
+    },
+    {
+     "key": "topic-1023",
+     "kind": "topic",
+     "text": "리그 뒤풀이 — 뒤풀이를 하자는 말이 나왔고, 더 두고 보고 정하기로 함.",
+     "meeting": 3,
+     "owner": null,
+     "due": null,
+     "status": "말 없음",
+     "evidence": [],
+     "reason": "이후 회의에서 리그 뒤풀이에 관한 말이 없었어요.",
+     "agenda": "리그 뒤풀이 정하기",
+     "calls": 0,
+     "steps": []
+    }
+   ],
+   "left": 0,
+   "meetings": [
+    {
+     "n": 1,
+     "id": 31,
+     "title": "겨울 실내 리그 첫 준비"
+    },
+    {
+     "n": 2,
+     "id": 32,
+     "title": "참가비와 경고 규칙"
+    },
+    {
+     "n": 3,
+     "id": 33,
+     "title": "경기 요일과 심판"
+    },
+    {
+     "n": 4,
+     "id": 34,
+     "title": "리그 첫 주 점검"
+    }
+   ],
+   "in": 2749,
+   "out": 1661,
+   "seconds": 68.6
+  }
+ }
+}
